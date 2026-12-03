@@ -2,7 +2,8 @@ import { requestFloorTags, requestFocusedFloorTags } from '@/autoTag/runner';
 import { ensureChatObserver, onChatMutation } from '@/floor/chatObserver';
 import { openSegmentPicker } from '@/floor/segmentPicker';
 import { isCurrentChatExcluded, settings } from '@/state/settings';
-import { getContext, isAiStoryMessage } from '@/st/context';
+import { getContext, isAiStoryMessage, type STMessage } from '@/st/context';
+import { watch } from 'vue';
 
 /**
  * 楼层「生成生图 tag」按钮注入。
@@ -27,6 +28,19 @@ import { getContext, isAiStoryMessage } from '@/st/context';
 const BUTTON_CLASS = 'bbi-tag-action';
 // 与扩展菜单入口同款调色板图标
 const ICON_CLASS = 'fa-palette';
+const BUTTON_TITLE = '生成生图 tag（可选段落；不选则整楼由 AI 自选）';
+const actionArea = '.ch_name,.mes_buttons,.mes-buttons,.mes_footer,.rbt-mes-actions,.extraMesButtons,[role="toolbar"]';
+const skipArea = '.mes_text,.mes_reasoning,.mes_reasoning_content,.mes_edit_buttons,form,[contenteditable="true"]';
+// DOM 克隆会保留标记，但不会保留原节点的监听器。只清理本次加载产生的副本。
+const owner = Math.random().toString(36).slice(2);
+const buttons = new WeakMap<Element, HTMLDivElement>();
+const recent = new WeakMap<STMessage, WeakRef<HTMLDivElement>>();
+const pending = new WeakMap<STMessage, HTMLDivElement>();
+const eligibility = new WeakMap<Element, boolean>();
+let originalShape: HTMLDivElement | undefined;
+let lastChat: STMessage[] | undefined;
+let lastChatId: string | undefined;
+let lastExcluded = false;
 
 let bound = false;
 
@@ -37,11 +51,13 @@ function setRunning(button: HTMLElement, running: boolean): void {
   button.classList.toggle('fa-spin', running);
 }
 
-async function onActivate(button: HTMLElement): Promise<void> {
-  if (button.dataset.running === '1') return;
-  const floor = Number(button.closest('.mes')?.getAttribute('mesid'));
+async function onActivate(button: HTMLDivElement): Promise<void> {
+  const row = button.closest('.mes');
+  if (!row || row.parentElement !== document.getElementById('chat') || buttons.get(row) !== button
+    || button.dataset.running === '1' || button.closest('.mes_text,.mes_reasoning_content')) return;
+  const floor = floorId(row);
   const context = getContext();
-  const message = Number.isInteger(floor) ? context?.chat?.[floor] : undefined;
+  const message = context?.chat?.[floor];
   // 点了必须有下文:静默 return 在用户那里就是「按钮点了没反应」,连日志都没有
   if (!context || !message) {
     console.warn('[柏宝绘] 楼层按钮找不到对应消息', { mesid: button.closest('.mes')?.getAttribute('mesid') });
@@ -53,16 +69,18 @@ async function onActivate(button: HTMLElement): Promise<void> {
     return;
   }
 
-  const choice = await openSegmentPicker(floor);
-  if (!choice) return;
-
-  setRunning(button, true);
+  if (pending.has(message) || !isAiStoryMessage(message) || isCurrentChatExcluded()) return;
+  pending.set(message, button);
   try {
+    const choice = await openSegmentPicker(floor);
+    if (!choice || getContext()?.chat?.[floor] !== message || !isAiStoryMessage(message) || isCurrentChatExcluded()) return;
+    setRunning(button, true);
     if (choice.kind === 'focus') await requestFocusedFloorTags(floor, choice.selection);
     else await requestFloorTags(floor, { replace: choice.replace, note: choice.note });
   } finally {
-    // 运行期间 ST 可能已重渲染移除本按钮;对脱离 DOM 的元素改 class 是安全无操作
-    setRunning(button, false);
+    pending.delete(message);
+    if (button.dataset.running === '1') setRunning(button, false);
+    if (!isAiStoryMessage(message) || isCurrentChatExcluded()) syncButtons();
   }
 }
 
@@ -70,9 +88,11 @@ function createButton(): HTMLDivElement {
   const button = document.createElement('div');
   // mes_button 与 .extraMesButtons 里的 ST 原生扩展按钮同类(menu_button 是通用菜单按钮,样式不同)
   button.className = `mes_button fa-solid ${ICON_CLASS} ${BUTTON_CLASS}`;
-  button.title = '生成生图 tag（可选段落；不选则整楼由 AI 自选）';
+  button.title = BUTTON_TITLE;
+  button.dataset.bbiFloorAction = owner;
   button.setAttribute('role', 'button');
   button.setAttribute('tabindex', '0');
+  originalShape ??= button.cloneNode(false) as HTMLDivElement;
 
   const activate = () => void onActivate(button);
   button.addEventListener('click', activate);
@@ -85,6 +105,40 @@ function createButton(): HTMLDivElement {
   return button;
 }
 
+function floorId(row: Element): number {
+  const id = row.getAttribute('mesid') ?? '';
+  return /^\d+$/.test(id) ? Number(id) : NaN;
+}
+
+function isOurAction(node: HTMLDivElement, original: HTMLDivElement | undefined): boolean {
+  if (node === original) return true;
+  original ??= originalShape;
+  if (!original || node.onclick || node.title !== original.title) return false;
+  if (node.isEqualNode(original)) return true;
+  if (node.childNodes.length || original.childNodes.length) return false;
+  // 收纳、运行和 TT 键盘适配可能只改变其中一个节点；其它差别保留给第三方。
+  function stableShape(source: HTMLDivElement) {
+    const copy = source.cloneNode(false) as HTMLDivElement;
+    for (const attr of ['tabindex','data-running','data-original-tabindex','data-st-tools-floor-hidden']) copy.removeAttribute(attr);
+    copy.classList.remove(ICON_CLASS, 'fa-spin', 'fa-spinner', 'interactable');
+    return copy;
+  }
+  return stableShape(node).isEqualNode(stableShape(original));
+}
+
+// 主题可在楼头和操作栏外再包容器；只核对本楼菜单和带本实例标记的节点。
+function floorControls(row: Element, original: HTMLDivElement | undefined) {
+  const actions: HTMLDivElement[] = [];
+  let menu: Element | undefined;
+  for (const node of row.querySelectorAll(`.extraMesButtons,[data-bbi-floor-action="${owner}"]`)) {
+    if (node.closest('.mes') !== row || node.closest(skipArea)) continue;
+    if (node.classList.contains('extraMesButtons')) menu ??= node;
+    else if (node instanceof HTMLDivElement && row.contains(node.parentElement?.closest(actionArea) ?? null)
+      && isOurAction(node, original)) actions.push(node);
+  }
+  return { actions, menu };
+}
+
 /**
  * 按钮与「谁该有按钮」对账(幂等、双向):该有的补,该撤的撤。
  *
@@ -92,22 +146,47 @@ function createButton(): HTMLDivElement {
  * 也只有等整段重渲染才生效,期间留着的按钮点了只会撞上 runner 的兜底闸门。
  * 正在跑的那颗不撤:它的 spinner 与 running 标记要留到本次请求收尾。
  */
-function syncButtons(): void {
-  const chat = getContext()?.chat;
+function syncButtons(targets?: ReadonlySet<Element>): void {
+  const ctx = getContext();
+  const chat = ctx?.chat;
   // 上下文还没就绪:什么都别做——此时「谁该有」无从判断,照着空 chat 对账会把按钮全撤掉
   if (!chat) return;
   // 排除角色:该聊天整条自动 tag 链路停用(与柏宝书同名单),手动按钮一并撤掉
   const excluded = isCurrentChatExcluded();
-  for (const mesEl of document.querySelectorAll<HTMLElement>('#chat .mes')) {
-    const extra = mesEl.querySelector('.extraMesButtons');
-    if (!extra) continue;
-    const floor = Number(mesEl.getAttribute('mesid'));
-    // 判据吃 chat 里的消息对象,不吃 DOM 的 is_system 属性(见文件头注释)。
-    // 顺带的好处:/hide 只翻属性、不动 DOM 树,本来就触发不了 observer,现在也无需触发。
-    const wanted = !excluded && Number.isInteger(floor) && isAiStoryMessage(chat[floor]);
-    const existing = extra.querySelector<HTMLElement>(`.${BUTTON_CLASS}`);
-    if (wanted && !existing) extra.appendChild(createButton());
-    else if (!wanted && existing && existing.dataset.running !== '1') existing.remove();
+  const chatElement = document.getElementById('chat');
+  if (!chatElement) return;
+  const chatId = ctx.getCurrentChatId?.();
+  const all = !targets || targets.has(chatElement) || chat !== lastChat || chatId !== lastChatId || excluded !== lastExcluded;
+  lastChat = chat;
+  lastChatId = chatId;
+  lastExcluded = excluded;
+  for (const target of all ? chatElement.children : targets) {
+    const row = all ? target : target.closest('.mes');
+    if (!row?.matches('.mes[mesid]') || row.parentElement !== chatElement) continue;
+    const message = chat[floorId(row)];
+    const wanted = !excluded && isAiStoryMessage(message);
+    if (target !== row && eligibility.get(row) === wanted) continue;
+    eligibility.set(row, wanted);
+    const active = message && pending.get(message);
+    let button = buttons.get(row);
+    const previous = message && recent.get(message)?.deref();
+    const original = button ?? active ?? previous;
+    const { actions, menu } = floorControls(row, original);
+    if (!button && original && !original.isConnected) button = original;
+    // 虚拟列表交接时同一条消息可能暂时有两个楼层节点，不从仍在用的另一楼抢按钮。
+    if (active && (!active.isConnected || actions.includes(active))) button = active;
+    if (!wanted && !active) button = undefined;
+    if (button?.isConnected && !actions.includes(button)) button = undefined;
+    if (!button && wanted && menu) button = createButton();
+    if (button) {
+      buttons.set(row, button);
+      if (message && previous !== button && typeof WeakRef === 'function') recent.set(message, new WeakRef(button));
+      if (!actions.includes(button)) {
+        if (actions.length) actions[0].replaceWith(button);
+        else menu?.appendChild(button);
+      }
+    } else buttons.delete(row);
+    for (const action of actions) if (action !== button) action.remove();
   }
 }
 
@@ -119,6 +198,18 @@ export function bindTagActionButtons(): boolean {
   if (!ensureChatObserver()) return false;
   bound = true;
   onChatMutation(syncButtons);
+  watch(isCurrentChatExcluded, () => syncButtons());
+  const ctx = getContext();
+  if (ctx?.eventSource) {
+    const { eventSource, eventTypes } = ctx;
+    eventSource.on(eventTypes.CHAT_CHANGED, () => syncButtons());
+    eventSource.on(eventTypes.MESSAGE_UPDATED, (id: number) => {
+      if (Number.isSafeInteger(Number(id))) {
+        const rows = document.querySelectorAll(`#chat > .mes[mesid="${Number(id)}"]`);
+        syncButtons(new Set(rows));
+      }
+    });
+  }
   syncButtons();
   return true;
 }

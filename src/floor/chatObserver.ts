@@ -12,19 +12,22 @@
  * 才动 DOM,别在里面做全量重建。
  */
 
-type ChatMutationListener = () => void;
+type ChatMutationListener = (targets: ReadonlySet<Element>) => void;
 
 const listeners = new Set<ChatMutationListener>();
+let targets = new Set<Element>();
 
 let observer: MutationObserver | null = null;
 let scheduled = false;
 
 function flush(): void {
   scheduled = false;
+  const batch = targets;
+  targets = new Set();
   for (const listener of listeners) {
     // 一个订阅者抛异常不能连坐其它订阅者(尤其别让它把自愈整条链路带走)
     try {
-      listener();
+      listener(batch);
     } catch (error) {
       console.error('[柏宝绘] #chat 变更回调异常', error);
     }
@@ -40,7 +43,14 @@ export function ensureChatObserver(): boolean {
   const chat = document.getElementById('chat');
   if (!chat) return false;
 
-  observer = new MutationObserver(() => {
+  observer = new MutationObserver(records => {
+    // 同楼的文本更新共用一个标识，不把流式生成中被替换的正文节点留到下一帧。
+    for (const record of records) {
+      if (targets.has(chat)) break;
+      const target = record.target instanceof Element ? record.target.closest('.mes_text,.mes_reasoning_content,.mes') : null;
+      if (!target) targets.clear();
+      targets.add(target ?? chat);
+    }
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(flush);
