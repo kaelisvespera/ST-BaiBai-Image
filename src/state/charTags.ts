@@ -341,6 +341,17 @@ export function applyCharTagOps(
   locked?: ReadonlySet<string>,
 ): CharTagEntry[] {
   const out = entries.map(cloneEntry);
+  replayCharTagOps(out, ops, floor, locked);
+  return out;
+}
+
+// 调用方持有独立副本，可以连续回放多层，保留种子库与历史记录的隔离。
+function replayCharTagOps(
+  out: CharTagEntry[],
+  ops: CharTagAutoOp[],
+  floor: number,
+  locked?: ReadonlySet<string>,
+): void {
   for (const op of ops) {
     // 锁定角色(全局库)不接受 AI changes:无论 new 还是 set 一律丢弃
     if (locked?.has(op.name)) continue;
@@ -386,7 +397,6 @@ export function applyCharTagOps(
       at: op.at,
     });
   }
-  return out;
 }
 
 export function deriveCharTags(
@@ -395,13 +405,13 @@ export function deriveCharTags(
   upToExclusive = chat.length,
   locked?: ReadonlySet<string>,
 ): CharTagEntry[] {
-  let entries = seedEntries.map(cloneEntry);
+  const entries = seedEntries.map(cloneEntry);
   const end = Math.min(Math.max(0, upToExclusive), chat.length);
   for (let floor = 0; floor < end; floor += 1) {
     const message = chat[floor];
     const delta = readCharTagFloorDelta(message);
     if (!delta || delta.swipe !== activeSwipe(message)) continue;
-    entries = applyCharTagOps(entries, delta.ops, floor, locked);
+    replayCharTagOps(entries, delta.ops, floor, locked);
   }
   return entries;
 }

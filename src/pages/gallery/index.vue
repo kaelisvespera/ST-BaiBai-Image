@@ -36,7 +36,7 @@ const PREVIEW_COUNT = 24;
 /** 侧写请求超时:点图后要等它才开灯箱,不能让服务端卡住把点击拖成「点了没反应」。 */
 const SIDECAR_TIMEOUT_MS = 4000;
 /**
- * 批量请求(探体积、删图)的并发上限。
+ * 批量请求(列目录、探体积、删图)的并发上限。
  * 不开大:ST 是单进程,几十个请求一起压过去会把用户自己的聊天卡住;
  * 公网连接下更明显。6 路够快又不至于霸占连接池。
  */
@@ -166,19 +166,20 @@ async function load(): Promise<void> {
     const folders = (await listUserImageFolders()).filter(
       folder => folder.startsWith(FOLDER_PREFIX) && folder !== ARTIST_PREVIEW_FOLDER,
     );
-    const settled = await Promise.allSettled(
-      folders.map(async folder => ({ folder, files: await listUserImages(folder) })),
-    );
+    const listings = await mapLimit(folders, REQUEST_CONCURRENCY, async folder => {
+      try {
+        return { folder, files: await listUserImages(folder) };
+      } catch (error) {
+        partialFailed.value++;
+        console.warn('[柏宝绘] 读取图库目录失败', folder, error);
+        return null;
+      }
+    });
 
     const next: GalleryGroup[] = [];
-    settled.forEach((result, i) => {
-      if (result.status !== 'fulfilled') {
-        partialFailed.value++;
-        console.warn('[柏宝绘] 读取图库目录失败', folders[i], result.reason);
-        return;
-      }
-      const { folder, files } = result.value;
-      if (!files.length) return; // 删空后的残留目录不占位
+    for (const listing of listings) {
+      if (!listing?.files.length) continue; // 删空后的残留目录不占位
+      const { folder, files } = listing;
       const name = folder.slice(FOLDER_PREFIX.length) || '未命名角色';
       next.push({
         folder,
@@ -190,7 +191,7 @@ async function load(): Promise<void> {
           download: downloadName(name, file),
         })),
       });
-    });
+    }
 
     // 当前聊天角色排最前,其余按名字排序——刚生成的图不用翻着找。
     const current = getContext()?.name2?.trim() ?? '';
@@ -284,6 +285,7 @@ function groupSize(group: GalleryGroup): { bytes: number; complete: boolean } {
 
 /** 分组角标上的体积文案;一张都没量出来时返回空串(不显示,而非显示 0 B)。 */
 function groupSizeText(group: GalleryGroup): string {
+  if (!sizes.value.size) return '';
   const { bytes, complete } = groupSize(group);
   if (!bytes) return '';
   const text = formatBytes(bytes);

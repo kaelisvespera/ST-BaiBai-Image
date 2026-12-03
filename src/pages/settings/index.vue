@@ -541,7 +541,7 @@ function closeModelMenuSoon() {
 const updateConfirmOpen = ref(false);
 onMounted(() => {
   refreshStPresetNames();
-  void checkForUpdate(true);
+  void checkForUpdate();
 });
 
 function openUpdateConfirm() {
@@ -552,8 +552,9 @@ async function confirmUpdate() {
   updateConfirmOpen.value = false;
   const toastr = (globalThis as Record<string, any>).toastr;
   try {
-    await performUpdate();
-    toastr?.success?.('更新成功,正在刷新页面…', '柏宝绘');
+    const result = await performUpdate();
+    if (result === 'current') toastr?.info?.('当前安装分支已是最新版本', '柏宝绘');
+    if (result === 'updated') toastr?.success?.('更新成功,正在刷新页面…', '柏宝绘');
   } catch (error) {
     toastr?.error?.(`更新失败:${error instanceof Error ? error.message : String(error)}`, '柏宝绘');
   }

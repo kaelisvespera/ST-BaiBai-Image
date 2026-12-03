@@ -16,6 +16,7 @@ export interface SlotRecord {
    */
   container: ShadowRoot;
   vnode: VNode;
+  messageId: number;
 }
 
 export class SlotRegistry {
@@ -50,6 +51,10 @@ export class SlotRegistry {
   /** 全部记录（卸载时遍历用）。 */
   all(): SlotRecord[] {
     return [...this.records.values()];
+  }
+
+  entries() {
+    return this.records.entries();
   }
 
   /** 全部 key（卸载时遍历用）。 */

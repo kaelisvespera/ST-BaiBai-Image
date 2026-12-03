@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
 import { openPanel, ui } from '@/state/ui';
-import { computed, onMounted, onUnmounted, reactive, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 
 /**
  * 悬浮球 —— 柏宝绘伸进宿主页面的「书签坠」。
@@ -56,8 +56,9 @@ let activePointer: number | null = null;
 let startX = 0;
 let startY = 0;
 let moved = 0; // 累计位移,用于点击/拖动判定
+let dragOrigin: OrbPos;
 
-// 进入视口后把坐标夹进可视范围(换了更小的屏幕/旋转后不至于跑出去)
+// 主动拖动时保存的是视口内的落点。
 function clampToViewport(): void {
   const maxY = Math.max(0, window.innerHeight - orbH.value);
   pos.y = Math.min(Math.max(0, pos.y), maxY);
@@ -78,7 +79,8 @@ function savePos(): void {
 // —— 定位样式:贴边用 left/right 锚定 + translateX 控制隐/现;free 用绝对 x/y ——
 const orbStyle = computed(() => {
   const base: Record<string, string> = {
-    top: `${pos.y}px`,
+    // TT 弹键盘或旋屏时视口会缩小，只约束显示位置，保留用户上次拖动的落点。
+    top: `clamp(0px, ${pos.y}px, calc(100% - ${orbH.value}px))`,
     width: `${orbW.value}px`,
     height: `${orbH.value}px`,
     // 静止不透明度走 CSS 变量,唤起/拖动态由类覆盖回全显
@@ -94,7 +96,7 @@ const orbStyle = computed(() => {
     base.right = '0px';
     base.transform = dragging.value || awake.value ? 'translateX(0)' : 'translateX(58%)';
   } else {
-    base.left = `${pos.x}px`;
+    base.left = `clamp(0px, ${pos.x}px, calc(100% - ${orbW.value}px))`;
     base.transform = 'translateX(0)';
   }
   return base;
@@ -104,30 +106,30 @@ const orbImage = computed(() => ui.orbImage.trim());
 
 // —— 拖动 ——
 function onDown(e: PointerEvent) {
+  if (activePointer !== null || e.button !== 0) return;
   activePointer = e.pointerId;
+  dragOrigin = { ...pos };
   dragging.value = true;
   moved = 0;
   startX = e.clientX;
   startY = e.clientY;
   // 记录手指相对左上角的抓取点,拖动时保持
-  grabDX = e.clientX - currentLeft();
-  grabDY = e.clientY - pos.y;
-  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+  const element = e.currentTarget as HTMLElement;
+  const rect = element.getBoundingClientRect();
+  // 贴边时只露出一部分；拖起时按整颗球在屏内的位置计算抓取点。
+  const visibleLeft = Math.max(0, Math.min(rect.left, window.innerWidth - rect.width));
+  grabDX = e.clientX - visibleLeft;
+  grabDY = e.clientY - rect.top;
+  element.setPointerCapture(e.pointerId);
 }
 
 let grabDX = 0;
 let grabDY = 0;
 
-/** 当前左上角的实际 x(贴边态由 right/translate 折算成绝对像素,供拖动起步用) */
-function currentLeft(): number {
-  if (pos.dock === 'right') return window.innerWidth - orbW.value;
-  if (pos.dock === 'left') return 0;
-  return pos.x;
-}
-
 function onMove(e: PointerEvent) {
   if (!dragging.value || e.pointerId !== activePointer) return;
   moved = Math.max(moved, Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY));
+  if (moved < CLICK_SLOP) return;
   // 拖动中一律切 free 跟手(整条可见)
   pos.dock = 'none';
   pos.x = e.clientX - grabDX;
@@ -140,6 +142,10 @@ function onUp(e: PointerEvent) {
   dragging.value = false;
   activePointer = null;
 
+  if (e.type === 'pointercancel') {
+    Object.assign(pos, dragOrigin);
+    return;
+  }
   if (moved < CLICK_SLOP) {
     // 视为点击 → 打开柏宝绘(贴边态保持)
     openPanel();
@@ -163,16 +169,6 @@ function onKey(e: KeyboardEvent) {
     openPanel();
   }
 }
-
-const onResize = () => {
-  clampToViewport();
-  savePos();
-};
-onMounted(() => {
-  clampToViewport();
-  window.addEventListener('resize', onResize);
-});
-onUnmounted(() => window.removeEventListener('resize', onResize));
 </script>
 
 <template>

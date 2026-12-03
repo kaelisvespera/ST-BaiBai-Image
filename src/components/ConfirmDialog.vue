@@ -8,6 +8,7 @@
  * scoped 样式与 --bbi-* 变量照常生效——故 to 的是 shadow 内元素,而非 Teleport to="body"。
  */
 import Icon from '@/components/Icon.vue';
+import { vTtBack } from '@/components/tauriBack';
 import { modalHost } from '@/state/ui';
 
 withDefaults(
@@ -60,6 +61,7 @@ function confirm() {
     <Transition name="bbi-modal">
       <div
         v-if="open"
+        v-tt-back="cancel"
         class="bbi-modal-mask"
         :class="{ 'bbi-modal-mask-top': topLayer }"
         @mousedown.self="cancel"

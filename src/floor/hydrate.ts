@@ -95,7 +95,7 @@ function ensureShadow(anchor: HTMLElement): ShadowRoot {
 
 /** 楼层 .mes_text 元素；楼层不在 DOM（未渲染/群聊懒渲染）时返回 null。 */
 function findMesText(messageId: number): HTMLElement | null {
-  return document.querySelector<HTMLElement>(`.mes[mesid="${messageId}"] .mes_text`);
+  return document.querySelector<HTMLElement>(`#chat > .mes[mesid="${messageId}"] .mes_text`);
 }
 
 function unmountKey(key: string): void {
@@ -207,15 +207,16 @@ export function hydrateMessage(messageId: number, ctx: STContext): void {
       const shadow = ensureShadow(anchor);
       anchor.setAttribute('data-theme', settings.ui.cardTheme || 'st');
       render(vnode, shadow);
-      slotRegistry.set(key, { container: shadow, vnode });
+      slotRegistry.set(key, { container: shadow, vnode, messageId });
     }
   }
 }
 
 /** Hydrate currently displayed messages without tearing down cards that still have the same anchors. */
 function hydrateVisible(ctx: STContext): void {
-  for (let messageId = 0; messageId < ctx.chat.length; messageId++) {
-    hydrateMessage(messageId, ctx);
+  for (const row of document.querySelectorAll('#chat > .mes[mesid]')) {
+    const id = row.getAttribute('mesid');
+    if (id && /^\d+$/.test(id)) hydrateMessage(Number(id), ctx);
   }
 }
 
@@ -228,11 +229,10 @@ export function hydrateAll(ctx: STContext): void {
 const LATE_HYDRATION_DELAY = 100;
 
 /**
- * 自愈:体检已挂载的槽位,把死掉的重挂;被宿主整段藏掉的只留痕(见 warnHiddenByHost)。
+ * 自愈:挂载新出现的槽位，释放已脱离文档的旧卡片；被宿主整段藏掉的只留痕。
  *
  * 便宜是硬要求——它挂在 rAF 节流的 `#chat` observer 上,流式渲染期间每帧都可能跑。
- * 成本上限是 O(已挂载卡片数)(实测量级 <20),每张只做 `isConnected` 属性读 +
- * 一次 `closest()`;**只有真发现异常**才碰 DOM。绝不在这里调 hydrateVisible:
+ * 未变更楼层的卡片只读 `isConnected`，受影响楼层才检查祖先。绝不在这里调 hydrateVisible:
  * 那会对每条消息跑 parseImageTags + readStore + promptHash,那才是真卡顿。
  *
  * 重挂按楼去重:一楼多卡时,`.mes_text` 被整体换掉意味着该楼所有槽位一起死,
@@ -242,11 +242,21 @@ const LATE_HYDRATION_DELAY = 100;
  * 这些槽位已是 ok(锚点在文档内),不再产生写操作,循环到此为止。而 observer 只订阅
  * childList、不订阅 attributes,写 data-theme/内联样式压根不会唤醒它。
  */
-export function healSlots(): void {
-  let floorsToRehydrate: Set<number> | null = null;
+export function healSlots(addedSlotRows?: ReadonlySet<Element>, targets?: ReadonlySet<Element>): void {
+  if (!slotRegistry.size && !addedSlotRows?.size) return;
+  const floorsToRehydrate = new Set<number>();
+  for (const row of addedSlotRows ?? []) {
+    if (!row.isConnected) continue;
+    const floor = floorIdOf(row);
+    if (floor !== null) floorsToRehydrate.add(floor);
+  }
 
-  for (const record of slotRegistry.all()) {
+  // 一个楼层流式追加时，其他楼层的已连接卡片无需查找最近的 .mes_text。
+  const chat = document.getElementById('chat');
+  const changedFloors = targets && chat && !targets.has(chat) ? new Set(Array.from(targets, floorIdOf)) : null;
+  for (const [key, record] of slotRegistry.entries()) {
     const host = record.container.host;
+    if (changedFloors && !changedFloors.has(record.messageId) && host.isConnected) continue;
     const health = checkSlotHealth(host);
     if (health === 'ok') continue;
 
@@ -258,14 +268,12 @@ export function healSlots(): void {
       continue;
     }
 
-    const floor = floorIdOf(host);
-    // 找不到楼层号:该楼整个不在文档里(切聊天/懒渲染卸载),等渲染事件即可。
-    // 记录留着不动——hydrateMessage 会在楼层回来时按 desired 集合正常对账。
-    if (floor === null) continue;
-    (floorsToRehydrate ??= new Set()).add(floor);
+    // replaceChildren() 移除锚点后它已找不到 .mes 祖先；按挂载时的楼号卸载或重挂。
+    unmountKey(key);
+    floorsToRehydrate.add(record.messageId);
   }
 
-  if (!floorsToRehydrate) return;
+  if (!floorsToRehydrate.size) return;
   const ctx = getContext();
   if (!ctx) return;
   for (const floor of floorsToRehydrate) hydrateMessage(floor, ctx);
@@ -305,7 +313,7 @@ export function bindSlotSelfHealing(): boolean {
   const chat = document.getElementById('chat');
   if (!chat) return false;
   healingBound = true;
-  onChatMutation(healSlots);
+  onChatMutation((targets, addedSlotRows) => healSlots(addedSlotRows, targets));
   return true;
 }
 

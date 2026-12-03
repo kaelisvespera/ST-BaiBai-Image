@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
+import { vTtBack } from '@/components/tauriBack';
 import { modalHost } from '@/state/ui';
 import { computed, onBeforeUnmount, ref } from 'vue';
 
@@ -181,6 +182,7 @@ onBeforeUnmount(() => closeMenu());
     <Teleport :to="modalHost" :disabled="!modalHost">
       <ul
         v-if="open"
+        v-tt-back="closeMenu"
         ref="menu"
         class="bbi-combo-menu"
         role="listbox"

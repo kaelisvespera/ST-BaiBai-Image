@@ -16,6 +16,7 @@
  * 对象(editingChannel.name 等)也不会报错——无需在各调用点加守卫。
  */
 import { modalHost } from '@/state/ui';
+import { vTtBack } from '@/components/tauriBack';
 
 defineProps<{
   /** 弹窗是否显示 */
@@ -33,6 +34,7 @@ const emit = defineEmits<{ (e: 'close'): void }>();
     <Transition name="bbi-modal">
       <div
         v-if="open"
+        v-tt-back="() => emit('close')"
         class="bbi-modal-mask"
         :class="{ 'bbi-modal-mask-top': topLayer }"
         @mousedown.self="emit('close')"

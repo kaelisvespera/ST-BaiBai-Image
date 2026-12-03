@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ApiChannel } from '@/state/settings';
-import { buildRequestBody, extractContent, readSseContent, requestCompletion } from './client';
+import { buildRequestBody, extractContent, readSseContent, requestCompletion, testChannel } from './client';
 
 /** 历史层全部 mock 掉:这里要断的正是「什么时候记成功/失败」 */
 const h = vi.hoisted(() => ({
@@ -76,13 +76,14 @@ describe('buildRequestBody:思考强度与两条源分支', () => {
   const build = (over: Partial<typeof channel> = {}) =>
     buildRequestBody({ ...channel, ...over }, msgs, 'https://api.example.com/v1', false);
 
-  it('未设思考强度 → 走 openai 源(除新增的 tool_choice 外,请求体与加功能前一致)', () => {
+  it('未设思考强度时通过 openai 源发起后台请求', () => {
     expect(build()).toEqual({
       chat_completion_source: 'openai',
       reverse_proxy: 'https://api.example.com/v1',
       proxy_password: 'k',
       model: 'm',
       messages: msgs,
+      type: 'quiet',
       temperature: 1,
       max_tokens: 1024,
       stream: false,
@@ -286,6 +287,24 @@ describe('validate:历史「成功」= 调用方验收通过', () => {
   it('不传 validate → 维持旧行为:拿到文本即记成功', async () => {
     await expect(requestCompletion(channel, messages)).resolves.toBe('答案文本');
     expect(h.finishLlm).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([false, true])('TT 上游故障时连通性测试应报告失败（stream=%s）', async stream => {
+    vi.stubGlobal('fetch', vi.fn(async (_url, init) => {
+      const request = JSON.parse(init.body);
+      if (request.type === 'quiet') {
+        return new Response(JSON.stringify({ error: { message: '模型不可用' } }), { status: 502 });
+      }
+      // TT 2.5.1 将普通聊天的故障作为一条可展示的助手回复返回。
+      return request.stream
+        ? sseResponse('data: {"choices":[{"delta":{"content":"模型不可用"}}]}\n')
+        : jsonResponse({ choices: [{ message: { content: '模型不可用' } }] });
+    }));
+    const result = await testChannel({ ...channel, stream, reasoningEffort: stream ? 'high' : '' });
+    expect(result.ok).toBe(false);
+    expect(result.message).toContain('模型不可用');
+    expect(h.failLlm).toHaveBeenCalledOnce();
+    expect(h.finishLlm).not.toHaveBeenCalled();
   });
 
   it('验收抛错 → 请求按失败抛出,历史记失败而非成功', async () => {

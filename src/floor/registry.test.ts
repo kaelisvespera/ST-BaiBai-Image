@@ -16,7 +16,7 @@ describe('SlotRegistry', () => {
 
   it('stores and retrieves records', () => {
     const registry = new SlotRegistry();
-    const record = { container: {} as ShadowRoot, vnode: {} as never };
+    const record = { container: {} as ShadowRoot, vnode: {} as never, messageId: 1 };
     const key = registry.key('c', 1, 0, 0);
     expect(registry.has(key)).toBe(false);
     registry.set(key, record);
@@ -29,10 +29,11 @@ describe('SlotRegistry', () => {
   it('lists all keys of a message across swipes', () => {
     const registry = new SlotRegistry();
     const chat = 'c';
-    registry.set(registry.key(chat, 1, 0, 0), { container: {} as ShadowRoot, vnode: {} as never });
-    registry.set(registry.key(chat, 1, 1, 0), { container: {} as ShadowRoot, vnode: {} as never });
-    registry.set(registry.key(chat, 2, 0, 0), { container: {} as ShadowRoot, vnode: {} as never });
-    registry.set(registry.key('other', 1, 0, 0), { container: {} as ShadowRoot, vnode: {} as never });
+    const record = { container: {} as ShadowRoot, vnode: {} as never, messageId: 1 };
+    registry.set(registry.key(chat, 1, 0, 0), record);
+    registry.set(registry.key(chat, 1, 1, 0), record);
+    registry.set(registry.key(chat, 2, 0, 0), { ...record, messageId: 2 });
+    registry.set(registry.key('other', 1, 0, 0), record);
 
     const keys = registry.keysByMessage(chat, 1).sort();
     expect(keys).toEqual(['c|1|0|0', 'c|1|1|0']);

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import { groupSelectedLines, regroupNotes, type FocusRow } from '@/autoTag/focusPlan';
 import BbiTextarea from '@/components/BbiTextarea.vue';
+import { vTtBack } from '@/components/tauriBack';
 import Icon from '@/components/Icon.vue';
 import { modalHost } from '@/state/ui';
 
@@ -225,6 +226,7 @@ let activePointer: number | null = null;
 const CLOSE_THRESHOLD = 110;
 
 function onHandleDown(event: PointerEvent): void {
+  if (activePointer !== null || event.button !== 0) return;
   activePointer = event.pointerId;
   startY = event.clientY;
   dragging.value = true;
@@ -241,7 +243,7 @@ function onHandleUp(event: PointerEvent): void {
   dragging.value = false;
   activePointer = null;
   // 写过要求时 requestClose 会先弹确认,抽屉照常回弹
-  if (dragY.value > CLOSE_THRESHOLD) requestClose();
+  if (event.type === 'pointerup' && dragY.value > CLOSE_THRESHOLD) requestClose();
   dragY.value = 0;
 }
 
@@ -273,6 +275,7 @@ onBeforeUnmount(() => {
     <Transition name="bbi-picker-fade">
       <div
         v-if="open"
+        v-tt-back="requestClose"
         class="bbi-overlay bbi-picker-overlay"
         @pointerdown="onOverlayPointerDown"
         @click="onOverlayClick"

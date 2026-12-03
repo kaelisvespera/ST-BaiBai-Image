@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 
 import Icon from '@/components/Icon.vue';
+import { vTtBack } from '@/components/tauriBack';
 import { saveImageFile } from '@/floor/download';
 import { copyText } from '@/st/clipboard';
 import { modalHost } from '@/state/ui';
@@ -141,7 +142,7 @@ const promptText = computed(() => (props.prompt ?? '').trim());
        与 ConfirmDialog 同款手法。 -->
   <Teleport :to="modalHost" :disabled="!modalHost">
     <!-- 遮罩自身承接关闭点击;图片与操作栏 stop 掉,避免误关 -->
-    <div class="bbi-lightbox" @click="emit('close')">
+    <div v-tt-back="() => emit('close')" class="bbi-lightbox" @click="emit('close')">
       <div class="bbi-lightbox__bar" @click.stop>
         <button class="bbi-lb-btn" type="button" title="保存图片" @click="save">
           <Icon name="download" :size="18" />

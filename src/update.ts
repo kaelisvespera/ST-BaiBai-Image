@@ -77,7 +77,7 @@ function extensionFolderName(): string {
     const markerIndex = path.indexOf(marker);
     if (markerIndex >= 0) {
       const folder = path.slice(markerIndex + marker.length).split('/')[0];
-      if (folder) return folder;
+      if (folder) return decodeURIComponent(folder);
     }
   } catch {
     // 解析失败时回退固定目录名。
@@ -104,12 +104,15 @@ async function discoverExtensionType(folder: string): Promise<'global' | 'local'
   }
 }
 
-export async function performUpdate(): Promise<void> {
+export async function performUpdate(): Promise<'current' | 'updated' | undefined> {
   if (updateState.updating) return;
   updateState.updating = true;
   try {
     const folder = extensionFolderName();
     const type = await discoverExtensionType(folder);
+    if (type !== 'local' && type !== 'global') {
+      throw new Error('无法确认柏宝绘的安装位置，请在扩展管理中检查更新。');
+    }
     const headers = getContext()?.getRequestHeaders?.() ?? { 'Content-Type': 'application/json' };
     const response = await fetch('/api/extensions/update', {
       method: 'POST',
@@ -120,8 +123,12 @@ export async function performUpdate(): Promise<void> {
       const message = await response.text().catch(() => '');
       throw new Error(message || response.statusText || `HTTP ${response.status}`);
     }
+    const result = await response.json() as { isUpToDate?: boolean };
+    if (typeof result?.isUpToDate !== 'boolean') throw new Error('宿主未返回更新状态，请在扩展管理中核对版本。');
     updateState.available = false;
+    if (result.isUpToDate) return 'current';
     setTimeout(() => location.reload(), 800);
+    return 'updated';
   } finally {
     updateState.updating = false;
   }

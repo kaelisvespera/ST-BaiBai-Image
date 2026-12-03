@@ -2,6 +2,7 @@
 import Icon from '@/components/Icon.vue';
 import NavBar from '@/components/NavBar.vue';
 import FloatingOrb from '@/components/FloatingOrb.vue';
+import { vTtBack } from '@/components/tauriBack';
 import { getPage } from '@/pages/registry';
 import { closePanel, cycleTheme, lastOpenedAt, modalHost, THEMES, ui } from '@/state/ui';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
@@ -50,7 +51,7 @@ let activePointer: number | null = null;
 const CLOSE_THRESHOLD = 110; // 超过此位移松手即关闭
 
 function onHandleDown(e: PointerEvent) {
-  if (!narrowFlag.value) return;
+  if (!narrowFlag.value || activePointer !== null || e.button !== 0) return;
   activePointer = e.pointerId;
   startY = e.clientY;
   dragging.value = true;
@@ -67,7 +68,7 @@ function onHandleUp(e: PointerEvent) {
   if (!dragging.value || e.pointerId !== activePointer) return;
   dragging.value = false;
   activePointer = null;
-  if (dragY.value > CLOSE_THRESHOLD) {
+  if (e.type === 'pointerup' && dragY.value > CLOSE_THRESHOLD) {
     closePanel();
   }
   dragY.value = 0;
@@ -93,6 +94,7 @@ const windowStyle = computed(() => {
     <Transition name="bbi-fade">
       <div
         v-if="ui.open"
+        v-tt-back="closePanel"
         class="bbi-overlay"
         @pointerdown="onOverlayPointerDown"
         @click="onOverlayClick"

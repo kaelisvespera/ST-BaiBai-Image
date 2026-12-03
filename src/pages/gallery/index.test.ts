@@ -166,6 +166,27 @@ afterEach(() => {
 });
 
 describe('gallery on-demand rendering', () => {
+  it('limits simultaneous folder requests and still displays the other groups if one fails', async () => {
+    const folders = Array.from({ length: 24 }, (_, i) => prefix + i);
+    vi.mocked(listUserImageFolders).mockResolvedValue(folders);
+    let active = 0;
+    let peak = 0;
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    vi.mocked(listUserImages).mockImplementation(async folder => {
+      peak = Math.max(peak, ++active);
+      await pending;
+      active--;
+      if (folder === folders[0]) throw new Error('directory unavailable');
+      return ['sample.png'];
+    });
+    const root = await mount();
+    release();
+    await flush();
+    expect(find(root, '.gal-fold-trigger')).toHaveLength(23);
+    expect(peak).toBeLessThanOrEqual(6);
+  });
+
   it('starts folded without image nodes, including when old collapsed preferences exist', async () => {
     stored.set('bbi.ui.galleryCollapsed.v1', JSON.stringify([beta]));
     const root = await mount();

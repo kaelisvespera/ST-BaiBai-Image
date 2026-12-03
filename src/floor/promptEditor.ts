@@ -7,7 +7,7 @@ import { hydrateMessage } from '@/floor/hydrate';
 import { awaitTagPlan, isTagPlanning, runTagPlan } from '@/floor/tagPlanState';
 import { slotKey } from '@/floor/genState';
 import { confirmDialog } from '@/components/confirm';
-import { getContext } from '@/st/context';
+import { getContext, type STMessage } from '@/st/context';
 import {
   parseImageTagContent,
   parseImageTags,
@@ -15,7 +15,7 @@ import {
   serializeImageTag,
   type ImageTagContent,
 } from '@/st/imageTagRegex';
-import { applyMessageText, type ApplyMessageResult } from '@/st/messageEdit';
+import { applyMessageText, currentSwipeId, isSameMessage, type ApplyMessageResult } from '@/st/messageEdit';
 
 /**
  * 命令式打开「编辑提示词」弹窗(供楼层卡片调用)。
@@ -66,6 +66,13 @@ const LEAVE_MS = 160;
 /** 补水合的延时,与 hydrate.ts 的 LATE_HYDRATION_DELAY 同一口径。 */
 const LATE_HYDRATION_MS = 100;
 
+function currentEditorContext(at: PromptEditorAt, expected: STMessage) {
+  const ctx = getContext();
+  const message = ctx?.chat?.[at.messageId];
+  return ctx?.getCurrentChatId() === at.chatId && message && isSameMessage(message, expected)
+    && (currentSwipeId(message) ?? 0) === at.swipeId ? ctx : null;
+}
+
 /** 写回未成功时给用户的说法(exhaustive:新增 ApplyMessageResult 分支时这里会编译报错)。 */
 function failureReason(result: Exclude<ApplyMessageResult, 'saved'>): string {
   switch (result) {
@@ -90,6 +97,7 @@ function failureReason(result: Exclude<ApplyMessageResult, 'saved'>): string {
  */
 async function writeBack(
   at: PromptEditorAt,
+  openedMessage: STMessage,
   content: ImageTagContent,
   regenerate: boolean,
 ): Promise<boolean> {
@@ -123,8 +131,9 @@ async function writeBack(
         return replaceImageTagAt(currentText, at.seq, nextTag);
       },
       at.chatId,
-      at.swipeId,
-      message,
+      // 卡片用 0 表示首页；宿主的写入接口用 null 表示该楼没有 swipes。
+      at.swipeId === 0 && currentSwipeId(message) === null ? null : at.swipeId,
+      openedMessage,
     );
   } catch (error) {
     // 撤销标记:只取回自己这一枚,不能用 clearAutoGenerateForFloor(会连累同楼兄弟槽位)
@@ -143,12 +152,14 @@ async function writeBack(
   // 但 ST 编辑框开着时它走 settleActiveEditor 分支(**不发 MESSAGE_UPDATED**),没人来水合,
   // 故这里自己补。补两次的理由同 hydrate.ts 的 scheduleHydration:别的 ST 监听器可能在这之后
   // 才替换 .mes_text,晚班那次若锚点没变只是一次廉价 props patch(零重建、零重复消费标记)。
-  hydrateMessage(at.messageId, context);
-  setTimeout(() => {
-    const later = getContext();
-    if (!later || later.getCurrentChatId() !== at.chatId) return;
-    hydrateMessage(at.messageId, later);
-  }, LATE_HYDRATION_MS);
+  const hydrateCurrent = () => {
+    const current = currentEditorContext(at, openedMessage);
+    if (!current) return false;
+    hydrateMessage(at.messageId, current);
+    return true;
+  };
+  if (hydrateCurrent()) setTimeout(hydrateCurrent, LATE_HYDRATION_MS);
+  else if (regenerate) consumeAutoGenerate(at.chatId, at.messageId, at.swipeId, at.seq);
   return true;
 }
 
@@ -174,7 +185,8 @@ export function nextEditorState(
 
 export function openPromptEditor(options: PromptEditorOptions): void {
   const root = document.getElementById(HOST_ID)?.shadowRoot;
-  if (!root) return;
+  const openedMessage = getContext()?.chat?.[options.at.messageId];
+  if (!root || !openedMessage || !currentEditorContext(options.at, openedMessage)) return;
   closeCurrent?.();
 
   const container = document.createElement('div');
@@ -238,7 +250,7 @@ export function openPromptEditor(options: PromptEditorOptions): void {
    */
   const refreshFromMessage = (): boolean => {
     const next = nextEditorState(
-      getContext()?.chat?.[options.at.messageId]?.mes,
+      currentEditorContext(options.at, openedMessage)?.chat[options.at.messageId]?.mes,
       options.at.seq,
       rawTag,
     );
@@ -258,6 +270,10 @@ export function openPromptEditor(options: PromptEditorOptions): void {
    */
   const startRewrite = (): void => {
     if (busy || closing || isTagPlanning(planKey)) return;
+    if (!currentEditorContext(options.at, openedMessage)) {
+      toastr.warning('楼层已切换，请在当前楼层重新打开提示词编辑器', '柏宝绘');
+      return;
+    }
     const task = runTagPlan(planKey, () => requestSlotTag(options.at.messageId, options.at.seq));
     paint();
     void task
@@ -352,12 +368,14 @@ export function openPromptEditor(options: PromptEditorOptions): void {
           dirty = value;
         },
         onRewrite: rewrite,
-        onCancelRewrite: () => cancelFloorTags(options.at.messageId),
+        onCancelRewrite: () => {
+          if (currentEditorContext(options.at, openedMessage)) cancelFloorTags(options.at.messageId);
+        },
         onApply: (value: ImageTagContent, regenerate: boolean) => {
           if (busy || closing) return;
           busy = true;
           paint();
-          void writeBack({ ...options.at, rawTag }, value, regenerate).then(ok => {
+          void writeBack({ ...options.at, rawTag }, openedMessage, value, regenerate).then(ok => {
             busy = false;
             if (ok) close();
             else paint();

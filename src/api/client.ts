@@ -419,8 +419,7 @@ export async function requestCompletion(
  *
  * 两条分支,按渠道有没有设思考强度二选一:
  *
- * ① 未设(reasoningEffort 为空 = auto):走 `chat_completion_source: 'openai'`,
- *    除下面固定的 `tool_choice` 外,与加本功能之前**逐字节一致**——存量用户零变化。
+ * ① 未设(reasoningEffort 为空 = auto):走 `chat_completion_source: 'openai'`。
  *
  * ② 已设:走 `'custom'`。因为 ST 代理对 openai 源的 reasoning_effort 卡**模型名白名单**
  *    (src/constants.js 的 OPENAI_REASONING_EFFORT_MODELS,精确匹配 o1/o3/gpt-5 那批),
@@ -460,6 +459,8 @@ export function buildRequestBody(
 ): Record<string, unknown> {
   const effort = channel.reasoningEffort?.trim() ?? '';
   const common = {
+    // TT 将普通聊天的上游故障作为助手正文返回。后台任务使用 quiet 才能收到真实错误。
+    type: 'quiet',
     model: channel.model,
     messages,
     temperature: channel.temperature ?? 1.0,
@@ -467,7 +468,6 @@ export function buildRequestBody(
     stream,
     // 不用工具:见函数头注释,防第三方 fetch 拦截器把生图 tag 改写成工具调用
     tool_choice: 'none',
-    // 静默:不影响主对话状态
     presence_penalty: 0,
     frequency_penalty: 0,
   };

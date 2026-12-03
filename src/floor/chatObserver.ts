@@ -12,10 +12,13 @@
  * 才动 DOM,别在里面做全量重建。
  */
 
-type ChatMutationListener = (targets: ReadonlySet<Element>) => void;
+import { BBI_SLOT_SELECTOR } from '@/st/imageTagRegex';
+
+type ChatMutationListener = (targets: ReadonlySet<Element>, addedSlotRows: ReadonlySet<Element>) => void;
 
 const listeners = new Set<ChatMutationListener>();
 let targets = new Set<Element>();
+let addedSlotRows = new Set<Element>();
 
 let observer: MutationObserver | null = null;
 let scheduled = false;
@@ -23,11 +26,13 @@ let scheduled = false;
 function flush(): void {
   scheduled = false;
   const batch = targets;
+  const slotRows = addedSlotRows;
   targets = new Set();
+  addedSlotRows = new Set();
   for (const listener of listeners) {
     // 一个订阅者抛异常不能连坐其它订阅者(尤其别让它把自愈整条链路带走)
     try {
-      listener(batch);
+      listener(batch, slotRows);
     } catch (error) {
       console.error('[柏宝绘] #chat 变更回调异常', error);
     }
@@ -46,10 +51,19 @@ export function ensureChatObserver(): boolean {
   observer = new MutationObserver(records => {
     // 同楼的文本更新共用一个标识，不把流式生成中被替换的正文节点留到下一帧。
     for (const record of records) {
-      if (targets.has(chat)) break;
-      const target = record.target instanceof Element ? record.target.closest('.mes_text,.mes_reasoning_content,.mes') : null;
-      if (!target) targets.clear();
-      targets.add(target ?? chat);
+      if (!targets.has(chat)) {
+        const target = record.target instanceof Element ? record.target.closest('.mes_text,.mes_reasoning_content,.mes') : null;
+        if (!target) targets.clear();
+        targets.add(target ?? chat);
+      }
+      // TT 虚拟楼层首次挂载或延迟提交正文时可能没有 ST 渲染事件。
+      // 只检查新增的元素子树；逐字追加文本不查询正文，也不保留临时节点。
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element) || !node.isConnected) continue;
+        if (!node.matches(BBI_SLOT_SELECTOR) && !(node.firstElementChild && node.querySelector(BBI_SLOT_SELECTOR))) continue;
+        const row = node.closest('.mes[mesid]');
+        if (row?.parentElement === chat) addedSlotRows.add(row);
+      }
     }
     if (scheduled) return;
     scheduled = true;
