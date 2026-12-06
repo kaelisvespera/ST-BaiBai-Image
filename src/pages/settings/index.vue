@@ -1005,12 +1005,12 @@ async function confirmUpdate() {
 
         <Collapsible title="版本更新说明" :open="false" lazy>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.10</h3>
-            <p class="bbi-field-hint">设置按常规、生图和提示词分组。渠道页把出图方案与连接设置放在前面，NAI 的画师串、精准参考和 Vibe 集中在「参考素材」。移除了聊天正文划线生图。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.11</h3>
+            <p class="bbi-field-hint">图库的「已收藏」可以按角色查看，预览和全选只包含当前角色的收藏。「按所属」用每组最早一张图的时间排列，回头补图时，同组图片会留在原来的位置。</p>
           </div>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.9</h3>
-            <p class="bbi-field-hint">修复 TT 中渠道、角色管理、请求历史和设置页面显示异常、点击无响应的问题。面板标题栏恢复原来的布局，导演模式可在设置中切换。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.10</h3>
+            <p class="bbi-field-hint">设置按常规、生图和提示词分组。渠道页把出图方案与连接设置放在前面，NAI 的画师串、精准参考和 Vibe 集中在「参考素材」。移除了聊天正文划线生图。</p>
           </div>
         </Collapsible>
       </div>

@@ -287,7 +287,7 @@ describe('continuous gallery albums', () => {
     expect(probeUserImage).not.toHaveBeenCalled();
   });
 
-  it('groups versions of one floor slot across prompt edits while keeping a second slot with the same prompt separate', async () => {
+  it('orders source groups by their oldest dated image and keeps newer versions beside the original slot', async () => {
     const initialPrompt = '<bbi_image><tag>blue lantern</tag></bbi_image>';
     const editedPrompt = '<bbi_image><tag>green lantern</tag></bbi_image>';
     function record(offset: number, slotSeq: number, prompt: string) {
@@ -299,32 +299,34 @@ describe('continuous gallery albums', () => {
     const a = record(1, 0, initialPrompt);
     const b = record(2, 1, initialPrompt);
     const c = record(3, 0, editedPrompt);
+    const undated = { ...b, file: 'undated.png', path: keyOf(alpha, 'undated.png'), createdAt: 0 };
+    const unknown = keyOf(alpha, 'unlinked.png');
     ctx.getCurrentChatId = () => 'lantern-story';
     ctx.characterId = 0;
     ctx.characters = [{ name: 'Alpha', avatar: 'Alpha.png' }];
     ctx.chat = [{
       name: 'Alpha', mes: editedPrompt + initialPrompt, is_user: false, is_system: false,
       send_date: '2026-12-06T08:00:00.000Z', swipe_id: 0,
-      extra: { bbiImage: { 0: { [promptHash(initialPrompt)]: [a, b], [promptHash(editedPrompt)]: [c] } } },
+      extra: { bbiImage: { 0: { [promptHash(initialPrompt)]: [a, b, undated], [promptHash(editedPrompt)]: [c] } } },
     }];
     const fetch = vi.fn();
     vi.stubGlobal('fetch', fetch);
     vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
-    vi.mocked(listUserImages).mockResolvedValue([b.file, a.file, c.file]);
+    vi.mocked(listUserImages).mockResolvedValue([b.file, a.file, c.file, 'unlinked.png', undated.file]);
     const root = await mount();
     const keys = () => find(root, '.gal-thumb').map(button => button.props['data-image-key']);
     const sort = find(root, '.gal-sort')[0];
     expect(sort.props.value).toBe('new');
-    expect(keys()).toEqual([c.path, b.path, a.path]);
+    expect(keys()).toEqual([c.path, b.path, a.path, unknown, undated.path]);
     await change(sort, 'old');
-    expect(keys()).toEqual([a.path, b.path, c.path]);
+    expect(keys()).toEqual([a.path, b.path, c.path, unknown, undated.path]);
     await change(sort, 'source');
-    expect(keys()).toEqual([c.path, a.path, b.path]);
+    expect(keys()).toEqual([b.path, undated.path, c.path, a.path, unknown]);
     await click(find(root, '.gal-thumb')[1]);
     const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
     expect(sequence.initialIndex).toBe(1);
     expect(Array.from({ length: sequence.length }, (_, index) => sequence.getImage(index).key)).toEqual(keys());
-    expect(find(root, '.gal-count').map(text).join('')).toContain('3 张');
+    expect(find(root, '.gal-count').map(text).join('')).toContain('5 张');
     expect(listUserImages).toHaveBeenCalledOnce();
     expect(fetch).not.toHaveBeenCalled();
     expect(sidecarPathFor).not.toHaveBeenCalled();
@@ -452,8 +454,58 @@ it('opens collected images as an album and unstars a selection without deleting 
   await click(find(root, '.gal-unfavorite')[0]);
   expect(settings.favoriteImages).toEqual([b]);
   expect(deleteImageFileOnly).not.toHaveBeenCalled();
+  await openRole(root, '');
   await openRole(root, alpha);
   expect(find(root, '.gal-thumb').some(button => button.props['data-image-key'] === a)).toBe(true);
+});
+
+describe('browsing favorites by character', () => {
+  const a1 = keyOf(alpha, 'image-0.png');
+  const a2 = keyOf(alpha, 'image-1.png');
+  const b = keyOf(beta, 'image-0.png');
+
+  beforeEach(() => {
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha, beta, prefix + 'Gamma']);
+    [a1, a2, b].forEach(key => toggleFavoriteImage(key));
+  });
+
+  it('shows counts for starred characters and limits the preview sequence to that character', async () => {
+    const root = await mount();
+    await openRole(root, 'favorites');
+    expect(roles(root).map(button => button.props['data-folder'])).toEqual([alpha, beta]);
+    expect(roleCounts(root)).toEqual([2, 1]);
+    await openRole(root, alpha);
+    const thumbs = find(root, '.gal-thumb');
+    expect(new Set(thumbs.map(button => button.props['data-image-key']))).toEqual(new Set([a1, a2]));
+    await click(thumbs[0]);
+    const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
+    expect(sequence.length).toBe(2);
+    expect([sequence.getImage(0).key, sequence.getImage(1).key]).toEqual(thumbs.map(button => button.props['data-image-key']));
+
+    await openRole(root, 'favorites');
+    expect(new Set(find(root, '.gal-thumb').map(button => button.props['data-image-key']))).toEqual(new Set([a1, a2, b]));
+    await openRole(root, '');
+    expect(roleCounts(root)).toEqual([53, 5, 5]);
+    expect(find(root, '.gal-thumb')).toHaveLength(63);
+    expect(listUserImageFolders).toHaveBeenCalledOnce();
+    expect(listUserImages).toHaveBeenCalledTimes(3);
+    expect(probeUserImage).not.toHaveBeenCalled();
+  });
+
+  it('selects only this character’s favorites and returns to all favorites when the character is empty', async () => {
+    const root = await mount();
+    await openRole(root, 'favorites');
+    await openRole(root, alpha);
+    await click(find(root, '.gal-select-toggle')[0]);
+    await click(find(root, '.gal-select-album')[0]);
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('2 张');
+    await click(find(root, '.gal-unfavorite')[0]);
+    expect(settings.favoriteImages).toEqual([b]);
+    expect(text(find(root, '.gal-heading')[0])).toBe('已收藏');
+    expect(roles(root).map(button => button.props['data-folder'])).toEqual([beta]);
+    expect(find(root, '.gal-thumb').map(button => button.props['data-image-key'])).toEqual([b]);
+    expect(deleteImageFileOnly).not.toHaveBeenCalled();
+  });
 });
 
 describe('deleting the displayed gallery image', () => {
@@ -556,6 +608,26 @@ describe('legacy gallery from the user controls', () => {
       src: '/' + key, prompt: expect.stringMatching(/blue heron[\s\S]*Seed: 42/),
     }));
     expect(sidecarPathFor).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('uses the recovered character for a starred legacy file and updates the album after its star is removed', async () => {
+    ctx.chat = [message()];
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue([file]);
+    toggleFavoriteImage(key);
+    const fetch = host();
+    const root = await mount();
+    fetch.mockClear();
+    await openRole(root, 'favorites');
+    expect(roleCounts(root)).toEqual([1]);
+    await openRole(root, alpha);
+    expect(find(root, '.gal-thumb').map(button => button.props['data-image-key'])).toEqual([key]);
+    toggleFavoriteImage(key);
+    await nextTick();
+    expect(text(find(root, '.gal-heading')[0])).toBe('已收藏');
+    expect(roles(root)).toHaveLength(0);
+    expect(find(root, '.gal-thumb')).toHaveLength(0);
     expect(fetch).not.toHaveBeenCalled();
   });
 

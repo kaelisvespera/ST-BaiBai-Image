@@ -431,6 +431,8 @@ const currentSources = shallowRef(new Map<string, string>());
 const archivedSources = shallowRef<Map<string, string> | null>(null);
 let readingSources = false;
 const activeFolder = ref('');
+const favoritesOpen = ref(false);
+const albumKey = computed(() => favoritesOpen.value ? FAVORITES + activeFolder.value : activeFolder.value);
 const narrow = ref(false);
 const roleTarget = ref<HTMLElement>();
 let mobileQuery: MediaQueryList | undefined;
@@ -454,11 +456,10 @@ const positions = new Map<string, GridAnchor>();
 let navigation = 0;
 
 const activeGroup = computed(() => groups.value.find(group => group.folder === activeFolder.value));
-const favoritesOpen = computed(() => activeFolder.value === FAVORITES);
-const albumName = computed(() => favoritesOpen.value ? '已收藏' : activeGroup.value?.name || '全部图片');
-const filteredRoles = computed(() => {
-  const q = query.value.trim().toLowerCase();
-  return q ? groups.value.filter(group => group.name.toLowerCase().includes(q)) : groups.value;
+const albumName = computed(() => {
+  const role = activeGroup.value?.name;
+  if (favoritesOpen.value) return role ? `已收藏 · ${role}` : '已收藏';
+  return role || '全部图片';
 });
 
 function refreshGallerySources(ctx = getContext()): void {
@@ -483,21 +484,48 @@ const orderedImages = computed(() => {
     return (a.createdAt - b.createdAt) * direction;
   });
   if (sortOrder.value !== 'source') return chronological;
-  const families = new Map<string, GalleryImage[]>();
-  for (const image of chronological) {
+  const families = new Map<string, { images: GalleryImage[]; anchorIndex: number }>();
+  for (const [index, image] of chronological.entries()) {
     const key = sourceOf(image) ?? image.key;
     const family = families.get(key);
-    if (family) family.push(image);
-    else families.set(key, [image]);
+    if (!family) {
+      families.set(key, { images: [image], anchorIndex: index });
+      continue;
+    }
+    family.images.push(image);
+    // 让最早有时间的图决定整组位置；同一时刻和全组无日期时沿用图库原顺序。
+    if (image.createdAt && image.createdAt < chronological[family.anchorIndex]!.createdAt) family.anchorIndex = index;
   }
-  return [...families.values()].flat();
+  return [...families.values()].sort((a, b) => a.anchorIndex - b.anchorIndex).flatMap(family => family.images);
 });
 const favoriteImages = computed(() => {
+  if (!settings.favoriteImages.length) return [];
   const keys = new Set(settings.favoriteImages);
   return orderedImages.value.filter(image => keys.has(image.key));
 });
+const favoritesByFolder = computed(() => {
+  const folders = new Map<string, GalleryImage[]>();
+  for (const image of favoriteImages.value) {
+    const images = folders.get(image.folder);
+    if (images) images.push(image);
+    else folders.set(image.folder, [image]);
+  }
+  return folders;
+});
+const albumRoles = computed(() => {
+  if (!favoritesOpen.value) return groups.value;
+  const folders = favoritesByFolder.value;
+  return groups.value.flatMap(group => {
+    const images = folders.get(group.folder);
+    return images ? [{ ...group, images }] : [];
+  });
+});
+const filteredRoles = computed(() => {
+  const q = query.value.trim().toLowerCase();
+  return q ? albumRoles.value.filter(group => group.name.toLowerCase().includes(q)) : albumRoles.value;
+});
 const displayImages = computed(() => {
-  if (favoritesOpen.value) return favoriteImages.value;
+  if (favoritesOpen.value) return activeFolder.value ? favoritesByFolder.value.get(activeFolder.value) ?? [] : favoriteImages.value;
   return activeFolder.value ? orderedImages.value.filter(image => image.folder === activeFolder.value) : orderedImages.value;
 });
 const totalImages = computed(() => orderedImages.value.length);
@@ -530,25 +558,27 @@ function dismissRoles(event: PointerEvent): void {
   }
 }
 
-async function changeAlbum(folder: string): Promise<void> {
+async function changeAlbum(folder: string, favorites = false): Promise<void> {
   if (deleting.value) return;
   const wasOpen = rolesOpen.value;
   rolesOpen.value = false;
-  if (folder === activeFolder.value) {
+  if (folder === activeFolder.value && favorites === favoritesOpen.value) {
     if (wasOpen) roleTrigger.value?.focus({ preventScroll: true });
     return;
   }
   const anchor = grid.value?.getAnchor();
-  if (anchor) positions.set(activeFolder.value, anchor);
-  else positions.delete(activeFolder.value);
+  if (anchor) positions.set(albumKey.value, anchor);
+  else positions.delete(albumKey.value);
   const latest = ++navigation;
+  if (favorites !== favoritesOpen.value) query.value = '';
+  favoritesOpen.value = favorites;
   activeFolder.value = folder;
   selecting.value = false;
   selected.value = new Set();
   await nextTick();
   if (latest !== navigation) return;
   if (wasOpen) roleTrigger.value?.focus({ preventScroll: true });
-  const previous = positions.get(folder);
+  const previous = positions.get(albumKey.value);
   if (!previous || !await grid.value?.restoreAnchor(previous)) {
     if (latest === navigation) setScrollTop();
   }
@@ -570,13 +600,6 @@ function changeOrder(event: Event): void {
   setScrollTop();
 }
 
-watch(groups, () => {
-  if (activeFolder.value && !favoritesOpen.value && !activeGroup.value) void changeAlbum('');
-  if (selected.value.size) {
-    selected.value = new Set(displayImages.value.filter(image => selected.value.has(image.key)).map(image => image.key));
-  }
-});
-
 /* —— 多选删除 —— */
 
 /**
@@ -587,6 +610,18 @@ const selecting = ref(false);
 /** 已勾选的图(归一化路径 key,跨分组唯一)。 */
 const selected = shallowRef(new Set<string>());
 const deleting = ref(false);
+
+watch([displayImages, deleting, loading], ([images, busy, reading]) => {
+  if (busy || reading) return;
+  if (!images.length && activeFolder.value) {
+    void changeAlbum('', favoritesOpen.value);
+    return;
+  }
+  if (!images.length) selecting.value = false;
+  if (selected.value.size) {
+    selected.value = new Set(images.filter(image => selected.value.has(image.key)).map(image => image.key));
+  }
+});
 
 const selectedCount = computed(() => selected.value.size);
 
@@ -683,7 +718,6 @@ async function deleteGalleryImages(targets: GalleryImage[], abovePreview = false
     return done;
   } finally {
     deleting.value = false;
-    if (activeFolder.value && !favoritesOpen.value && !activeGroup.value) void changeAlbum('');
   }
 }
 
@@ -775,29 +809,29 @@ function open(image: GalleryImage): void {
     <div v-else class="gal-layout" :class="{ 'is-narrow': narrow }">
       <Teleport :to="roleTarget || 'body'" :disabled="!narrow || !roleTarget">
         <aside v-if="!narrow || rolesOpen" id="bbi-gallery-roles" class="gal-roles" :class="{ 'is-popover': narrow }" aria-label="按角色浏览">
-          <h3 v-if="!narrow" class="gal-roles-title">角色</h3>
-          <input ref="searchInput" v-model="query" class="bbi-input gal-search" type="search" placeholder="搜索角色" aria-label="搜索角色" />
+          <h3 v-if="!narrow" class="gal-roles-title">{{ favoritesOpen ? '收藏中的角色' : '角色' }}</h3>
+          <input ref="searchInput" v-model="query" class="bbi-input gal-search" type="search" :placeholder="favoritesOpen ? '搜索收藏中的角色' : '搜索角色'" :aria-label="favoritesOpen ? '搜索收藏中的角色' : '搜索角色'" />
           <nav class="gal-role-list" aria-label="角色图集">
-            <button class="gal-role" type="button" data-folder="" :aria-current="!activeFolder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum('')">
+            <button class="gal-role" type="button" data-folder="" :aria-current="!favoritesOpen && !activeFolder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum('')">
               <span>全部图片</span><span class="gal-role-count">{{ totalImages }} 张</span>
             </button>
             <button class="gal-role gal-favorites" type="button" :data-folder="FAVORITES"
-              :aria-current="favoritesOpen ? 'true' : undefined" :disabled="deleting" @click="changeAlbum(FAVORITES)">
-              <span><Icon name="star" :size="13" />已收藏</span><span class="gal-role-count">{{ favoriteImages.length }} 张</span>
+              :aria-current="favoritesOpen && !activeFolder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum('', true)">
+              <span><Icon name="star" :size="13" />{{ favoritesOpen ? '全部收藏' : '已收藏' }}</span><span class="gal-role-count">{{ favoriteImages.length }} 张</span>
             </button>
             <button v-for="group in filteredRoles" :key="group.folder" class="gal-role" type="button" :data-folder="group.folder"
-              :aria-current="activeFolder === group.folder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum(group.folder)">
+              :aria-current="activeFolder === group.folder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum(group.folder, favoritesOpen)">
               <span>{{ group.name }}</span><span class="gal-role-count">{{ group.images.length }} 张</span>
             </button>
           </nav>
-          <p v-if="!filteredRoles.length" class="gal-state-inline">没有找到该角色。</p>
+          <p v-if="query.trim() && !filteredRoles.length" class="gal-state-inline">没有找到该角色。</p>
         </aside>
       </Teleport>
 
       <div class="gal-main">
         <header class="gal-album">
           <h3 ref="albumHeading" class="gal-heading" tabindex="-1">{{ albumName }}</h3>
-          <p class="gal-count"><template v-if="!activeFolder">{{ groups.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
+          <p class="gal-count"><template v-if="!activeFolder">{{ albumRoles.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
           <p v-if="hasUnlocatedImages" class="gal-state-inline">未定位的图片按时间排列，可用「查找旧图」从聊天记录补齐所属。</p>
         </header>
         <div class="gal-tools" :class="{ 'is-selecting': selecting }">
