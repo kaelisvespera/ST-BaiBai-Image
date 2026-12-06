@@ -9,15 +9,17 @@ import { markImagesMissing, normalizeImagePath } from '@/floor/missingImages';
 import { deleteImageFileOnly, readStore, sidecarPathFor, type BbiImageSidecar } from '@/floor/storage';
 import { formatGenerationMeta, type GenerationMeta } from '@/generationMeta';
 import { mapLimit } from '@/pool';
+import { randomUuid } from '@/randomUuid';
 import { getContext, type STContext } from '@/st/context';
 import { formatPromptText, parseImageTagContent } from '@/st/imageTagRegex';
 import { ARTIST_PREVIEW_FOLDER, listUserImageFolders, listUserImages } from '@/st/images';
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import GalleryGrid from './GalleryGrid.vue';
+import { collectImageSources } from './imageSources';
 import { importLegacyFiles } from './legacyFileImport';
 import { scanLegacyChats } from './legacyChatScan';
 import { findMissingLegacyFiles } from './legacyFiles';
-import { collectLegacyImages, isLegacyImagePath, legacyIndexIsPersistent, readLegacyIndex, removeLegacyImages, saveLegacyImages, type LegacyImage } from './legacyImages';
+import { collectLegacyImages, isLegacyImagePath, legacyIndexIsPersistent, readGallerySources, readLegacyIndex, removeLegacyImages, saveGallerySources, saveLegacyImages, type LegacyImage } from './legacyImages';
 
 const FOLDER_PREFIX = '柏宝绘_';
 /** 打开预览后再请求当前图片的侧写，翻页时取消过时请求。 */
@@ -269,6 +271,7 @@ async function load(scanned: LegacyImage[] = [], ctx = getContext(), refreshed?:
   if (!refreshed) partialFailed.value = 0;
   try {
     seedPromptsFromChat(ctx);
+    if (sortOrder.value === 'source') refreshGallerySources(ctx);
     const current = currentOwner(ctx);
     const modernGroups = (refreshed ?? listModernGroups()).then(next => {
       // 旧图库可能包含数千张图片，已列出的新图可先浏览。
@@ -309,17 +312,41 @@ async function findOldImages(): Promise<void> {
   // 若用户中途取消，目录请求仍可独立结束。
   void refreshed.catch(() => {});
   const found = new Map<string, LegacyImage>();
+  // 楼层序号会随聊天编辑变化。不同次查找的序号不能用来连接归属。
+  const scanScope = randomUuid();
+  const matchedSources = new Map<string, string>();
+  let updatedSources = false;
   try {
-    const { failed } = await scanLegacyChats(ctx, (messages, owner) => {
+    const { failed } = await scanLegacyChats(ctx, (messages, owner, { scope, startIndex }) => {
       for (const row of collectLegacyImages(messages, owner)) found.set(row.key, row);
+      for (const [key, source] of collectImageSources(messages, scanScope + ':' + scope, startIndex)) {
+        if (!matchedSources.has(key)) matchedSources.set(key, source);
+      }
     }, (done, total) => {
       scanStatus.value = `已查找 ${done} / ${total} 个聊天`;
     }, controller.signal);
     if (controller.signal.aborted) return;
+    try {
+      // 查找负责补齐归属。之前已确认的图片即使原聊天已删除，也保留其归属。
+      const sources = await readGallerySources(ctx);
+      for (const [key, source] of matchedSources) sources.set(key, source);
+      if (controller.signal.aborted) return;
+      await saveGallerySources(ctx, sources);
+      archivedSources.value = sources;
+      updatedSources = true;
+    } catch (error) {
+      console.warn('[柏宝绘] 无法更新图库归属索引', error);
+    }
+    if (controller.signal.aborted) return;
     scanStatus.value = '正在核对旧图文件…';
     await load([...found.values()], ctx, refreshed);
     const count = groups.value.reduce((n, group) => n + group.images.filter(image => image.legacy && found.has(image.key)).length, 0);
-    scanStatus.value = `本次找到 ${count} 张旧图。` + (failed ? `有 ${failed} 项聊天或列表未能读取，可稍后重试。` : '');
+    const matched = updatedSources && sortOrder.value === 'source'
+      ? displayImages.value.filter(image => matchedSources.has(image.key)).length
+      : 0;
+    scanStatus.value = `本次找到 ${count} 张旧图。` +
+      (matched ? `已确认当前图集里 ${matched} 张图片的所属。` : '') +
+      (failed ? `有 ${failed} 项聊天或列表未能读取，可稍后重试。` : '');
   } catch (e) {
     if (!controller.signal.aborted) {
       console.warn('[柏宝绘] 查找旧图中断', e);
@@ -377,7 +404,7 @@ async function recoverFromFiles(event: Event): Promise<void> {
 }
 
 type Density = 'compact' | 'standard' | 'large';
-type SortOrder = 'new' | 'old';
+type SortOrder = 'new' | 'old' | 'source';
 interface GridAnchor { key: string; offset: number }
 interface GridHandle {
   getAnchor(): GridAnchor | null;
@@ -396,7 +423,11 @@ const sortKey = 'bbi.ui.gallerySort.v1';
 const densityKey = 'bbi.ui.galleryDensity.v1';
 const savedDensity = readGalleryPreference(densityKey);
 const density = ref<Density>(savedDensity === 'compact' || savedDensity === 'large' ? savedDensity : 'standard');
-const sortOrder = ref<SortOrder>(readGalleryPreference(sortKey) === 'old' ? 'old' : 'new');
+const savedSort = readGalleryPreference(sortKey);
+const sortOrder = ref<SortOrder>(savedSort === 'old' || savedSort === 'source' ? savedSort : 'new');
+const currentSources = shallowRef(new Map<string, string>());
+const archivedSources = shallowRef<Map<string, string> | null>(null);
+let readingSources = false;
 const activeFolder = ref('');
 const narrow = ref(false);
 const roleTarget = ref<HTMLElement>();
@@ -425,17 +456,43 @@ const filteredRoles = computed(() => {
   const q = query.value.trim().toLowerCase();
   return q ? groups.value.filter(group => group.name.toLowerCase().includes(q)) : groups.value;
 });
+
+function refreshGallerySources(ctx = getContext()): void {
+  currentSources.value = collectImageSources(ctx?.chat ?? [], 'active');
+  if (!ctx || archivedSources.value || readingSources) return;
+  readingSources = true;
+  void readGallerySources(ctx).then(sources => {
+    archivedSources.value ??= sources;
+  }).catch(error => {
+    console.warn('[柏宝绘] 无法读取图库归属索引', error);
+  }).finally(() => { readingSources = false; });
+}
+
+function sourceOf(image: GalleryImage): string | undefined {
+  return currentSources.value.get(image.key) ?? archivedSources.value?.get(image.key);
+}
+
 const orderedImages = computed(() => {
-  const direction = sortOrder.value === 'new' ? -1 : 1;
-  return groups.value.flatMap(group => group.images).sort((a, b) => {
+  const direction = sortOrder.value === 'old' ? 1 : -1;
+  const chronological = groups.value.flatMap(group => group.images).sort((a, b) => {
     if (!a.createdAt || !b.createdAt) return Number(!!b.createdAt) - Number(!!a.createdAt);
     return (a.createdAt - b.createdAt) * direction;
   });
+  if (sortOrder.value !== 'source') return chronological;
+  const families = new Map<string, GalleryImage[]>();
+  for (const image of chronological) {
+    const key = sourceOf(image) ?? image.key;
+    const family = families.get(key);
+    if (family) family.push(image);
+    else families.set(key, [image]);
+  }
+  return [...families.values()].flat();
 });
 const displayImages = computed(() => activeFolder.value
   ? orderedImages.value.filter(image => image.folder === activeFolder.value)
   : orderedImages.value);
 const totalImages = computed(() => orderedImages.value.length);
+const hasUnlocatedImages = computed(() => sortOrder.value === 'source' && displayImages.value.some(image => !sourceOf(image)));
 
 function setScrollTop(): void {
   const scroll = page.value?.closest('.bbi-body');
@@ -498,6 +555,7 @@ async function changeDensity(event: Event): Promise<void> {
 
 function changeOrder(event: Event): void {
   sortOrder.value = (event.target as HTMLSelectElement).value as SortOrder;
+  if (sortOrder.value === 'source') refreshGallerySources();
   writeGalleryPreference(sortKey, sortOrder.value);
   positions.clear();
   setScrollTop();
@@ -719,6 +777,7 @@ function open(image: GalleryImage): void {
         <header class="gal-album">
           <h3 ref="albumHeading" class="gal-heading" tabindex="-1">{{ activeGroup?.name || '全部图片' }}</h3>
           <p class="gal-count"><template v-if="!activeGroup">{{ groups.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
+          <p v-if="hasUnlocatedImages" class="gal-state-inline">未定位的图片按时间排列，可用「查找旧图」从聊天记录补齐所属。</p>
         </header>
         <div class="gal-tools" :class="{ 'is-selecting': selecting }">
           <div class="gal-toolbar">
@@ -731,6 +790,7 @@ function open(image: GalleryImage): void {
               <select class="gal-sort" aria-label="图片排序" :value="sortOrder" @change="changeOrder">
                 <option value="new">最新优先</option>
                 <option value="old">最早优先</option>
+                <option value="source">按所属</option>
               </select>
               <Icon class="gal-pref-arrow" name="chevron" :size="11" />
             </label>

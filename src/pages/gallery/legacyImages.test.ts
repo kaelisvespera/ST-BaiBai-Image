@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { STContext } from '@/st/context';
 import {
   collectLegacyImages, isLegacyImagePath, legacyIndexIsPersistent,
-  readLegacyIndex, removeLegacyImages, saveLegacyImages,
+  readLegacyIndex, removeLegacyImages, saveLegacyImages, readGallerySources, saveGallerySources,
 } from './legacyImages';
 
 const first = 'user/files/bbi_Chat-2024_11_0_010a7b0d9e85f0-gm61jqu4x7b1a.png';
@@ -51,6 +51,41 @@ describe('旧版柏宝绘楼层图片', () => {
     expect(collectLegacyImages([null, { extra: { bbiImage: { 1: null, 2: { a: {} } } } },
       { extra: extra([null, ...invalid.map(path => ({ ...entry, path })), { ...entry, status: 'error' }]) },
     ], '角色')).toEqual([]);
+  });
+});
+
+describe('图库来源索引', () => {
+  const modern = 'user/images/柏宝绘_角色 A/frame.png';
+  const sourceA = '010a7b0d9e85f0';
+  const sourceB = '00abc123456def';
+
+  it('替换本账号的整份来源快照，返回独立 Map，并保留原有旧图记录', async () => {
+    const ctx = { extensionSettings: {} } as STContext;
+    const other = { extensionSettings: {} } as STContext;
+    await saveLegacyImages(ctx, [row]);
+    await saveGallerySources(ctx, new Map([[first, sourceA], [modern, sourceB]]));
+    (await readGallerySources(ctx)).clear();
+    expect(await readGallerySources({ ...ctx })).toEqual(new Map([[first, sourceA], [modern, sourceB]]));
+    expect(await readGallerySources(other)).toEqual(new Map());
+    await saveGallerySources(ctx, new Map([[modern, sourceA]]));
+    expect(await readGallerySources(ctx)).toEqual(new Map([[modern, sourceA]]));
+    await saveGallerySources(ctx, new Map());
+    expect(await readGallerySources(ctx)).toEqual(new Map());
+    expect(await readLegacyIndex(ctx)).toEqual([row]);
+  });
+
+  it('只接受柏宝绘图片的规范键及不含聊天原文的固定长度哈希', async () => {
+    const ctx = { extensionSettings: {} } as STContext;
+    const invalid = [
+      '/' + modern, modern + '?v=1', modern.replace('角色 A', '角色%2Fa'),
+      modern.replace('角色 A', '画师串'), modern.replace('frame.png', '../frame.png'),
+      modern.replace('柏宝绘_角色 A', '别的目录'), modern.replace('.png', '.json'),
+      'https://example.test/' + modern, 'user/files/other.png', '/' + first,
+    ];
+    const sources = new Map(invalid.map(key => [key, sourceA]));
+    sources.set(first, '').set(second, 'private chat name').set(modern, sourceB);
+    await saveGallerySources(ctx, sources);
+    expect(await readGallerySources(ctx)).toEqual(new Map([[modern, sourceB]]));
   });
 });
 

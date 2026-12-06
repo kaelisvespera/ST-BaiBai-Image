@@ -610,12 +610,12 @@ async function confirmUpdate() {
     <div class="bbi-sections">
       <Collapsible title="版本更新说明" :open="false">
         <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.6</h3>
-          <p class="bbi-field-hint">图库滚动时只浮动圆角工具栏，图片从横栏四周滑过。进入批量选择后，操作按钮也收在同一块浮层里。</p>
+          <h3 class="bbi-field-label">v0.3.9-tt.7</h3>
+          <p class="bbi-field-hint">图库新增「按所属」排序，同一插图位置重画的图片会排在一起。点「查找旧图」可从其他聊天补齐所属，未定位的图片按时间排列。</p>
         </div>
         <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.5</h3>
-          <p class="bbi-field-hint">图库的大图预览可以直接删除当前图片，确认后会接着显示相邻图片。角色、排序和缩略图大小收进同一条工具栏，「查找旧图」和「从原图找回」也采用同一套主题样式。</p>
+          <h3 class="bbi-field-label">v0.3.9-tt.6</h3>
+          <p class="bbi-field-hint">图库滚动时只浮动圆角工具栏，图片从横栏四周滑过。进入批量选择后，操作按钮也收在同一块浮层里。</p>
         </div>
       </Collapsible>
 

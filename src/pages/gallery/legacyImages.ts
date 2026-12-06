@@ -1,6 +1,7 @@
 import { promptHash } from '@/floor/storage';
 import { randomUuid } from '@/randomUuid';
 import type { STContext } from '@/st/context';
+import { ARTIST_PREVIEW_FOLDER } from '@/st/images';
 
 export interface LegacyImage {
   key: string;
@@ -15,6 +16,15 @@ const legacyPath = /^\/?user\/files\/bbi_[a-zA-Z0-9_-]+_\d+_[0-9a-f]{14}-g[a-z0-
 
 export function isLegacyImagePath(path: string): boolean {
   return typeof path === 'string' && legacyPath.test(path);
+}
+
+export function isGallerySourcePath(key: unknown): key is string {
+  if (typeof key !== 'string' || key.startsWith('/') || /[\\?\u0000-\u001f\u007f]|%(?:2f|5c)/i.test(key)) return false;
+  if (isLegacyImagePath(key)) return true;
+  const parts = key.split('/');
+  return parts.length === 4 && parts[0] === 'user' && parts[1] === 'images' &&
+    parts[2].startsWith('柏宝绘_') && parts[2] !== ARTIST_PREVIEW_FOLDER &&
+    /^.+\.(?:png|jpe?g|webp|gif|apng|avif|bmp|jxl)$/i.test(parts[3]);
 }
 
 function record(value: unknown): value is Record<string, unknown> {
@@ -93,16 +103,18 @@ interface Index {
   database?: Promise<IDBDatabase>;
   persistent: boolean;
   rows: Map<string, LegacyImage>;
+  sources: Map<string, string>;
+  memoryOnly: Set<StoreName>;
   tail: Promise<unknown>;
 }
 
 const accountKey = 'bbi.legacyGallery.namespace';
-const storeName = 'images';
+type StoreName = 'images' | 'sources';
 const accountIndexes = new Map<string, Index>();
 const sessionIndexes = new WeakMap<object, Index>();
 
 function newIndex(namespace?: string): Index {
-  return { namespace, persistent: false, rows: new Map(), tail: Promise.resolve() };
+  return { namespace, persistent: false, rows: new Map(), sources: new Map(), memoryOnly: new Set(), tail: Promise.resolve() };
 }
 
 function indexFor(ctx: STContext): Index {
@@ -129,9 +141,14 @@ function indexFor(ctx: STContext): Index {
 
 function openDatabase(namespace: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('bbi.legacyGallery.' + namespace, 1);
+    const request = indexedDB.open('bbi.legacyGallery.' + namespace, 2);
     let blocked = false;
-    request.onupgradeneeded = () => request.result.createObjectStore(storeName, { keyPath: 'key' });
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      for (const name of ['images', 'sources']) {
+        if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, { keyPath: 'key' });
+      }
+    };
     request.onblocked = () => {
       blocked = true;
       reject(new Error('旧图库索引被占用'));
@@ -147,39 +164,41 @@ function openDatabase(namespace: string): Promise<IDBDatabase> {
 }
 
 function transact<T>(
-  database: IDBDatabase, mode: IDBTransactionMode, operation: (store: IDBObjectStore) => () => T,
+  database: IDBDatabase, storeName: StoreName, mode: IDBTransactionMode, operation: (store: IDBObjectStore) => () => T,
 ): Promise<T> {
   return new Promise((resolve, reject) => {
     const tx = database.transaction(storeName, mode);
     tx.onabort = tx.onerror = () => reject(tx.error);
-    const result = operation(tx.objectStore(storeName));
-    tx.oncomplete = () => resolve(result());
+    try {
+      const result = operation(tx.objectStore(storeName));
+      tx.oncomplete = () => resolve(result());
+    } catch (error) {
+      tx.abort();
+      reject(error);
+    }
   });
 }
 
-// 本页串行提交读写，跨标签页增删交由 IndexedDB 单条键事务合并。
-function withIndex<T>(
-  ctx: STContext, persistent: (db: IDBDatabase) => Promise<void | LegacyImage[]>, local: (index: Index) => T,
+// 同一账号串行提交。一个仓库写满后只在该仓库降级，另一个仍可访问已有数据。
+function withIndex<T, V>(
+  ctx: STContext, storeName: StoreName, mode: IDBTransactionMode,
+  operation: (store: IDBObjectStore) => () => V, local: (index: Index, saved: V | undefined) => T,
 ): Promise<T> {
   const index = indexFor(ctx);
   const next = index.tail.then(async () => {
-    if (index.namespace) {
+    let saved: V | undefined;
+    if (index.namespace && !index.memoryOnly.has(storeName)) {
       try {
         index.database ??= openDatabase(index.namespace);
-        const saved = await persistent(await index.database);
-        if (saved) {
-          index.rows.clear();
-          for (const row of saved) index.rows.set(row.key, row);
-        }
-        index.persistent = true;
+        saved = await transact(await index.database, storeName, mode, operation);
+        if (storeName === 'images') index.persistent = true;
       } catch {
         // 保留成功读取的数据与随后的会话修改，不用后续磁盘读取覆盖它们。
-        void index.database?.then(db => db.close(), () => {});
-        index.namespace = undefined;
-        index.persistent = false;
+        index.memoryOnly.add(storeName);
+        if (storeName === 'images') index.persistent = false;
       }
     }
-    return local(index);
+    return local(index, saved);
   });
   index.tail = next.catch(() => {});
   return next;
@@ -197,7 +216,7 @@ function storedImage(value: unknown): LegacyImage | undefined {
 }
 
 export function readLegacyIndex(ctx: STContext): Promise<LegacyImage[]> {
-  return withIndex(ctx, db => transact(db, 'readonly', store => {
+  return withIndex(ctx, 'images', 'readonly', store => {
     const request = store.getAll();
     return () => {
       const clean: LegacyImage[] = [];
@@ -207,7 +226,10 @@ export function readLegacyIndex(ctx: STContext): Promise<LegacyImage[]> {
       }
       return clean;
     };
-  }), index => Array.from(index.rows.values(), row => ({ ...row })));
+  }, (index, saved) => {
+    if (saved) index.rows = new Map(saved.map(row => [row.key, row]));
+    return Array.from(index.rows.values(), row => ({ ...row }));
+  });
 }
 
 export function saveLegacyImages(ctx: STContext, rows: LegacyImage[]): Promise<void> {
@@ -216,16 +238,45 @@ export function saveLegacyImages(ctx: STContext, rows: LegacyImage[]): Promise<v
     const image = storedImage(row);
     if (image) clean.push(image);
   }
-  return withIndex(ctx, db => transact(db, 'readwrite', store => {
+  return withIndex(ctx, 'images', 'readwrite', store => {
     for (const image of clean) store.put(image);
     return () => {};
-  }), index => { for (const image of clean) index.rows.set(image.key, image); });
+  }, index => { for (const image of clean) index.rows.set(image.key, image); });
 }
 
 export function removeLegacyImages(ctx: STContext, keys: string[]): Promise<void> {
   const clean = keys.filter(isLegacyImagePath).map(key => key.replace(/^\//, ''));
-  return withIndex(ctx, db => transact(db, 'readwrite', store => {
+  return withIndex(ctx, 'images', 'readwrite', store => {
     for (const key of clean) store.delete(key);
     return () => {};
-  }), index => { for (const key of clean) index.rows.delete(key); });
+  }, index => { for (const key of clean) index.rows.delete(key); });
+}
+
+function addSource(sources: Map<string, string>, key: unknown, source: unknown): void {
+  if (isGallerySourcePath(key) && typeof source === 'string' && /^[a-f\d]{14}$/.test(source)) sources.set(key, source);
+}
+
+export function readGallerySources(ctx: STContext): Promise<Map<string, string>> {
+  return withIndex(ctx, 'sources', 'readonly', store => {
+    const request = store.getAll();
+    return () => request.result;
+  }, (index, saved) => {
+    if (saved) {
+      const clean = new Map<string, string>();
+      for (const row of saved) if (record(row)) addSource(clean, row.key, row.source);
+      index.sources = clean;
+    }
+    return new Map(index.sources);
+  });
+}
+
+/** 调用方合并已核实的归属后，原子替换当前账号的整份快照。 */
+export function saveGallerySources(ctx: STContext, sources: ReadonlyMap<string, string>): Promise<void> {
+  const clean = new Map<string, string>();
+  for (const [key, source] of sources) addSource(clean, key, source);
+  return withIndex(ctx, 'sources', 'readwrite', store => {
+    store.clear();
+    for (const [key, source] of clean) store.put({ key, source });
+    return () => {};
+  }, index => { index.sources = clean; });
 }

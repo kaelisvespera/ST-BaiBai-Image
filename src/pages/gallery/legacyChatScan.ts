@@ -1,7 +1,7 @@
 import type { STContext } from '@/st/context';
 
 type ScanContext = Pick<STContext, 'characters' | 'groups' | 'getRequestHeaders'>;
-type OnMessages = (messages: unknown[], owner: string) => void;
+type OnMessages = (messages: unknown[], owner: string, page: { scope: string; startIndex: number }) => void;
 type ChatRef = { kind: 'character'; characterId: string; fileName: string } | { kind: 'group'; chatId: string };
 type Chat = { ref: ChatRef; owner: string; avatar?: string };
 
@@ -42,6 +42,7 @@ function listedFileName(entry: unknown): string {
 
 async function scanChat(ctx: ScanContext, { ref, owner, avatar }: Chat, onMessages: OnMessages, signal: AbortSignal) {
   signal.throwIfAborted();
+  const scope = JSON.stringify(ref);
   const native = typeof window === 'undefined' ? undefined : (window as HostWindow).__TAURITAVERN__?.api?.chat;
   const history = native?.open?.(ref)?.history;
   if (history?.tail && history.before) {
@@ -49,8 +50,10 @@ async function scanChat(ctx: ScanContext, { ref, owner, avatar }: Chat, onMessag
     let page = await history.tail(options);
     for (;;) {
       signal.throwIfAborted();
-      if (!Array.isArray(page.messages)) throw new Error('Invalid chat page');
-      if (page.messages.length) onMessages(page.messages, owner);
+      if (!Array.isArray(page.messages) || !Number.isSafeInteger(page.startIndex) || page.startIndex < 0) {
+        throw new Error('Invalid chat page');
+      }
+      if (page.messages.length) onMessages(page.messages, owner, { scope, startIndex: page.startIndex });
       if (!page.hasMoreBefore) return;
       signal.throwIfAborted();
       const previous = await history.before(page, options);
@@ -65,7 +68,7 @@ async function scanChat(ctx: ScanContext, { ref, owner, avatar }: Chat, onMessag
     ? await post(ctx, '/api/chats/group/get', { id: ref.chatId }, signal)
     : await post(ctx, '/api/chats/get', { ch_name: owner, avatar_url: avatar, file_name: ref.fileName }, signal);
   if (!Array.isArray(messages)) throw new Error('Invalid chat messages');
-  if (messages.length) onMessages(messages, owner);
+  if (messages.length) onMessages(messages, owner, { scope, startIndex: 0 });
 }
 
 /** Read stored chats without switching the active conversation or retaining their message bodies. */

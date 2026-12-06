@@ -7,7 +7,7 @@ import Gallery from './index.vue';
 import { getContext, type STContext } from '@/st/context';
 import { readLegacyIndex } from './legacyImages';
 import { listUserImageFolders, listUserImages, probeUserImage } from '@/st/images';
-import { deleteImageFileOnly, sidecarPathFor } from '@/floor/storage';
+import { deleteImageFileOnly, promptHash, sidecarPathFor } from '@/floor/storage';
 import { isImageMissing, resetMissingImages } from '@/floor/missingImages';
 import { openLightbox } from '@/floor/lightbox';
 import { confirmDialog } from '@/components/confirm';
@@ -38,7 +38,6 @@ vi.mock('@/components/confirm', () => ({ confirmDialog: vi.fn() }));
 vi.mock('@/floor/lightbox', () => ({ openLightbox: vi.fn() }));
 vi.mock('@/floor/storage', async importOriginal => ({
   ...(await importOriginal<typeof import('@/floor/storage')>()),
-  readStore: vi.fn(),
   sidecarPathFor: vi.fn(),
   deleteImageFileOnly: vi.fn(),
 }));
@@ -284,6 +283,49 @@ describe('continuous gallery albums', () => {
     expect(find(reopened, '.gal-sort')[0].props.value).toBe('old');
     expect(find(reopened, '.gal-density')[0].props.value).toBe('large');
     expect(probeUserImage).not.toHaveBeenCalled();
+  });
+
+  it('groups versions of one floor slot across prompt edits while keeping a second slot with the same prompt separate', async () => {
+    const initialPrompt = '<bbi_image><tag>blue lantern</tag></bbi_image>';
+    const editedPrompt = '<bbi_image><tag>green lantern</tag></bbi_image>';
+    function record(offset: number, slotSeq: number, prompt: string) {
+      const createdAt = 1700000000000 + offset;
+      const generationId = 'g' + createdAt.toString(36) + 'abcd';
+      const file = 'bbi_1234567890abcd_0_' + promptHash(prompt) + '-' + generationId + '.png';
+      return { file, path: keyOf(alpha, file), generationId, slotSeq, createdAt, prompt, seed: offset, status: 'ready' };
+    }
+    const a = record(1, 0, initialPrompt);
+    const b = record(2, 1, initialPrompt);
+    const c = record(3, 0, editedPrompt);
+    ctx.getCurrentChatId = () => 'lantern-story';
+    ctx.characterId = 0;
+    ctx.characters = [{ name: 'Alpha', avatar: 'Alpha.png' }];
+    ctx.chat = [{
+      name: 'Alpha', mes: editedPrompt + initialPrompt, is_user: false, is_system: false,
+      send_date: '2026-12-06T08:00:00.000Z', swipe_id: 0,
+      extra: { bbiImage: { 0: { [promptHash(initialPrompt)]: [a, b], [promptHash(editedPrompt)]: [c] } } },
+    }];
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue([b.file, a.file, c.file]);
+    const root = await mount();
+    const keys = () => find(root, '.gal-thumb').map(button => button.props['data-image-key']);
+    const sort = find(root, '.gal-sort')[0];
+    expect(sort.props.value).toBe('new');
+    expect(keys()).toEqual([c.path, b.path, a.path]);
+    await change(sort, 'old');
+    expect(keys()).toEqual([a.path, b.path, c.path]);
+    await change(sort, 'source');
+    expect(keys()).toEqual([c.path, a.path, b.path]);
+    await click(find(root, '.gal-thumb')[1]);
+    const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
+    expect(sequence.initialIndex).toBe(1);
+    expect(Array.from({ length: sequence.length }, (_, index) => sequence.getImage(index).key)).toEqual(keys());
+    expect(find(root, '.gal-count').map(text).join('')).toContain('3 张');
+    expect(listUserImages).toHaveBeenCalledOnce();
+    expect(fetch).not.toHaveBeenCalled();
+    expect(sidecarPathFor).not.toHaveBeenCalled();
   });
 
   it('opens an image immediately and only reads a sidecar when the displayed image asks for its prompt', async () => {

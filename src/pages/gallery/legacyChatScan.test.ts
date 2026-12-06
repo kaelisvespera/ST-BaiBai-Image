@@ -52,9 +52,13 @@ describe('scanLegacyChats', () => {
       [{ kind: 'group', chatId: 'team-1' }],
     ]);
     expect(before).toHaveBeenCalledWith(newest, tail.mock.calls[0][0]);
-    expect(read.mock.calls).toEqual([
+    expect(read.mock.calls.map(call => call.slice(0, 2))).toEqual([
       [[{ mes: 'latest' }], 'Aria'], [[{ mes: 'old' }], 'Aria'], [[{ mes: 'group' }], 'Team'],
     ]);
+    const positions = read.mock.calls.map(call => call[2]);
+    expect(positions.map(position => position.startIndex)).toEqual([1, 0, 0]);
+    expect(positions[0].scope).toBe(positions[1].scope);
+    expect(positions[0].scope).not.toBe(positions[2].scope);
     expect(progress).toHaveBeenLastCalledWith(2, 2);
   });
 
@@ -75,9 +79,11 @@ describe('scanLegacyChats', () => {
     });
     await expect(scanLegacyChats(twoRoles, read, progress, signal())).resolves.toEqual({ failed: 0 });
     expect(fetch).toHaveBeenCalledTimes(5);
-    expect(read.mock.calls).toEqual([
+    expect(read.mock.calls.map(call => call.slice(0, 2))).toEqual([
       [[{ mes: 'Aria.alt.png' }], 'Aria'], [[{ mes: 'Bee.png' }], 'Bee'], [[{ mes: 'group' }], 'Team'],
     ]);
+    expect(read.mock.calls.map(call => call[2].startIndex)).toEqual([0, 0, 0]);
+    expect(new Set(read.mock.calls.map(call => call[2].scope)).size).toBe(3);
     expect(progress).toHaveBeenLastCalledWith(3, 3);
   });
 
@@ -105,7 +111,7 @@ describe('scanLegacyChats', () => {
     native(vi.fn(() => ({ history: { tail, before } })));
     await expect(scanLegacyChats(ctx, read, progress, signal())).resolves.toEqual({ failed: 1 });
     expect(before).toHaveBeenCalledTimes(1);
-    expect(read.mock.calls).toEqual([[['tail'], 'Aria'], [['group'], 'Team']]);
+    expect(read.mock.calls.map(call => call.slice(0, 2))).toEqual([[['tail'], 'Aria'], [['group'], 'Team']]);
   });
 
   it('discards a native page that completes after cancellation and never opens the next chat', async () => {
@@ -120,5 +126,14 @@ describe('scanLegacyChats', () => {
     await expect(scanLegacyChats(ctx, read, progress, controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
     expect(open).toHaveBeenCalledTimes(1);
     expect(read).not.toHaveBeenCalled();
+  });
+
+  it('excludes a native page with a malformed position while scanning the remaining chats', async () => {
+    server(() => ['first.jsonl']);
+    const tail = vi.fn().mockResolvedValueOnce({ messages: ['bad'], startIndex: -1, hasMoreBefore: false })
+      .mockResolvedValueOnce({ messages: ['ok'], startIndex: 0, hasMoreBefore: false });
+    native(vi.fn(() => ({ history: { tail, before: vi.fn() } })));
+    await expect(scanLegacyChats(ctx, read, progress, signal())).resolves.toEqual({ failed: 1 });
+    expect(read.mock.calls.map(call => call[0])).toEqual([['ok']]);
   });
 });
