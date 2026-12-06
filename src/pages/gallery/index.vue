@@ -478,25 +478,21 @@ function sourceOf(image: GalleryImage): string | undefined {
 }
 
 const orderedImages = computed(() => {
-  const direction = sortOrder.value === 'old' ? 1 : -1;
+  const direction = sortOrder.value === 'new' ? -1 : 1;
   const chronological = groups.value.flatMap(group => group.images).sort((a, b) => {
     if (!a.createdAt || !b.createdAt) return Number(!!b.createdAt) - Number(!!a.createdAt);
     return (a.createdAt - b.createdAt) * direction;
   });
   if (sortOrder.value !== 'source') return chronological;
-  const families = new Map<string, { images: GalleryImage[]; anchorIndex: number }>();
-  for (const [index, image] of chronological.entries()) {
+  // 按时间从早到晚遍历。首次遇到某个来源的位置决定整组顺序，之后的重生成留在组内。
+  const families = new Map<string, GalleryImage[]>();
+  for (const image of chronological) {
     const key = sourceOf(image) ?? image.key;
     const family = families.get(key);
-    if (!family) {
-      families.set(key, { images: [image], anchorIndex: index });
-      continue;
-    }
-    family.images.push(image);
-    // 让最早有时间的图决定整组位置；同一时刻和全组无日期时沿用图库原顺序。
-    if (image.createdAt && image.createdAt < chronological[family.anchorIndex]!.createdAt) family.anchorIndex = index;
+    if (family) family.push(image);
+    else families.set(key, [image]);
   }
-  return [...families.values()].sort((a, b) => a.anchorIndex - b.anchorIndex).flatMap(family => family.images);
+  return [...families.values()].flat();
 });
 const favoriteImages = computed(() => {
   if (!settings.favoriteImages.length) return [];

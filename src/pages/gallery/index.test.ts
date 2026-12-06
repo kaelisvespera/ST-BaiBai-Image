@@ -287,7 +287,7 @@ describe('continuous gallery albums', () => {
     expect(probeUserImage).not.toHaveBeenCalled();
   });
 
-  it('orders source groups by their oldest dated image and keeps newer versions beside the original slot', async () => {
+  it('orders source groups and their members oldest first, using the full group even inside favorites', async () => {
     const initialPrompt = '<bbi_image><tag>blue lantern</tag></bbi_image>';
     const editedPrompt = '<bbi_image><tag>green lantern</tag></bbi_image>';
     function record(offset: number, slotSeq: number, prompt: string) {
@@ -321,12 +321,18 @@ describe('continuous gallery albums', () => {
     await change(sort, 'old');
     expect(keys()).toEqual([a.path, b.path, c.path, unknown, undated.path]);
     await change(sort, 'source');
-    expect(keys()).toEqual([b.path, undated.path, c.path, a.path, unknown]);
+    expect(keys()).toEqual([a.path, c.path, b.path, undated.path, unknown]);
     await click(find(root, '.gal-thumb')[1]);
     const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
     expect(sequence.initialIndex).toBe(1);
     expect(Array.from({ length: sequence.length }, (_, index) => sequence.getImage(index).key)).toEqual(keys());
     expect(find(root, '.gal-count').map(text).join('')).toContain('5 张');
+    [a, b, c].forEach(image => toggleFavoriteImage(image.path));
+    await openRole(root, 'favorites');
+    expect(keys()).toEqual([a.path, c.path, b.path]);
+    toggleFavoriteImage(a.path);
+    await nextTick();
+    expect(keys()).toEqual([c.path, b.path]);
     expect(listUserImages).toHaveBeenCalledOnce();
     expect(fetch).not.toHaveBeenCalled();
     expect(sidecarPathFor).not.toHaveBeenCalled();
