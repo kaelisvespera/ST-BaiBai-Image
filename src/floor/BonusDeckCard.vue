@@ -378,6 +378,7 @@ function prefersReducedMotion(): boolean {
 function resizeFxCanvas(): void {
   const canvas = fxCanvasRef.value;
   if (!canvas || !inViewport.value) return;
+  if (!expanded.value && phase.value === 'idle') renderPolyStarFrame();
   const rect = canvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -506,7 +507,7 @@ function renderPolyStarFrame(): void {
 function shouldKeepAnimating(): boolean {
   if (!inViewport.value) return false;
   if (prefersReducedMotion()) return false;
-  if (!expanded.value) return true;
+  if (!expanded.value) return phase.value !== 'idle';
   return burstMotes.length > 0 || !!rays || !!shockwave;
 }
 
@@ -762,11 +763,12 @@ function foldBlindBox(): void {
   }
   phase.value = 'idle';
   justRevealed.value = false;
+  burstMotes.length = 0;
+  rays = null;
+  shockwave = null;
+  stopLoop();
+  fxCanvasRef.value?.getContext('2d')?.clearRect(0, 0, fxW, fxH);
   expanded.value = false;
-  void nextTick(() => {
-    resizeFxCanvas();
-    ensureLoopRunning();
-  });
 }
 
 watch(

@@ -64,7 +64,7 @@ const modalTitle = computed(() => {
 
 const modeHint = computed(() => {
   if (isCreating.value) {
-    return '新建一套独立导演模式（已为你预填默认完整规范作为起点，可自由改写；保存后自动出现在顶栏切换菜单与画师串绑定列表中，不占用原有的三个内置模式）。';
+    return '以默认规范为起点，编辑并保存后，可在导演模式设置和画师串绑定列表中选用。';
   }
   if (isBuiltin.value) {
     return BUILTIN_DIRECTOR_MODE_HINTS[props.modeId as BuiltinDirectorModeId];

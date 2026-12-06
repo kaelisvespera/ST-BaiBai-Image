@@ -1,4 +1,4 @@
-import { h, render } from 'vue';
+import { h, render, watch } from 'vue';
 import { commitSelectionTagsToFloor, generateSelectionTagDrafts } from '@/autoTag/runner';
 import SelectionDrawModal from '@/floor/SelectionDrawModal.vue';
 import { backendStatus } from '@/generate';
@@ -687,10 +687,22 @@ export function bindSelectionDraw(): void {
   if (bound) return;
   bound = true;
 
+  watch(
+    () => settings.enabled && settings.autoTag.selectDraw?.enabled,
+    (enabled, _previous, onCleanup) => {
+      if (enabled) onCleanup(listenForSelection());
+    },
+    { immediate: true },
+  );
+}
+
+function listenForSelection(): () => void {
+  const controller = new AbortController();
+  const { signal } = controller;
   document.addEventListener('mouseup', event => {
     if (floatBar && event.target instanceof Node && floatBar.contains(event.target)) return;
     scheduleSelectionCheck(35);
-  });
+  }, { signal });
 
   document.addEventListener(
     'touchend',
@@ -698,12 +710,12 @@ export function bindSelectionDraw(): void {
       if (floatBar && event.target instanceof Node && floatBar.contains(event.target)) return;
       scheduleSelectionCheck(130);
     },
-    { passive: true },
+    { passive: true, signal },
   );
 
   document.addEventListener('selectionchange', () => {
     scheduleSelectionCheck(125);
-  });
+  }, { signal });
 
   let repositionFrame = 0;
   const reposition = () => {
@@ -719,6 +731,16 @@ export function bindSelectionDraw(): void {
       }
     });
   };
-  document.addEventListener('scroll', reposition, { capture: true, passive: true });
-  window.addEventListener('resize', reposition);
+  document.addEventListener('scroll', reposition, { capture: true, passive: true, signal });
+  window.addEventListener('resize', reposition, { signal });
+  return () => {
+    controller.abort();
+    if (repositionFrame) cancelAnimationFrame(repositionFrame);
+    if (selectionTimer) clearTimeout(selectionTimer);
+    selectionTimer = null;
+    clearRecheckTimers();
+    activeSnapshot = null;
+    floatBar?.remove();
+    floatBar = null;
+  };
 }

@@ -891,13 +891,13 @@ async function confirmUpdate() {
     <div class="bbi-sections">
       <Collapsible title="版本更新说明" :open="false">
         <div class="bbi-field">
+          <h3 class="bbi-field-label">v0.3.9-tt.9</h3>
+          <p class="bbi-field-hint">修复 TT 中渠道、角色管理、请求历史和设置页面显示异常、点击无响应的问题。面板标题栏恢复原来的布局，导演模式可在设置中切换。</p>
+        </div>
+        <div class="bbi-field">
           <h3 class="bbi-field-label">v0.3.9-tt.8</h3>
           <p class="bbi-field-hint">合入 R3 的导演模式、划线生图、快速重 Roll、Vibe、画师导入和图片收藏。预览时点星标收藏，在图库的角色菜单里打开「已收藏」。</p>
           <p class="bbi-field-hint">画集特典收录另外提供的 226 套词库。可在楼层点礼盒手动抽取，自动触发默认关闭。词库按需加载，图库继续支持连续浏览和「按所属」排序。</p>
-        </div>
-        <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.7</h3>
-          <p class="bbi-field-hint">图库新增「按所属」排序，同一插图位置重画的图片会排在一起。点「查找旧图」可从其他聊天补齐所属，未定位的图片按时间排列。</p>
         </div>
       </Collapsible>
 
@@ -1479,7 +1479,7 @@ async function confirmUpdate() {
       <!-- 导演模式:NAI 多模式模组化规范 + 自定义新增模式 + 备份恢复 -->
       <Collapsible title="导演模式" :open="false">
         <p class="bbi-field-hint">
-          控制 NovelAI 生图时的镜头调度与标签风格（公共骨架 + 模式注入器模组化拼装）。顶栏胶囊下拉与此处实时同步；每个模式点开都预填完整内置文本，可直接修改保存，点「恢复默认」随时回到出厂版。
+          选择 NovelAI 生图时使用的镜头和标签风格。点模式名称可编辑提示词，也可以恢复默认。
         </p>
 
         <div class="bbi-select-row">

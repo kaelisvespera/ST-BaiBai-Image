@@ -63,6 +63,8 @@ export default defineConfig(({ mode }) => ({
     cssCodeSplit: false,
     rollupOptions: {
       input: 'src/index.ts',
+      // TT 给入口加版本参数。保留它的空导出，让分页从同一份带哈希的模块读取 Vue 和插件状态。
+      preserveEntrySignatures: 'strict',
       output: {
         format: 'es',
         entryFileNames: '[name].js',

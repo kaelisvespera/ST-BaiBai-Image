@@ -1918,6 +1918,9 @@
 }
 
 /* ——— 尊重减少动效 ——— */
+.bbi-bonus-deck:not(.is-open):not(.is-charging):not(.is-bursting) .bbi-bbx-pedestal * {
+  animation: none;
+}
 .bbi-bonus-deck[data-offscreen] *,
 .bbi-bonus-deck[data-offscreen] *::before,
 .bbi-bonus-deck[data-offscreen] *::after {

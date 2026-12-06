@@ -1485,7 +1485,7 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
 
       <Collapsible title="快捷重Roll方案" :open="false">
         <p class="bbi-field-hint vibe-hint">
-          专为正文图片快速换画师串 / 换 Q 版串重 Roll 设计，自动绑定到图片菜单中重绘按钮左侧的「循环 K」按钮。仅影响快捷重Roll，绝不改动上方主出图方案与顶栏导演模式；未启用或清空时自动隐藏该按钮。
+          专为正文图片快速换画师串 / 换 Q 版串重 Roll 设计，自动绑定到图片菜单中重绘按钮左侧的「循环 K」按钮。仅影响快捷重Roll，绝不改动上方主出图方案与当前导演模式；未启用或清空时自动隐藏该按钮。
         </p>
         <div v-if="quickRerollPlans.length" class="grp" role="radiogroup" aria-label="快捷重Roll方案">
           <div
@@ -2198,7 +2198,7 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
             <div v-if="planArtist && !planArtistBuiltin" class="grp-row">
               <span class="grp-label">
                 绑定模式
-                <small class="grp-sub">选中该画师串时顶栏导演模式自动跟随切换</small>
+                <small class="grp-sub">选中该画师串时当前导演模式自动跟随切换</small>
               </span>
               <BbiSelect
                 class="grp-ctl-w"

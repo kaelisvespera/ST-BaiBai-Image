@@ -769,7 +769,7 @@ export interface SelectDrawSettings {
 
 export function selectDrawDefaults(): SelectDrawSettings {
   return {
-    enabled: true,
+    enabled: false,
     showOrb: false,
     imageCount: 1,
     contextScope: 'follow_global',

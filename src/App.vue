@@ -1,23 +1,13 @@
 <script setup lang="ts">
-import DirectorModeCapsule from '@/components/DirectorModeCapsule.vue';
-import DirectorModeEditorModal from '@/components/DirectorModeEditorModal.vue';
-import FloatingOrb from '@/components/FloatingOrb.vue';
 import Icon from '@/components/Icon.vue';
 import NavBar from '@/components/NavBar.vue';
-import { vTtBack } from '@/components/tauriBack';
 import SelectionPreviewOrb from '@/components/SelectionPreviewOrb.vue';
+import { settings } from '@/state/settings';
+import FloatingOrb from '@/components/FloatingOrb.vue';
+import { vTtBack } from '@/components/tauriBack';
 import { getPage } from '@/pages/registry';
-import { selectionPreviewLabel } from '@/state/selectionPreview';
-import { ensureSelectDrawSettings } from '@/state/settings';
 import { closePanel, cycleTheme, lastOpenedAt, modalHost, THEMES, ui } from '@/state/ui';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
-
-const showSelectionOrb = computed(() => !!selectionPreviewLabel.value || ensureSelectDrawSettings().showOrb);
-
-const createDirectorModalOpen = ref(false);
-function openCreateDirectorModal() {
-  createDirectorModalOpen.value = true;
-}
 
 // 题首主题按钮:显示「下一个」主题的图标与名,点击即切换到它
 const nextTheme = computed(() => {
@@ -101,8 +91,8 @@ const windowStyle = computed(() => {
     <!-- 弹窗 Teleport 宿主:.bbi-root 直接子级,在 .bbi-body 滚动容器之外。
          各页弹窗 Teleport 到此,避开 iOS「可滚动祖先内 fixed 后代定位错乱」(详见 state/ui.ts)。 -->
     <div ref="modalHost"></div>
-    <SelectionPreviewOrb v-if="showSelectionOrb" />
     <!-- 悬浮球:留在 shadow 内才能用 --bbi-* 主题变量;自身 position:fixed 贴边,不受 host 影响 -->
+    <SelectionPreviewOrb v-if="settings.enabled && settings.autoTag.selectDraw?.enabled && settings.autoTag.selectDraw.showOrb" />
     <FloatingOrb v-if="ui.showOrb" />
     <Transition name="bbi-fade">
       <div
@@ -133,10 +123,7 @@ const windowStyle = computed(() => {
 
             <!-- 题首 -->
             <header class="bbi-head">
-              <div class="bbi-head-brand">
-                <span class="bbi-brand-name">柏宝绘</span>
-                <DirectorModeCapsule @create-mode="openCreateDirectorModal" />
-              </div>
+              <span class="bbi-brand-name">柏宝绘</span>
               <div class="bbi-head-actions">
                 <button class="bbi-icon-btn" type="button" :title="`切换主题:${nextTheme.label}`" @click="cycleTheme">
                   <Icon :name="nextTheme.icon" />
@@ -159,7 +146,6 @@ const windowStyle = computed(() => {
         </div>
       </div>
     </Transition>
-    <DirectorModeEditorModal v-model:open="createDirectorModalOpen" mode-id="new" />
   </div>
 </template>
 
@@ -173,17 +159,8 @@ const windowStyle = computed(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
   padding: 14px 16px;
   flex: 0 0 auto;
-}
-
-.bbi-head-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex: 1 1 auto;
 }
 
 .bbi-brand-name {
@@ -191,8 +168,6 @@ const windowStyle = computed(() => {
   font-size: 16px;
   letter-spacing: -0.01em;
   color: var(--bbi-ink);
-  white-space: nowrap;
-  flex: none;
 }
 
 .bbi-head-actions {
@@ -286,9 +261,6 @@ const windowStyle = computed(() => {
   .bbi-head {
     padding: 4px 16px 12px;
   }
-  .bbi-head-brand { gap: 6px; }
-  .bbi-head-actions { gap: 2px; }
-  .bbi-head-actions .bbi-icon-btn { width: 44px; height: 44px; }
   /* 抽屉从底部滑入 / 滑回底部(纯位移,不淡透明) */
   .bbi-fade-enter-from .bbi-window,
   .bbi-fade-leave-to .bbi-window {

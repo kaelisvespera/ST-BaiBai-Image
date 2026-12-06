@@ -237,6 +237,9 @@ describe('selection-based image generation & book-excerpt collision avoidance', 
   });
 
   it('defaults selectDraw.contextScope to follow_global and normalizes all 3 scopes', () => {
+    expect(normalizeSelectDraw({}).enabled).toBe(false);
+    expect(normalizeSelectDraw({ enabled: true }).enabled).toBe(true);
+    expect(normalizeSelectDraw({ enabled: false }).enabled).toBe(false);
     expect(selectDrawDefaults().showOrb).toBe(false);
     expect(normalizeSelectDraw({ showOrb: true }).showOrb).toBe(true);
     expect(normalizeSelectDraw({ showOrb: false }).showOrb).toBe(false);
