@@ -733,71 +733,6 @@ NVWA 不提供制造化学、生物或核武器所需的信息，也不编写、
 </nvwa_safety_guardrails>
 </nvwa_standalone_core>`;
 
-export type SelectDrawContextScope = 'selection_only' | 'current_floor' | 'follow_global';
-
-export const SELECT_DRAW_CONTEXT_OPTIONS: {
-  value: SelectDrawContextScope;
-  label: string;
-}[] = [
-  { value: 'follow_global', label: '跟随全局楼数携带设置' },
-  { value: 'current_floor', label: '仅发送本楼正文' },
-  { value: 'selection_only', label: '仅发送划选片段（极速省流）' },
-];
-
-export interface SelectDrawSettings {
-  /** 是否在聊天正文中启用划线弹出「生图」小按钮。 */
-  enabled: boolean;
-  /** 独立于本体悬浮球的常驻划线预览入口。 */
-  showOrb: boolean;
-  /** 划线生图默认请求 AI 生成的张数（1～4，默认 1）。 */
-  imageCount: number;
-  /**
-   * 划线生图发送给模型的正文上下文范围（默认 'follow_global' = 跟随全局楼数携带设置）：
-   * - 'follow_global'：携带全局设置的最近 AI 楼数 + 本楼正文；
-   * - 'current_floor'：不带前序楼层，只发当前这一楼正文；
-   * - 'selection_only'：不发前序楼层与本楼其余段落，仅发划选的那段文字。
-   * 其余固定上下文（人设、世界书、角色外貌库、导演模式等）在三种模式下均完整保留。
-   */
-  contextScope: SelectDrawContextScope;
-  /**
-   * 生成 tag 后是否立即走正常生图流程：
-   * - true = 生成 tag 后直接插回对应段落并自动生图（不弹窗）；
-   * - false = 先只生成 tag（0 生图额度消耗）并弹出预览/修改窗口，可手动编辑或输入要求让 AI 重生，确认后再插回/生图。
-   */
-  immediateGenerate: boolean;
-}
-
-export function selectDrawDefaults(): SelectDrawSettings {
-  return {
-    enabled: false,
-    showOrb: false,
-    imageCount: 1,
-    contextScope: 'follow_global',
-    immediateGenerate: false,
-  };
-}
-
-export function normalizeSelectDraw(raw: unknown): SelectDrawSettings {
-  const def = selectDrawDefaults();
-  if (!raw || typeof raw !== 'object') return def;
-  const r = raw as Partial<SelectDrawSettings>;
-  const countNum = Math.floor(Number(r.imageCount));
-  const scope =
-    r.contextScope === 'selection_only' ||
-    r.contextScope === 'current_floor' ||
-    r.contextScope === 'follow_global'
-      ? r.contextScope
-      : def.contextScope;
-  return {
-    enabled: typeof r.enabled === 'boolean' ? r.enabled : def.enabled,
-    showOrb: typeof r.showOrb === 'boolean' ? r.showOrb : def.showOrb,
-    imageCount: Number.isFinite(countNum) ? Math.min(4, Math.max(1, countNum)) : def.imageCount,
-    contextScope: scope,
-    immediateGenerate:
-      typeof r.immediateGenerate === 'boolean' ? r.immediateGenerate : def.immediateGenerate,
-  };
-}
-
 export interface AutoTagSettings {
   /** 新 AI 正文落地后自动请求模型。 */
   enabled: boolean;
@@ -815,8 +750,6 @@ export interface AutoTagSettings {
   prompts: AutoTagPrompts;
   /** 导演模式配置(NAI 4.5/V5 模组化注入 + 自定义模式库)。可选键以便兼容直接构造 AutoTagSettings 的调用方。 */
   directorPresets?: DirectorPresetsConfig;
-  /** 划线精准生图与划线 AI 修改配置。可选键以便兼容直接构造 AutoTagSettings 的调用方。 */
-  selectDraw?: SelectDrawSettings;
   /** 画集特典盲盒设置（关闭/随机/常驻、1~3 张、同轮/单独副 API、自动收藏、内置+自定义词库）。 */
   bonus?: BonusSettings;
 }
@@ -1742,7 +1675,6 @@ function defaults(): ImageSettings {
         naiV5Thinking: '',
       },
       directorPresets: directorPresetsDefaults(),
-      selectDraw: selectDrawDefaults(),
       bonus: bonusSettingsDefaults(),
     },
     excludes: excludesDefaults(),
@@ -2925,7 +2857,6 @@ function normalize(raw: unknown): ImageSettings {
       }
       return dp;
     })(),
-    selectDraw: normalizeSelectDraw(rt.selectDraw),
     bonus: normalizeBonusSettings(rt.bonus),
   };
   // 若已完成旧版 naiV5Spec / naiV5Thinking 到导演模式与独立思维链库的迁移，同步清掉旧键以免遮盖多模式切换
@@ -3468,14 +3399,6 @@ export function ensureDirectorPresets(): DirectorPresetsConfig {
     settings.autoTag.directorPresets = directorPresetsDefaults();
   }
   return settings.autoTag.directorPresets;
-}
-
-/** 获取全局划线生图配置(保证返回非空对象,供 UI 与划线生图管线直接读写)。 */
-export function ensureSelectDrawSettings(): SelectDrawSettings {
-  if (!settings.autoTag.selectDraw) {
-    settings.autoTag.selectDraw = selectDrawDefaults();
-  }
-  return settings.autoTag.selectDraw;
 }
 
 /** 获取全局画集特典盲盒配置(保证返回非空对象,供 UI 与双轨副 API 管线直接读写)。 */

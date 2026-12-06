@@ -55,6 +55,7 @@ import {
   type VibeGroup,
 } from '@/backends/vibeGroups';
 import Collapsible from '@/components/Collapsible.vue';
+import SectionTabs from '@/components/SectionTabs.vue';
 import BbiSelect from '@/components/BbiSelect.vue';
 import BbiTextarea from '@/components/BbiTextarea.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
@@ -99,6 +100,13 @@ import {
   type NaiVibe,
 } from '@/state/settings';
 import { computed, onMounted, ref, shallowRef } from 'vue';
+
+const MATERIAL_TABS = [
+  { value: 'artists', label: '画师串' },
+  { value: 'precise', label: '精准参考' },
+  { value: 'vibes', label: 'Vibe' },
+] as const;
+const materialTab = ref<(typeof MATERIAL_TABS)[number]['value']>('artists');
 
 /** 本渠道是否为当前出图渠道;「用 NovelAI 出图」按钮与设置页选择器、页签徽标同属一个开关。 */
 const inUse = computed(() => settings.defaultBackend === 'nai');
@@ -1148,16 +1156,14 @@ function applyPrefixGroups() {
 
 /* ============ 从智绘姬迁移 vibe ============ */
 
-/**
- * 智绘姬 vibe 检测:面板挂载时做一次(读的是 settings 里的引用列表,同步廉价)。
- * 不做「只问一次」那套:区块常驻,迁移幂等(内容指纹去重),用户随时可以再来。
- */
 const chatu8Detect = ref<Chatu8DetectInfo>({ found: false, total: 0, presets: 0, groups: 0 });
-onMounted(() => {
-  refreshActiveCard();
-  chatu8Detect.value = detectChatu8Vibes(getContext()?.extensionSettings?.[CHATU8_SETTINGS_KEY]);
-  chatu8ArtistDetect.value = detectChatu8Artists(getContext()?.extensionSettings?.[CHATU8_SETTINGS_KEY]);
-});
+onMounted(refreshActiveCard);
+
+function detectMigrationSources(): void {
+  const source = getContext()?.extensionSettings?.[CHATU8_SETTINGS_KEY];
+  chatu8Detect.value = detectChatu8Vibes(source);
+  chatu8ArtistDetect.value = detectChatu8Artists(source);
+}
 
 const migrateConfirmOpen = ref(false);
 const migrating = ref(false);
@@ -1481,90 +1487,90 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
             用 NovelAI 出图
           </button>
         </div>
-      </Collapsible>
-
-      <Collapsible title="快捷重Roll方案" :open="false">
-        <p class="bbi-field-hint vibe-hint">
-          专为正文图片快速换画师串 / 换 Q 版串重 Roll 设计，自动绑定到图片菜单中重绘按钮左侧的「循环 K」按钮。仅影响快捷重Roll，绝不改动上方主出图方案与当前导演模式；未启用或清空时自动隐藏该按钮。
-        </p>
-        <div v-if="quickRerollPlans.length" class="grp" role="radiogroup" aria-label="快捷重Roll方案">
-          <div
-            v-for="p in quickRerollPlans"
-            :key="p.id"
-            class="grp-item plan-item"
-            :class="{ 'is-on': activeQuickReroll?.id === p.id }"
-          >
-            <button
-              class="item-main"
-              type="button"
-              role="radio"
-              :aria-checked="activeQuickReroll?.id === p.id"
-              :title="
-                activeQuickReroll?.id === p.id
-                  ? '当前绑定到快捷重Roll按钮的方案'
-                  : '改用这套方案绑定快捷重Roll按钮'
-              "
-              @click="switchQuickRerollTo(p)"
+        <details class="quick-reroll-details">
+          <summary>快捷重 Roll 方案<Icon name="chevron" :size="14" /></summary>
+          <p class="bbi-field-hint vibe-hint">
+            楼层图片的快捷重 Roll 按钮使用这里选中的方案。
+          </p>
+          <div v-if="quickRerollPlans.length" class="grp" role="radiogroup" aria-label="快捷重Roll方案">
+            <div
+              v-for="p in quickRerollPlans"
+              :key="p.id"
+              class="grp-item plan-item"
+              :class="{ 'is-on': activeQuickReroll?.id === p.id }"
             >
-              <span class="plan-radio" aria-hidden="true"></span>
-              <span class="item-name">{{ p.name || '未命名快捷重Roll方案' }}</span>
+              <button
+                class="item-main"
+                type="button"
+                role="radio"
+                :aria-checked="activeQuickReroll?.id === p.id"
+                :title="
+                  activeQuickReroll?.id === p.id
+                    ? '当前绑定到快捷重Roll按钮的方案'
+                    : '改用这套方案绑定快捷重Roll按钮'
+                "
+                @click="switchQuickRerollTo(p)"
+              >
+                <span class="plan-radio" aria-hidden="true"></span>
+                <span class="item-name">{{ p.name || '未命名快捷重Roll方案' }}</span>
+              </button>
+              <span class="item-ops">
+                <button
+                  class="icon-btn"
+                  type="button"
+                  title="编辑这套快捷重Roll方案"
+                  aria-label="编辑这套快捷重Roll方案"
+                  @click="openPlan(p)"
+                >
+                  <Icon name="edit" :size="14" />
+                </button>
+                <button
+                  class="icon-btn"
+                  type="button"
+                  title="复制这套快捷重Roll方案"
+                  aria-label="复制这套快捷重Roll方案"
+                  @click="duplicateQuickRerollPlan(p)"
+                >
+                  <Icon name="copy" :size="14" />
+                </button>
+                <button
+                  class="icon-btn is-danger"
+                  type="button"
+                  title="删除这套快捷重Roll方案"
+                  aria-label="删除这套快捷重Roll方案"
+                  @click="askRemoveQuickRerollPlan(p)"
+                >
+                  <Icon name="trash" :size="14" />
+                </button>
+              </span>
+            </div>
+          </div>
+          <p v-else class="bbi-field-hint">
+            尚未新建快捷重Roll方案。点下方「新建方案」会自动复制当前主方案参数，只需换一条画师串即可一键换串重Roll。
+          </p>
+          <div class="list-foot">
+            <button class="bbi-btn bbi-btn-sm" type="button" @click="addQuickRerollPlan">
+              <Icon name="plus" :size="12" />
+              新建方案
             </button>
-            <span class="item-ops">
-              <button
-                class="icon-btn"
-                type="button"
-                title="编辑这套快捷重Roll方案"
-                aria-label="编辑这套快捷重Roll方案"
-                @click="openPlan(p)"
-              >
-                <Icon name="edit" :size="14" />
-              </button>
-              <button
-                class="icon-btn"
-                type="button"
-                title="复制这套快捷重Roll方案"
-                aria-label="复制这套快捷重Roll方案"
-                @click="duplicateQuickRerollPlan(p)"
-              >
-                <Icon name="copy" :size="14" />
-              </button>
-              <button
-                class="icon-btn is-danger"
-                type="button"
-                title="删除这套快捷重Roll方案"
-                aria-label="删除这套快捷重Roll方案"
-                @click="askRemoveQuickRerollPlan(p)"
-              >
-                <Icon name="trash" :size="14" />
-              </button>
+            <span class="list-foot-spacer"></span>
+            <button
+              v-if="activeQuickReroll"
+              class="quiet-btn"
+              type="button"
+              title="停用快捷重Roll（保留方案列表，但正文图片上暂时隐藏循环K按钮）"
+              @click="switchQuickRerollTo(null)"
+            >
+              停用按钮
+            </button>
+            <span v-else-if="quickRerollPlans.length" class="bbi-field-hint" style="margin: 0">
+              已停用 · 点上方任一方案即可启用
             </span>
           </div>
-        </div>
-        <p v-else class="bbi-field-hint">
-          尚未新建快捷重Roll方案。点下方「新建方案」会自动复制当前主方案参数，只需换一条画师串即可一键换串重Roll。
-        </p>
-        <div class="list-foot">
-          <button class="bbi-btn bbi-btn-sm" type="button" @click="addQuickRerollPlan">
-            <Icon name="plus" :size="12" />
-            新建方案
-          </button>
-          <span class="list-foot-spacer"></span>
-          <button
-            v-if="activeQuickReroll"
-            class="quiet-btn"
-            type="button"
-            title="停用快捷重Roll（保留方案列表，但正文图片上暂时隐藏循环K按钮）"
-            @click="switchQuickRerollTo(null)"
-          >
-            停用按钮
-          </button>
-          <span v-else-if="quickRerollPlans.length" class="bbi-field-hint" style="margin: 0">
-            已停用 · 点上方任一方案即可启用
-          </span>
-        </div>
+        </details>
       </Collapsible>
 
-      <Collapsible title="接入点" :open="false">
+      <Collapsible title="连接设置" :open="false" lazy>
         <!-- 只列名字,点行进弹窗编辑(与副 API 渠道同款) -->
         <div class="grp">
           <div v-for="ep in settings.nai.endpoints" :key="ep.id" class="grp-item ep-item">
@@ -1582,414 +1588,368 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
         </div>
       </Collapsible>
 
-      <Collapsible title="画师串库" :open="false">
-        <NaiArtistLibrary />
-      </Collapsible>
-
-      <Collapsible title="精准参考(Precise Reference)" :open="false">
-        <p v-if="!activeRefCaps.supported" class="pr-banner">
-          当前方案「{{ active.name }}」所用模型不支持精准参考(Medium 档官方禁止)，出图时整批跳过。
-        </p>
-        <p v-else-if="!active.usePreciseRefs" class="pr-banner">
-          当前方案「{{ active.name }}」已关闭精准参考总开关，出图时不会附带参考图。
-        </p>
-        <p
-          v-else-if="mergedActiveRefCount > 0 && active.vibeIds.length > 0 && !activeRefCaps.outfit"
-          class="pr-banner"
-        >
-          NAI 4.5 下精准参考与 Vibe 互斥，启用精准参考时出图将自动跳过 Vibe。
-        </p>
-
-        <!-- 1. 当前角色卡快速入口(沿用接入点 .grp-item / .item-main 点击行范式) -->
-        <div class="grp-cap pr-first-cap">当前角色卡</div>
-        <div class="grp">
-          <div class="grp-item pr-nav-item">
-            <button
-              class="item-main"
-              type="button"
-              title="前往角色管理页配置当前角色卡的专属参考图"
-              @click="goToCharactersPage"
+      <Collapsible title="参考素材" :open="false" lazy>
+        <SectionTabs v-model="materialTab" :options="MATERIAL_TABS" label="参考素材类型">
+          <KeepAlive>
+            <NaiArtistLibrary v-if="materialTab === 'artists'" />
+          </KeepAlive>
+          <template v-if="materialTab === 'precise'">
+            <p v-if="!activeRefCaps.supported" class="pr-banner">
+              当前方案「{{ active.name }}」所用模型不支持精准参考(Medium 档官方禁止)，出图时整批跳过。
+            </p>
+            <p v-else-if="!active.usePreciseRefs" class="pr-banner">
+              当前方案「{{ active.name }}」已关闭精准参考总开关，出图时不会附带参考图。
+            </p>
+            <p
+              v-else-if="mergedActiveRefCount > 0 && active.vibeIds.length > 0 && !activeRefCaps.outfit"
+              class="pr-banner"
             >
-              <img
-                v-if="currentCardAvatarSrc"
-                class="pr-card-ava"
-                :src="currentCardAvatarSrc"
-                :alt="activeCard.name"
-                loading="lazy"
-                decoding="async"
-              />
-              <span v-else class="pr-card-ava pr-card-ava--empty">
-                <Icon name="characters" :size="15" />
-              </span>
-              <span class="pr-nav-body">
-                <span class="item-name">
-                  {{ activeCard.key ? activeCard.name : '未进入角色卡聊天' }}
-                </span>
-                <span class="grp-sub pr-nav-sub">
-                  <template v-if="activeCard.key">
-                    {{ activeCard.kind === 'group' ? '群聊' : '角色卡' }}
-                    · 本卡 {{ currentCardActiveRefCount }} 张
-                    <template v-if="!currentCardRefSet?.ignoreGlobal && globalActiveRefCount > 0">
-                      + 全局 {{ globalActiveRefCount }} 张
-                    </template>
-                    <template v-if="mergedActiveRefCount > 0">
-                      · 至多 +{{ mergedActiveRefCount * 5 }} Anlas/图
-                    </template>
-                  </template>
-                  <template v-else>
-                    角色专属参考图在「角色管理」按卡独立保存
-                  </template>
-                </span>
-              </span>
-              <span class="pr-nav-action">去配置</span>
-              <Icon name="chevron" class="ep-chevron" :size="14" />
-            </button>
-          </div>
-        </div>
+              NAI 4.5 下精准参考与 Vibe 互斥，启用精准参考时出图将自动跳过 Vibe。
+            </p>
 
-        <!-- 2. 全局精准参考画廊 -->
-        <div class="grp-cap">
-          全局参考图
-          <span v-if="settings.nai.preciseRefs.length" class="pr-cap-count">
-            {{ globalActiveRefCount }}/{{ settings.nai.preciseRefs.length }} 启用
-          </span>
-        </div>
-        <p class="bbi-field-hint pr-section-hint">
-          跨所有角色卡通用的参考图(如固定画风或玩家自设)；角色专属图请到「角色管理」按卡配置。
-        </p>
-        <NaiPreciseRefPanel scope="global" :items="settings.nai.preciseRefs" />
-
-        <!-- 3. 已配置精准参考的角色卡清理列表 -->
-        <template v-if="configuredCards.length">
-          <div class="grp-cap">
-            已配置的角色卡
-            <span class="pr-cap-count">{{ configuredCards.length }}</span>
-          </div>
-          <div class="grp">
-            <div v-for="c in configuredCards" :key="c.key" class="grp-item pr-card-item">
-              <div class="pr-card-main">
-                <img
-                  v-if="c.avatarSrc"
-                  class="pr-card-ava pr-card-ava--sm"
-                  :src="c.avatarSrc"
-                  :alt="c.name"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span v-else class="pr-card-ava pr-card-ava--sm pr-card-ava--empty">
-                  <Icon name="characters" :size="13" />
-                </span>
-                <span class="pr-nav-body">
-                  <span class="pr-card-name">
-                    {{ c.name }}
-                    <span v-if="c.isCurrent" class="pr-current-dot">当前</span>
+            <!-- 1. 当前角色卡快速入口(沿用接入点 .grp-item / .item-main 点击行范式) -->
+            <div class="grp-cap pr-first-cap">当前角色卡</div>
+            <div class="grp">
+              <div class="grp-item pr-nav-item">
+                <button
+                  class="item-main"
+                  type="button"
+                  title="前往角色管理页配置当前角色卡的专属参考图"
+                  @click="goToCharactersPage"
+                >
+                  <img
+                    v-if="currentCardAvatarSrc"
+                    class="pr-card-ava"
+                    :src="currentCardAvatarSrc"
+                    :alt="activeCard.name"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span v-else class="pr-card-ava pr-card-ava--empty">
+                    <Icon name="characters" :size="15" />
                   </span>
-                  <span class="grp-sub pr-nav-sub">
-                    {{ c.kind }} · {{ c.enabledCount }}/{{ c.total }} 张启用
-                    <template v-if="c.useCardAvatar"> · 含封面</template>
-                    <template v-if="!c.setEnabled"> · 已暂停</template>
-                    <template v-if="c.ignoreGlobal"> · 不用全局</template>
-                  </span>
-                </span>
-              </div>
-              <button
-                class="icon-btn icon-btn-danger"
-                type="button"
-                :disabled="clearingCard"
-                title="清理该角色卡的全部精准参考配置与已上传图片"
-                :aria-label="`清理 ${c.name} 的精准参考`"
-                @click="askClearCard(c)"
-              >
-                <Icon name="trash" :size="14" />
-              </button>
-            </div>
-          </div>
-        </template>
-      </Collapsible>
-
-      <Collapsible title="Vibe 库(氛围转移)" :open="false">
-        <p v-if="vibesSupported" class="bbi-field-hint vibe-hint">
-          上传参考图,生成时叠加其风格/氛围;编码按当前方案「{{ active.name }}」的模型进行,会消耗一次接口调用。
-          这里的勾选作用于当前方案,别的方案在它的编辑窗里勾。
-        </p>
-        <p v-else class="bbi-field-hint vibe-hint">
-          当前方案用的是 NAI 5,官方暂不支持 Vibe:勾选会保留,但出图时跳过;编码要先切到 4.5 方案。
-        </p>
-
-        <div class="vibe-actions">
-          <button
-            class="bbi-btn"
-            type="button"
-            :disabled="vibeEncoding || !vibesSupported"
-            @click="vibeFileInput?.click()"
-          >
-            <Icon name="plus" />
-            {{ vibeEncoding ? '编码中…' : '上传图片编码' }}
-          </button>
-          <button class="bbi-btn" type="button" @click="vibeImportInput?.click()">
-            <Icon name="download" />
-            导入 .naiv4vibe
-          </button>
-          <input ref="vibeFileInput" type="file" accept="image/*" hidden @change="onVibeFileChange" />
-          <input ref="vibeImportInput" type="file" accept=".naiv4vibe" hidden @change="onVibeImportChange" />
-        </div>
-
-        <p v-if="!settings.nai.vibes.length" class="bbi-field-hint">还没有 vibe;上传一张参考图开始。</p>
-
-        <template v-else>
-          <div class="vibe-toolbar">
-            <input
-              class="bbi-input vibe-search"
-              type="search"
-              v-model="vibeSearch"
-              placeholder="搜索名称或分组…"
-              spellcheck="false"
-              aria-label="搜索 Vibe"
-            />
-            <span class="vibe-count">
-              共 {{ settings.nai.vibes.length }} 个 · 当前方案叠加 {{ enabledCount }}
-            </span>
-            <button
-              v-if="prefixGroupPlans.length"
-              class="bbi-btn bbi-btn-sm"
-              type="button"
-              title="旧版迁移把组名拼进了名字,点此还原成真正的分组"
-              @click="applyPrefixGroups"
-            >
-              <Icon name="checklist" :size="12" />
-              按名称整理分组({{ prefixGroupPlans.length }})
-            </button>
-          </div>
-
-          <p v-if="!matchedCount" class="bbi-field-hint">没有匹配「{{ vibeSearch }}」的 Vibe。</p>
-
-          <div v-for="group in vibeGroups" :key="group.key" class="vibe-group">
-            <div class="vibe-group-head">
-              <button
-                class="vibe-group-toggle"
-                type="button"
-                :aria-expanded="!isGroupCollapsed(group.key)"
-                @click="toggleGroup(group.key)"
-              >
-                <Icon
-                  name="chevron"
-                  :size="14"
-                  class="vibe-group-chevron"
-                  :class="{ 'is-collapsed': isGroupCollapsed(group.key) }"
-                />
-                <span class="vibe-group-name">{{ group.label }}</span>
-                <span class="vibe-group-meta">
-                  {{ groupEnabledCount(group) }}/{{ group.all.length }}
-                  <template v-if="group.items.length !== group.all.length">
-                    · 显示 {{ group.items.length }}
-                  </template>
-                </span>
-                <span v-if="groupActive(group)" class="bbi-prompt-state vibe-group-active">
-                  生效中
-                </span>
-              </button>
-              <span class="vibe-group-ops">
-                <button
-                  class="bbi-btn bbi-btn-sm bbi-btn-primary"
-                  type="button"
-                  title="当前方案只叠加这一组:关掉组外全部勾选,开启本组"
-                  @click="soloGroup(group)"
-                >
-                  只开这组
-                </button>
-                <button
-                  class="bbi-btn bbi-btn-sm"
-                  type="button"
-                  title="开启本组,不影响其它组(用来叠加多组)"
-                  @click="setGroupEnabled(group, true)"
-                >
-                  全开
-                </button>
-                <button
-                  class="bbi-btn bbi-btn-sm"
-                  type="button"
-                  title="关闭本组"
-                  @click="setGroupEnabled(group, false)"
-                >
-                  全关
-                </button>
-                <button
-                  v-if="group.name"
-                  class="bbi-icon-mini"
-                  type="button"
-                  title="重命名分组"
-                  aria-label="重命名分组"
-                  @click="renameGroup(group)"
-                >
-                  <Icon name="edit" :size="12" />
-                </button>
-                <button
-                  v-if="group.name"
-                  class="bbi-icon-mini"
-                  type="button"
-                  title="解散分组(只取消归类,不删除 Vibe)"
-                  aria-label="解散分组"
-                  @click="dissolveGroup(group)"
-                >
-                  <Icon name="close" :size="12" />
-                </button>
-              </span>
-            </div>
-
-            <div v-show="!isGroupCollapsed(group.key)" class="vibe-group-body">
-              <div v-for="vibe in group.items" :key="vibe.id" class="vibe-item">
-                <img
-                  v-if="vibe.thumbnailPath"
-                  class="vibe-thumb"
-                  :src="vibe.thumbnailPath"
-                  :alt="vibe.name"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div v-else class="vibe-thumb vibe-thumb--empty"><Icon name="generate" /></div>
-                <div class="vibe-main">
-                  <div class="vibe-head">
-                    <input class="bbi-input vibe-name" type="text" v-model="vibe.name" spellcheck="false" />
-                    <label class="vibe-enable" title="当前方案出图时叠加此 vibe">
-                      <input
-                        type="checkbox"
-                        class="bbi-checkbox"
-                        :checked="activeVibeIds.has(vibe.id)"
-                        @change="setPlanVibe(active, vibe.id, ($event.target as HTMLInputElement).checked)"
-                      />
-                      叠加
-                    </label>
-                  </div>
-                  <div class="vibe-strength">
-                    <span class="vibe-strength-label">强度</span>
-                    <input
-                      class="bbi-range"
-                      type="range"
-                      min="0"
-                      max="1"
-                      step="0.01"
-                      :value="vibe.strength"
-                      aria-label="强度"
-                      @input="setVibeStrength(vibe, ($event.target as HTMLInputElement).value)"
-                    />
-                    <input
-                      class="bbi-input vibe-strength-num"
-                      type="number"
-                      min="0"
-                      max="1"
-                      step="any"
-                      :value="vibe.strength"
-                      aria-label="强度数值"
-                      @change="commitVibeStrength(vibe, $event)"
-                    />
-                  </div>
-                  <div class="vibe-ops">
-                    <select
-                      class="bbi-input bbi-select vibe-group-select"
-                      :value="groupKey(vibe.group)"
-                      aria-label="所属分组"
-                      @change="onGroupPick(vibe, ($event.target as HTMLSelectElement).value, $event.target as HTMLSelectElement)"
-                    >
-                      <option
-                        v-for="opt in groupOptions"
-                        :key="opt.value"
-                        :value="opt.value"
-                      >
-                        {{ opt.label }}
-                      </option>
-                    </select>
-                    <button
-                      v-if="vibesSupported && !vibe.modelKeys.includes(currentVibeKey) && vibe.hasImage"
-                      class="bbi-btn bbi-btn-sm"
-                      type="button"
-                      :disabled="vibeEncoding"
-                      title="该 vibe 缺当前方案模型的编码,生成时会被跳过;点击补编码"
-                      @click="reencodeVibe(vibe)"
-                    >
-                      <Icon name="refresh" :size="12" /> 补当前模型编码
-                    </button>
-                    <span
-                      v-else-if="vibesSupported && !vibe.modelKeys.includes(currentVibeKey)"
-                      class="vibe-missing"
-                    >
-                      缺当前模型编码且无原图,无法使用
+                  <span class="pr-nav-body">
+                    <span class="item-name">
+                      {{ activeCard.key ? activeCard.name : '未进入角色卡聊天' }}
                     </span>
+                    <span class="grp-sub pr-nav-sub">
+                      <template v-if="activeCard.key">
+                        {{ activeCard.kind === 'group' ? '群聊' : '角色卡' }}
+                        · 本卡 {{ currentCardActiveRefCount }} 张
+                        <template v-if="!currentCardRefSet?.ignoreGlobal && globalActiveRefCount > 0">
+                          + 全局 {{ globalActiveRefCount }} 张
+                        </template>
+                        <template v-if="mergedActiveRefCount > 0">
+                          · 至多 +{{ mergedActiveRefCount * 5 }} Anlas/图
+                        </template>
+                      </template>
+                      <template v-else>
+                        角色专属参考图在「角色管理」按卡独立保存
+                      </template>
+                    </span>
+                  </span>
+                  <span class="pr-nav-action">去配置</span>
+                  <Icon name="chevron" class="ep-chevron" :size="14" />
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. 全局精准参考画廊 -->
+            <div class="grp-cap">
+              全局参考图
+              <span v-if="settings.nai.preciseRefs.length" class="pr-cap-count">
+                {{ globalActiveRefCount }}/{{ settings.nai.preciseRefs.length }} 启用
+              </span>
+            </div>
+            <p class="bbi-field-hint pr-section-hint">
+              跨所有角色卡通用的参考图(如固定画风或玩家自设)；角色专属图请到「角色管理」按卡配置。
+            </p>
+            <NaiPreciseRefPanel scope="global" :items="settings.nai.preciseRefs" />
+
+            <!-- 3. 已配置精准参考的角色卡清理列表 -->
+            <template v-if="configuredCards.length">
+              <div class="grp-cap">
+                已配置的角色卡
+                <span class="pr-cap-count">{{ configuredCards.length }}</span>
+              </div>
+              <div class="grp">
+                <div v-for="c in configuredCards" :key="c.key" class="grp-item pr-card-item">
+                  <div class="pr-card-main">
+                    <img
+                      v-if="c.avatarSrc"
+                      class="pr-card-ava pr-card-ava--sm"
+                      :src="c.avatarSrc"
+                      :alt="c.name"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span v-else class="pr-card-ava pr-card-ava--sm pr-card-ava--empty">
+                      <Icon name="characters" :size="13" />
+                    </span>
+                    <span class="pr-nav-body">
+                      <span class="pr-card-name">
+                        {{ c.name }}
+                        <span v-if="c.isCurrent" class="pr-current-dot">当前</span>
+                      </span>
+                      <span class="grp-sub pr-nav-sub">
+                        {{ c.kind }} · {{ c.enabledCount }}/{{ c.total }} 张启用
+                        <template v-if="c.useCardAvatar"> · 含封面</template>
+                        <template v-if="!c.setEnabled"> · 已暂停</template>
+                        <template v-if="c.ignoreGlobal"> · 不用全局</template>
+                      </span>
+                    </span>
+                  </div>
+                  <button
+                    class="icon-btn icon-btn-danger"
+                    type="button"
+                    :disabled="clearingCard"
+                    title="清理该角色卡的全部精准参考配置与已上传图片"
+                    :aria-label="`清理 ${c.name} 的精准参考`"
+                    @click="askClearCard(c)"
+                  >
+                    <Icon name="trash" :size="14" />
+                  </button>
+                </div>
+              </div>
+            </template>
+          </template>
+          <template v-else-if="materialTab === 'vibes'">
+            <p v-if="vibesSupported" class="bbi-field-hint vibe-hint">
+              上传参考图,生成时叠加其风格/氛围;编码按当前方案「{{ active.name }}」的模型进行,会消耗一次接口调用。
+              这里的勾选作用于当前方案,别的方案在它的编辑窗里勾。
+            </p>
+            <p v-else class="bbi-field-hint vibe-hint">
+              当前方案用的是 NAI 5,官方暂不支持 Vibe:勾选会保留,但出图时跳过;编码要先切到 4.5 方案。
+            </p>
+
+            <div class="vibe-actions">
+              <button
+                class="bbi-btn"
+                type="button"
+                :disabled="vibeEncoding || !vibesSupported"
+                @click="vibeFileInput?.click()"
+              >
+                <Icon name="plus" />
+                {{ vibeEncoding ? '编码中…' : '上传图片编码' }}
+              </button>
+              <button class="bbi-btn" type="button" @click="vibeImportInput?.click()">
+                <Icon name="download" />
+                导入 .naiv4vibe
+              </button>
+              <input ref="vibeFileInput" type="file" accept="image/*" hidden @change="onVibeFileChange" />
+              <input ref="vibeImportInput" type="file" accept=".naiv4vibe" hidden @change="onVibeImportChange" />
+            </div>
+
+            <p v-if="!settings.nai.vibes.length" class="bbi-field-hint">还没有 vibe;上传一张参考图开始。</p>
+
+            <template v-else>
+              <div class="vibe-toolbar">
+                <input
+                  class="bbi-input vibe-search"
+                  type="search"
+                  v-model="vibeSearch"
+                  placeholder="搜索名称或分组…"
+                  spellcheck="false"
+                  aria-label="搜索 Vibe"
+                />
+                <span class="vibe-count">
+                  共 {{ settings.nai.vibes.length }} 个 · 当前方案叠加 {{ enabledCount }}
+                </span>
+                <button
+                  v-if="prefixGroupPlans.length"
+                  class="bbi-btn bbi-btn-sm"
+                  type="button"
+                  title="旧版迁移把组名拼进了名字,点此还原成真正的分组"
+                  @click="applyPrefixGroups"
+                >
+                  <Icon name="checklist" :size="12" />
+                  按名称整理分组({{ prefixGroupPlans.length }})
+                </button>
+              </div>
+
+              <p v-if="!matchedCount" class="bbi-field-hint">没有匹配「{{ vibeSearch }}」的 Vibe。</p>
+
+              <div v-for="group in vibeGroups" :key="group.key" class="vibe-group">
+                <div class="vibe-group-head">
+                  <button
+                    class="vibe-group-toggle"
+                    type="button"
+                    :aria-expanded="!isGroupCollapsed(group.key)"
+                    @click="toggleGroup(group.key)"
+                  >
+                    <Icon
+                      name="chevron"
+                      :size="14"
+                      class="vibe-group-chevron"
+                      :class="{ 'is-collapsed': isGroupCollapsed(group.key) }"
+                    />
+                    <span class="vibe-group-name">{{ group.label }}</span>
+                    <span class="vibe-group-meta">
+                      {{ groupEnabledCount(group) }}/{{ group.all.length }}
+                      <template v-if="group.items.length !== group.all.length">
+                        · 显示 {{ group.items.length }}
+                      </template>
+                    </span>
+                    <span v-if="groupActive(group)" class="bbi-prompt-state vibe-group-active">
+                      生效中
+                    </span>
+                  </button>
+                  <span class="vibe-group-ops">
                     <button
-                      class="bbi-btn bbi-btn-sm"
+                      class="bbi-btn bbi-btn-sm bbi-btn-primary"
                       type="button"
-                      title="导出 .naiv4vibe"
-                      @click="exportVibe(vibe)"
+                      title="当前方案只叠加这一组:关掉组外全部勾选,开启本组"
+                      @click="soloGroup(group)"
                     >
-                      <Icon name="upload" :size="12" /> 导出
+                      只开这组
                     </button>
                     <button
                       class="bbi-btn bbi-btn-sm"
                       type="button"
-                      title="从库里删除(所有方案的勾选一并移除)"
-                      @click="removeVibe(vibe)"
+                      title="开启本组,不影响其它组(用来叠加多组)"
+                      @click="setGroupEnabled(group, true)"
                     >
-                      <Icon name="trash" :size="12" /> 删除
+                      全开
                     </button>
+                    <button
+                      class="bbi-btn bbi-btn-sm"
+                      type="button"
+                      title="关闭本组"
+                      @click="setGroupEnabled(group, false)"
+                    >
+                      全关
+                    </button>
+                    <button
+                      v-if="group.name"
+                      class="bbi-icon-mini"
+                      type="button"
+                      title="重命名分组"
+                      aria-label="重命名分组"
+                      @click="renameGroup(group)"
+                    >
+                      <Icon name="edit" :size="12" />
+                    </button>
+                    <button
+                      v-if="group.name"
+                      class="bbi-icon-mini"
+                      type="button"
+                      title="解散分组(只取消归类,不删除 Vibe)"
+                      aria-label="解散分组"
+                      @click="dissolveGroup(group)"
+                    >
+                      <Icon name="close" :size="12" />
+                    </button>
+                  </span>
+                </div>
+
+                <div v-show="!isGroupCollapsed(group.key)" class="vibe-group-body">
+                  <div v-for="vibe in group.items" :key="vibe.id" class="vibe-item">
+                    <img
+                      v-if="vibe.thumbnailPath"
+                      class="vibe-thumb"
+                      :src="vibe.thumbnailPath"
+                      :alt="vibe.name"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div v-else class="vibe-thumb vibe-thumb--empty"><Icon name="generate" /></div>
+                    <div class="vibe-main">
+                      <div class="vibe-head">
+                        <input class="bbi-input vibe-name" type="text" v-model="vibe.name" spellcheck="false" />
+                        <label class="vibe-enable" title="当前方案出图时叠加此 vibe">
+                          <input
+                            type="checkbox"
+                            class="bbi-checkbox"
+                            :checked="activeVibeIds.has(vibe.id)"
+                            @change="setPlanVibe(active, vibe.id, ($event.target as HTMLInputElement).checked)"
+                          />
+                          叠加
+                        </label>
+                      </div>
+                      <div class="vibe-strength">
+                        <span class="vibe-strength-label">强度</span>
+                        <input
+                          class="bbi-range"
+                          type="range"
+                          min="0"
+                          max="1"
+                          step="0.01"
+                          :value="vibe.strength"
+                          aria-label="强度"
+                          @input="setVibeStrength(vibe, ($event.target as HTMLInputElement).value)"
+                        />
+                        <input
+                          class="bbi-input vibe-strength-num"
+                          type="number"
+                          min="0"
+                          max="1"
+                          step="any"
+                          :value="vibe.strength"
+                          aria-label="强度数值"
+                          @change="commitVibeStrength(vibe, $event)"
+                        />
+                      </div>
+                      <div class="vibe-ops">
+                        <select
+                          class="bbi-input bbi-select vibe-group-select"
+                          :value="groupKey(vibe.group)"
+                          aria-label="所属分组"
+                          @change="onGroupPick(vibe, ($event.target as HTMLSelectElement).value, $event.target as HTMLSelectElement)"
+                        >
+                          <option
+                            v-for="opt in groupOptions"
+                            :key="opt.value"
+                            :value="opt.value"
+                          >
+                            {{ opt.label }}
+                          </option>
+                        </select>
+                        <button
+                          v-if="vibesSupported && !vibe.modelKeys.includes(currentVibeKey) && vibe.hasImage"
+                          class="bbi-btn bbi-btn-sm"
+                          type="button"
+                          :disabled="vibeEncoding"
+                          title="该 vibe 缺当前方案模型的编码,生成时会被跳过;点击补编码"
+                          @click="reencodeVibe(vibe)"
+                        >
+                          <Icon name="refresh" :size="12" /> 补当前模型编码
+                        </button>
+                        <span
+                          v-else-if="vibesSupported && !vibe.modelKeys.includes(currentVibeKey)"
+                          class="vibe-missing"
+                        >
+                          缺当前模型编码且无原图,无法使用
+                        </span>
+                        <button
+                          class="bbi-btn bbi-btn-sm"
+                          type="button"
+                          title="导出 .naiv4vibe"
+                          @click="exportVibe(vibe)"
+                        >
+                          <Icon name="upload" :size="12" /> 导出
+                        </button>
+                        <button
+                          class="bbi-btn bbi-btn-sm"
+                          type="button"
+                          title="从库里删除(所有方案的勾选一并移除)"
+                          @click="removeVibe(vibe)"
+                        >
+                          <Icon name="trash" :size="12" /> 删除
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </template>
-      </Collapsible>
-
-      <Collapsible title="从智绘姬迁移" :open="false">
-        <p class="bbi-field-hint vibe-hint">
-          复制智绘姬(st-chatu8)的 vibe 到本库:只建副本、不改源数据,重复的自动跳过。
-        </p>
-        <p class="bbi-field-hint">
-          <template v-if="!chatu8Detect.found">未检测到智绘姬（插件未安装或未启用）。</template>
-          <template v-else-if="!chatu8Detect.total">智绘姬里没有找到 vibe。</template>
-          <template v-else>
-            检测到智绘姬有 {{ chatu8Detect.total }} 个 vibe（预设 {{ chatu8Detect.presets }} 个 / 组内
-            {{ chatu8Detect.groups }} 个）。
+            </template>
           </template>
-        </p>
-        <div class="migrate-actions">
-          <button
-            class="bbi-btn"
-            type="button"
-            :disabled="migrating || !chatu8Detect.total"
-            @click="migrateConfirmOpen = true"
-          >
-            <Icon name="download" />
-            {{ migrating ? '迁移中…' : '迁移智绘姬的 vibe' }}
-          </button>
-        </div>
-        <p v-if="migrateMsg" class="bbi-field-hint">{{ migrateMsg }}</p>
-
-        <hr class="art-divider" />
-
-        <!-- 提示词预设导入:与 vibe 同区同级;有没有新预设不在这里报,点开弹窗看预览 -->
-        <p class="bbi-field-hint vibe-hint">
-          提示词预设同理:前置固定正向 → 画师串，后置固定正向 / 固定负向 → 画师串的正/负面词（选中后自动生效）。
-        </p>
-        <p class="bbi-field-hint">
-          <template v-if="!chatu8ArtistDetect.found">未检测到智绘姬（插件未安装或未启用）。</template>
-          <template v-else-if="!chatu8ArtistDetect.total">智绘姬里没有找到提示词预设。</template>
-          <template v-else>检测到智绘姬有 {{ chatu8ArtistDetect.total }} 个提示词预设。</template>
-        </p>
-        <div class="migrate-actions">
-          <button
-            class="bbi-btn"
-            type="button"
-            :disabled="!chatu8ArtistDetect.total"
-            @click="openArtistImport"
-          >
-            <Icon name="download" />
-            导入智绘姬的提示词预设
-          </button>
-        </div>
+        </SectionTabs>
       </Collapsible>
 
-      <Collapsible title="画师串备份" :open="false">
+      <Collapsible title="导入与备份" :open="false" lazy @toggle="open => open && detectMigrationSources()">
+        <h3 class="grp-cap">画师串备份</h3>
         <p class="bbi-field-hint vibe-hint">
-          将自建画师串（含已上传预览图、标签、绑定采样参数与快捷 Vibe 组引用）打包为单个 .zip 备份包，方便跨设备迁移与分享。
+          ZIP 备份包含自建画师串、预览图、标签和绑定参数。
         </p>
         <p class="bbi-field-hint">
           当前库中有 {{ settings.nai.artistPresets.length }} 条自建画师串。
@@ -2021,6 +1981,57 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
             @change="onBackupImportFileChange"
           />
         </div>
+        <hr class="art-divider" />
+        <h3 class="grp-cap">从智绘姬迁移</h3>
+        <p v-if="!chatu8Detect.found && !chatu8ArtistDetect.found" class="bbi-field-hint">未检测到智绘姬。</p>
+        <template v-else>
+          <p class="bbi-field-hint vibe-hint">
+            复制智绘姬(st-chatu8)的 vibe 到本库:只建副本、不改源数据,重复的自动跳过。
+          </p>
+          <p class="bbi-field-hint">
+            <template v-if="!chatu8Detect.found">未检测到智绘姬（插件未安装或未启用）。</template>
+            <template v-else-if="!chatu8Detect.total">智绘姬里没有找到 vibe。</template>
+            <template v-else>
+              检测到智绘姬有 {{ chatu8Detect.total }} 个 vibe（预设 {{ chatu8Detect.presets }} 个 / 组内
+              {{ chatu8Detect.groups }} 个）。
+            </template>
+          </p>
+          <div class="migrate-actions">
+            <button
+              class="bbi-btn"
+              type="button"
+              :disabled="migrating || !chatu8Detect.total"
+              @click="migrateConfirmOpen = true"
+            >
+              <Icon name="download" />
+              {{ migrating ? '迁移中…' : '迁移智绘姬的 vibe' }}
+            </button>
+          </div>
+          <p v-if="migrateMsg" class="bbi-field-hint">{{ migrateMsg }}</p>
+
+          <hr class="art-divider" />
+
+          <!-- 提示词预设导入:与 vibe 同区同级;有没有新预设不在这里报,点开弹窗看预览 -->
+          <p class="bbi-field-hint vibe-hint">
+            提示词预设同理:前置固定正向 → 画师串，后置固定正向 / 固定负向 → 画师串的正/负面词（选中后自动生效）。
+          </p>
+          <p class="bbi-field-hint">
+            <template v-if="!chatu8ArtistDetect.found">未检测到智绘姬（插件未安装或未启用）。</template>
+            <template v-else-if="!chatu8ArtistDetect.total">智绘姬里没有找到提示词预设。</template>
+            <template v-else>检测到智绘姬有 {{ chatu8ArtistDetect.total }} 个提示词预设。</template>
+          </p>
+          <div class="migrate-actions">
+            <button
+              class="bbi-btn"
+              type="button"
+              :disabled="!chatu8ArtistDetect.total"
+              @click="openArtistImport"
+            >
+              <Icon name="download" />
+              导入智绘姬的提示词预设
+            </button>
+          </div>
+        </template>
       </Collapsible>
     </div>
 
@@ -3143,6 +3154,24 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
 </template>
 
 <style scoped>
+.quick-reroll-details {
+  margin-top: 12px;
+  border-top: 1px solid var(--bbi-line);
+}
+.quick-reroll-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  color: var(--bbi-ink);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.quick-reroll-details > summary::-webkit-details-marker { display: none; }
+.quick-reroll-details > summary:focus-visible { outline: 2px solid var(--bbi-ink); outline-offset: -2px; }
+.quick-reroll-details[open] > summary svg { transform: rotate(180deg); }
+
 /* ==========================================================================
    分组列表:与 ComfyUIPanel 同一套排布语言(小标题 grp-cap + 白卡 grp + 卡内行 grp-row / grp-item)。
    scoped 不跨组件,故整套规则在这里补一份——两个面板读起来要是一个产品。
@@ -3500,8 +3529,11 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
   gap: 4px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--bbi-accent);
+  color: var(--bbi-ink);
   white-space: nowrap;
+}
+.in-use .bbi-icon, .plan-current .bbi-icon {
+  color: var(--bbi-accent);
 }
 
 /* —— 按钮:图标钮(行尾操作)与文字钮(次要动作),都不带框 —— */

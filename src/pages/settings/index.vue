@@ -29,6 +29,7 @@ import BbiSelect from '@/components/BbiSelect.vue';
 import BbiTextarea from '@/components/BbiTextarea.vue';
 import BonusPresetEditorModal from '@/components/BonusPresetEditorModal.vue';
 import Collapsible from '@/components/Collapsible.vue';
+import SectionTabs from '@/components/SectionTabs.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import DirectorModeEditorModal from '@/components/DirectorModeEditorModal.vue';
 import DirectorThinkingEditorModal from '@/components/DirectorThinkingEditorModal.vue';
@@ -40,11 +41,9 @@ import {
   DEFAULT_JAILBREAK_PROMPT,
   ensureBonusSettings,
   ensureDirectorPresets,
-  ensureSelectDrawSettings,
   IMAGE_DISPLAY_SIZES,
   newChannel,
   sanitizeTagName,
-  SELECT_DRAW_CONTEXT_OPTIONS,
   setActiveDirectorMode,
   settings,
   type ApiChannel,
@@ -52,7 +51,6 @@ import {
   type BackendId,
   type ImageDisplaySize,
   type TagGenMode,
-  type SelectDrawContextScope,
 } from '@/state/settings';
 import { getContext } from '@/st/context';
 import { resolveTagGenSelection } from '@/autoTag/presetMode';
@@ -66,6 +64,13 @@ import {
 } from '@/state/ui';
 import { checkForUpdate, performUpdate, updateState } from '@/update';
 import { computed, nextTick, onMounted, ref } from 'vue';
+
+const SETTINGS_SECTIONS = [
+  { value: 'general', label: '常规' },
+  { value: 'generation', label: '生图' },
+  { value: 'prompts', label: '提示词' },
+] as const;
+const activeSection = ref<(typeof SETTINGS_SECTIONS)[number]['value']>('general');
 
 const NAV_OPTIONS: { value: NavPosition; label: string }[] = [
   { value: 'auto', label: '自动' },
@@ -236,20 +241,6 @@ const JAILBREAK_PROMPT_META: TagPromptMeta = {
   builtin: DEFAULT_JAILBREAK_PROMPT,
   macros: [],
 };
-
-/* —— 划线生图配置 —— */
-const selectDraw = computed(() => ensureSelectDrawSettings());
-const selectDrawScopeSel = computed<string>({
-  get: () => selectDraw.value.contextScope || 'follow_global',
-  set: v => {
-    selectDraw.value.contextScope = v as SelectDrawContextScope;
-  },
-});
-function normalizeSelectDrawNumbers() {
-  const cfg = ensureSelectDrawSettings();
-  const n = Math.floor(Number(cfg.imageCount) || 1);
-  cfg.imageCount = Math.min(4, Math.max(1, n));
-}
 
 /* —— 导演模式(NAI 4.5/V5 多模式模组化规范 + 自定义模式 + 导入导出备份) —— */
 const directorPresets = computed(() => ensureDirectorPresets());
@@ -874,10 +865,11 @@ async function confirmUpdate() {
     <!-- 总开关:整个插件的主控。全页唯一的大号滑动开关,与下方各项的小复选框拉开层级。 -->
     <div class="bbi-master" :class="{ 'is-off': !settings.enabled }">
       <span class="bbi-master-spine" aria-hidden="true"></span>
-      <span class="bbi-master-title">柏宝绘·二创冬雪版 · 文生图</span>
+      <span id="bbi-master-title" class="bbi-master-title">柏宝绘·文生图</span>
       <button
         type="button"
         role="switch"
+        aria-labelledby="bbi-master-title"
         class="bbi-toggle"
         :class="{ 'is-on': settings.enabled }"
         :aria-checked="settings.enabled"
@@ -888,726 +880,674 @@ async function confirmUpdate() {
       </button>
     </div>
 
-    <div class="bbi-sections">
-      <Collapsible title="版本更新说明" :open="false">
-        <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.9</h3>
-          <p class="bbi-field-hint">修复 TT 中渠道、角色管理、请求历史和设置页面显示异常、点击无响应的问题。面板标题栏恢复原来的布局，导演模式可在设置中切换。</p>
-        </div>
-        <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.8</h3>
-          <p class="bbi-field-hint">合入 R3 的导演模式、划线生图、快速重 Roll、Vibe、画师导入和图片收藏。预览时点星标收藏，在图库的角色菜单里打开「已收藏」。</p>
-          <p class="bbi-field-hint">画集特典收录另外提供的 226 套词库。可在楼层点礼盒手动抽取，自动触发默认关闭。词库按需加载，图库继续支持连续浏览和「按所属」排序。</p>
-        </div>
-      </Collapsible>
+    <SectionTabs v-model="activeSection" :options="SETTINGS_SECTIONS" label="设置分类">
+      <div v-if="activeSection === 'general'" class="bbi-sections">
+        <Collapsible title="界面与入口" :open="false" lazy>
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">主题</span>
+            <BbiSelect v-model="themeSel" :options="THEMES" aria-label="主题" />
+          </div>
 
-      <!-- 基本设置:主题 / 导航 / 入口 / 悬浮球等界面项,置于首位 -->
-      <Collapsible title="基本设置" :open="false">
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">主题</span>
-          <BbiSelect v-model="themeSel" :options="THEMES" aria-label="主题" />
-        </div>
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">导航位置</span>
+            <BbiSelect v-model="navSel" :options="NAV_OPTIONS" aria-label="导航位置" />
+          </div>
 
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">导航位置</span>
-          <BbiSelect v-model="navSel" :options="NAV_OPTIONS" aria-label="导航位置" />
-        </div>
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">移动端点当前页导航关窗</span>
+            <input v-model="ui.navTapClose" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">移动端再点一下当前所在页的导航按钮即可关闭整个窗口,省得去够右上角的 ×。怕误触可关。</p>
 
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">在 ST 顶栏显示按钮</span>
+            <input v-model="ui.showTopBar" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">在酒馆顶部导航栏加一个快速打开柏宝绘的按钮。左下角魔杖入口照旧保留。</p>
+
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">显示屏幕悬浮球</span>
+            <input v-model="ui.showOrb" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">在屏幕边缘挂一枚可拖动的悬浮球,点击即开柏宝绘。拖到中间可常驻悬浮,拖近左右边缘则吸附贴边。</p>
+
+          <!-- 悬浮球外观:配置项多,开启后才收进小分组 -->
+          <Collapsible v-if="ui.showOrb" title="悬浮球外观" :open="false" lazy>
+            <div class="bbi-select-row">
+              <span class="bbi-field-label">形状</span>
+              <BbiSelect v-model="orbShapeSel" :options="ORB_SHAPES" aria-label="悬浮球形状" />
+            </div>
+
+            <div class="bbi-field">
+              <div class="bbi-field-head">
+                <span class="bbi-field-label">大小</span>
+                <span class="bbi-field-value">{{ ui.orbSize }}px</span>
+              </div>
+              <input class="bbi-range" type="range" min="32" max="80" step="1" v-model.number="ui.orbSize" />
+            </div>
+
+            <div class="bbi-field">
+              <div class="bbi-field-head">
+                <span class="bbi-field-label">静止透明度</span>
+                <span class="bbi-field-value">{{ ui.orbOpacity }}%</span>
+              </div>
+              <input class="bbi-range" type="range" min="20" max="100" step="1" v-model.number="ui.orbOpacity" />
+              <p class="bbi-field-hint">悬浮球静止时的不透明度;唤起 / 拖动时一律全显。</p>
+            </div>
+
+            <div class="bbi-field">
+              <div class="bbi-field-head">
+                <span class="bbi-field-label">自定义图标</span>
+              </div>
+              <input class="bbi-input" type="text" v-model="ui.orbImage" placeholder="ST 服务器图片路径" spellcheck="false" />
+              <p class="bbi-field-hint">留空用默认画笔图标。</p>
+            </div>
+          </Collapsible>
+        </Collapsible>
+
+        <Collapsible title="图片显示与保存" :open="false" lazy>
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">自动转为 JPG 节省空间</span>
+            <input v-model="settings.storage.saveAsJpeg" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">
+            开启后，生成的 PNG 原图将自动压缩为轻量 JPG 格式存入酒馆，体积约为原图的 10%～20%，大幅减少存储占用。
+          </p>
+
+          <div class="bbi-sub-switch-wrap" :class="{ 'is-disabled': !settings.storage.saveAsJpeg }">
+            <label class="bbi-switch-row bbi-sub-switch-row">
+              <span class="bbi-field-label">压缩后仍保留生图元数据（写入 EXIF）</span>
+              <input
+                v-model="settings.storage.keepJpegExif"
+                type="checkbox"
+                class="bbi-checkbox"
+                :disabled="!settings.storage.saveAsJpeg"
+              />
+            </label>
+            <p class="bbi-field-hint">
+              <template v-if="!settings.storage.keepJpegExif">
+                <strong>当前关闭（推荐防泄露）</strong>：压缩为 JPG 时彻底清除图片文件内的画师串与提示词信息，把图片发给他人无泄露风险（读图器也无法再从该 JPG 文件中提取参数）。
+              </template>
+              <template v-else>
+                <strong>当前开启</strong>：压缩时将生图参数与画师串写入 JPG 的 EXIF <code>UserComment</code> 段，方便日后在柏宝绘「原图导入」或支持 EXIF 解析的专用外部工具中读取（NAI 官网仅支持 PNG 通道，无法直接读取 JPG）；<strong>注意：若将此 JPG 原文件发给他人，对方仍可通过 EXIF 工具查看你的提示词。</strong>
+              </template>
+            </p>
+            <p class="bbi-field-hint bbi-micro-note">
+              注：无论此项开关如何，柏宝绘都会在你的酒馆本地单独保存一份轻量侧写记录供「图库」与楼层卡片随时查看提示词（该记录留在酒馆内，不会嵌进图片文件随图发出）。
+            </p>
+          </div>
+
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">楼层图片默认折叠</span>
+            <input v-model="settings.ui.autoCollapseImages" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">
+            开启后图片默认收成一条细条,点击才展开,适合在外面玩时防窥。在卡片上手动展开/折叠过的以手动状态为准(刷新页面后重置)。
+          </p>
+
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">楼层图片显示大小</span>
+            <BbiSelect v-model="imageDisplaySel" :options="IMAGE_DISPLAY_OPTIONS" aria-label="楼层图片显示大小" />
+          </div>
+          <p class="bbi-field-hint">
+            只管图片在聊天里显示多大,主要针对电脑宽屏;不改出图分辨率与横竖,也不改图片文件本身。
+            手机等窄屏本来就由宽度限住,基本不受影响。「铺满楼层宽度」即旧版效果。
+          </p>
+
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">楼层图片沉浸显示</span>
+            <input v-model="settings.ui.immersiveImages" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">
+            开启后图片上不显示菜单和翻页,点一下图片才出现,点别处收起;出现时再点图片看大图。
+          </p>
+        </Collapsible>
+
+        <Collapsible title="版本更新说明" :open="false" lazy>
+          <div class="bbi-field">
+            <h3 class="bbi-field-label">v0.3.9-tt.10</h3>
+            <p class="bbi-field-hint">设置按常规、生图和提示词分组。渠道页把出图方案与连接设置放在前面，NAI 的画师串、精准参考和 Vibe 集中在「参考素材」。移除了聊天正文划线生图。</p>
+          </div>
+          <div class="bbi-field">
+            <h3 class="bbi-field-label">v0.3.9-tt.9</h3>
+            <p class="bbi-field-hint">修复 TT 中渠道、角色管理、请求历史和设置页面显示异常、点击无响应的问题。面板标题栏恢复原来的布局，导演模式可在设置中切换。</p>
+          </div>
+        </Collapsible>
+      </div>
+
+      <div v-else-if="activeSection === 'generation'" class="bbi-sections">
         <div class="bbi-select-row">
           <span class="bbi-field-label">出图后端</span>
           <BbiSelect v-model="backendSel" :options="BACKEND_OPTIONS" aria-label="出图后端" />
         </div>
 
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">自动转为 JPG 节省空间</span>
-          <input v-model="settings.storage.saveAsJpeg" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          开启后，生成的 PNG 原图将自动压缩为轻量 JPG 格式存入酒馆，体积约为原图的 10%～20%，大幅减少存储占用。
-        </p>
+        <Collapsible title="自动生成 tag" :open="false" lazy>
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">自动生成 tag</span>
+            <input v-model="settings.autoTag.enabled" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">AI 正文生成后自动判断该楼是否需要插图,需要就写入生图 tag。</p>
 
-        <div class="bbi-sub-switch-wrap" :class="{ 'is-disabled': !settings.storage.saveAsJpeg }">
-          <label class="bbi-switch-row bbi-sub-switch-row">
-            <span class="bbi-field-label">压缩后仍保留生图元数据（写入 EXIF）</span>
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">自动生成图片</span>
+            <input v-model="settings.autoTag.autoGenerate" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">写入 tag 后立即按当前出图渠道自动出图;关闭则只写 tag,在卡片上手动生成。</p>
+
+          <label class="bbi-num-row">
+            <span class="bbi-field-label">携带最近 AI 楼数</span>
             <input
-              v-model="settings.storage.keepJpegExif"
-              type="checkbox"
-              class="bbi-checkbox"
-              :disabled="!settings.storage.saveAsJpeg"
+              v-model.number="settings.autoTag.contextMessages"
+              class="bbi-input bbi-num"
+              type="number"
+              min="1"
+              step="1"
+              @change="normalizeAutoTagNumbers"
             />
           </label>
-          <p class="bbi-field-hint">
-            <template v-if="!settings.storage.keepJpegExif">
-              <strong>当前关闭（推荐防泄露）</strong>：压缩为 JPG 时彻底清除图片文件内的画师串与提示词信息，把图片发给他人无泄露风险（读图器也无法再从该 JPG 文件中提取参数）。
-            </template>
-            <template v-else>
-              <strong>当前开启</strong>：压缩时将生图参数与画师串写入 JPG 的 EXIF <code>UserComment</code> 段，方便日后在柏宝绘「原图导入」或支持 EXIF 解析的专用外部工具中读取（NAI 官网仅支持 PNG 通道，无法直接读取 JPG）；<strong>注意：若将此 JPG 原文件发给他人，对方仍可通过 EXIF 工具查看你的提示词。</strong>
-            </template>
-          </p>
-          <p class="bbi-field-hint bbi-micro-note">
-            注：无论此项开关如何，柏宝绘都会在你的酒馆本地单独保存一份轻量侧写记录供「图库」与楼层卡片随时查看提示词（该记录留在酒馆内，不会嵌进图片文件随图发出）。
-          </p>
-        </div>
+          <p class="bbi-field-hint">按 AI 故事楼计数,中间的 user 楼一并携带；两种生成方式共用此范围。</p>
 
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">楼层图片默认折叠</span>
-          <input v-model="settings.ui.autoCollapseImages" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          开启后图片默认收成一条细条,点击才展开,适合在外面玩时防窥。在卡片上手动展开/折叠过的以手动状态为准(刷新页面后重置)。
-        </p>
+          <label class="bbi-num-row">
+            <span class="bbi-field-label">单楼最少图片数</span>
+            <input
+              v-model.number="settings.autoTag.minImages"
+              class="bbi-input bbi-num"
+              type="number"
+              min="0"
+              :max="settings.autoTag.maxImages"
+              step="1"
+              @change="normalizeAutoTagNumbers('minImages')"
+            />
+          </label>
 
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">楼层图片显示大小</span>
-          <BbiSelect v-model="imageDisplaySel" :options="IMAGE_DISPLAY_OPTIONS" aria-label="楼层图片显示大小" />
-        </div>
-        <p class="bbi-field-hint">
-          只管图片在聊天里显示多大,主要针对电脑宽屏;不改出图分辨率与横竖,也不改图片文件本身。
-          手机等窄屏本来就由宽度限住,基本不受影响。「铺满楼层宽度」即旧版效果。
-        </p>
+          <label class="bbi-num-row">
+            <span class="bbi-field-label">单楼最多图片数</span>
+            <input
+              v-model.number="settings.autoTag.maxImages"
+              class="bbi-input bbi-num"
+              type="number"
+              :min="Math.max(1, settings.autoTag.minImages)"
+              step="1"
+              @change="normalizeAutoTagNumbers('maxImages')"
+            />
+          </label>
+          <p class="bbi-field-hint">最少设为 0 时允许不出图;最多数量始终受插件硬限制。</p>
 
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">楼层图片沉浸显示</span>
-          <input v-model="settings.ui.immersiveImages" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          开启后图片上不显示菜单和翻页,点一下图片才出现,点别处收起;出现时再点图片看大图。
-        </p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">移动端点当前页导航关窗</span>
-          <input v-model="ui.navTapClose" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">移动端再点一下当前所在页的导航按钮即可关闭整个窗口,省得去够右上角的 ×。怕误触可关。</p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">在 ST 顶栏显示按钮</span>
-          <input v-model="ui.showTopBar" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">在酒馆顶部导航栏加一个快速打开柏宝绘的按钮。左下角魔杖入口照旧保留。</p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">显示屏幕悬浮球</span>
-          <input v-model="ui.showOrb" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">在屏幕边缘挂一枚可拖动的悬浮球,点击即开柏宝绘。拖到中间可常驻悬浮,拖近左右边缘则吸附贴边。</p>
-
-        <!-- 悬浮球外观:配置项多,开启后才收进小分组 -->
-        <Collapsible v-if="ui.showOrb" title="悬浮球外观" :open="false">
-          <div class="bbi-select-row">
-            <span class="bbi-field-label">形状</span>
-            <BbiSelect v-model="orbShapeSel" :options="ORB_SHAPES" aria-label="悬浮球形状" />
-          </div>
-
-          <div class="bbi-field">
-            <div class="bbi-field-head">
-              <span class="bbi-field-label">大小</span>
-              <span class="bbi-field-value">{{ ui.orbSize }}px</span>
-            </div>
-            <input class="bbi-range" type="range" min="32" max="80" step="1" v-model.number="ui.orbSize" />
-          </div>
-
-          <div class="bbi-field">
-            <div class="bbi-field-head">
-              <span class="bbi-field-label">静止透明度</span>
-              <span class="bbi-field-value">{{ ui.orbOpacity }}%</span>
-            </div>
-            <input class="bbi-range" type="range" min="20" max="100" step="1" v-model.number="ui.orbOpacity" />
-            <p class="bbi-field-hint">悬浮球静止时的不透明度;唤起 / 拖动时一律全显。</p>
-          </div>
-
-          <div class="bbi-field">
-            <div class="bbi-field-head">
-              <span class="bbi-field-label">自定义图标</span>
-            </div>
-            <input class="bbi-input" type="text" v-model="ui.orbImage" placeholder="ST 服务器图片路径" spellcheck="false" />
-            <p class="bbi-field-hint">留空用默认画笔图标。</p>
-          </div>
+          <label class="bbi-num-row">
+            <span class="bbi-field-label">失败自动重试次数</span>
+            <input
+              v-model.number="settings.autoTag.retryCount"
+              class="bbi-input bbi-num"
+              type="number"
+              min="0"
+              max="5"
+              step="1"
+              @change="normalizeAutoTagNumbers"
+            />
+          </label>
+          <p class="bbi-field-hint">副 API 请求失败或返回无法解析时自动重试；0 = 不重试，最多 5 次。</p>
         </Collapsible>
-      </Collapsible>
 
-      <!-- 副 API:生成画图 tag 用的模型渠道(与柏宝书共享渠道列表) -->
-      <Collapsible title="副 API" :open="false">
-        <div class="bbi-tag-gen-mode">
-          <div class="bbi-assign">
-            <div class="bbi-assign-row">
-              <span class="bbi-field-label">生成 tag 使用</span>
-              <BbiSelect v-model="tagGenSel" :options="TAG_GEN_OPTIONS" aria-label="生成 tag 使用的 API 渠道" />
-            </div>
-          </div>
-          <!-- 主 API 的提示词方式跟在指派下面;副 API 则在各自编辑窗口独立设置。 -->
-          <template v-if="!settings.assignments.tagGen">
+        <Collapsible title="副 API" :open="false" lazy>
+          <div class="bbi-tag-gen-mode">
             <div class="bbi-assign">
               <div class="bbi-assign-row">
-                <span class="bbi-field-label">提示词方式</span>
-                <BbiSelect v-model="tagGenModeSel" :options="TAG_GEN_MODE_OPTIONS" aria-label="主 API 的 tag 提示词方式" />
+                <span class="bbi-field-label">生成 tag 使用</span>
+                <BbiSelect v-model="tagGenSel" :options="TAG_GEN_OPTIONS" aria-label="生成 tag 使用的 API 渠道" />
               </div>
             </div>
-            <div v-if="settings.apiPresets.mainApi.mode === 'named-preset'" class="bbi-assign">
-              <div class="bbi-assign-row">
-                <span class="bbi-field-label">指定预设</span>
-                <BbiSelect v-model="tagGenPresetSel" :options="TAG_GEN_PRESET_OPTIONS" aria-label="主 API 生成 tag 使用的 ST 预设" />
+            <!-- 主 API 的提示词方式跟在指派下面;副 API 则在各自编辑窗口独立设置。 -->
+            <template v-if="!settings.assignments.tagGen">
+              <div class="bbi-assign">
+                <div class="bbi-assign-row">
+                  <span class="bbi-field-label">提示词方式</span>
+                  <BbiSelect v-model="tagGenModeSel" :options="TAG_GEN_MODE_OPTIONS" aria-label="主 API 的 tag 提示词方式" />
+                </div>
               </div>
-            </div>
-            <p v-if="settings.apiPresets.mainApi.mode === 'current-preset'" class="bbi-field-hint">使用当前预设进行生成tag</p>
-            <p v-else-if="settings.apiPresets.mainApi.mode === 'named-preset'" class="bbi-field-hint">使用指定预设进行生成tag</p>
-            <p v-else class="bbi-field-hint">由插件独立组装提示词</p>
-          </template>
-          <p v-else class="bbi-field-hint">提示词方式在所选渠道的编辑窗口中设置</p>
-        </div>
+              <div v-if="settings.apiPresets.mainApi.mode === 'named-preset'" class="bbi-assign">
+                <div class="bbi-assign-row">
+                  <span class="bbi-field-label">指定预设</span>
+                  <BbiSelect v-model="tagGenPresetSel" :options="TAG_GEN_PRESET_OPTIONS" aria-label="主 API 生成 tag 使用的 ST 预设" />
+                </div>
+              </div>
+              <p v-if="settings.apiPresets.mainApi.mode === 'current-preset'" class="bbi-field-hint">使用当前预设进行生成tag</p>
+              <p v-else-if="settings.apiPresets.mainApi.mode === 'named-preset'" class="bbi-field-hint">使用指定预设进行生成tag</p>
+              <p v-else class="bbi-field-hint">由插件独立组装提示词</p>
+            </template>
+            <p v-else class="bbi-field-hint">提示词方式在所选渠道的编辑窗口中设置</p>
+          </div>
 
-        <hr class="bbi-rule" />
+          <hr class="bbi-rule" />
 
-        <!-- 渠道:顶部添加按钮 + 紧凑只读列表(点行进弹窗编辑),不再一长列表平铺 -->
-        <div class="bbi-channel-bar">
-          <span class="bbi-field-label">渠道</span>
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="addChannel()">
-            <Icon name="plus" /> 添加渠道
-          </button>
-        </div>
-
-        <ul v-if="settings.channels.length" class="bbi-channel-list">
-          <li v-for="ch in settings.channels" :key="ch.id" class="bbi-channel-item">
-            <button class="bbi-channel-open" type="button" @click="openChannel(ch.id)">
-              <span class="bbi-channel-item-name">{{ ch.name || '未命名渠道' }}</span>
-              <span class="bbi-channel-item-model">{{ ch.model || '未设模型' }}</span>
-            </button>
-          </li>
-        </ul>
-        <p v-else class="bbi-field-hint">还没有渠道。点「添加渠道」配置生成 tag 要用的 API。</p>
-      </Collapsible>
-
-      <Collapsible title="自动生成 tag" :open="false">
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">自动生成 tag</span>
-          <input v-model="settings.autoTag.enabled" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">AI 正文生成后自动判断该楼是否需要插图,需要就写入生图 tag。</p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">自动生成图片</span>
-          <input v-model="settings.autoTag.autoGenerate" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">写入 tag 后立即按当前出图渠道自动出图;关闭则只写 tag,在卡片上手动生成。</p>
-
-        <label class="bbi-num-row">
-          <span class="bbi-field-label">携带最近 AI 楼数</span>
-          <input
-            v-model.number="settings.autoTag.contextMessages"
-            class="bbi-input bbi-num"
-            type="number"
-            min="1"
-            step="1"
-            @change="normalizeAutoTagNumbers"
-          />
-        </label>
-        <p class="bbi-field-hint">按 AI 故事楼计数,中间的 user 楼一并携带；两种生成方式共用此范围。</p>
-
-        <label class="bbi-num-row">
-          <span class="bbi-field-label">单楼最少图片数</span>
-          <input
-            v-model.number="settings.autoTag.minImages"
-            class="bbi-input bbi-num"
-            type="number"
-            min="0"
-            :max="settings.autoTag.maxImages"
-            step="1"
-            @change="normalizeAutoTagNumbers('minImages')"
-          />
-        </label>
-
-        <label class="bbi-num-row">
-          <span class="bbi-field-label">单楼最多图片数</span>
-          <input
-            v-model.number="settings.autoTag.maxImages"
-            class="bbi-input bbi-num"
-            type="number"
-            :min="Math.max(1, settings.autoTag.minImages)"
-            step="1"
-            @change="normalizeAutoTagNumbers('maxImages')"
-          />
-        </label>
-        <p class="bbi-field-hint">最少设为 0 时允许不出图;最多数量始终受插件硬限制。</p>
-
-        <label class="bbi-num-row">
-          <span class="bbi-field-label">失败自动重试次数</span>
-          <input
-            v-model.number="settings.autoTag.retryCount"
-            class="bbi-input bbi-num"
-            type="number"
-            min="0"
-            max="5"
-            step="1"
-            @change="normalizeAutoTagNumbers"
-          />
-        </label>
-        <p class="bbi-field-hint">副 API 请求失败或返回无法解析时自动重试；0 = 不重试，最多 5 次。</p>
-      </Collapsible>
-
-      <!-- 划线精准生图与即时 AI 修改 -->
-      <Collapsible title="划线生图与修改" :open="false">
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">启用划线生图按钮</span>
-          <input v-model="selectDraw.enabled" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          在聊天楼层正文里划选一段文字时，自动浮出「生图」小按钮（已专门做避让兼容，不会遮挡书摘等划线插件）。
-        </p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">显示划线生图悬浮球</span>
-          <input v-model="selectDraw.showOrb" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">常驻显示独立的 Tag 预览恢复入口，与本体悬浮球可分别开关或同时显示。关闭此入口后，仍可划选正文并点击「划线生图」返回尚未确认的草稿。</p>
-
-        <label class="bbi-num-row">
-          <span class="bbi-field-label">划线生图张数</span>
-          <input
-            v-model.number="selectDraw.imageCount"
-            class="bbi-input bbi-num"
-            type="number"
-            min="1"
-            max="4"
-            step="1"
-            @change="normalizeSelectDrawNumbers"
-          />
-        </label>
-        <p class="bbi-field-hint">针对划选片段一次生成的图片张数（1～4 张，多张会按当前导演模式自动错开分镜角度）。</p>
-
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">携带上下文范围</span>
-          <BbiSelect
-            v-model="selectDrawScopeSel"
-            :options="SELECT_DRAW_CONTEXT_OPTIONS"
-            aria-label="划线生图携带上下文范围"
-          />
-        </div>
-        <p class="bbi-field-hint">
-          默认「跟随全局楼数携带设置」；可选「仅发送本楼正文」省去前序楼层开销，或「仅发送划选片段」极速省流。三种选项均完整携带人设、世界书、角色固定外貌库与当前导演模式。
-        </p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">生成 tag 后立即生图</span>
-          <input v-model="selectDraw.immediateGenerate" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          <strong>不勾选（推荐审阅）</strong>：先只请求 AI 生成 tag 并打开弹窗预览，不满意可零生图消耗取消，也可直接输入修改要求让 AI 重新调整提示词，确认后再插回并生图。<br />
-          <strong>勾选</strong>：不弹窗，生成 tag 后直接插入所选段落下方并走正常楼层自动生图流程。
-        </p>
-      </Collapsible>
-
-      <Collapsible title="画集特典盲盒" :open="false" @toggle="toggleBonusSection">
-        <p class="bbi-field-hint">
-          可在楼层点礼盒手动生成特典，也可开启自动触发。每次只把抽中的 1～3 套词库发给副 API，并优先抽取近期没用过的特典。
-        </p>
-
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">自动触发模式</span>
-          <BbiSelect v-model="bonusModeSel" :options="BONUS_TRIGGER_MODES" aria-label="画集特典自动触发模式" />
-        </div>
-
-        <div v-if="bonusSettings.mode === 'random'" class="bbi-select-row">
-          <span class="bbi-field-label">随机掉落概率（%）</span>
-          <input
-            v-model.number="bonusSettings.probability"
-            class="bbi-input bbi-bonus-prob-input"
-            type="number"
-            min="5"
-            max="100"
-            step="5"
-            @blur="normalizeBonusProb"
-          />
-        </div>
-
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">每次生成特典张数</span>
-          <div class="bbi-bonus-count-seg">
-            <button
-              v-for="n in ([1, 2, 3] as const)"
-              :key="n"
-              type="button"
-              :class="{ 'is-active': bonusSettings.countPerFloor === n }"
-              @click="bonusSettings.countPerFloor = n"
-            >
-              {{ n }} 张
+          <!-- 渠道:顶部添加按钮 + 紧凑只读列表(点行进弹窗编辑),不再一长列表平铺 -->
+          <div class="bbi-channel-bar">
+            <span class="bbi-field-label">渠道</span>
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="addChannel()">
+              <Icon name="plus" /> 添加渠道
             </button>
           </div>
-        </div>
 
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">副 API 调度方式</span>
-          <BbiSelect v-model="bonusApiModeSel" :options="BONUS_API_MODES" aria-label="画集特典副 API 调度方式" />
-        </div>
-        <p class="bbi-field-hint">
-          同轮并出：跟随主剧情图片同轮生成，若同轮图片较多或使用快速模型，可根据效果切换选择“单独再出一轮”。
-        </p>
+          <ul v-if="settings.channels.length" class="bbi-channel-list">
+            <li v-for="ch in settings.channels" :key="ch.id" class="bbi-channel-item">
+              <button class="bbi-channel-open" type="button" @click="openChannel(ch.id)">
+                <span class="bbi-channel-item-name">{{ ch.name || '未命名渠道' }}</span>
+                <span class="bbi-channel-item-model">{{ ch.model || '未设模型' }}</span>
+              </button>
+            </li>
+          </ul>
+          <p v-else class="bbi-field-hint">还没有渠道。点「添加渠道」配置生成 tag 要用的 API。</p>
+        </Collapsible>
 
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">单独出 / 手动开盒渠道</span>
-          <BbiSelect v-model="bonusChannelSel" :options="BONUS_CHANNEL_OPTIONS" aria-label="画集特典专用渠道" />
-        </div>
+        <Collapsible title="画集特典盲盒" :open="false" lazy @toggle="toggleBonusSection">
+          <p class="bbi-field-hint">
+            可在楼层点礼盒手动生成特典，也可开启自动触发。每次只把抽中的 1～3 套词库发给副 API，并优先抽取近期没用过的特典。
+          </p>
 
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">特典图片生成后自动加入图库「已收藏」</span>
-          <input v-model="bonusSettings.autoFavorite" type="checkbox" class="bbi-checkbox" />
-        </label>
-
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">盲盒 3D 外观皮肤</span>
-          <BbiSelect v-model="bonusBoxThemeSel" :options="BONUS_BOX_THEMES" aria-label="盲盒 3D 外观皮肤" />
-        </div>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">拆盒播放轻柔风铃音效</span>
-          <input v-model="bonusSettings.boxSfx" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          内置白金典藏礼盒、精灵球特典扭蛋、星夜金平糖魔盒三款 3D 动效外观，滚出屏幕自动休眠省电。
-        </p>
-
-        <label class="bbi-switch-row">
-          <span class="bbi-field-label">允许「私密限定 (NSFW)」参与全池随机抽签</span>
-          <input v-model="bonusSettings.allowNsfwInRandom" type="checkbox" class="bbi-checkbox" />
-        </label>
-        <p class="bbi-field-hint">
-          默认关闭以防日常楼层误触或被 Curated 模型过滤；关闭时仍可在楼层手动开盒切到「私密限定」单独抽取或指定。
-        </p>
-
-        <hr class="bbi-rule" />
-
-        <p v-if="bonusSectionOpen && bonusPackStatus === 'loading'" class="bbi-field-hint" role="status">正在加载特典词库…</p>
-        <p v-if="bonusSectionOpen && bonusPackStatus === 'failed'" class="bbi-field-hint" role="status">扩充词库暂未加载。重新展开此栏可重试。</p>
-        <div v-if="bonusSectionOpen" class="bbi-channel-bar">
-          <span class="bbi-field-label">
-            盲盒词库 · 已启用 {{ enabledBonusCount }} / {{ allBonusPresets.length }} 套
-          </span>
-          <div class="bbi-bonus-cat-pills">
-            <button
-              type="button"
-              :class="{ 'is-active': bonusCatFilter === 'all' }"
-              @click="bonusCatFilter = 'all'"
-            >
-              全部
-            </button>
-            <button
-              type="button"
-              :class="{ 'is-active': bonusCatFilter === 'editorial' }"
-              @click="bonusCatFilter = 'editorial'"
-            >
-              {{ BONUS_CATEGORY_LABELS.editorial }}
-            </button>
-            <button
-              type="button"
-              :class="{ 'is-active': bonusCatFilter === 'daily' }"
-              @click="bonusCatFilter = 'daily'"
-            >
-              {{ BONUS_CATEGORY_LABELS.daily }}
-            </button>
-            <button
-              type="button"
-              :class="{ 'is-active': bonusCatFilter === 'au' }"
-              @click="bonusCatFilter = 'au'"
-            >
-              {{ BONUS_CATEGORY_LABELS.au }}
-            </button>
-            <button
-              type="button"
-              :class="{ 'is-active': bonusCatFilter === 'nsfw' }"
-              @click="bonusCatFilter = 'nsfw'"
-            >
-              {{ BONUS_CATEGORY_LABELS.nsfw }}
-            </button>
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">自动触发模式</span>
+            <BbiSelect v-model="bonusModeSel" :options="BONUS_TRIGGER_MODES" aria-label="画集特典自动触发模式" />
           </div>
-        </div>
 
-        <input v-if="bonusSectionOpen" v-model="bonusSearch" class="bbi-input bbi-bonus-search" type="search" aria-label="搜索特典名称" placeholder="搜索特典名称" />
-        <p v-if="bonusSectionOpen && !filteredBonusPresets.length" class="bbi-field-hint">没有符合条件的特典。</p>
-        <ul v-if="bonusSectionOpen && filteredBonusPresets.length" class="bbi-prompt-list dm-settings-list bbi-bonus-list">
-          <li v-for="preset in filteredBonusPresets" :key="preset.id" class="bbi-prompt-item bbi-bonus-row">
+          <div v-if="bonusSettings.mode === 'random'" class="bbi-select-row">
+            <span class="bbi-field-label">随机掉落概率（%）</span>
             <input
-              type="checkbox"
-              class="bbi-checkbox"
-              :checked="preset.enabled"
-              title="是否参与盲盒随机池"
-              @change="toggleBonusPresetEnabled(preset)"
+              v-model.number="bonusSettings.probability"
+              class="bbi-input bbi-bonus-prob-input"
+              type="number"
+              min="5"
+              max="100"
+              step="5"
+              @blur="normalizeBonusProb"
             />
-            <button class="bbi-prompt-open" type="button" @click="openBonusEditor(preset)">
-              <span class="bbi-prompt-name">
-                {{ preset.name }}
-                <span class="bbi-bonus-row-cat">{{ BONUS_CATEGORY_LABELS[preset.category] }}</span>
-              </span>
-              <span
-                class="bbi-prompt-state"
-                :class="{ 'is-custom': !preset.builtin || isBuiltinBonusEdited(bonusSettings, preset.id) }"
+          </div>
+
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">每次生成特典张数</span>
+            <div class="bbi-bonus-count-seg">
+              <button
+                v-for="n in ([1, 2, 3] as const)"
+                :key="n"
+                type="button"
+                :class="{ 'is-active': bonusSettings.countPerFloor === n }"
+                @click="bonusSettings.countPerFloor = n"
               >
-                {{
-                  !preset.builtin
-                    ? '自定义'
-                    : isBuiltinBonusEdited(bonusSettings, preset.id)
-                      ? '已编辑'
-                      : '内置'
-                }}
-              </span>
-              <Icon name="edit" class="bbi-prompt-edit" />
-            </button>
-          </li>
-        </ul>
+                {{ n }} 张
+              </button>
+            </div>
+          </div>
 
-        <div class="dm-settings-bar">
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openBonusEditor(null)">
-            <Icon name="plus" :size="12" /> 添加自定义特典
-          </button>
-          <span class="dm-bar-spacer"></span>
-          <button class="bbi-btn bbi-btn-sm" type="button" @click="exportBonusPresets">
-            <Icon name="upload" :size="12" /> 备份导出
-          </button>
-          <button class="bbi-btn bbi-btn-sm" type="button" @click="bonusImportInput?.click()">
-            <Icon name="download" :size="12" /> 导入恢复
-          </button>
-          <input
-            ref="bonusImportInput"
-            type="file"
-            accept=".json,application/json"
-            hidden
-            @change="onBonusImportChange"
-          />
-        </div>
-      </Collapsible>
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">副 API 调度方式</span>
+            <BbiSelect v-model="bonusApiModeSel" :options="BONUS_API_MODES" aria-label="画集特典副 API 调度方式" />
+          </div>
+          <p class="bbi-field-hint">
+            同轮并出：跟随主剧情图片同轮生成，若同轮图片较多或使用快速模型，可根据效果切换选择“单独再出一轮”。
+          </p>
 
-      <!-- 排除角色与世界书:合并收纳，名单与柏宝书共享，任一端改动自动同步 -->
-      <Collapsible title="排除角色与世界书" :open="false">
-        <div class="bbi-channel-bar">
-          <span class="bbi-field-label">排除角色 · 已选 {{ settings.excludes.excludedChars.length }} 个</span>
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openExclude">
-            <Icon name="edit" /> 编辑名单
-          </button>
-        </div>
-        <p class="bbi-field-hint">名单内角色的聊天里不自动生成生图 tag。名单与柏宝书共享,任一端改动自动同步。</p>
-        <ul v-if="settings.excludes.excludedChars.length" class="bbi-exclude-chips">
-          <li v-for="name in settings.excludes.excludedChars" :key="name" class="bbi-exclude-chip">
-            <span class="bbi-exclude-chip-name">{{ name }}</span>
-            <button class="bbi-exclude-chip-x" type="button" title="移出名单" @click="toggleExcluded(name)">
-              <Icon name="close" />
-            </button>
-          </li>
-        </ul>
-        <p v-else class="bbi-field-hint">名单为空,所有角色都启用自动 tag。</p>
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">单独出 / 手动开盒渠道</span>
+            <BbiSelect v-model="bonusChannelSel" :options="BONUS_CHANNEL_OPTIONS" aria-label="画集特典专用渠道" />
+          </div>
 
-        <hr class="bbi-rule" />
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">特典图片生成后自动加入图库「已收藏」</span>
+            <input v-model="bonusSettings.autoFavorite" type="checkbox" class="bbi-checkbox" />
+          </label>
 
-        <!-- 整本排除世界书 -->
-        <div class="bbi-channel-bar">
-          <span class="bbi-field-label">整本排除世界书 · 已选 {{ settings.excludes.excludedWorldNames.length }} 本</span>
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openExcludeWorld">
-            <Icon name="edit" /> 编辑名单
-          </button>
-        </div>
-        <p class="bbi-field-hint">
-          从生成 tag 参考的世界书里剔除对画面无用的条目,省 token 也避免干扰。名单与柏宝书共享;仅影响副 API。
-        </p>
-        <ul v-if="settings.excludes.excludedWorldNames.length" class="bbi-exclude-chips">
-          <li v-for="name in settings.excludes.excludedWorldNames" :key="name" class="bbi-exclude-chip">
-            <span class="bbi-exclude-chip-name">{{ name }}</span>
-            <button class="bbi-exclude-chip-x" type="button" title="移出名单" @click="toggleWorldExcluded(name)">
-              <Icon name="close" />
-            </button>
-          </li>
-        </ul>
-        <p v-else class="bbi-field-hint">未排除任何世界书；独立组装模式下，全部激活条目都会进 tag 生成参考。</p>
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">盲盒 3D 外观皮肤</span>
+            <BbiSelect v-model="bonusBoxThemeSel" :options="BONUS_BOX_THEMES" aria-label="盲盒 3D 外观皮肤" />
+          </div>
 
-        <hr class="bbi-rule" />
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">拆盒播放轻柔风铃音效</span>
+            <input v-model="bonusSettings.boxSfx" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">
+            内置白金典藏礼盒、精灵球特典扭蛋、星夜金平糖魔盒三款 3D 动效外观，滚出屏幕自动休眠省电。
+          </p>
 
-        <!-- 按条目名过滤 -->
-        <div class="bbi-field-head">
-          <span class="bbi-field-label">按世界书条目名过滤</span>
-        </div>
-        <p class="bbi-field-hint">
-          按条目备注名<strong>包含</strong>匹配(不分大小写),支持正则(如 <code>^规则</code>)。
-          预置的 <code>\[mvu[\s\S]*?\]</code> 用于过滤 MVU 机制条目,不需要可删。
-        </p>
-        <div class="bbi-striptag-bar">
-          <input
-            v-model="wiPatternDraft"
-            class="bbi-input"
-            type="text"
-            placeholder="条目名或正则,如 附加 或 ^规则"
-            @keydown.enter.prevent="addWiPattern"
-          />
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="addWiPattern">
-            <Icon name="plus" /> 添加
-          </button>
-        </div>
-        <ul v-if="settings.excludes.excludedWorldInfoPatterns.length" class="bbi-exclude-chips">
-          <li v-for="pat in settings.excludes.excludedWorldInfoPatterns" :key="pat" class="bbi-exclude-chip">
-            <span class="bbi-exclude-chip-name">{{ pat }}</span>
-            <button class="bbi-exclude-chip-x" type="button" title="移除" @click="removeWiPattern(pat)">
-              <Icon name="close" />
-            </button>
-          </li>
-        </ul>
-        <p v-else class="bbi-field-hint">暂无条目名规则。</p>
-      </Collapsible>
+          <label class="bbi-switch-row">
+            <span class="bbi-field-label">允许「私密限定 (NSFW)」参与全池随机抽签</span>
+            <input v-model="bonusSettings.allowNsfwInRandom" type="checkbox" class="bbi-checkbox" />
+          </label>
+          <p class="bbi-field-hint">
+            默认关闭以防日常楼层误触或被 Curated 模型过滤；关闭时仍可在楼层手动开盒切到「私密限定」单独抽取或指定。
+          </p>
 
-      <!-- 自定义清洗标签:与柏宝书同名单共享 -->
-      <Collapsible title="自定义清洗标签" :open="false">
-        <p class="bbi-field-hint">
-          填入标签名(如 <code>snow</code>),正文与世界书扫描时会把 <code>&lt;snow&gt;…&lt;/snow&gt;</code> 整块删掉。名单与柏宝书共享。
-        </p>
-        <div class="bbi-striptag-bar">
-          <input
-            v-model="stripTagDraft"
-            class="bbi-input"
-            type="text"
-            placeholder="标签名,如 snow"
-            @keydown.enter.prevent="addStripTag"
-          />
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="addStripTag">
-            <Icon name="plus" /> 添加
-          </button>
-        </div>
-        <ul v-if="settings.excludes.customStripTags.length" class="bbi-exclude-chips">
-          <li v-for="tag in settings.excludes.customStripTags" :key="tag" class="bbi-exclude-chip">
-            <span class="bbi-exclude-chip-name">&lt;{{ tag }}&gt;</span>
-            <button class="bbi-exclude-chip-x" type="button" title="移除" @click="removeStripTag(tag)">
-              <Icon name="close" />
-            </button>
-          </li>
-        </ul>
-        <p v-else class="bbi-field-hint">暂无自定义标签。仅内置清洗(思维链、注释、物品旁注等)生效。</p>
-      </Collapsible>
+          <hr class="bbi-rule" />
 
-      <!-- 导演模式:NAI 多模式模组化规范 + 自定义新增模式 + 备份恢复 -->
-      <Collapsible title="导演模式" :open="false">
-        <p class="bbi-field-hint">
-          选择 NovelAI 生图时使用的镜头和标签风格。点模式名称可编辑提示词，也可以恢复默认。
-        </p>
-
-        <div class="bbi-select-row">
-          <span class="bbi-field-label">当前导演模式</span>
-          <BbiSelect
-            v-model="activeDirectorModeSel"
-            :options="directorSelectOptions"
-            aria-label="当前导演模式"
-          />
-        </div>
-
-        <ul class="bbi-prompt-list dm-settings-list">
-          <li v-for="opt in directorOptions" :key="opt.id" class="bbi-prompt-item">
-            <button
-              class="bbi-prompt-open"
-              :class="{ 'is-active-mode': opt.id === directorPresets.activeModeId }"
-              type="button"
-              @click="openDirectorEditor(opt.id)"
-            >
-              <span class="bbi-prompt-name">
-                {{ opt.builtin ? `[${opt.label}]` : opt.label }}
-                <span v-if="opt.id === directorPresets.activeModeId" class="dm-current-tag">当前生效</span>
-              </span>
-              <span
-                class="bbi-prompt-state"
-                :class="{ 'is-custom': opt.builtin ? opt.isCustomEdited : true }"
+          <p v-if="bonusSectionOpen && bonusPackStatus === 'loading'" class="bbi-field-hint" role="status">正在加载特典词库…</p>
+          <p v-if="bonusSectionOpen && bonusPackStatus === 'failed'" class="bbi-field-hint" role="status">扩充词库暂未加载。重新展开此栏可重试。</p>
+          <div v-if="bonusSectionOpen" class="bbi-channel-bar">
+            <span class="bbi-field-label">
+              盲盒词库 · 已启用 {{ enabledBonusCount }} / {{ allBonusPresets.length }} 套
+            </span>
+            <div class="bbi-bonus-cat-pills">
+              <button
+                type="button"
+                :class="{ 'is-active': bonusCatFilter === 'all' }"
+                @click="bonusCatFilter = 'all'"
               >
-                {{ opt.builtin ? (opt.isCustomEdited ? '已自定义' : '默认') : '自定义模式' }}
-              </span>
-              <Icon name="edit" class="bbi-prompt-edit" />
-            </button>
-          </li>
-        </ul>
-        <p class="bbi-field-hint prompt-moved-hint">
-          ComfyUI 的书写规范与思维链已移到「渠道 → ComfyUI → 提示词库」,可存多套、按出图方案选用。
-        </p>
+                全部
+              </button>
+              <button
+                type="button"
+                :class="{ 'is-active': bonusCatFilter === 'editorial' }"
+                @click="bonusCatFilter = 'editorial'"
+              >
+                {{ BONUS_CATEGORY_LABELS.editorial }}
+              </button>
+              <button
+                type="button"
+                :class="{ 'is-active': bonusCatFilter === 'daily' }"
+                @click="bonusCatFilter = 'daily'"
+              >
+                {{ BONUS_CATEGORY_LABELS.daily }}
+              </button>
+              <button
+                type="button"
+                :class="{ 'is-active': bonusCatFilter === 'au' }"
+                @click="bonusCatFilter = 'au'"
+              >
+                {{ BONUS_CATEGORY_LABELS.au }}
+              </button>
+              <button
+                type="button"
+                :class="{ 'is-active': bonusCatFilter === 'nsfw' }"
+                @click="bonusCatFilter = 'nsfw'"
+              >
+                {{ BONUS_CATEGORY_LABELS.nsfw }}
+              </button>
+            </div>
+          </div>
 
-        <div class="dm-settings-bar">
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openDirectorEditor('new')">
-            <Icon name="plus" :size="12" /> 添加模式
-          </button>
-          <span class="dm-bar-spacer"></span>
-          <button class="bbi-btn bbi-btn-sm" type="button" @click="exportDirectorPresets">
-            <Icon name="upload" :size="12" /> 备份导出
-          </button>
-          <button class="bbi-btn bbi-btn-sm" type="button" @click="directorImportInput?.click()">
-            <Icon name="download" :size="12" /> 导入恢复
-          </button>
-          <input
-            ref="directorImportInput"
-            type="file"
-            accept=".json,application/json"
-            hidden
-            @change="onDirectorImportChange"
-          />
-        </div>
-      </Collapsible>
-
-      <!-- 独立 NAI 思维链库:内置 5 套锁死绑定同名内置模式，自定义思维链可自由绑定自定义导演模式 -->
-      <Collapsible title="NAI 思维链" :open="false">
-        <p class="bbi-field-hint">
-          控制副 API 在 <code>&lt;thinking&gt;</code> 阶段的输出前自查清单。5 套内置思维链分别与同名内置导演模式锁死绑定（点开可直接修改内容或恢复默认，不能切换内置绑定）；自定义导演模式可通过每条右侧的「绑定」按钮自由对照绑定到任意思维链。备份导入/导出与上方「导演模式」一并打包。
-        </p>
-
-        <ul class="bbi-prompt-list dm-settings-list">
-          <li v-for="opt in thinkingOptions" :key="opt.id" class="bbi-prompt-item dt-item-row">
-            <button
-              class="bbi-prompt-open"
-              :class="{ 'is-active-mode': opt.id === activeThinkingId }"
-              type="button"
-              @click="openThinkingEditor(opt.id)"
-            >
-              <span class="bbi-prompt-name dt-name-col">
-                <span class="dt-title-line">
-                  {{ opt.builtin ? `[${opt.label}]` : opt.label }}
-                  <span v-if="opt.id === activeThinkingId" class="dm-current-tag">当前生效</span>
+          <input v-if="bonusSectionOpen" v-model="bonusSearch" class="bbi-input bbi-bonus-search" type="search" aria-label="搜索特典名称" placeholder="搜索特典名称" />
+          <p v-if="bonusSectionOpen && !filteredBonusPresets.length" class="bbi-field-hint">没有符合条件的特典。</p>
+          <ul v-if="bonusSectionOpen && filteredBonusPresets.length" class="bbi-prompt-list dm-settings-list bbi-bonus-list">
+            <li v-for="preset in filteredBonusPresets" :key="preset.id" class="bbi-prompt-item bbi-bonus-row">
+              <input
+                type="checkbox"
+                class="bbi-checkbox"
+                :checked="preset.enabled"
+                title="是否参与盲盒随机池"
+                @change="toggleBonusPresetEnabled(preset)"
+              />
+              <button class="bbi-prompt-open" type="button" @click="openBonusEditor(preset)">
+                <span class="bbi-prompt-name">
+                  {{ preset.name }}
+                  <span class="bbi-bonus-row-cat">{{ BONUS_CATEGORY_LABELS[preset.category] }}</span>
                 </span>
-                <span v-if="boundModeNamesText(opt)" class="dt-bound-sub">
-                  绑定：{{ boundModeNamesText(opt) }}
+                <span
+                  class="bbi-prompt-state"
+                  :class="{ 'is-custom': !preset.builtin || isBuiltinBonusEdited(bonusSettings, preset.id) }"
+                >
+                  {{
+                    !preset.builtin
+                      ? '自定义'
+                      : isBuiltinBonusEdited(bonusSettings, preset.id)
+                        ? '已编辑'
+                        : '内置'
+                  }}
                 </span>
-                <span v-else class="dt-bound-sub">未绑定自定义模式</span>
-              </span>
-              <span
-                class="bbi-prompt-state"
-                :class="{ 'is-custom': opt.builtin ? opt.isCustomEdited : true }"
-              >
-                {{ opt.builtin ? (opt.isCustomEdited ? '已自定义' : '默认') : '自定义' }}
-              </span>
-              <Icon name="edit" class="bbi-prompt-edit" />
-            </button>
-            <button
-              class="bbi-btn bbi-btn-sm dt-bind-btn"
-              :class="{ 'is-bound': opt.boundCustomModeIds.length > 0 }"
-              type="button"
-              :title="
-                opt.builtin
-                  ? `内置模式 [${opt.label}] 已锁定绑定；点此可为自定义导演模式绑定本思维链`
-                  : '选择要绑定此思维链的自定义导演模式'
-              "
-              @click="openThinkingBinding(opt.id)"
-            >
-              <Icon :name="opt.builtin ? 'lock' : 'link'" :size="12" />
-              <span>绑定</span>
-            </button>
-          </li>
-        </ul>
+                <Icon name="edit" class="bbi-prompt-edit" />
+              </button>
+            </li>
+          </ul>
 
-        <div class="dm-settings-bar">
-          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openThinkingEditor('new')">
-            <Icon name="plus" :size="12" /> 添加思维链
-          </button>
-        </div>
-        <p class="bbi-field-hint prompt-moved-hint">
-          ComfyUI 的书写规范与思维链位于「渠道 → ComfyUI → 提示词库」，可存多套、按出图方案选用。
-        </p>
-      </Collapsible>
-
-      <!-- 破限词:直接展示一行入口，无需再套一层折叠栏 -->
-      <div class="bbi-jailbreak-card">
-        <button class="bbi-prompt-open" type="button" @click="openTagPrompt(JAILBREAK_PROMPT_META)">
-          <span class="bbi-prompt-name">破限词</span>
-          <span class="bbi-prompt-state" :class="{ 'is-custom': isTagPromptCustom('jailbreak') }">
-            {{ isTagPromptCustom('jailbreak') ? '已自定义' : '默认' }}
-          </span>
-          <Icon name="edit" class="bbi-prompt-edit" />
-        </button>
+          <div class="dm-settings-bar">
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openBonusEditor(null)">
+              <Icon name="plus" :size="12" /> 添加自定义特典
+            </button>
+            <span class="dm-bar-spacer"></span>
+            <button class="bbi-btn bbi-btn-sm" type="button" @click="exportBonusPresets">
+              <Icon name="upload" :size="12" /> 备份导出
+            </button>
+            <button class="bbi-btn bbi-btn-sm" type="button" @click="bonusImportInput?.click()">
+              <Icon name="download" :size="12" /> 导入恢复
+            </button>
+            <input
+              ref="bonusImportInput"
+              type="file"
+              accept=".json,application/json"
+              hidden
+              @change="onBonusImportChange"
+            />
+          </div>
+        </Collapsible>
       </div>
-    </div>
+
+      <div v-else class="bbi-sections">
+        <Collapsible title="导演模式" :open="false" lazy>
+          <p class="bbi-field-hint">
+            选择 NovelAI 生图时使用的镜头和标签风格。点模式名称可编辑提示词，也可以恢复默认。
+          </p>
+
+          <div class="bbi-select-row">
+            <span class="bbi-field-label">当前导演模式</span>
+            <BbiSelect
+              v-model="activeDirectorModeSel"
+              :options="directorSelectOptions"
+              aria-label="当前导演模式"
+            />
+          </div>
+
+          <ul class="bbi-prompt-list dm-settings-list">
+            <li v-for="opt in directorOptions" :key="opt.id" class="bbi-prompt-item">
+              <button
+                class="bbi-prompt-open"
+                :class="{ 'is-active-mode': opt.id === directorPresets.activeModeId }"
+                type="button"
+                @click="openDirectorEditor(opt.id)"
+              >
+                <span class="bbi-prompt-name">
+                  {{ opt.builtin ? `[${opt.label}]` : opt.label }}
+                  <span v-if="opt.id === directorPresets.activeModeId" class="dm-current-tag">当前生效</span>
+                </span>
+                <span
+                  class="bbi-prompt-state"
+                  :class="{ 'is-custom': opt.builtin ? opt.isCustomEdited : true }"
+                >
+                  {{ opt.builtin ? (opt.isCustomEdited ? '已自定义' : '默认') : '自定义模式' }}
+                </span>
+                <Icon name="edit" class="bbi-prompt-edit" />
+              </button>
+            </li>
+          </ul>
+          <p class="bbi-field-hint prompt-moved-hint">
+            ComfyUI 的书写规范与思维链已移到「渠道 → ComfyUI → 提示词库」,可存多套、按出图方案选用。
+          </p>
+
+          <div class="dm-settings-bar">
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openDirectorEditor('new')">
+              <Icon name="plus" :size="12" /> 添加模式
+            </button>
+            <span class="dm-bar-spacer"></span>
+            <button class="bbi-btn bbi-btn-sm" type="button" @click="exportDirectorPresets">
+              <Icon name="upload" :size="12" /> 备份导出
+            </button>
+            <button class="bbi-btn bbi-btn-sm" type="button" @click="directorImportInput?.click()">
+              <Icon name="download" :size="12" /> 导入恢复
+            </button>
+            <input
+              ref="directorImportInput"
+              type="file"
+              accept=".json,application/json"
+              hidden
+              @change="onDirectorImportChange"
+            />
+          </div>
+        </Collapsible>
+
+        <Collapsible title="NAI 思维链" :open="false" lazy>
+          <p class="bbi-field-hint">
+            控制副 API 在 <code>&lt;thinking&gt;</code> 阶段的输出前自查清单。5 套内置思维链分别与同名内置导演模式锁死绑定（点开可直接修改内容或恢复默认，不能切换内置绑定）；自定义导演模式可通过每条右侧的「绑定」按钮自由对照绑定到任意思维链。备份导入/导出与上方「导演模式」一并打包。
+          </p>
+
+          <ul class="bbi-prompt-list dm-settings-list">
+            <li v-for="opt in thinkingOptions" :key="opt.id" class="bbi-prompt-item dt-item-row">
+              <button
+                class="bbi-prompt-open"
+                :class="{ 'is-active-mode': opt.id === activeThinkingId }"
+                type="button"
+                @click="openThinkingEditor(opt.id)"
+              >
+                <span class="bbi-prompt-name dt-name-col">
+                  <span class="dt-title-line">
+                    {{ opt.builtin ? `[${opt.label}]` : opt.label }}
+                    <span v-if="opt.id === activeThinkingId" class="dm-current-tag">当前生效</span>
+                  </span>
+                  <span v-if="boundModeNamesText(opt)" class="dt-bound-sub">
+                    绑定：{{ boundModeNamesText(opt) }}
+                  </span>
+                  <span v-else class="dt-bound-sub">未绑定自定义模式</span>
+                </span>
+                <span
+                  class="bbi-prompt-state"
+                  :class="{ 'is-custom': opt.builtin ? opt.isCustomEdited : true }"
+                >
+                  {{ opt.builtin ? (opt.isCustomEdited ? '已自定义' : '默认') : '自定义' }}
+                </span>
+                <Icon name="edit" class="bbi-prompt-edit" />
+              </button>
+              <button
+                class="bbi-btn bbi-btn-sm dt-bind-btn"
+                :class="{ 'is-bound': opt.boundCustomModeIds.length > 0 }"
+                type="button"
+                :title="
+                  opt.builtin
+                    ? `内置模式 [${opt.label}] 已锁定绑定；点此可为自定义导演模式绑定本思维链`
+                    : '选择要绑定此思维链的自定义导演模式'
+                "
+                @click="openThinkingBinding(opt.id)"
+              >
+                <Icon :name="opt.builtin ? 'lock' : 'link'" :size="12" />
+                <span>绑定</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="dm-settings-bar">
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openThinkingEditor('new')">
+              <Icon name="plus" :size="12" /> 添加思维链
+            </button>
+          </div>
+          <p class="bbi-field-hint prompt-moved-hint">
+            ComfyUI 的书写规范与思维链位于「渠道 → ComfyUI → 提示词库」，可存多套、按出图方案选用。
+          </p>
+        </Collapsible>
+
+        <Collapsible title="排除角色与世界书" :open="false" lazy>
+          <div class="bbi-channel-bar">
+            <span class="bbi-field-label">排除角色 · 已选 {{ settings.excludes.excludedChars.length }} 个</span>
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openExclude">
+              <Icon name="edit" /> 编辑名单
+            </button>
+          </div>
+          <p class="bbi-field-hint">名单内角色的聊天里不自动生成生图 tag。名单与柏宝书共享,任一端改动自动同步。</p>
+          <ul v-if="settings.excludes.excludedChars.length" class="bbi-exclude-chips">
+            <li v-for="name in settings.excludes.excludedChars" :key="name" class="bbi-exclude-chip">
+              <span class="bbi-exclude-chip-name">{{ name }}</span>
+              <button class="bbi-exclude-chip-x" type="button" title="移出名单" @click="toggleExcluded(name)">
+                <Icon name="close" />
+              </button>
+            </li>
+          </ul>
+          <p v-else class="bbi-field-hint">名单为空,所有角色都启用自动 tag。</p>
+
+          <hr class="bbi-rule" />
+
+          <!-- 整本排除世界书 -->
+          <div class="bbi-channel-bar">
+            <span class="bbi-field-label">整本排除世界书 · 已选 {{ settings.excludes.excludedWorldNames.length }} 本</span>
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openExcludeWorld">
+              <Icon name="edit" /> 编辑名单
+            </button>
+          </div>
+          <p class="bbi-field-hint">
+            从生成 tag 参考的世界书里剔除对画面无用的条目,省 token 也避免干扰。名单与柏宝书共享;仅影响副 API。
+          </p>
+          <ul v-if="settings.excludes.excludedWorldNames.length" class="bbi-exclude-chips">
+            <li v-for="name in settings.excludes.excludedWorldNames" :key="name" class="bbi-exclude-chip">
+              <span class="bbi-exclude-chip-name">{{ name }}</span>
+              <button class="bbi-exclude-chip-x" type="button" title="移出名单" @click="toggleWorldExcluded(name)">
+                <Icon name="close" />
+              </button>
+            </li>
+          </ul>
+          <p v-else class="bbi-field-hint">未排除任何世界书；独立组装模式下，全部激活条目都会进 tag 生成参考。</p>
+
+          <hr class="bbi-rule" />
+
+          <!-- 按条目名过滤 -->
+          <div class="bbi-field-head">
+            <span class="bbi-field-label">按世界书条目名过滤</span>
+          </div>
+          <p class="bbi-field-hint">
+            按条目备注名<strong>包含</strong>匹配(不分大小写),支持正则(如 <code>^规则</code>)。
+            预置的 <code>\[mvu[\s\S]*?\]</code> 用于过滤 MVU 机制条目,不需要可删。
+          </p>
+          <div class="bbi-striptag-bar">
+            <input
+              v-model="wiPatternDraft"
+              class="bbi-input"
+              type="text"
+              placeholder="条目名或正则,如 附加 或 ^规则"
+              @keydown.enter.prevent="addWiPattern"
+            />
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="addWiPattern">
+              <Icon name="plus" /> 添加
+            </button>
+          </div>
+          <ul v-if="settings.excludes.excludedWorldInfoPatterns.length" class="bbi-exclude-chips">
+            <li v-for="pat in settings.excludes.excludedWorldInfoPatterns" :key="pat" class="bbi-exclude-chip">
+              <span class="bbi-exclude-chip-name">{{ pat }}</span>
+              <button class="bbi-exclude-chip-x" type="button" title="移除" @click="removeWiPattern(pat)">
+                <Icon name="close" />
+              </button>
+            </li>
+          </ul>
+          <p v-else class="bbi-field-hint">暂无条目名规则。</p>
+        </Collapsible>
+
+        <Collapsible title="自定义清洗标签" :open="false" lazy>
+          <p class="bbi-field-hint">
+            填入标签名(如 <code>snow</code>),正文与世界书扫描时会把 <code>&lt;snow&gt;…&lt;/snow&gt;</code> 整块删掉。名单与柏宝书共享。
+          </p>
+          <div class="bbi-striptag-bar">
+            <input
+              v-model="stripTagDraft"
+              class="bbi-input"
+              type="text"
+              placeholder="标签名,如 snow"
+              @keydown.enter.prevent="addStripTag"
+            />
+            <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="addStripTag">
+              <Icon name="plus" /> 添加
+            </button>
+          </div>
+          <ul v-if="settings.excludes.customStripTags.length" class="bbi-exclude-chips">
+            <li v-for="tag in settings.excludes.customStripTags" :key="tag" class="bbi-exclude-chip">
+              <span class="bbi-exclude-chip-name">&lt;{{ tag }}&gt;</span>
+              <button class="bbi-exclude-chip-x" type="button" title="移除" @click="removeStripTag(tag)">
+                <Icon name="close" />
+              </button>
+            </li>
+          </ul>
+          <p v-else class="bbi-field-hint">暂无自定义标签。仅内置清洗(思维链、注释、物品旁注等)生效。</p>
+        </Collapsible>
+
+        <div class="bbi-jailbreak-card">
+          <button class="bbi-prompt-open" type="button" @click="openTagPrompt(JAILBREAK_PROMPT_META)">
+            <span class="bbi-prompt-name">破限词</span>
+            <span class="bbi-prompt-state" :class="{ 'is-custom': isTagPromptCustom('jailbreak') }">
+              {{ isTagPromptCustom('jailbreak') ? '已自定义' : '默认' }}
+            </span>
+            <Icon name="edit" class="bbi-prompt-edit" />
+          </button>
+        </div>
+      </div>
+    </SectionTabs>
 
     <!-- ===== 排除角色弹窗:搜索 + 勾选列表 ===== -->
     <ModalMask :open="excludeOpen" @close="closeExclude">
@@ -2047,8 +1987,9 @@ async function confirmUpdate() {
   cursor: pointer;
 }
 .bbi-bonus-cat-pills button.is-active {
-  border-color: #c49a5c;
-  color: #c49a5c;
+  border-color: var(--bbi-accent);
+  background: var(--bbi-accent-soft);
+  color: var(--bbi-ink);
   font-weight: 600;
 }
 .bbi-bonus-list {
@@ -2072,13 +2013,13 @@ async function confirmUpdate() {
   font-weight: 400;
 }
 
-/* —— 版本标签:实心强调底 + 反白字,点击可重新检查 —— */
+/* 版本按钮也跟随当前主题。 */
 .bbi-ver {
-  border: 0;
+  border: 1px solid var(--bbi-accent);
   padding: 7px 12px;
   border-radius: var(--bbi-radius-pill);
-  background: var(--bbi-accent);
-  color: var(--bbi-accent-ink);
+  background: var(--bbi-accent-soft);
+  color: var(--bbi-ink);
   cursor: pointer;
   font-family: var(--bbi-font-mono);
   font-size: 13px;

@@ -8,15 +8,19 @@ const props = withDefaults(
     title?: string;
     /** 初始是否展开 */
     open?: boolean;
+    /** 首次展开时才挂载内容，收起后保留表单。 */
+    lazy?: boolean;
   }>(),
   { title: '', open: true },
 );
 
 const expanded = ref(props.open);
+const hasOpened = ref(props.open);
 const emit = defineEmits<{ toggle: [expanded: boolean] }>();
 
 function toggle(): void {
   expanded.value = !expanded.value;
+  if (expanded.value) hasOpened.value = true;
   emit('toggle', expanded.value);
 }
 
@@ -33,10 +37,10 @@ function toggle(): void {
       </slot>
       <Icon name="chevron" class="bbi-collapsible-chevron" />
     </button>
-    <div class="bbi-collapsible-outer">
+    <div class="bbi-collapsible-outer" :inert="!expanded">
       <div class="bbi-collapsible-inner">
         <div class="bbi-collapsible-body">
-          <slot />
+          <slot v-if="!lazy || hasOpened" />
         </div>
       </div>
     </div>

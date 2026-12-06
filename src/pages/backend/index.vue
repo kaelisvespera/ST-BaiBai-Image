@@ -81,4 +81,14 @@ const activePanel = computed(() => PANELS[viewing.value]);
 .bbi-page-head {
   flex-wrap: wrap;
 }
+.bbi-page-head .bbi-seg.is-on {
+  color: var(--bbi-ink);
+  font-weight: 600;
+}
+.bbi-page-head .bbi-seg:focus-visible {
+  outline-color: var(--bbi-ink);
+}
+@media (max-width: 640px) {
+  .bbi-page-head .bbi-seg { min-height: 44px; }
+}
 </style>

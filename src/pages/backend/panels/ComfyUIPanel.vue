@@ -799,7 +799,59 @@ function applyAssist() {
         </div>
       </Collapsible>
 
-      <Collapsible title="提示词库" :open="false">
+      <Collapsible title="连接设置" :open="false" lazy>
+        <div class="grp">
+          <div v-for="server in settings.comfyui.servers" :key="server.id" class="grp-item srv-item">
+            <input
+              v-model="server.name"
+              class="bbi-input srv-name"
+              type="text"
+              placeholder="名称"
+              spellcheck="false"
+              aria-label="渠道名称"
+            />
+            <input
+              v-model="server.url"
+              class="bbi-input"
+              type="text"
+              placeholder="http://127.0.0.1:8188"
+              spellcheck="false"
+              aria-label="渠道地址"
+            />
+            <span class="item-ops">
+              <button
+                class="icon-btn"
+                type="button"
+                :disabled="!!testingServerId"
+                :title="testingServerId === server.id ? '连接中…' : '测试这个渠道'"
+                aria-label="测试这个渠道"
+                @click="onTestServer(server)"
+              >
+                <Icon :name="testingServerId === server.id ? 'refresh' : 'plug'" :size="14" />
+              </button>
+              <button
+                class="icon-btn is-danger"
+                type="button"
+                :disabled="plansUsingServer(server.id).length > 0"
+                :title="serverRemoveTitle(server)"
+                aria-label="删除这个渠道"
+                @click="askRemoveServer(server)"
+              >
+                <Icon name="trash" :size="14" />
+              </button>
+            </span>
+          </div>
+        </div>
+        <div class="list-foot">
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="addServer">
+            <Icon name="plus" :size="12" />
+            添加渠道
+          </button>
+        </div>
+        <p class="grp-foot">正被方案使用的渠道不能删除;先在方案里换到别的渠道。</p>
+      </Collapsible>
+
+      <Collapsible title="提示词库" :open="false" lazy>
         <div class="grp">
           <div v-for="set in promptLibrary" :key="set.id" class="grp-item">
             <button class="item-main" type="button" @click="openPromptSet(set)">
@@ -858,58 +910,6 @@ function applyAssist() {
         <p class="grp-foot">
           每套提示词含「书写规范」与「思维链」两份,配套使用。内置的只读、随插件更新;想改就复制一份。正被方案使用的不能删除。
         </p>
-      </Collapsible>
-
-      <Collapsible title="渠道" :open="false">
-        <div class="grp">
-          <div v-for="server in settings.comfyui.servers" :key="server.id" class="grp-item srv-item">
-            <input
-              v-model="server.name"
-              class="bbi-input srv-name"
-              type="text"
-              placeholder="名称"
-              spellcheck="false"
-              aria-label="渠道名称"
-            />
-            <input
-              v-model="server.url"
-              class="bbi-input"
-              type="text"
-              placeholder="http://127.0.0.1:8188"
-              spellcheck="false"
-              aria-label="渠道地址"
-            />
-            <span class="item-ops">
-              <button
-                class="icon-btn"
-                type="button"
-                :disabled="!!testingServerId"
-                :title="testingServerId === server.id ? '连接中…' : '测试这个渠道'"
-                aria-label="测试这个渠道"
-                @click="onTestServer(server)"
-              >
-                <Icon :name="testingServerId === server.id ? 'refresh' : 'plug'" :size="14" />
-              </button>
-              <button
-                class="icon-btn is-danger"
-                type="button"
-                :disabled="plansUsingServer(server.id).length > 0"
-                :title="serverRemoveTitle(server)"
-                aria-label="删除这个渠道"
-                @click="askRemoveServer(server)"
-              >
-                <Icon name="trash" :size="14" />
-              </button>
-            </span>
-          </div>
-        </div>
-        <div class="list-foot">
-          <button class="bbi-btn bbi-btn-sm" type="button" @click="addServer">
-            <Icon name="plus" :size="12" />
-            添加渠道
-          </button>
-        </div>
-        <p class="grp-foot">正被方案使用的渠道不能删除;先在方案里换到别的渠道。</p>
       </Collapsible>
     </div>
 
@@ -1800,8 +1800,11 @@ function applyAssist() {
   gap: 4px;
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--bbi-accent);
+  color: var(--bbi-ink);
   white-space: nowrap;
+}
+.in-use .bbi-icon, .plan-current .bbi-icon {
+  color: var(--bbi-accent);
 }
 
 /* —— 按钮:图标钮(行尾操作)与文字钮(次要动作),都不带框 —— */

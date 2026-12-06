@@ -1,2 +1,2 @@
-import"./index.D1RVw0T9.chunk.js";
+import"./index.BLKxJZNT.chunk.js";
 //# sourceMappingURL=index.js.map

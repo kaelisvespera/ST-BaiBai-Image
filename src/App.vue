@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
 import NavBar from '@/components/NavBar.vue';
-import SelectionPreviewOrb from '@/components/SelectionPreviewOrb.vue';
-import { settings } from '@/state/settings';
 import FloatingOrb from '@/components/FloatingOrb.vue';
 import { vTtBack } from '@/components/tauriBack';
 import { getPage } from '@/pages/registry';
@@ -92,7 +90,6 @@ const windowStyle = computed(() => {
          各页弹窗 Teleport 到此,避开 iOS「可滚动祖先内 fixed 后代定位错乱」(详见 state/ui.ts)。 -->
     <div ref="modalHost"></div>
     <!-- 悬浮球:留在 shadow 内才能用 --bbi-* 主题变量;自身 position:fixed 贴边,不受 host 影响 -->
-    <SelectionPreviewOrb v-if="settings.enabled && settings.autoTag.selectDraw?.enabled && settings.autoTag.selectDraw.showOrb" />
     <FloatingOrb v-if="ui.showOrb" />
     <Transition name="bbi-fade">
       <div
