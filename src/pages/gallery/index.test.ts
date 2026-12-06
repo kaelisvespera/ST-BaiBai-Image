@@ -14,6 +14,25 @@ import { confirmDialog } from '@/components/confirm';
 
 declare const toastr: { success: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
 
+// The browser probe uses the real virtual grid. Expose its component contract to the Node renderer.
+vi.mock('./GalleryGrid.vue', async () => {
+  const { defineComponent, h } = await import('vue');
+  return { default: defineComponent({
+    props: ['images', 'name', 'density', 'selecting', 'selected'],
+    emits: ['activate'],
+    setup(props, { emit, expose }) {
+      expose({ getAnchor: () => null, restoreAnchor: async () => false, focusImage: async () => true });
+      return () => h('ul', { class: 'gal-grid' }, props.images.map((item: { key: string; src: string }) =>
+        h('button', {
+          class: 'gal-thumb', 'data-image-key': item.key,
+          'aria-pressed': props.selecting ? props.selected.has(item.key) : undefined,
+          onClick: () => emit('activate', item),
+        }, [h('img', { src: item.src })]),
+      ));
+    },
+  }) };
+});
+
 vi.mock('@/components/Icon.vue', () => ({ default: () => null }));
 vi.mock('@/components/confirm', () => ({ confirmDialog: vi.fn() }));
 vi.mock('@/floor/lightbox', () => ({ openLightbox: vi.fn() }));
@@ -56,10 +75,11 @@ interface TestNode {
   props: Record<string, unknown>;
   children: TestNode[];
   parent: TestNode | null;
+  closest: () => null;
 }
 
 function node(type: string, text = ''): TestNode {
-  return { type, text, props: {}, children: [], parent: null };
+  return { type, text, props: {}, children: [], parent: null, closest: () => null };
 }
 
 function remove(child: TestNode): void {
@@ -82,6 +102,7 @@ const renderer = createRenderer<TestNode, TestNode>({
   setText: (target, text) => { target.text = text; },
   setElementText: (target, text) => { target.text = text; target.children = []; },
   patchProp: (target, key, _previous, value) => { target.props[key] = value; },
+  querySelector: () => null,
   parentNode: target => target.parent,
   nextSibling: target => {
     const siblings = target.parent?.children ?? [];
@@ -119,15 +140,29 @@ async function click(target: TestNode): Promise<void> {
   await nextTick();
 }
 
-async function change(target: TestNode): Promise<void> {
-  (target.props.onChange as () => void)();
+async function change(target: TestNode, value: string): Promise<void> {
+  (target.props.onChange as (event: object) => void)({ target: { value } });
   await nextTick();
 }
+
+function roles(root: TestNode): TestNode[] {
+  return find(root, '.gal-role').filter(button => button.props['data-folder']);
+}
+
+function roleCounts(root: TestNode): number[] {
+  return roles(root).map(button => Number.parseInt(text(find(button, '.gal-role-count')[0]), 10));
+}
+
+async function openRole(root: TestNode, folder: string): Promise<void> {
+  const button = find(root, '.gal-role').find(button => button.props['data-folder'] === folder);
+  if (!button) throw Error('Role not found: ' + folder);
+  await click(button);
+}
+
 
 const prefix = '\u67cf\u5b9d\u7ed8_';
 const alpha = `${prefix}Alpha`;
 const beta = `${prefix}Beta`;
-const expandedKey = 'bbi.ui.galleryExpanded.v1';
 /** 删除调用要的是归一化 key（解码、无前导斜杠），与组件 image.key、markImagesMissing 同一口径；<img> 用的编码 src 是另一回事（见 imageSrc）。 */
 const keyOf = (folder: string, file: string) => `user/images/${folder}/${file}`;
 let ctx: STContext;
@@ -158,8 +193,6 @@ beforeEach(() => {
   vi.mocked(listUserImages).mockImplementation(async folder =>
     Array.from({ length: folder === alpha ? 53 : 5 }, (_, i) => `image-${i}.png`),
   );
-  // 默认每张 1 KB:体积相关断言用得上,其余用例无副作用
-  vi.mocked(probeUserImage).mockResolvedValue({ exists: true, size: 1024 });
   vi.mocked(deleteImageFileOnly).mockResolvedValue(undefined);
   vi.mocked(confirmDialog).mockResolvedValue(true);
 });
@@ -171,8 +204,8 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe('gallery on-demand rendering', () => {
-  it('limits simultaneous folder requests and still displays the other groups if one fails', async () => {
+describe('continuous gallery albums', () => {
+  it('limits simultaneous folder requests and keeps the other groups if one fails', async () => {
     const folders = Array.from({ length: 24 }, (_, i) => prefix + i);
     vi.mocked(listUserImageFolders).mockResolvedValue(folders);
     let active = 0;
@@ -187,282 +220,181 @@ describe('gallery on-demand rendering', () => {
       return ['sample.png'];
     });
     const root = await mount();
+    expect(peak).toBe(6);
     release();
     await flush();
-    expect(find(root, '.gal-fold-trigger')).toHaveLength(23);
-    expect(peak).toBeLessThanOrEqual(6);
+    expect(roles(root)).toHaveLength(23);
+    expect(find(root, '.gal-thumb')).toHaveLength(23);
+    expect(text(root)).toContain('1 个角色目录读取失败');
   });
 
-  it('starts folded without image nodes, including when old collapsed preferences exist', async () => {
-    stored.set('bbi.ui.galleryCollapsed.v1', JSON.stringify([beta]));
+  it('opens all photos by default, ignoring the retired expansion and collapse preferences', async () => {
+    stored.set('bbi.ui.galleryExpanded.v1', JSON.stringify([beta]));
+    stored.set('bbi.ui.galleryCollapsed.v1', JSON.stringify([alpha]));
     const root = await mount();
-    expect(find(root, '.gal-fold-trigger').map(head => head.props['aria-expanded'])).toEqual([false, false]);
-    expect(find(root, 'img')).toHaveLength(0);
-    // 折叠容器本身常驻(高度过渡要有 0fr 起点),但没展开过的组不渲染任何内容
-    expect(find(root, '.gal-fold-wrap')).toHaveLength(2);
-    expect(find(root, '.gal-fold-body')).toHaveLength(0);
-  });
-
-  it('adds at most 24 images per click, handles the remainder and keeps folded groups loaded', async () => {
-    const root = await mount();
-    const [alphaHead, betaHead] = find(root, '.gal-fold-trigger');
-    await click(alphaHead);
-    expect(find(root, 'img')).toHaveLength(24);
-    expect(find(root, 'img').every(image => image.props.loading === 'lazy')).toBe(true);
-    await click(find(root, '.gal-more')[0]);
-    expect(find(root, 'img')).toHaveLength(48);
-    expect(find(root, '.gal-more')[0].children.some(child => child.text.includes('5'))).toBe(true);
-    await click(find(root, '.gal-more')[0]);
-    expect(find(root, 'img')).toHaveLength(53);
+    expect(text(find(root, '.gal-heading')[0])).toBe('全部图片');
+    expect(text(find(root, '.gal-count')[0])).toContain('58 张');
+    expect(find(root, '.gal-thumb')).toHaveLength(58);
+    expect(find(root, '.gal-sort')[0].props.value).toBe('new');
+    expect(find(root, '.gal-density')[0].props.value).toBe('standard');
     expect(find(root, '.gal-more')).toHaveLength(0);
-
-    // 收起只把高度归零,<img> 必须留在 DOM 里:重挂一次就是一张图一个网络往返
-    // (/user/images 不带 maxAge,Firefox 更是 no-store),公网连 ST 时会白屏一拍。
-    await click(alphaHead);
-    expect(find(root, '.gal-fold-wrap')[0].props.class).toContain('is-collapsed');
-    expect(find(root, 'img')).toHaveLength(53);
-    await click(alphaHead);
-    expect(find(root, '.gal-fold-wrap')[0].props.class).not.toContain('is-collapsed');
-    expect(find(root, 'img')).toHaveLength(53);
-    await click(betaHead);
-    expect(find(root, 'img')).toHaveLength(58);
-    expect(find(root, '.gal-more')).toHaveLength(0);
+    expect(find(root, '.gal-fold-trigger')).toHaveLength(0);
   });
 
-  it('remembers manual expansion but resets batch sizes on remount and folds new groups', async () => {
-    let root = await mount();
-    await click(find(root, '.gal-fold-trigger')[0]);
-    await click(find(root, '.gal-more')[0]);
-    expect(JSON.parse(stored.get(expandedKey)!)).toEqual([alpha]);
-
-    vi.mocked(listUserImageFolders).mockResolvedValue([alpha, beta, `${prefix}Gamma`]);
-    root = await mount();
-    expect(find(root, 'img')).toHaveLength(24);
-    expect(find(root, '.gal-fold-trigger').map(head => head.props['aria-expanded'])).toEqual([true, false, false]);
-    await click(find(root, '.gal-fold-trigger')[0]);
-    expect(JSON.parse(stored.get(expandedKey)!)).toEqual([]);
-    root = await mount();
-    expect(find(root, 'img')).toHaveLength(0);
-  });
-
-  it.each(['invalid json', '{}', 'null', '[123, null]'])(
-    'falls back to folded groups for unusable preferences: %s',
-    async raw => {
-      stored.set(expandedKey, raw);
-      expect(find(await mount(), 'img')).toHaveLength(0);
-    },
-  );
-
-  it('still toggles and loads batches when localStorage is unavailable', async () => {
+  it('can change sorting and size when preferences cannot be saved', async () => {
     vi.stubGlobal('localStorage', {
-      getItem: () => { throw new Error('Storage disabled'); },
-      setItem: () => { throw new Error('Storage disabled'); },
+      getItem() { throw Error('unavailable'); },
+      setItem() { throw Error('unavailable'); },
     });
     const root = await mount();
-    expect(find(root, 'img')).toHaveLength(0);
-    await click(find(root, '.gal-fold-trigger')[0]);
-    await click(find(root, '.gal-more')[0]);
-    expect(find(root, 'img')).toHaveLength(48);
+    await change(find(root, '.gal-sort')[0], 'old');
+    await change(find(root, '.gal-density')[0], 'compact');
+    expect(find(root, '.gal-sort')[0].props.value).toBe('old');
+    expect(find(root, '.gal-density')[0].props.value).toBe('compact');
+    expect(find(root, '.gal-thumb')).toHaveLength(58);
   });
 
-  it('does not open groups just because they match a search', async () => {
+  it('searches role names, switches albums, and leaves the complete album accessible', async () => {
     const root = await mount();
-    (find(root, 'input')[0].props['onUpdate:modelValue'] as (query: string) => void)('Beta');
+    (find(root, '.gal-search')[0].props['onUpdate:modelValue'] as (query: string) => void)('BeTA');
     await nextTick();
-    expect(find(root, '.gal-fold-trigger')).toHaveLength(1);
-    expect(find(root, 'img')).toHaveLength(0);
-    await click(find(root, '.gal-fold-trigger')[0]);
-    expect(find(root, 'img')).toHaveLength(5);
-  });
-});
-
-// 体积统计暂时禁用:作者不满意「逐张 HEAD 读 Content-Length」的方案(见 index.vue 的 load())。
-// 以下用例原样保留,恢复 measureSizes 调用时去掉 .skip 即可。
-describe.skip('gallery size readout', () => {
-  it('sums measured bytes per group and in total, sizing every image including unrendered ones', async () => {
-    const root = await mount();
-    // 58 张全都量过(懒加载只是渲染策略,体积统计必须覆盖整组,否则角标随下拉往上跳)
-    expect(vi.mocked(probeUserImage)).toHaveBeenCalledTimes(58);
-    expect(find(root, '.gal-size').map(text)).toEqual(['53 KB', '5.0 KB']);
-    expect(text(find(root, '.gal-count')[0])).toContain('58 KB');
-    // 量全了就不带「≥」,也不再显示「还在量」的加号
-    expect(find(root, '.gal-size').some(span => text(span).includes('≥'))).toBe(false);
-    expect(find(root, '.gal-measuring')).toHaveLength(0);
+    expect(roles(root).map(button => button.props['data-folder'])).toEqual([beta]);
+    expect(find(root, '.gal-thumb')).toHaveLength(58);
+    await openRole(root, beta);
+    expect(text(find(root, '.gal-heading')[0])).toBe('Beta');
+    expect(find(root, '.gal-thumb')).toHaveLength(5);
+    await openRole(root, '');
+    expect(find(root, '.gal-thumb')).toHaveLength(58);
+    expect(listUserImages).toHaveBeenCalledTimes(2);
+    expect(probeUserImage).not.toHaveBeenCalled();
   });
 
-  it('marks partial sums with ≥ and never counts an unmeasurable file as zero', async () => {
-    // 探不到大小的那些(HEAD 失败 / 缺 Content-Length)一律不计入,而不是当 0 字节累加:
-    // 谎报 0 会让「量不到」看起来像「量到了,就是空的」。
-    vi.mocked(probeUserImage).mockImplementation(async src =>
-      src.includes(encodeURIComponent(alpha))
-        ? (src.endsWith('image-0.png') ? { exists: true, size: 2048 } : null)
-        : { exists: true, size: null },
-    );
+  it('sorts parseable generation timestamps across folders without requesting image metadata', async () => {
+    const makeFile = (time: number) => 'bbi_1234567890abcd_0_0123456789abcd-g' + time.toString(36) + 'abcd.png';
+    const early = makeFile(1700000000000);
+    const late = makeFile(1710000000000);
+    vi.mocked(listUserImages).mockImplementation(async folder => folder === alpha ? [early, 'unknown.png'] : [late]);
     const root = await mount();
-    // Alpha 只量出一张 → 带 ≥;Beta 一张都没量出来 → 整个角标不显示(而非 0 B)
-    expect(find(root, '.gal-size').map(text)).toEqual(['≥ 2.0 KB']);
-    expect(text(find(root, '.gal-count')[0])).toContain('2.0 KB');
+    const keys = () => find(root, '.gal-thumb').map(button => button.props['data-image-key']);
+    expect(keys()).toEqual([keyOf(beta, late), keyOf(alpha, early), keyOf(alpha, 'unknown.png')]);
+    await change(find(root, '.gal-sort')[0], 'old');
+    expect(keys()).toEqual([keyOf(alpha, early), keyOf(beta, late), keyOf(alpha, 'unknown.png')]);
+    await change(find(root, '.gal-density')[0], 'large');
+    const reopened = await mount();
+    expect(find(reopened, '.gal-sort')[0].props.value).toBe('old');
+    expect(find(reopened, '.gal-density')[0].props.value).toBe('large');
+    expect(probeUserImage).not.toHaveBeenCalled();
   });
 
-  it('skips already-measured images when reloading', async () => {
+  it('opens an image immediately and only reads a sidecar when the displayed image asks for its prompt', async () => {
+    const fetch = vi.fn(async () => Response.json({ prompt: 'paper lantern', seed: 38 }));
+    vi.stubGlobal('fetch', fetch);
+    vi.mocked(sidecarPathFor).mockImplementation(key => '/' + key + '.json');
     const root = await mount();
-    expect(vi.mocked(probeUserImage)).toHaveBeenCalledTimes(58);
-    vi.mocked(listUserImages).mockImplementation(async folder =>
-      Array.from({ length: folder === alpha ? 54 : 5 }, (_, i) => `image-${i}.png`),
-    );
-    await click(find(root, '.gal-icon-btn')[0]);
-    await flush();
-    // 只有新增的那一张要量
-    expect(vi.mocked(probeUserImage)).toHaveBeenCalledTimes(59);
-    expect(find(root, '.gal-size').map(text)).toEqual(['54 KB', '5.0 KB']);
-  });
-});
-
-describe('gallery size readout disabled', () => {
-  it('issues no HEAD probes and renders no size UI', async () => {
-    const root = await mount();
-    // 进页零体积探测;刷新也不该冒出来——请求数随图库线性增长正是暂时停用它的原因
-    expect(vi.mocked(probeUserImage)).not.toHaveBeenCalled();
-    await click(find(root, '.gal-icon-btn')[0]);
-    await flush();
-    expect(vi.mocked(probeUserImage)).not.toHaveBeenCalled();
-    // 分组角标、总计体积、测量中的「+」一律不出现
-    expect(find(root, '.gal-size')).toHaveLength(0);
-    expect(find(root, '.gal-measuring')).toHaveLength(0);
-    expect(text(find(root, '.gal-count')[0])).not.toContain('KB');
+    await click(find(root, '.gal-thumb')[1]);
+    const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
+    expect(sequence.length).toBe(58);
+    expect(sequence.initialIndex).toBe(1);
+    const image = sequence.getImage(1);
+    expect(image.key).toBe(keyOf(alpha, 'image-1.png'));
+    expect(fetch).not.toHaveBeenCalled();
+    expect(sidecarPathFor).not.toHaveBeenCalled();
+    expect(await image.loadPrompt!(new AbortController().signal)).toMatch(/paper lantern[\s\S]*Seed: 38/);
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(probeUserImage).not.toHaveBeenCalled();
   });
 });
 
 describe('gallery multi-select delete', () => {
-  /** 进入选择态并展开 Alpha。 */
   async function selectMode(): Promise<TestNode> {
     const root = await mount();
+    await openRole(root, alpha);
     await click(find(root, '.gal-select-toggle')[0]);
-    await click(find(root, '.gal-fold-trigger')[0]);
     return root;
   }
 
-  it('keeps thumbnails opening the lightbox until selection mode is on', async () => {
-    const root = await mount();
-    await click(find(root, '.gal-fold-trigger')[0]);
-    expect(find(root, '.gal-check')).toHaveLength(0);
-    await click(find(root, '.gal-thumb')[0]);
-    await flush();
-    expect(vi.mocked(openLightbox)).toHaveBeenCalledTimes(1);
-
+  it('selects thumbnails without opening the viewer and clears selection when leaving the album', async () => {
+    const root = await selectMode();
+    await click(find(root, '.gal-thumb')[1]);
+    expect(openLightbox).not.toHaveBeenCalled();
+    expect(find(root, '.gal-thumb')[1].props['aria-pressed']).toBe(true);
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('1 张');
+    await openRole(root, beta);
+    expect(find(root, '.gal-actionbar')).toHaveLength(0);
     await click(find(root, '.gal-select-toggle')[0]);
-    await click(find(root, '.gal-thumb')[0]);
-    await flush();
-    // 选择态下点图只勾选,不再放大
-    expect(vi.mocked(openLightbox)).toHaveBeenCalledTimes(1);
-    expect(find(root, '.gal-thumb')[0].props.class).toContain('is-selected');
-    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('1');
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('0 张');
   });
 
-  it('deletes the picked images and their sidecars, then drops them in place', async () => {
+  it('deletes only picked images and their sidecars and updates visible counts in place', async () => {
     const root = await selectMode();
     await click(find(root, '.gal-thumb')[0]);
     await click(find(root, '.gal-thumb')[2]);
-    // 先把 Alpha 翻到第二批:删除后不能把用户翻出来的批次重置回 24 张
-    await click(find(root, '.gal-more')[0]);
-    expect(find(root, 'img')).toHaveLength(48);
-
-    await click(find(root, '.bbi-btn-danger')[0]);
+    await click(find(root, '.gal-delete')[0]);
     await flush();
-
-    expect(vi.mocked(confirmDialog)).toHaveBeenCalledTimes(1);
+    expect(confirmDialog).toHaveBeenCalledOnce();
     expect(vi.mocked(deleteImageFileOnly).mock.calls.map(call => call[0])).toEqual([
-      keyOf(alpha, 'image-0.png'),
-      keyOf(alpha, 'image-2.png'),
+      keyOf(alpha, 'image-0.png'), keyOf(alpha, 'image-2.png'),
     ]);
-    // 就地摘除:53 → 51,且没有重新拉目录(重新 load 会把展开态和批次全重置)
-    expect(vi.mocked(listUserImages)).toHaveBeenCalledTimes(2);
-    expect(find(root, '.gal-badge').map(text)).toEqual(['51', '5']);
-    // 已显示张数(48)不变,后面的图往前补位——删两张不该让用户重新往下翻
-    expect(find(root, 'img')).toHaveLength(48);
-    expect(text(find(root, '.gal-count')[0])).toContain('56 张');
-    // 体积显示已暂时禁用(见 load()):删除后就地渲染的列表里也不该出现任何体积角标
-    expect(find(root, '.gal-size')).toHaveLength(0);
-    // 楼层卡片据此立刻降级,不必等它自己 404
-    expect(isImageMissing(`user/images/${alpha}/image-0.png`)).toBe(true);
-    expect(isImageMissing(`user/images/${alpha}/image-1.png`)).toBe(false);
-    // 选中项清空后自动退出选择态
+    expect(listUserImages).toHaveBeenCalledTimes(2);
+    expect(roleCounts(root)).toEqual([51, 5]);
+    expect(isImageMissing(keyOf(alpha, 'image-0.png'))).toBe(true);
+    expect(isImageMissing(keyOf(alpha, 'image-1.png'))).toBe(false);
     expect(find(root, '.gal-actionbar')).toHaveLength(0);
   });
 
-  it('selects the whole group from the header checkbox, not just the rendered batch', async () => {
+  it('selects all images from the current album and returns to all images after deleting an entire role', async () => {
     const root = await selectMode();
-    expect(find(root, 'img')).toHaveLength(24);
-    await change(find(root, '.gal-group-check')[0].children[0]);
-    // 懒加载只渲染了 24 张,但「全选这个角色」指的是这个角色的全部 53 张
-    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('53');
-
-    await click(find(root, '.bbi-btn-danger')[0]);
+    await click(find(root, '.gal-select-album')[0]);
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('53 张');
+    await click(find(root, '.gal-delete')[0]);
     await flush();
-    expect(vi.mocked(deleteImageFileOnly)).toHaveBeenCalledTimes(53);
-    // 删空的分组整组消失
-    expect(find(root, '.gal-fold-trigger')).toHaveLength(1);
-    expect(text(find(root, '.gal-count')[0])).toContain('1 位角色');
+    expect(deleteImageFileOnly).toHaveBeenCalledTimes(53);
+    expect(roleCounts(root)).toEqual([5]);
+    expect(text(find(root, '.gal-heading')[0])).toBe('全部图片');
+    expect(text(find(root, '.gal-count')[0])).toContain('5 张');
   });
 
-  it('keeps the files when the confirmation is declined', async () => {
+  it('keeps files and selection when the confirmation is declined', async () => {
     vi.mocked(confirmDialog).mockResolvedValue(false);
     const root = await selectMode();
     await click(find(root, '.gal-thumb')[0]);
-    await click(find(root, '.bbi-btn-danger')[0]);
+    await click(find(root, '.gal-delete')[0]);
     await flush();
-    expect(vi.mocked(deleteImageFileOnly)).not.toHaveBeenCalled();
-    // 取消不该顺手把选中项清掉:用户多半是想再核对一遍
-    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('1');
-    expect(find(root, '.gal-badge').map(text)).toEqual(['53', '5']);
+    expect(deleteImageFileOnly).not.toHaveBeenCalled();
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('1 张');
+    expect(roleCounts(root)).toEqual([53, 5]);
   });
 
-  it('keeps failed deletions selected and reports them instead of pretending they went', async () => {
-    vi.mocked(deleteImageFileOnly).mockImplementation(async path => {
-      if (path.endsWith('image-1.png')) throw new Error('EBUSY');
+  it('retains failed deletions for retry, marking only successful deletions missing', async () => {
+    vi.mocked(deleteImageFileOnly).mockImplementation(async key => {
+      if (key.endsWith('image-1.png')) throw new Error('EBUSY');
     });
     const root = await selectMode();
     await click(find(root, '.gal-thumb')[0]);
     await click(find(root, '.gal-thumb')[1]);
-    await click(find(root, '.bbi-btn-danger')[0]);
+    await click(find(root, '.gal-delete')[0]);
     await flush();
-
-    // 成功的摘掉、失败的留在列表里且仍勾着,用户可以直接重试
-    expect(find(root, '.gal-badge').map(text)).toEqual(['52', '5']);
-    expect(isImageMissing(`user/images/${alpha}/image-0.png`)).toBe(true);
-    expect(isImageMissing(`user/images/${alpha}/image-1.png`)).toBe(false);
-    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('1');
-    expect(toastr.error).toHaveBeenCalled();
+    expect(roleCounts(root)).toEqual([52, 5]);
+    expect(isImageMissing(keyOf(alpha, 'image-0.png'))).toBe(true);
+    expect(isImageMissing(keyOf(alpha, 'image-1.png'))).toBe(false);
+    expect(find(root, '.gal-thumb')[0].props['aria-pressed']).toBe(true);
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('1 张');
+    expect(toastr.error).toHaveBeenCalledOnce();
     expect(toastr.success).not.toHaveBeenCalled();
   });
 
-  it('drops the selection when leaving selection mode', async () => {
-    const root = await selectMode();
-    await click(find(root, '.gal-thumb')[0]);
-    await click(find(root, '.gal-select-toggle')[0]);
-    await click(find(root, '.gal-select-toggle')[0]);
-    // 留着上次的选中项,下次进来会对着一批不记得为何选中的图按删除
-    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('0');
-    expect(find(root, '.gal-thumb')[0].props.class).not.toContain('is-selected');
-  });
-
-  it('puts the action bar right below the toolbar, not after the (possibly very long) list', async () => {
-    // 呼出它的「选择」钮在工具条里。操作条若摆在列表末尾,角色多时按下去屏幕上什么都不动,
-    // 像没生效;吸顶则一按就看见。这条锁的是顺序——CSS 的 sticky 单测看不见,但 DOM 顺序看得见。
+  it('clears selection on exit and selects every role in the all-images album', async () => {
     const root = await mount();
     await click(find(root, '.gal-select-toggle')[0]);
-    const page = find(root, '.bbi-page')[0];
-    const order = page.children.map(child => String(child.props.class ?? ''));
-    expect(order.findIndex(cls => cls.includes('gal-actionbar')))
-      .toBeLessThan(order.findIndex(cls => cls.includes('gal-groups')));
-  });
-
-  it('uses the shared .bbi-checkbox so themes restyling it (pastel redraws the tick) apply here too', async () => {
-    const root = await selectMode();
-    const box = find(root, '.gal-group-check')[0].children[0];
-    expect(String(box.props.class ?? '')).toContain('bbi-checkbox');
+    await click(find(root, '.gal-select-album')[0]);
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('58 张');
+    await click(find(root, '.gal-select-toggle')[0]);
+    await click(find(root, '.gal-select-toggle')[0]);
+    expect(text(find(root, '.gal-actionbar-count')[0])).toContain('0 张');
+    expect(find(root, '.gal-thumb').every(button => button.props['aria-pressed'] === false)).toBe(true);
   });
 });
+
 
 describe('legacy gallery from the user controls', () => {
   const file = 'bbi_First-Chat_0_0123456789abcd-g1abc.png';
@@ -502,15 +434,16 @@ describe('legacy gallery from the user controls', () => {
     vi.mocked(listUserImages).mockResolvedValue([file]);
     const fetch = host();
     const root = await mount();
-    expect(find(root, '.gal-badge').map(text)).toEqual(['2']);
-    await click(find(root, '.gal-fold-trigger')[0]);
+    expect(roleCounts(root)).toEqual([2]);
+
     const thumbs = find(root, '.gal-thumb');
     const sources = thumbs.map(thumb => find(thumb, 'img')[0].props.src);
     expect(sources).toEqual(expect.arrayContaining(['/' + key, '/user/images/' + encodeURIComponent(alpha) + '/' + file]));
     fetch.mockClear();
     await click(thumbs[sources.indexOf('/' + key)]);
     await flush();
-    expect(openLightbox).toHaveBeenCalledWith(expect.objectContaining({
+    const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
+    expect(sequence.getImage(sequence.initialIndex)).toEqual(expect.objectContaining({
       src: '/' + key, prompt: expect.stringMatching(/blue heron[\s\S]*Seed: 42/),
     }));
     expect(sidecarPathFor).not.toHaveBeenCalled();
@@ -528,16 +461,18 @@ describe('legacy gallery from the user controls', () => {
     const root = await mount();
     try {
       expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/files/verify']);
-      expect(find(root, '.gal-badge').map(text)).toEqual(['1']);
-      await click(find(root, '.gal-fold-trigger')[0]);
+      expect(roleCounts(root)).toEqual([1]);
+
       expect(find(root, 'img').map(img => img.props.src))
         .toEqual(['/user/images/' + encodeURIComponent(alpha) + '/modern.png']);
+      await click(find(root, '.gal-thumb')[0]);
+      expect(vi.mocked(openLightbox).mock.calls[0][0].sequence?.length).toBe(1);
     } finally {
       release(Response.json({ [key]: true }));
       await flush();
     }
-    expect(find(root, '.gal-fold-trigger')).toHaveLength(1);
-    expect(find(root, '.gal-badge').map(text)).toEqual(['2']);
+    expect(roles(root)).toHaveLength(1);
+    expect(roleCounts(root)).toEqual([2]);
     expect(find(root, 'img').map(img => img.props.src)).toContain('/' + key);
   });
 
@@ -570,16 +505,16 @@ describe('legacy gallery from the user controls', () => {
     vi.mocked(listUserImageFolders).mockResolvedValue([]);
     const fetch = host();
     const root = await mount();
-    expect(find(root, '.gal-badge')).toHaveLength(0);
+    expect(roles(root)).toHaveLength(0);
     expect(fetch).not.toHaveBeenCalled();
     await click(find(root, '.gal-find-legacy')[0]);
     await flush();
     expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/characters/chats', '/api/chats/get', '/api/files/verify']);
-    expect(find(root, '.gal-fold-trigger').map(text).join('')).toContain('Remote');
-    expect(find(root, '.gal-badge').map(text)).toEqual(['1']);
+    expect(roles(root).map(text).join('')).toContain('Remote');
+    expect(roleCounts(root)).toEqual([1]);
     fetch.mockClear();
     const reopened = await mount();
-    expect(find(reopened, '.gal-badge').map(text)).toEqual(['1']);
+    expect(roleCounts(reopened)).toEqual([1]);
     expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/files/verify']);
   });
 
@@ -603,7 +538,7 @@ describe('legacy gallery from the user controls', () => {
     expect(fetch.mock.calls.every(call => call[0] === '/api/files/verify')).toBe(true);
     expect((await readLegacyIndex(ctx)).map(row => row.key)).toEqual([key]);
     const reopened = await mount();
-    await click(find(reopened, '.gal-fold-trigger')[0]);
+
     expect(find(reopened, 'img').map(img => img.props.src)).toEqual(['/' + key]);
   });
 
@@ -614,13 +549,13 @@ describe('legacy gallery from the user controls', () => {
     vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
     vi.mocked(listUserImages).mockResolvedValue(['modern.png']);
     const root = await mount();
-    expect(find(root, '.gal-badge').map(text)).toEqual(['2']);
+    expect(roleCounts(root)).toEqual([2]);
     expect((await readLegacyIndex(ctx)).map(row => row.key)).toEqual([key]);
     files.delete(key);
     const reloaded = await mount();
-    expect(find(reloaded, '.gal-badge').map(text)).toEqual(['1']);
+    expect(roleCounts(reloaded)).toEqual([1]);
     expect(await readLegacyIndex(ctx)).toEqual([]);
-    await click(find(reloaded, '.gal-fold-trigger')[0]);
+
     expect(find(reloaded, 'img')[0].props.src).toContain('modern.png');
   });
 
@@ -631,18 +566,18 @@ describe('legacy gallery from the user controls', () => {
     vi.mocked(listUserImages).mockResolvedValue([file]);
     const root = await mount();
     await click(find(root, '.gal-select-toggle')[0]);
-    await click(find(root, '.gal-fold-trigger')[0]);
+
     const oldThumb = find(root, '.gal-thumb').find(thumb => find(thumb, 'img')[0].props.src === '/' + key)!;
     await click(oldThumb);
     fetch.mockClear();
-    await click(find(root, '.bbi-btn-danger')[0]);
+    await click(find(root, '.gal-delete')[0]);
     await flush();
     expect(fetch.mock.calls.map(([path, request]) => [path, JSON.parse(String(request.body))]))
       .toEqual([['/api/files/delete', { path: key }]]);
     expect(deleteImageFileOnly).not.toHaveBeenCalled();
     expect(await readLegacyIndex(ctx)).toEqual([]);
     expect(isImageMissing(key)).toBe(true);
-    expect(find(root, '.gal-badge').map(text)).toEqual(['1']);
+    expect(roleCounts(root)).toEqual([1]);
     expect(find(root, 'img')[0].props.src).toContain('/user/images/');
   });
 });

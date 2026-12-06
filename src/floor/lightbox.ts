@@ -15,7 +15,23 @@ import Lightbox from '@/floor/Lightbox.vue';
 // 与 index.ts 的 HOST_ID 一致
 const HOST_ID = 'bbi-app-host';
 
+export interface LightboxImage {
+  key: string;
+  src: string;
+  filename?: string;
+  prompt?: string;
+  loadPrompt?: (signal: AbortSignal) => Promise<string | null | undefined>;
+}
+
+export interface LightboxSequence {
+  length: number;
+  initialIndex: number;
+  getImage(index: number): LightboxImage;
+  onClose?(key: string): void;
+}
+
 export interface LightboxOptions {
+  sequence?: LightboxSequence;
   src: string;
   prompt?: string;
   filename?: string;
@@ -34,26 +50,55 @@ export function openLightbox(options: LightboxOptions): void {
   const container = document.createElement('div');
   root.appendChild(container);
 
+  const sequence = options.sequence && options.sequence.length > 0 ? options.sequence : undefined;
+  let index = sequence ? Math.max(0, Math.min(sequence.length - 1, sequence.initialIndex)) : 0;
+  let image: LightboxImage;
+  let prompt: string | undefined;
+  let controller: AbortController | undefined;
+
   const close = () => {
-    if (closeCurrent !== close) return; // 已被后来者替换,不重复清理
+    if (closeCurrent !== close) return;
     closeCurrent = null;
+    controller?.abort();
     render(null, container);
     container.remove();
+    if (sequence) sequence.onClose?.(image.key);
   };
-  closeCurrent = close;
 
-  render(
-    h(Lightbox, {
-      src: options.src,
-      prompt: options.prompt,
-      filename: options.filename,
-      deletable: !!options.onDelete,
-      onClose: close,
-      onDelete: () => {
-        close();
-        options.onDelete?.();
-      },
-    }),
-    container,
-  );
+  function move(step: number) {
+    if (!sequence || (step !== 1 && step !== -1)) return;
+    const next = index + step;
+    if (next < 0 || next >= sequence.length) return;
+    index = next;
+    showCurrent();
+  }
+
+  function draw() {
+    render(h(Lightbox, {
+      src: image.src, filename: image.filename, prompt,
+      position: sequence ? index + 1 : undefined, total: sequence?.length,
+      deletable: !sequence && !!options.onDelete,
+      onMove: move, onClose: close,
+      onDelete: () => { close(); options.onDelete?.(); },
+    }), container);
+  }
+
+  function showCurrent() {
+    controller?.abort();
+    image = sequence ? sequence.getImage(index) : { ...options, key: options.src };
+    prompt = image.prompt;
+    draw();
+    if (prompt !== undefined || !image.loadPrompt) return;
+    const request = new AbortController();
+    controller = request;
+    void image.loadPrompt(request.signal).then(value => {
+      if (!request.signal.aborted && closeCurrent === close) {
+        prompt = value ?? '';
+        draw();
+      }
+    }).catch(() => { /* 侧写不可用时仍可浏览和下载原图。 */ });
+  }
+
+  closeCurrent = close;
+  showCurrent();
 }

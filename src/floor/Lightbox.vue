@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import Icon from '@/components/Icon.vue';
 import { vTtBack } from '@/components/tauriBack';
@@ -25,7 +25,7 @@ import { modalHost } from '@/state/ui';
  * 【二段放大与平移】点击图片在「适应屏幕 ↔ 原始尺寸」间切换(放大 = 1:1 检查
  * 脸/手等细节,决定留还是重绘)。放大后的平移分两条路:
  * - 桌面:鼠标拖拽(pointer 事件只认 pointerType==='mouse',5px 阈值区分点击与拖动);
- * - 移动:stage 的原生溢出滚动,**不监听任何 touch 事件**(见上面三条约束)。
+ * - 移动:stage 的原生溢出滚动,仅在适屏态被动观察横滑(见上面三条约束)。
  * stage 居中用图片 margin:auto 而非 justify-content:center——后者会把放大后
  * 左/上两侧的溢出挤出滚动可达区(移动端「只能上下滚」的元凶)。
  */
@@ -38,15 +38,18 @@ const props = defineProps<{
   filename?: string;
   /** 有值才显示删除按钮。 */
   deletable?: boolean;
+  position?: number;
+  total?: number;
 }>();
 
-const emit = defineEmits<{ close: []; delete: [] }>();
+const emit = defineEmits<{ close: []; delete: []; move: [step: number] }>();
 
 /** 适应屏幕 ↔ 原始尺寸。 */
 const zoomed = ref(false);
 
 /** 滚动容器(放大后平移用)。 */
 const stage = ref<HTMLElement | null>(null);
+const closeButton = ref<HTMLButtonElement | null>(null);
 
 /** 拖动平移后的那次 click 要吞掉,否则一拖完图片就缩回去了。 */
 let suppressClick = false;
@@ -110,7 +113,51 @@ function onDragStart(event: DragEvent): void {
   if (zoomed.value) event.preventDefault();
 }
 
+let touch: { x: number; y: number; started: number } | undefined;
+let ignoreTouchClickUntil = 0;
+
+function startSwipe(event: TouchEvent) {
+  ignoreTouchClickUntil = 0;
+  touch = undefined;
+  if (!props.total || props.total < 2 || zoomed.value || event.touches.length !== 1) return;
+  const point = event.touches[0];
+  touch = { x: point.clientX, y: point.clientY, started: performance.now() };
+}
+
+function endSwipe(event: TouchEvent) {
+  const start = touch;
+  touch = undefined;
+  if (!start || event.touches.length || !event.changedTouches.length || performance.now() - start.started > 700) return;
+  const point = event.changedTouches[0];
+  const dx = point.clientX - start.x;
+  const dy = point.clientY - start.y;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  ignoreTouchClickUntil = performance.now() + 400;
+  emit('move', dx < 0 ? 1 : -1);
+}
+
+function ignoreSwipeClick(event: MouseEvent) {
+  if (performance.now() < ignoreTouchClickUntil) {
+    event.stopPropagation();
+    ignoreTouchClickUntil = 0;
+  }
+}
+
+watch(() => props.position, () => {
+  zoomed.value = false;
+  pan = null;
+  suppressClick = false;
+  stage.value?.scrollTo(0, 0);
+});
+
 function onKeydown(event: KeyboardEvent): void {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (props.total && props.total > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
+    event.preventDefault();
+    event.stopPropagation();
+    emit('move', event.key === 'ArrowLeft' ? -1 : 1);
+    return;
+  }
   if (event.key === 'Escape') {
     event.stopPropagation();
     emit('close');
@@ -120,6 +167,7 @@ function onKeydown(event: KeyboardEvent): void {
 onMounted(() => {
   // 捕获阶段:抢在 ST 的全局快捷键之前拿到 Esc
   document.addEventListener('keydown', onKeydown, true);
+  if (props.total) closeButton.value?.focus({ preventScroll: true });
 });
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown, true);
@@ -142,13 +190,16 @@ const promptText = computed(() => (props.prompt ?? '').trim());
        与 ConfirmDialog 同款手法。 -->
   <Teleport :to="modalHost" :disabled="!modalHost">
     <!-- 遮罩自身承接关闭点击;图片与操作栏 stop 掉,避免误关 -->
-    <div v-tt-back="() => emit('close')" class="bbi-lightbox" @click="emit('close')">
+    <div v-tt-back="() => emit('close')" class="bbi-lightbox" role="dialog" aria-modal="true" aria-label="图片预览" @click="emit('close')">
       <div class="bbi-lightbox__bar" @click.stop>
-        <button class="bbi-lb-btn" type="button" title="保存图片" @click="save">
+        <button v-if="total" class="bbi-lb-btn bbi-lb-btn--size" type="button" :aria-label="zoomed ? '适应屏幕' : '原始尺寸'" @click="zoomed = !zoomed">
+          {{ zoomed ? '适应屏幕' : '原始尺寸' }}
+        </button>
+        <button v-if="!total" class="bbi-lb-btn" type="button" title="保存图片" @click="save">
           <Icon name="download" :size="18" />
         </button>
         <button
-          v-if="promptText"
+          v-if="!total && promptText"
           class="bbi-lb-btn"
           type="button"
           title="复制提示词"
@@ -165,7 +216,7 @@ const promptText = computed(() => (props.prompt ?? '').trim());
         >
           <Icon name="trash" :size="18" />
         </button>
-        <button class="bbi-lb-btn" type="button" title="关闭 (Esc)" @click="emit('close')">
+        <button ref="closeButton" class="bbi-lb-btn" type="button" title="关闭 (Esc)" aria-label="关闭预览" @click="emit('close')">
           <Icon name="close" :size="18" />
         </button>
       </div>
@@ -173,6 +224,10 @@ const promptText = computed(() => (props.prompt ?? '').trim());
       <!-- 图片容器:zoomed 时滚动(触屏)/ 鼠标拖拽查看原图 -->
       <div
         ref="stage"
+        @touchstart.passive="startSwipe"
+        @touchend.passive="endSwipe"
+        @touchcancel.passive="touch = undefined"
+        @click.capture="ignoreSwipeClick"
         class="bbi-lightbox__stage"
         :data-zoomed="zoomed ? '1' : ''"
         @click.stop="emit('close')"
@@ -191,7 +246,26 @@ const promptText = computed(() => (props.prompt ?? '').trim());
         />
       </div>
 
-      <p v-if="promptText" class="bbi-lightbox__prompt" @click.stop>{{ promptText }}</p>
+      <div v-if="total" class="bbi-lightbox__footer" @click.stop>
+        <nav class="bbi-lightbox__navigation" aria-label="预览图片导航">
+          <button class="bbi-lb-btn" type="button" aria-label="上一张" title="上一张" :disabled="position === 1" @click="emit('move', -1)">
+            <Icon name="chevron" :size="18" class="bbi-lightbox__previous" />
+          </button>
+          <span class="bbi-lightbox__position" aria-live="polite">{{ position }} / {{ total }}</span>
+          <button class="bbi-lb-btn" type="button" aria-label="下一张" title="下一张" :disabled="position === total" @click="emit('move', 1)">
+            <Icon name="chevron" :size="18" class="bbi-lightbox__next" />
+          </button>
+        </nav>
+        <button class="bbi-lb-btn bbi-lb-btn--size" type="button" @click="save">
+          <Icon name="download" :size="16" /> 保存图片
+        </button>
+      </div>
+      <details v-if="total && promptText" class="bbi-lightbox__details" @click.stop>
+        <summary>提示词</summary>
+        <p class="bbi-lightbox__prompt">{{ promptText }}</p>
+        <button class="bbi-lb-btn bbi-lb-btn--size" type="button" @click="copyPrompt">复制提示词</button>
+      </details>
+      <p v-else-if="promptText" class="bbi-lightbox__prompt" @click.stop>{{ promptText }}</p>
     </div>
   </Teleport>
 </template>
@@ -220,7 +294,60 @@ const promptText = computed(() => (props.prompt ?? '').trim());
   flex: 0 0 auto;
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bbi-lightbox__footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bbi-lightbox__details {
+  flex: 0 0 auto;
+  max-height: 26%;
+  overflow: auto;
+  color: oklch(1 0 0 / 0.9);
+  font-size: 13px;
+}
+.bbi-lightbox__details summary {
+  display: list-item;
+  line-height: 38px;
+  cursor: pointer;
+}
+.bbi-lightbox__details .bbi-lightbox__prompt { max-height: none; margin-bottom: 6px; }
+.bbi-lightbox__details button { margin-bottom: 3px; }
+@media (pointer: coarse) {
+  .bbi-lightbox__footer .bbi-lb-btn, .bbi-lightbox__details button { min-width: 44px; min-height: 44px; }
+  .bbi-lightbox__details summary { line-height: 44px; }
+}
+
+.bbi-lightbox__navigation {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-end: auto;
+}
+
+.bbi-lightbox__position {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: white;
+  white-space: nowrap;
+}
+
+.bbi-lightbox__previous { transform: rotate(90deg); }
+.bbi-lightbox__next { transform: rotate(-90deg); }
+.bbi-lb-btn:disabled { opacity: .42; cursor: default; }
+.bbi-lb-btn.bbi-lb-btn--size {
+  width: auto;
+  gap: 5px;
+  padding-inline: 10px;
+  white-space: nowrap;
 }
 
 .bbi-lb-btn {
