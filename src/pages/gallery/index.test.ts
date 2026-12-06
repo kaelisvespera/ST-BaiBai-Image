@@ -63,6 +63,7 @@ const template = compileTemplate({
   id: 'gallery-test',
   compilerOptions: {
     mode: 'function',
+    hoistStatic: false, // Keep static <option> elements inspectable in the in-memory renderer.
     bindingMetadata: compileScript(descriptor, { id: 'gallery-test' }).bindings,
   },
 });
@@ -202,6 +203,7 @@ afterEach(() => {
   app?.unmount();
   app = undefined;
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   vi.clearAllMocks();
 });
 
@@ -287,7 +289,41 @@ describe('continuous gallery albums', () => {
     expect(probeUserImage).not.toHaveBeenCalled();
   });
 
-  it('orders source groups and their members oldest first, using the full group even inside favorites', async () => {
+  it.each([
+    ['source', 'old'], ['source-new', 'new'], ['old', 'old'], ['new', 'new'],
+  ])('opens with %s mapped to the %s priority', async (saved, direction) => {
+    stored.set('bbi.ui.gallerySort.v1', saved);
+    const root = await mount();
+    const sort = find(root, '.gal-sort')[0];
+    expect(sort.props.value).toBe(direction);
+    expect(find(sort, 'optgroup')).toHaveLength(0);
+    expect(find(sort, 'option').map(option => [option.props.value, text(option)])).toEqual([
+      ['new', '最新优先'], ['old', '最早优先'],
+    ]);
+  });
+
+  it('groups images from an archived chat as soon as its local index is ready', async () => {
+    const files = [0, 1, 2].map(i => 'bbi_1234567890abcd_0_0123456789abcd-g' + (1700000000000 + i).toString(36) + 'abcd.png');
+    const [a, b, c] = files.map(file => keyOf(alpha, file));
+    let finishIndex!: (index: Map<string, string>) => void;
+    const pending = new Promise<Map<string, string>>(resolve => { finishIndex = resolve; });
+    vi.spyOn(await import('./legacyImages'), 'readGallerySources').mockReturnValue(pending);
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(files);
+    const root = await mount();
+    const keys = () => find(root, '.gal-thumb').map(button => button.props['data-image-key']);
+    expect(keys()).toEqual([c, b, a]);
+    finishIndex(new Map([[a, 'archived-slot'], [c, 'archived-slot']]));
+    await flush();
+    expect(keys()).toEqual([b, a, c]);
+    await change(find(root, '.gal-sort')[0], 'old');
+    expect(keys()).toEqual([a, c, b]);
+    expect(listUserImages).toHaveBeenCalledOnce();
+  });
+
+  it('sorts groups by their first image, keeps rerolls after the original and reads sources once per mount', async () => {
+    const readCurrent = vi.spyOn(await import('./imageSources'), 'collectImageSources');
+    const readArchived = vi.spyOn(await import('./legacyImages'), 'readGallerySources');
     const initialPrompt = '<bbi_image><tag>blue lantern</tag></bbi_image>';
     const editedPrompt = '<bbi_image><tag>green lantern</tag></bbi_image>';
     function record(offset: number, slotSeq: number, prompt: string) {
@@ -317,10 +353,8 @@ describe('continuous gallery albums', () => {
     const keys = () => find(root, '.gal-thumb').map(button => button.props['data-image-key']);
     const sort = find(root, '.gal-sort')[0];
     expect(sort.props.value).toBe('new');
-    expect(keys()).toEqual([c.path, b.path, a.path, unknown, undated.path]);
+    expect(keys()).toEqual([b.path, undated.path, a.path, c.path, unknown]);
     await change(sort, 'old');
-    expect(keys()).toEqual([a.path, b.path, c.path, unknown, undated.path]);
-    await change(sort, 'source');
     expect(keys()).toEqual([a.path, c.path, b.path, undated.path, unknown]);
     await click(find(root, '.gal-thumb')[1]);
     const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
@@ -333,9 +367,16 @@ describe('continuous gallery albums', () => {
     toggleFavoriteImage(a.path);
     await nextTick();
     expect(keys()).toEqual([c.path, b.path]);
+    await change(sort, 'new');
+    expect(keys()).toEqual([b.path, c.path]);
+    expect(readCurrent).toHaveBeenCalledOnce();
+    expect(readArchived).toHaveBeenCalledOnce();
     expect(listUserImages).toHaveBeenCalledOnce();
     expect(fetch).not.toHaveBeenCalled();
     expect(sidecarPathFor).not.toHaveBeenCalled();
+    await mount();
+    expect(readCurrent).toHaveBeenCalledTimes(2);
+    expect(readArchived).toHaveBeenCalledTimes(2);
   });
 
   it('opens an image immediately and only reads a sidecar when the displayed image asks for its prompt', async () => {

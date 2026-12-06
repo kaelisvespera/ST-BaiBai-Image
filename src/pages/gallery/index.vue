@@ -273,7 +273,7 @@ async function load(scanned: LegacyImage[] = [], ctx = getContext(), refreshed?:
   if (!refreshed) partialFailed.value = 0;
   try {
     seedPromptsFromChat(ctx);
-    if (sortOrder.value === 'source') refreshGallerySources(ctx);
+    refreshGallerySources(ctx);
     const current = currentOwner(ctx);
     const modernGroups = (refreshed ?? listModernGroups()).then(next => {
       // 旧图库可能包含数千张图片，已列出的新图可先浏览。
@@ -343,7 +343,7 @@ async function findOldImages(): Promise<void> {
     scanStatus.value = '正在核对旧图文件…';
     await load([...found.values()], ctx, refreshed);
     const count = groups.value.reduce((n, group) => n + group.images.filter(image => image.legacy && found.has(image.key)).length, 0);
-    const matched = updatedSources && sortOrder.value === 'source'
+    const matched = updatedSources
       ? displayImages.value.filter(image => matchedSources.has(image.key)).length
       : 0;
     scanStatus.value = `本次找到 ${count} 张旧图。` +
@@ -406,7 +406,7 @@ async function recoverFromFiles(event: Event): Promise<void> {
 }
 
 type Density = 'compact' | 'standard' | 'large';
-type SortOrder = 'new' | 'old' | 'source';
+type SortOrder = 'new' | 'old';
 interface GridAnchor { key: string; offset: number }
 interface GridHandle {
   getAnchor(): GridAnchor | null;
@@ -426,7 +426,8 @@ const densityKey = 'bbi.ui.galleryDensity.v1';
 const savedDensity = readGalleryPreference(densityKey);
 const density = ref<Density>(savedDensity === 'compact' || savedDensity === 'large' ? savedDensity : 'standard');
 const savedSort = readGalleryPreference(sortKey);
-const sortOrder = ref<SortOrder>(savedSort === 'old' || savedSort === 'source' ? savedSort : 'new');
+// 旧版单列的「按所属」采用最早优先。
+const sortOrder = ref<SortOrder>(savedSort === 'old' || savedSort === 'source' ? 'old' : 'new');
 const currentSources = shallowRef(new Map<string, string>());
 const archivedSources = shallowRef<Map<string, string> | null>(null);
 let readingSources = false;
@@ -477,22 +478,30 @@ function sourceOf(image: GalleryImage): string | undefined {
   return currentSources.value.get(image.key) ?? archivedSources.value?.get(image.key);
 }
 
-const orderedImages = computed(() => {
-  const direction = sortOrder.value === 'new' ? -1 : 1;
-  const chronological = groups.value.flatMap(group => group.images).sort((a, b) => {
-    if (!a.createdAt || !b.createdAt) return Number(!!b.createdAt) - Number(!!a.createdAt);
-    return (a.createdAt - b.createdAt) * direction;
-  });
-  if (sortOrder.value !== 'source') return chronological;
-  // 按时间从早到晚遍历。首次遇到某个来源的位置决定整组顺序，之后的重生成留在组内。
+function compareImageTime(a: GalleryImage, b: GalleryImage, direction = 1): number {
+  if (!a.createdAt || !b.createdAt) return Number(!!b.createdAt) - Number(!!a.createdAt);
+  return (a.createdAt - b.createdAt) * direction;
+}
+
+const imageFamilies = computed(() => {
   const families = new Map<string, GalleryImage[]>();
-  for (const image of chronological) {
-    const key = sourceOf(image) ?? image.key;
-    const family = families.get(key);
-    if (family) family.push(image);
-    else families.set(key, [image]);
+  for (const group of groups.value) {
+    for (const image of group.images) {
+      const key = sourceOf(image) ?? image.key;
+      const family = families.get(key);
+      if (family) family.push(image);
+      else families.set(key, [image]);
+    }
   }
-  return [...families.values()].flat();
+  for (const family of families.values()) {
+    if (family.length > 1) family.sort(compareImageTime);
+  }
+  return [...families.values()];
+});
+const orderedImages = computed(() => {
+  const direction = sortOrder.value === 'old' ? 1 : -1;
+  // 只移动整组。两种方向都以首图定位置，补图始终接在同组的原图之后。
+  return [...imageFamilies.value].sort((a, b) => compareImageTime(a[0]!, b[0]!, direction)).flat();
 });
 const favoriteImages = computed(() => {
   if (!settings.favoriteImages.length) return [];
@@ -525,7 +534,6 @@ const displayImages = computed(() => {
   return activeFolder.value ? orderedImages.value.filter(image => image.folder === activeFolder.value) : orderedImages.value;
 });
 const totalImages = computed(() => orderedImages.value.length);
-const hasUnlocatedImages = computed(() => sortOrder.value === 'source' && displayImages.value.some(image => !sourceOf(image)));
 
 function setScrollTop(): void {
   const scroll = page.value?.closest('.bbi-body');
@@ -590,7 +598,6 @@ async function changeDensity(event: Event): Promise<void> {
 
 function changeOrder(event: Event): void {
   sortOrder.value = (event.target as HTMLSelectElement).value as SortOrder;
-  if (sortOrder.value === 'source') refreshGallerySources();
   writeGalleryPreference(sortKey, sortOrder.value);
   positions.clear();
   setScrollTop();
@@ -828,7 +835,6 @@ function open(image: GalleryImage): void {
         <header class="gal-album">
           <h3 ref="albumHeading" class="gal-heading" tabindex="-1">{{ albumName }}</h3>
           <p class="gal-count"><template v-if="!activeFolder">{{ albumRoles.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
-          <p v-if="hasUnlocatedImages" class="gal-state-inline">未定位的图片按时间排列，可用「查找旧图」从聊天记录补齐所属。</p>
         </header>
         <div class="gal-tools" :class="{ 'is-selecting': selecting }">
           <div class="gal-toolbar">
@@ -841,7 +847,6 @@ function open(image: GalleryImage): void {
               <select class="gal-sort" aria-label="图片排序" :value="sortOrder" @change="changeOrder">
                 <option value="new">最新优先</option>
                 <option value="old">最早优先</option>
-                <option value="source">按所属</option>
               </select>
               <Icon class="gal-pref-arrow" name="chevron" :size="11" />
             </label>
