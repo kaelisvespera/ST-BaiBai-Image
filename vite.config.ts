@@ -25,6 +25,7 @@ const package_json = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.js
 const package_version = String(package_json.version ?? '');
 
 export default defineConfig(({ mode }) => ({
+  base: './',
   define: {
     __BBI_VERSION__: JSON.stringify(package_version),
   },
@@ -58,13 +59,15 @@ export default defineConfig(({ mode }) => ({
   },
 
   build: {
+    // 设置等页面的脚本按需加载，样式统一由入口注入 Shadow DOM。
+    cssCodeSplit: false,
     rollupOptions: {
       input: 'src/index.ts',
       output: {
         format: 'es',
         entryFileNames: '[name].js',
         chunkFileNames: '[name].[hash].chunk.js',
-        assetFileNames: '[name].[ext]',
+        assetFileNames: asset => asset.names.some(name => name.endsWith('.css')) ? 'index.css' : '[name].[ext]',
         globals,
       },
       external: id => id in globals,

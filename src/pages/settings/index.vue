@@ -1,25 +1,58 @@
 <script setup lang="ts">
+import {
+  BONUS_API_MODES,
+  BONUS_BOX_THEMES,
+  BONUS_CATEGORY_LABELS,
+  BONUS_TRIGGER_MODES,
+  isBuiltinBonusEdited,
+  listAllBonusPresets,
+  loadBonusPresetPack,
+  parseBonusBackup,
+  serializeBonusBackup,
+  type BonusApiMode,
+  type BonusBoxTheme,
+  type BonusCategory,
+  type BonusPreset,
+  type BonusTriggerMode,
+} from '@/autoTag/bonusPresets';
+import {
+  directorModeLabel,
+  isValidDirectorModeId,
+  listDirectorModeOptions,
+  listDirectorThinkingOptions,
+  parseDirectorPresetsBackup,
+  resolveBoundThinkingIdForMode,
+  serializeDirectorPresetsBackup,
+  setThinkingBoundCustomModes,
+} from '@/autoTag/directorModes';
 import BbiSelect from '@/components/BbiSelect.vue';
 import BbiTextarea from '@/components/BbiTextarea.vue';
+import BonusPresetEditorModal from '@/components/BonusPresetEditorModal.vue';
 import Collapsible from '@/components/Collapsible.vue';
 import ConfirmDialog from '@/components/ConfirmDialog.vue';
+import DirectorModeEditorModal from '@/components/DirectorModeEditorModal.vue';
+import DirectorThinkingEditorModal from '@/components/DirectorThinkingEditorModal.vue';
 import Icon from '@/components/Icon.vue';
 import ModalMask from '@/components/ModalMask.vue';
 import { fetchModels, listStPresetNames, testChannel } from '@/api/client';
 import {
   BACKENDS,
   DEFAULT_JAILBREAK_PROMPT,
-  DEFAULT_NAI_V5_SPEC,
-  DEFAULT_NAI_V5_THINKING,
+  ensureBonusSettings,
+  ensureDirectorPresets,
+  ensureSelectDrawSettings,
   IMAGE_DISPLAY_SIZES,
   newChannel,
   sanitizeTagName,
+  SELECT_DRAW_CONTEXT_OPTIONS,
+  setActiveDirectorMode,
   settings,
   type ApiChannel,
   type AutoTagPrompts,
   type BackendId,
   type ImageDisplaySize,
   type TagGenMode,
+  type SelectDrawContextScope,
 } from '@/state/settings';
 import { getContext } from '@/st/context';
 import { resolveTagGenSelection } from '@/autoTag/presetMode';
@@ -196,36 +229,148 @@ interface TagPromptMeta {
 //
 // 自然语言条件段(autoTag/prompt.ts 的 expandNlSections)对规范与思维链都展开,
 // 故 NAI 这两份都挂上这组宏;内置的 NAI 两份正是靠它一份文本兼顾「生成自然语言」开关两侧。
-const NL_SECTION_MACROS = [
-  { token: '{{#nl}}', desc: '条件段开头：到 {{/nl}} 为止的内容只在开启「生成自然语言」时保留。' },
-  { token: '{{^nl}}', desc: '条件段开头：到 {{/nl}} 为止的内容只在关闭「生成自然语言」时保留。' },
-  { token: '{{/nl}}', desc: '条件段结尾，与 {{#nl}} 或 {{^nl}} 配对使用；不支持嵌套。' },
-];
+const JAILBREAK_PROMPT_META: TagPromptMeta = {
+  key: 'jailbreak',
+  label: '破限词',
+  hint: '作为置顶 system 附加在自动 tag 请求里，降低副 API 拒答率。留空则用内置默认（与柏宝书同款文本）。全后端通用。',
+  builtin: DEFAULT_JAILBREAK_PROMPT,
+  macros: [],
+};
 
-const TAG_PROMPT_METAS: TagPromptMeta[] = [
-  {
-    key: 'jailbreak',
-    label: '破限词',
-    hint: '仅在独立组装模式下作为置顶 system 附加，降低拒答率；使用 ST 当前预设时由该预设自己的破限生效。留空则用内置默认（与柏宝书同款文本）。',
-    builtin: DEFAULT_JAILBREAK_PROMPT,
-    macros: [],
+/* —— 划线生图配置 —— */
+const selectDraw = computed(() => ensureSelectDrawSettings());
+const selectDrawScopeSel = computed<string>({
+  get: () => selectDraw.value.contextScope || 'follow_global',
+  set: v => {
+    selectDraw.value.contextScope = v as SelectDrawContextScope;
   },
-  {
-    key: 'naiV5Spec',
-    label: 'NAI \u89c4\u8303',
-    hint: '\u9ed8\u8ba4\u540e\u7aef\u4e3a NAI \u65f6\u62fc\u8fdb\u81ea\u52a8 tag \u8bf7\u6c42\uff0c\u5b9a\u4e49 Base Prompt\u3001\u539f\u751f Character Prompts \u4e0e\u82f1\u6587\u81ea\u7136\u8bed\u8a00\uff08nl \u4e00\u5f8b\u5199\u82f1\u6587\uff09\u30024.5 \u4e0e V5 \u5171\u7528\u8fd9\u4e00\u4efd\uff1achar_captions \u672c\u5c31\u662f v4 \u65f6\u4ee3\u7684\u534f\u8bae\uff0c\u4e24\u4ee3\u5199\u6cd5\u53e3\u5f84\u76f8\u540c\u3002{{#nl}}\u2026{{/nl}} \u4e4b\u95f4\u7684\u5185\u5bb9\u53ea\u5728 NAI \u9762\u677f\u5f00\u542f\u300c\u751f\u6210\u81ea\u7136\u8bed\u8a00\u300d\u65f6\u4fdd\u7559\uff0c{{^nl}}\u2026{{/nl}} \u4e4b\u95f4\u7684\u53ea\u5728\u5173\u95ed\u65f6\u4fdd\u7559\u3002\u7559\u7a7a\u7528\u5185\u7f6e\u9ed8\u8ba4\u3002',
-    builtin: DEFAULT_NAI_V5_SPEC,
-    macros: NL_SECTION_MACROS,
-  },
-  {
-    key: 'naiV5Thinking',
-    label: 'NAI 思维链',
-    hint: '默认后端为 NAI 时使用的输出前思考清单，作为 system 压在任务消息之后（解析时会自动剥掉思考块）。槽位块是「Base 块 + 每角色一块」，对应 characters[] 协议，与 ComfyUI 那份的单串形态不通用。与「NAI 规范」配套，同样按 {{#nl}}…{{/nl}} / {{^nl}}…{{/nl}} 条件段取舍。留空用内置默认。',
-    builtin: DEFAULT_NAI_V5_THINKING,
-    macros: NL_SECTION_MACROS,
-  },
-  // ComfyUI 的规范与思维链已移到渠道页「ComfyUI → 提示词库」(按方案引用、可多套),不在此列
-];
+});
+function normalizeSelectDrawNumbers() {
+  const cfg = ensureSelectDrawSettings();
+  const n = Math.floor(Number(cfg.imageCount) || 1);
+  cfg.imageCount = Math.min(4, Math.max(1, n));
+}
+
+/* —— 导演模式(NAI 4.5/V5 多模式模组化规范 + 自定义模式 + 导入导出备份) —— */
+const directorPresets = computed(() => ensureDirectorPresets());
+const directorOptions = computed(() => listDirectorModeOptions(directorPresets.value));
+const activeDirectorModeSel = computed<string>({
+  get: () => directorPresets.value.activeModeId || 'default',
+  set: v => setActiveDirectorMode(v),
+});
+const directorSelectOptions = computed(() =>
+  directorOptions.value.map(o => ({
+    value: o.id,
+    label: o.builtin ? `[${o.label}]` : o.label,
+  })),
+);
+
+const directorEditorOpen = ref(false);
+const directorEditingModeId = ref<string>('default');
+const directorImportInput = ref<HTMLInputElement | null>(null);
+
+function openDirectorEditor(modeId: string) {
+  directorEditingModeId.value = modeId;
+  directorEditorOpen.value = true;
+}
+
+/* —— 独立 NAI 思维链管理 + 模式绑定弹窗 —— */
+const thinkingOptions = computed(() => listDirectorThinkingOptions(directorPresets.value));
+const activeThinkingId = computed(() =>
+  resolveBoundThinkingIdForMode(directorPresets.value, directorPresets.value.activeModeId),
+);
+const thinkingEditorOpen = ref(false);
+const editingThinkingId = ref<string>('default');
+const bindingThinkingId = ref<string | null>(null);
+const bindingSelection = ref<string[]>([]);
+
+function openThinkingEditor(thinkingId: string) {
+  editingThinkingId.value = thinkingId;
+  thinkingEditorOpen.value = true;
+}
+
+const bindingTargetOption = computed(() =>
+  bindingThinkingId.value
+    ? thinkingOptions.value.find(t => t.id === bindingThinkingId.value) ?? null
+    : null,
+);
+
+function openThinkingBinding(thinkingId: string) {
+  const opt = thinkingOptions.value.find(t => t.id === thinkingId);
+  if (!opt) return;
+  bindingThinkingId.value = thinkingId;
+  bindingSelection.value = [...opt.boundCustomModeIds];
+}
+
+function closeThinkingBinding() {
+  bindingThinkingId.value = null;
+  bindingSelection.value = [];
+}
+
+function toggleBindingMode(modeId: string) {
+  const idx = bindingSelection.value.indexOf(modeId);
+  if (idx >= 0) bindingSelection.value.splice(idx, 1);
+  else bindingSelection.value.push(modeId);
+}
+
+function saveThinkingBinding() {
+  if (!bindingThinkingId.value) return;
+  setThinkingBoundCustomModes(directorPresets.value, bindingThinkingId.value, bindingSelection.value);
+  closeThinkingBinding();
+}
+
+function boundModeNamesText(opt: {
+  lockedBuiltinModeId: string | null;
+  boundCustomModeIds: string[];
+}): string {
+  const parts: string[] = [];
+  if (opt.lockedBuiltinModeId) {
+    parts.push(`[${directorModeLabel(directorPresets.value, opt.lockedBuiltinModeId)}]`);
+  }
+  for (const id of opt.boundCustomModeIds) {
+    parts.push(directorModeLabel(directorPresets.value, id));
+  }
+  return parts.join('、');
+}
+
+function exportDirectorPresets() {
+  try {
+    const json = serializeDirectorPresetsBackup(directorPresets.value);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `柏宝绘_导演模式备份_${stamp}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    const toastr = (globalThis as Record<string, any>).toastr;
+    toastr?.success?.('导演模式已导出为 JSON 备份文件', '导演模式');
+  } catch (err) {
+    const toastr = (globalThis as Record<string, any>).toastr;
+    toastr?.error?.(err instanceof Error ? err.message : String(err), '导出失败');
+  }
+}
+
+async function onDirectorImportChange(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  const toastr = (globalThis as Record<string, any>).toastr;
+  try {
+    const restored = parseDirectorPresetsBackup(await file.text());
+    settings.autoTag.directorPresets = restored;
+    for (const artist of settings.nai.artistPresets) {
+      if (artist.boundDirectorMode && !isValidDirectorModeId(restored, artist.boundDirectorMode)) {
+        artist.boundDirectorMode = undefined;
+      }
+    }
+    toastr?.success?.('导演模式已从备份恢复', '导演模式');
+  } catch (err) {
+    toastr?.error?.(err instanceof Error ? err.message : String(err), '导入导演模式失败');
+  }
+}
 
 // 正在编辑的提示词;draft 是草稿,点「完成」才写回 settings(取消则丢弃)。
 const editingTagPrompt = ref<TagPromptMeta | null>(null);
@@ -538,6 +683,142 @@ function closeModelMenuSoon() {
   }, 150);
 }
 
+/* —— 画集特典盲盒设置与词库管理 —— */
+const bonusSettings = computed(() => ensureBonusSettings());
+const bonusModeSel = computed<string>({
+  get: () => bonusSettings.value.mode,
+  set: v => (bonusSettings.value.mode = v as BonusTriggerMode),
+});
+const bonusApiModeSel = computed<string>({
+  get: () => bonusSettings.value.apiMode,
+  set: v => (bonusSettings.value.apiMode = v as BonusApiMode),
+});
+const bonusChannelSel = computed<string>({
+  get: () => bonusSettings.value.channelId,
+  set: v => (bonusSettings.value.channelId = v),
+});
+const bonusBoxThemeSel = computed<string>({
+  get: () => bonusSettings.value.boxTheme,
+  set: v => (bonusSettings.value.boxTheme = v as BonusBoxTheme),
+});
+const BONUS_CHANNEL_OPTIONS = computed(() => [
+  { value: '', label: '复用生图副 API（默认）' },
+  ...settings.channels.map(c => ({ value: c.id, label: c.name || '未命名渠道' })),
+]);
+
+const bonusCatFilter = ref<BonusCategory | 'all'>('all');
+const bonusSearch = ref('');
+const bonusSectionOpen = ref(false);
+const bonusPackStatus = ref<'loading' | 'ready' | 'failed'>('loading');
+const allBonusPresets = computed(() => listAllBonusPresets(bonusSettings.value));
+const filteredBonusPresets = computed(() => {
+  const query = bonusSearch.value.trim().toLocaleLowerCase();
+  const category = bonusCatFilter.value;
+  if (category === 'all' && !query) return allBonusPresets.value;
+  return allBonusPresets.value.filter(p =>
+    (category === 'all' || p.category === category) && (!query || p.name.toLocaleLowerCase().includes(query)),
+  );
+});
+const enabledBonusCount = computed(() => allBonusPresets.value.filter(p => p.enabled).length);
+
+async function toggleBonusSection(open: boolean): Promise<void> {
+  bonusSectionOpen.value = open;
+  if (!open || bonusPackStatus.value === 'ready') return;
+  bonusPackStatus.value = 'loading';
+  try {
+    await loadBonusPresetPack();
+    bonusPackStatus.value = 'ready';
+  } catch {
+    bonusPackStatus.value = 'failed';
+  }
+}
+
+const bonusEditorOpen = ref(false);
+const editingBonusPreset = ref<BonusPreset | null>(null);
+const bonusImportInput = ref<HTMLInputElement | null>(null);
+
+function normalizeBonusProb(): void {
+  const n = Math.round(Number(bonusSettings.value.probability) || 35);
+  bonusSettings.value.probability = Math.min(100, Math.max(5, n));
+}
+
+function toggleBonusPresetEnabled(preset: BonusPreset): void {
+  const next = !preset.enabled;
+  if (preset.builtin) {
+    const cur = bonusSettings.value.builtinOverrides[preset.id] ?? {};
+    bonusSettings.value.builtinOverrides[preset.id] = { ...cur, enabled: next };
+  } else {
+    const target = bonusSettings.value.customPresets.find(c => c.id === preset.id);
+    if (target) target.enabled = next;
+  }
+}
+
+function openBonusEditor(preset: BonusPreset | null): void {
+  editingBonusPreset.value = preset;
+  bonusEditorOpen.value = true;
+}
+
+function saveBonusPreset(data: Omit<BonusPreset, 'id' | 'builtin'>, id?: string): void {
+  const cfg = bonusSettings.value;
+  if (!id) {
+    cfg.customPresets.push({
+      id: `bn_custom_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      ...data,
+      builtin: false,
+    });
+    toastr.success(`已添加自定义特典「${data.name}」`, '画集特典');
+  } else if (editingBonusPreset.value?.builtin) {
+    cfg.builtinOverrides[id] = { ...data };
+    toastr.success(`已更新内置特典「${data.name}」`, '画集特典');
+  } else {
+    const idx = cfg.customPresets.findIndex(c => c.id === id);
+    if (idx >= 0) {
+      cfg.customPresets[idx] = { id, ...data, builtin: false };
+      toastr.success(`已更新自定义特典「${data.name}」`, '画集特典');
+    }
+  }
+  bonusEditorOpen.value = false;
+}
+
+function resetBuiltinBonusPreset(id: string): void {
+  delete bonusSettings.value.builtinOverrides[id];
+  toastr.success('已恢复该特典的出厂默认设置', '画集特典');
+  bonusEditorOpen.value = false;
+}
+
+function deleteCustomBonusPreset(id: string): void {
+  bonusSettings.value.customPresets = bonusSettings.value.customPresets.filter(c => c.id !== id);
+  toastr.success('已删除自定义特典', '画集特典');
+  bonusEditorOpen.value = false;
+}
+
+function exportBonusPresets(): void {
+  const json = serializeBonusBackup(bonusSettings.value);
+  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `baibai-bonus-presets-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toastr.success('画集特典配置与词库已导出', '画集特典');
+}
+
+async function onBonusImportChange(e: Event): Promise<void> {
+  const input = e.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const restored = parseBonusBackup(text, bonusSettings.value.channelId);
+    settings.autoTag.bonus = restored;
+    toastr.success(`已恢复画集特典词库（共 ${listAllBonusPresets(restored).length} 套）`, '画集特典');
+  } catch (err) {
+    toastr.error(err instanceof Error ? err.message : '导入失败', '画集特典');
+  }
+}
+
 const updateConfirmOpen = ref(false);
 onMounted(() => {
   refreshStPresetNames();
@@ -593,7 +874,7 @@ async function confirmUpdate() {
     <!-- 总开关:整个插件的主控。全页唯一的大号滑动开关,与下方各项的小复选框拉开层级。 -->
     <div class="bbi-master" :class="{ 'is-off': !settings.enabled }">
       <span class="bbi-master-spine" aria-hidden="true"></span>
-      <span class="bbi-master-title">柏宝绘 · 文生图</span>
+      <span class="bbi-master-title">柏宝绘·二创冬雪版 · 文生图</span>
       <button
         type="button"
         role="switch"
@@ -610,12 +891,13 @@ async function confirmUpdate() {
     <div class="bbi-sections">
       <Collapsible title="版本更新说明" :open="false">
         <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.7</h3>
-          <p class="bbi-field-hint">图库新增「按所属」排序，同一插图位置重画的图片会排在一起。点「查找旧图」可从其他聊天补齐所属，未定位的图片按时间排列。</p>
+          <h3 class="bbi-field-label">v0.3.9-tt.8</h3>
+          <p class="bbi-field-hint">合入 R3 的导演模式、划线生图、快速重 Roll、Vibe、画师导入和图片收藏。预览时点星标收藏，在图库的角色菜单里打开「已收藏」。</p>
+          <p class="bbi-field-hint">画集特典收录另外提供的 226 套词库。可在楼层点礼盒手动抽取，自动触发默认关闭。词库按需加载，图库继续支持连续浏览和「按所属」排序。</p>
         </div>
         <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.6</h3>
-          <p class="bbi-field-hint">图库滚动时只浮动圆角工具栏，图片从横栏四周滑过。进入批量选择后，操作按钮也收在同一块浮层里。</p>
+          <h3 class="bbi-field-label">v0.3.9-tt.7</h3>
+          <p class="bbi-field-hint">图库新增「按所属」排序，同一插图位置重画的图片会排在一起。点「查找旧图」可从其他聊天补齐所属，未定位的图片按时间排列。</p>
         </div>
       </Collapsible>
 
@@ -637,12 +919,35 @@ async function confirmUpdate() {
         </div>
 
         <label class="bbi-switch-row">
-          <span class="bbi-field-label">新图保存为 JPG</span>
+          <span class="bbi-field-label">自动转为 JPG 节省空间</span>
           <input v-model="settings.storage.saveAsJpeg" type="checkbox" class="bbi-checkbox" />
         </label>
         <p class="bbi-field-hint">
-          体积约为 PNG 的一到两成;代价是图片不再内嵌生成参数(提示词与种子仍留在聊天记录里)。
+          开启后，生成的 PNG 原图将自动压缩为轻量 JPG 格式存入酒馆，体积约为原图的 10%～20%，大幅减少存储占用。
         </p>
+
+        <div class="bbi-sub-switch-wrap" :class="{ 'is-disabled': !settings.storage.saveAsJpeg }">
+          <label class="bbi-switch-row bbi-sub-switch-row">
+            <span class="bbi-field-label">压缩后仍保留生图元数据（写入 EXIF）</span>
+            <input
+              v-model="settings.storage.keepJpegExif"
+              type="checkbox"
+              class="bbi-checkbox"
+              :disabled="!settings.storage.saveAsJpeg"
+            />
+          </label>
+          <p class="bbi-field-hint">
+            <template v-if="!settings.storage.keepJpegExif">
+              <strong>当前关闭（推荐防泄露）</strong>：压缩为 JPG 时彻底清除图片文件内的画师串与提示词信息，把图片发给他人无泄露风险（读图器也无法再从该 JPG 文件中提取参数）。
+            </template>
+            <template v-else>
+              <strong>当前开启</strong>：压缩时将生图参数与画师串写入 JPG 的 EXIF <code>UserComment</code> 段，方便日后在柏宝绘「原图导入」或支持 EXIF 解析的专用外部工具中读取（NAI 官网仅支持 PNG 通道，无法直接读取 JPG）；<strong>注意：若将此 JPG 原文件发给他人，对方仍可通过 EXIF 工具查看你的提示词。</strong>
+            </template>
+          </p>
+          <p class="bbi-field-hint bbi-micro-note">
+            注：无论此项开关如何，柏宝绘都会在你的酒馆本地单独保存一份轻量侧写记录供「图库」与楼层卡片随时查看提示词（该记录留在酒馆内，不会嵌进图片文件随图发出）。
+          </p>
+        </div>
 
         <label class="bbi-switch-row">
           <span class="bbi-field-label">楼层图片默认折叠</span>
@@ -839,15 +1144,245 @@ async function confirmUpdate() {
         <p class="bbi-field-hint">副 API 请求失败或返回无法解析时自动重试；0 = 不重试，最多 5 次。</p>
       </Collapsible>
 
-      <!-- 排除角色:名单与柏宝书共享(见 state/settings.ts 的共享存储),任一端改动自动同步 -->
-      <Collapsible title="排除角色" :open="false">
-        <p class="bbi-field-hint">名单内角色的聊天里不自动生成生图 tag。名单与柏宝书共享,任一端改动自动同步。</p>
+      <!-- 划线精准生图与即时 AI 修改 -->
+      <Collapsible title="划线生图与修改" :open="false">
+        <label class="bbi-switch-row">
+          <span class="bbi-field-label">启用划线生图按钮</span>
+          <input v-model="selectDraw.enabled" type="checkbox" class="bbi-checkbox" />
+        </label>
+        <p class="bbi-field-hint">
+          在聊天楼层正文里划选一段文字时，自动浮出「生图」小按钮（已专门做避让兼容，不会遮挡书摘等划线插件）。
+        </p>
+
+        <label class="bbi-switch-row">
+          <span class="bbi-field-label">显示划线生图悬浮球</span>
+          <input v-model="selectDraw.showOrb" type="checkbox" class="bbi-checkbox" />
+        </label>
+        <p class="bbi-field-hint">常驻显示独立的 Tag 预览恢复入口，与本体悬浮球可分别开关或同时显示。关闭此入口后，仍可划选正文并点击「划线生图」返回尚未确认的草稿。</p>
+
+        <label class="bbi-num-row">
+          <span class="bbi-field-label">划线生图张数</span>
+          <input
+            v-model.number="selectDraw.imageCount"
+            class="bbi-input bbi-num"
+            type="number"
+            min="1"
+            max="4"
+            step="1"
+            @change="normalizeSelectDrawNumbers"
+          />
+        </label>
+        <p class="bbi-field-hint">针对划选片段一次生成的图片张数（1～4 张，多张会按当前导演模式自动错开分镜角度）。</p>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">携带上下文范围</span>
+          <BbiSelect
+            v-model="selectDrawScopeSel"
+            :options="SELECT_DRAW_CONTEXT_OPTIONS"
+            aria-label="划线生图携带上下文范围"
+          />
+        </div>
+        <p class="bbi-field-hint">
+          默认「跟随全局楼数携带设置」；可选「仅发送本楼正文」省去前序楼层开销，或「仅发送划选片段」极速省流。三种选项均完整携带人设、世界书、角色固定外貌库与当前导演模式。
+        </p>
+
+        <label class="bbi-switch-row">
+          <span class="bbi-field-label">生成 tag 后立即生图</span>
+          <input v-model="selectDraw.immediateGenerate" type="checkbox" class="bbi-checkbox" />
+        </label>
+        <p class="bbi-field-hint">
+          <strong>不勾选（推荐审阅）</strong>：先只请求 AI 生成 tag 并打开弹窗预览，不满意可零生图消耗取消，也可直接输入修改要求让 AI 重新调整提示词，确认后再插回并生图。<br />
+          <strong>勾选</strong>：不弹窗，生成 tag 后直接插入所选段落下方并走正常楼层自动生图流程。
+        </p>
+      </Collapsible>
+
+      <Collapsible title="画集特典盲盒" :open="false" @toggle="toggleBonusSection">
+        <p class="bbi-field-hint">
+          可在楼层点礼盒手动生成特典，也可开启自动触发。每次只把抽中的 1～3 套词库发给副 API，并优先抽取近期没用过的特典。
+        </p>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">自动触发模式</span>
+          <BbiSelect v-model="bonusModeSel" :options="BONUS_TRIGGER_MODES" aria-label="画集特典自动触发模式" />
+        </div>
+
+        <div v-if="bonusSettings.mode === 'random'" class="bbi-select-row">
+          <span class="bbi-field-label">随机掉落概率（%）</span>
+          <input
+            v-model.number="bonusSettings.probability"
+            class="bbi-input bbi-bonus-prob-input"
+            type="number"
+            min="5"
+            max="100"
+            step="5"
+            @blur="normalizeBonusProb"
+          />
+        </div>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">每次生成特典张数</span>
+          <div class="bbi-bonus-count-seg">
+            <button
+              v-for="n in ([1, 2, 3] as const)"
+              :key="n"
+              type="button"
+              :class="{ 'is-active': bonusSettings.countPerFloor === n }"
+              @click="bonusSettings.countPerFloor = n"
+            >
+              {{ n }} 张
+            </button>
+          </div>
+        </div>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">副 API 调度方式</span>
+          <BbiSelect v-model="bonusApiModeSel" :options="BONUS_API_MODES" aria-label="画集特典副 API 调度方式" />
+        </div>
+        <p class="bbi-field-hint">
+          同轮并出：跟随主剧情图片同轮生成，若同轮图片较多或使用快速模型，可根据效果切换选择“单独再出一轮”。
+        </p>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">单独出 / 手动开盒渠道</span>
+          <BbiSelect v-model="bonusChannelSel" :options="BONUS_CHANNEL_OPTIONS" aria-label="画集特典专用渠道" />
+        </div>
+
+        <label class="bbi-switch-row">
+          <span class="bbi-field-label">特典图片生成后自动加入图库「已收藏」</span>
+          <input v-model="bonusSettings.autoFavorite" type="checkbox" class="bbi-checkbox" />
+        </label>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">盲盒 3D 外观皮肤</span>
+          <BbiSelect v-model="bonusBoxThemeSel" :options="BONUS_BOX_THEMES" aria-label="盲盒 3D 外观皮肤" />
+        </div>
+
+        <label class="bbi-switch-row">
+          <span class="bbi-field-label">拆盒播放轻柔风铃音效</span>
+          <input v-model="bonusSettings.boxSfx" type="checkbox" class="bbi-checkbox" />
+        </label>
+        <p class="bbi-field-hint">
+          内置白金典藏礼盒、精灵球特典扭蛋、星夜金平糖魔盒三款 3D 动效外观，滚出屏幕自动休眠省电。
+        </p>
+
+        <label class="bbi-switch-row">
+          <span class="bbi-field-label">允许「私密限定 (NSFW)」参与全池随机抽签</span>
+          <input v-model="bonusSettings.allowNsfwInRandom" type="checkbox" class="bbi-checkbox" />
+        </label>
+        <p class="bbi-field-hint">
+          默认关闭以防日常楼层误触或被 Curated 模型过滤；关闭时仍可在楼层手动开盒切到「私密限定」单独抽取或指定。
+        </p>
+
+        <hr class="bbi-rule" />
+
+        <p v-if="bonusSectionOpen && bonusPackStatus === 'loading'" class="bbi-field-hint" role="status">正在加载特典词库…</p>
+        <p v-if="bonusSectionOpen && bonusPackStatus === 'failed'" class="bbi-field-hint" role="status">扩充词库暂未加载。重新展开此栏可重试。</p>
+        <div v-if="bonusSectionOpen" class="bbi-channel-bar">
+          <span class="bbi-field-label">
+            盲盒词库 · 已启用 {{ enabledBonusCount }} / {{ allBonusPresets.length }} 套
+          </span>
+          <div class="bbi-bonus-cat-pills">
+            <button
+              type="button"
+              :class="{ 'is-active': bonusCatFilter === 'all' }"
+              @click="bonusCatFilter = 'all'"
+            >
+              全部
+            </button>
+            <button
+              type="button"
+              :class="{ 'is-active': bonusCatFilter === 'editorial' }"
+              @click="bonusCatFilter = 'editorial'"
+            >
+              {{ BONUS_CATEGORY_LABELS.editorial }}
+            </button>
+            <button
+              type="button"
+              :class="{ 'is-active': bonusCatFilter === 'daily' }"
+              @click="bonusCatFilter = 'daily'"
+            >
+              {{ BONUS_CATEGORY_LABELS.daily }}
+            </button>
+            <button
+              type="button"
+              :class="{ 'is-active': bonusCatFilter === 'au' }"
+              @click="bonusCatFilter = 'au'"
+            >
+              {{ BONUS_CATEGORY_LABELS.au }}
+            </button>
+            <button
+              type="button"
+              :class="{ 'is-active': bonusCatFilter === 'nsfw' }"
+              @click="bonusCatFilter = 'nsfw'"
+            >
+              {{ BONUS_CATEGORY_LABELS.nsfw }}
+            </button>
+          </div>
+        </div>
+
+        <input v-if="bonusSectionOpen" v-model="bonusSearch" class="bbi-input bbi-bonus-search" type="search" aria-label="搜索特典名称" placeholder="搜索特典名称" />
+        <p v-if="bonusSectionOpen && !filteredBonusPresets.length" class="bbi-field-hint">没有符合条件的特典。</p>
+        <ul v-if="bonusSectionOpen && filteredBonusPresets.length" class="bbi-prompt-list dm-settings-list bbi-bonus-list">
+          <li v-for="preset in filteredBonusPresets" :key="preset.id" class="bbi-prompt-item bbi-bonus-row">
+            <input
+              type="checkbox"
+              class="bbi-checkbox"
+              :checked="preset.enabled"
+              title="是否参与盲盒随机池"
+              @change="toggleBonusPresetEnabled(preset)"
+            />
+            <button class="bbi-prompt-open" type="button" @click="openBonusEditor(preset)">
+              <span class="bbi-prompt-name">
+                {{ preset.name }}
+                <span class="bbi-bonus-row-cat">{{ BONUS_CATEGORY_LABELS[preset.category] }}</span>
+              </span>
+              <span
+                class="bbi-prompt-state"
+                :class="{ 'is-custom': !preset.builtin || isBuiltinBonusEdited(bonusSettings, preset.id) }"
+              >
+                {{
+                  !preset.builtin
+                    ? '自定义'
+                    : isBuiltinBonusEdited(bonusSettings, preset.id)
+                      ? '已编辑'
+                      : '内置'
+                }}
+              </span>
+              <Icon name="edit" class="bbi-prompt-edit" />
+            </button>
+          </li>
+        </ul>
+
+        <div class="dm-settings-bar">
+          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openBonusEditor(null)">
+            <Icon name="plus" :size="12" /> 添加自定义特典
+          </button>
+          <span class="dm-bar-spacer"></span>
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="exportBonusPresets">
+            <Icon name="upload" :size="12" /> 备份导出
+          </button>
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="bonusImportInput?.click()">
+            <Icon name="download" :size="12" /> 导入恢复
+          </button>
+          <input
+            ref="bonusImportInput"
+            type="file"
+            accept=".json,application/json"
+            hidden
+            @change="onBonusImportChange"
+          />
+        </div>
+      </Collapsible>
+
+      <!-- 排除角色与世界书:合并收纳，名单与柏宝书共享，任一端改动自动同步 -->
+      <Collapsible title="排除角色与世界书" :open="false">
         <div class="bbi-channel-bar">
-          <span class="bbi-field-label">已排除 {{ settings.excludes.excludedChars.length }} 个</span>
+          <span class="bbi-field-label">排除角色 · 已选 {{ settings.excludes.excludedChars.length }} 个</span>
           <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openExclude">
             <Icon name="edit" /> 编辑名单
           </button>
         </div>
+        <p class="bbi-field-hint">名单内角色的聊天里不自动生成生图 tag。名单与柏宝书共享,任一端改动自动同步。</p>
         <ul v-if="settings.excludes.excludedChars.length" class="bbi-exclude-chips">
           <li v-for="name in settings.excludes.excludedChars" :key="name" class="bbi-exclude-chip">
             <span class="bbi-exclude-chip-name">{{ name }}</span>
@@ -857,21 +1392,19 @@ async function confirmUpdate() {
           </li>
         </ul>
         <p v-else class="bbi-field-hint">名单为空,所有角色都启用自动 tag。</p>
-      </Collapsible>
 
-      <!-- 排除世界书内容:与柏宝书同名单共享 -->
-      <Collapsible title="排除世界书内容" :open="false">
-        <p class="bbi-field-hint">
-          从生成 tag 参考的世界书里剔除对画面无用的条目,省 token 也避免干扰。名单与柏宝书共享；仅影响独立组装模式，当前预设模式由 ST 自己激活世界书。
-        </p>
+        <hr class="bbi-rule" />
 
-        <!-- 整本排除:复刻排除角色的搜索+勾选弹窗 -->
+        <!-- 整本排除世界书 -->
         <div class="bbi-channel-bar">
-          <span class="bbi-field-label">整本排除 · 已选 {{ settings.excludes.excludedWorldNames.length }} 本</span>
+          <span class="bbi-field-label">整本排除世界书 · 已选 {{ settings.excludes.excludedWorldNames.length }} 本</span>
           <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openExcludeWorld">
             <Icon name="edit" /> 编辑名单
           </button>
         </div>
+        <p class="bbi-field-hint">
+          从生成 tag 参考的世界书里剔除对画面无用的条目,省 token 也避免干扰。名单与柏宝书共享;仅影响副 API。
+        </p>
         <ul v-if="settings.excludes.excludedWorldNames.length" class="bbi-exclude-chips">
           <li v-for="name in settings.excludes.excludedWorldNames" :key="name" class="bbi-exclude-chip">
             <span class="bbi-exclude-chip-name">{{ name }}</span>
@@ -884,9 +1417,9 @@ async function confirmUpdate() {
 
         <hr class="bbi-rule" />
 
-        <!-- 按条目名过滤:复刻清洗标签的输入框 + chips -->
+        <!-- 按条目名过滤 -->
         <div class="bbi-field-head">
-          <span class="bbi-field-label">按条目名过滤</span>
+          <span class="bbi-field-label">按世界书条目名过滤</span>
         </div>
         <p class="bbi-field-hint">
           按条目备注名<strong>包含</strong>匹配(不分大小写),支持正则(如 <code>^规则</code>)。
@@ -943,14 +1476,38 @@ async function confirmUpdate() {
         <p v-else class="bbi-field-hint">暂无自定义标签。仅内置清洗(思维链、注释、物品旁注等)生效。</p>
       </Collapsible>
 
-      <!-- 自定义提示词(与柏宝书同款入口,独立成区) -->
-      <Collapsible title="自定义提示词" :open="false">
-        <ul class="bbi-prompt-list">
-          <li v-for="m in TAG_PROMPT_METAS" :key="m.key" class="bbi-prompt-item">
-            <button class="bbi-prompt-open" type="button" @click="openTagPrompt(m)">
-              <span class="bbi-prompt-name">{{ m.label }}</span>
-              <span class="bbi-prompt-state" :class="{ 'is-custom': isTagPromptCustom(m.key) }">
-                {{ isTagPromptCustom(m.key) ? '已自定义' : '默认' }}
+      <!-- 导演模式:NAI 多模式模组化规范 + 自定义新增模式 + 备份恢复 -->
+      <Collapsible title="导演模式" :open="false">
+        <p class="bbi-field-hint">
+          控制 NovelAI 生图时的镜头调度与标签风格（公共骨架 + 模式注入器模组化拼装）。顶栏胶囊下拉与此处实时同步；每个模式点开都预填完整内置文本，可直接修改保存，点「恢复默认」随时回到出厂版。
+        </p>
+
+        <div class="bbi-select-row">
+          <span class="bbi-field-label">当前导演模式</span>
+          <BbiSelect
+            v-model="activeDirectorModeSel"
+            :options="directorSelectOptions"
+            aria-label="当前导演模式"
+          />
+        </div>
+
+        <ul class="bbi-prompt-list dm-settings-list">
+          <li v-for="opt in directorOptions" :key="opt.id" class="bbi-prompt-item">
+            <button
+              class="bbi-prompt-open"
+              :class="{ 'is-active-mode': opt.id === directorPresets.activeModeId }"
+              type="button"
+              @click="openDirectorEditor(opt.id)"
+            >
+              <span class="bbi-prompt-name">
+                {{ opt.builtin ? `[${opt.label}]` : opt.label }}
+                <span v-if="opt.id === directorPresets.activeModeId" class="dm-current-tag">当前生效</span>
+              </span>
+              <span
+                class="bbi-prompt-state"
+                :class="{ 'is-custom': opt.builtin ? opt.isCustomEdited : true }"
+              >
+                {{ opt.builtin ? (opt.isCustomEdited ? '已自定义' : '默认') : '自定义模式' }}
               </span>
               <Icon name="edit" class="bbi-prompt-edit" />
             </button>
@@ -959,7 +1516,97 @@ async function confirmUpdate() {
         <p class="bbi-field-hint prompt-moved-hint">
           ComfyUI 的书写规范与思维链已移到「渠道 → ComfyUI → 提示词库」,可存多套、按出图方案选用。
         </p>
+
+        <div class="dm-settings-bar">
+          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openDirectorEditor('new')">
+            <Icon name="plus" :size="12" /> 添加模式
+          </button>
+          <span class="dm-bar-spacer"></span>
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="exportDirectorPresets">
+            <Icon name="upload" :size="12" /> 备份导出
+          </button>
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="directorImportInput?.click()">
+            <Icon name="download" :size="12" /> 导入恢复
+          </button>
+          <input
+            ref="directorImportInput"
+            type="file"
+            accept=".json,application/json"
+            hidden
+            @change="onDirectorImportChange"
+          />
+        </div>
       </Collapsible>
+
+      <!-- 独立 NAI 思维链库:内置 5 套锁死绑定同名内置模式，自定义思维链可自由绑定自定义导演模式 -->
+      <Collapsible title="NAI 思维链" :open="false">
+        <p class="bbi-field-hint">
+          控制副 API 在 <code>&lt;thinking&gt;</code> 阶段的输出前自查清单。5 套内置思维链分别与同名内置导演模式锁死绑定（点开可直接修改内容或恢复默认，不能切换内置绑定）；自定义导演模式可通过每条右侧的「绑定」按钮自由对照绑定到任意思维链。备份导入/导出与上方「导演模式」一并打包。
+        </p>
+
+        <ul class="bbi-prompt-list dm-settings-list">
+          <li v-for="opt in thinkingOptions" :key="opt.id" class="bbi-prompt-item dt-item-row">
+            <button
+              class="bbi-prompt-open"
+              :class="{ 'is-active-mode': opt.id === activeThinkingId }"
+              type="button"
+              @click="openThinkingEditor(opt.id)"
+            >
+              <span class="bbi-prompt-name dt-name-col">
+                <span class="dt-title-line">
+                  {{ opt.builtin ? `[${opt.label}]` : opt.label }}
+                  <span v-if="opt.id === activeThinkingId" class="dm-current-tag">当前生效</span>
+                </span>
+                <span v-if="boundModeNamesText(opt)" class="dt-bound-sub">
+                  绑定：{{ boundModeNamesText(opt) }}
+                </span>
+                <span v-else class="dt-bound-sub">未绑定自定义模式</span>
+              </span>
+              <span
+                class="bbi-prompt-state"
+                :class="{ 'is-custom': opt.builtin ? opt.isCustomEdited : true }"
+              >
+                {{ opt.builtin ? (opt.isCustomEdited ? '已自定义' : '默认') : '自定义' }}
+              </span>
+              <Icon name="edit" class="bbi-prompt-edit" />
+            </button>
+            <button
+              class="bbi-btn bbi-btn-sm dt-bind-btn"
+              :class="{ 'is-bound': opt.boundCustomModeIds.length > 0 }"
+              type="button"
+              :title="
+                opt.builtin
+                  ? `内置模式 [${opt.label}] 已锁定绑定；点此可为自定义导演模式绑定本思维链`
+                  : '选择要绑定此思维链的自定义导演模式'
+              "
+              @click="openThinkingBinding(opt.id)"
+            >
+              <Icon :name="opt.builtin ? 'lock' : 'link'" :size="12" />
+              <span>绑定</span>
+            </button>
+          </li>
+        </ul>
+
+        <div class="dm-settings-bar">
+          <button class="bbi-btn bbi-btn-primary bbi-btn-sm" type="button" @click="openThinkingEditor('new')">
+            <Icon name="plus" :size="12" /> 添加思维链
+          </button>
+        </div>
+        <p class="bbi-field-hint prompt-moved-hint">
+          ComfyUI 的书写规范与思维链位于「渠道 → ComfyUI → 提示词库」，可存多套、按出图方案选用。
+        </p>
+      </Collapsible>
+
+      <!-- 破限词:直接展示一行入口，无需再套一层折叠栏 -->
+      <div class="bbi-jailbreak-card">
+        <button class="bbi-prompt-open" type="button" @click="openTagPrompt(JAILBREAK_PROMPT_META)">
+          <span class="bbi-prompt-name">破限词</span>
+          <span class="bbi-prompt-state" :class="{ 'is-custom': isTagPromptCustom('jailbreak') }">
+            {{ isTagPromptCustom('jailbreak') ? '已自定义' : '默认' }}
+          </span>
+          <Icon name="edit" class="bbi-prompt-edit" />
+        </button>
+      </div>
     </div>
 
     <!-- ===== 排除角色弹窗:搜索 + 勾选列表 ===== -->
@@ -1265,6 +1912,81 @@ async function confirmUpdate() {
       </div>
     </ModalMask>
 
+    <DirectorModeEditorModal v-model:open="directorEditorOpen" :mode-id="directorEditingModeId" />
+    <DirectorThinkingEditorModal v-model:open="thinkingEditorOpen" :thinking-id="editingThinkingId" />
+
+    <!-- ===== 思维链绑定自定义导演模式弹窗 ===== -->
+    <ModalMask :open="!!bindingTargetOption" @close="closeThinkingBinding">
+      <div
+        v-if="bindingTargetOption"
+        class="bbi-modal dt-bind-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="绑定导演模式"
+      >
+        <header class="bbi-modal-head">
+          <span class="bbi-modal-title">
+            绑定导演模式 · {{ bindingTargetOption.builtin ? `[${bindingTargetOption.label}]` : bindingTargetOption.label }}
+          </span>
+          <button class="bbi-icon-mini" type="button" title="关闭" @click="closeThinkingBinding">
+            <Icon name="close" />
+          </button>
+        </header>
+
+        <p v-if="bindingTargetOption.lockedBuiltinModeId" class="bbi-field-hint dt-bind-lock-tip">
+          <Icon name="lock" :size="12" />
+          内置模式 <strong>[{{ bindingTargetOption.label }}]</strong> 已固定锁定此思维链（无法解除或换绑）。下方可额外勾选自定义导演模式对照复用本思维链：
+        </p>
+        <p v-else class="bbi-field-hint dt-bind-lock-tip">
+          内置导演模式始终锁定各自对应的内置思维链。勾选下方任意自定义导演模式，使其切换生效时自动配对本思维链：
+        </p>
+
+        <div v-if="directorPresets.customModes.length" class="bbi-exclude-list">
+          <label
+            v-for="cm in directorPresets.customModes"
+            :key="cm.id"
+            class="bbi-exclude-row"
+          >
+            <input
+              type="checkbox"
+              class="bbi-checkbox"
+              :checked="bindingSelection.includes(cm.id)"
+              @change="toggleBindingMode(cm.id)"
+            />
+            <span>{{ cm.name || '未命名模式' }}</span>
+          </label>
+        </div>
+        <p v-else class="bbi-field-hint">
+          当前还没有自定义导演模式。可在上方「导演模式」中点击「添加模式」新建后再回来绑定。
+        </p>
+
+        <footer class="bbi-modal-foot">
+          <span class="bbi-modal-foot-spacer"></span>
+          <button class="bbi-btn" type="button" @click="closeThinkingBinding">取消</button>
+          <button
+            v-if="directorPresets.customModes.length"
+            class="bbi-btn bbi-btn-primary"
+            type="button"
+            @click="saveThinkingBinding"
+          >
+            保存绑定
+          </button>
+        </footer>
+      </div>
+    </ModalMask>
+
+    <BonusPresetEditorModal
+      :open="bonusEditorOpen"
+      :preset="editingBonusPreset"
+      :is-builtin-edited="
+        editingBonusPreset?.builtin ? isBuiltinBonusEdited(bonusSettings, editingBonusPreset.id) : false
+      "
+      @close="bonusEditorOpen = false"
+      @save="saveBonusPreset"
+      @reset-builtin="resetBuiltinBonusPreset"
+      @delete-custom="deleteCustomBonusPreset"
+    />
+
     <ConfirmDialog
       v-model:open="updateConfirmOpen"
       title="发现新版本"
@@ -1284,6 +2006,70 @@ async function confirmUpdate() {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.bbi-bonus-prob-input {
+  width: 92px;
+  text-align: center;
+}
+.bbi-bonus-count-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--bbi-line);
+  background: var(--bbi-surface-2);
+}
+.bbi-bonus-count-seg button {
+  border: 0;
+  background: transparent;
+  color: var(--bbi-ink-soft);
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bbi-bonus-count-seg button.is-active {
+  background: var(--bbi-accent);
+  color: var(--bbi-accent-ink);
+}
+.bbi-bonus-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.bbi-bonus-cat-pills button {
+  border: 1px solid var(--bbi-line);
+  background: var(--bbi-surface-2);
+  color: var(--bbi-ink-soft);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.bbi-bonus-cat-pills button.is-active {
+  border-color: #c49a5c;
+  color: #c49a5c;
+  font-weight: 600;
+}
+.bbi-bonus-list {
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.bbi-bonus-search {
+  width: 100%;
+  box-sizing: border-box;
+}
+.bbi-bonus-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.bbi-bonus-row-cat {
+  margin-left: 6px;
+  font-size: 10.5px;
+  color: var(--bbi-ink-muted);
+  font-weight: 400;
 }
 
 /* —— 版本标签:实心强调底 + 反白字,点击可重新检查 —— */
@@ -1338,6 +2124,25 @@ async function confirmUpdate() {
   font-size: 15px;
   font-weight: 600;
   color: var(--bbi-ink);
+}
+
+.bbi-sub-switch-wrap {
+  margin: 2px 0 8px 10px;
+  padding-left: 12px;
+  border-left: 2px solid var(--bbi-line-strong);
+  transition: opacity var(--bbi-dur) var(--bbi-ease);
+}
+.bbi-sub-switch-wrap.is-disabled {
+  opacity: 0.5;
+}
+.bbi-sub-switch-row {
+  padding-top: 2px;
+}
+.bbi-micro-note {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--bbi-ink-muted);
+  opacity: 0.88;
 }
 
 .bbi-auto-grid {
@@ -1674,6 +2479,39 @@ async function confirmUpdate() {
 .bbi-prompt-open:hover .bbi-prompt-edit {
   color: var(--bbi-accent);
 }
+.bbi-prompt-open.is-active-mode {
+  border-color: var(--bbi-accent);
+  background: var(--bbi-surface);
+}
+.dm-settings-list {
+  margin-top: 8px;
+  /* 最多显示 5 个导演模式条目（5 × 42px + 4 × 8px ≈ 242px），超出可上下滑动，避免撑长设置面板 */
+  max-height: 244px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+.dm-current-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: var(--bbi-radius-pill);
+  background: var(--bbi-accent-soft);
+  color: var(--bbi-accent);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.dm-settings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.dm-bar-spacer {
+  flex: 1 1 auto;
+}
 
 /* —— 提示词弹窗:更宽 + 大文本框 —— */
 .prompt-moved-hint {
@@ -1791,6 +2629,66 @@ async function confirmUpdate() {
 .bbi-exclude-count {
   font-size: 12px;
   color: var(--bbi-ink-muted);
+}
+
+/* ============ 独立 NAI 思维链行与破限词直露入口 ============ */
+.dt-item-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+.dt-item-row .bbi-prompt-open {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dt-name-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.dt-title-line {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dt-bound-sub {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--bbi-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.dt-bind-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.dt-bind-btn.is-bound {
+  border-color: var(--bbi-accent);
+  color: var(--bbi-accent);
+}
+.dt-bind-modal {
+  width: min(440px, 92vw);
+}
+.dt-bind-lock-tip {
+  margin: 0;
+  line-height: 1.55;
+}
+.bbi-jailbreak-card {
+  display: flex;
+}
+.bbi-jailbreak-card .bbi-prompt-open {
+  width: 100%;
+  background: var(--bbi-surface);
+  box-shadow: var(--bbi-shadow);
 }
 
 /* ============ 移动端:折叠区内部正文整体收一号,与窄屏标题节奏统一 ============ */

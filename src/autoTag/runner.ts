@@ -1,4 +1,17 @@
 import { requestCompletion, requestViaMainApi, requestViaPreset } from '@/api/client';
+import {
+  buildSameRoundBonusInstruction,
+  buildSeparateBonusMessages,
+  extractBonusCastFromEntries,
+  loadBonusPresetPack,
+  parseBonusCards,
+  rollBonusPresets,
+  shouldTriggerAutoBonus,
+  type BonusCastMember,
+  type BonusCategory,
+  type BonusPreset,
+  type ParsedBonusCard,
+} from '@/autoTag/bonusPresets';
 import { readBookMemory } from '@/autoTag/bookMemory';
 import {
   applyPositionedCharRefs,
@@ -19,8 +32,15 @@ import {
 } from '@/autoTag/focusPlan';
 import { resolveTagGenSelection } from '@/autoTag/presetMode';
 import { beginGeneration, clearGeneration, consumeGeneration } from '@/autoTag/generationGate';
-import { autoTagProfile, buildAutoTagMessages, buildPresetWorldInfoScanPrompts } from '@/autoTag/prompt';
+import { autoTagProfile, buildAutoTagMessages, buildPresetWorldInfoScanPrompts, isNaiComicDirectorActive } from '@/autoTag/prompt';
+import { ensureComicPanelPositiveAnchor } from '@/autoTag/comicStoryboard';
 import { rebaseImagePositions, type RebaseReport } from '@/autoTag/rebase';
+import {
+  buildSelectionTaskNote,
+  injectSelectionTagsPreservingExisting,
+  locateSelectedSegment,
+  shiftImageStoreSlotsForInsertion,
+} from '@/autoTag/selectionPlan';
 import { buildSlotTaskNote } from '@/autoTag/slotPlan';
 import {
   BBI_CHAR_EXTRA_KEY,
@@ -46,7 +66,7 @@ import {
 } from '@/floor/autoGenerate';
 import { remapCollapsedSeqs } from '@/floor/collapseState';
 import { hasActiveGenInSwipe } from '@/floor/genState';
-import { BBI_IMAGE_EXTRA_KEY, readStore, remapSlotSeqs } from '@/floor/storage';
+import { BBI_IMAGE_EXTRA_KEY, readStore, remapSlotSeqs, remapBonusEntriesSlotSeqs } from '@/floor/storage';
 import {
   applyMessageText,
   type ApplyMessageResult,
@@ -54,15 +74,26 @@ import {
 } from '@/st/messageEdit';
 import { getContext, isAiStoryMessage, type STMessage } from '@/st/context';
 import {
-  hasImageTagTrace,
+  extractBonusImageTags,
+  hasStoryImageTagTrace,
   imageTagKind,
   parseImageTagContent,
   parseImageTags,
   replaceImageTagAt,
   serializeImageTag,
   stripImageTags,
+  type ImageTagContent,
 } from '@/st/imageTagRegex';
-import { getTagGenChannel, isCurrentChatExcluded, settings } from '@/state/settings';
+import { hydrateMessage } from '@/floor/hydrate';
+import {
+  DEFAULT_JAILBREAK_PROMPT,
+  ensureBonusSettings,
+  ensureSelectDrawSettings,
+  getBonusGenChannel,
+  getTagGenChannel,
+  isCurrentChatExcluded,
+  settings,
+} from '@/state/settings';
 
 const processed = new Set<string>();
 const running = new Map<string, AbortController>();
@@ -133,7 +164,7 @@ interface RunOptions {
    * slotPlan.buildSlotTaskNote。分析基底同样剔除全部旧 tag,但强制输出恰好 1 张,
    * 且忽略本次 AI 的 changes(首次全量分析已为整楼建过档)。
    */
-  slot?: { seq: number };
+  slot?: { seq: number; instruction?: string };
   /**
    * 选段生成(楼层按钮的选段弹窗):只为用户选中的段落写 tag,相邻段落一组画一张。
    * **保留本楼旧 tag**,新 tag 增量插入,旧图随序号平移(见 autoTag/focusPlan.ts 文件头)。
@@ -303,7 +334,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
   // 探测口径与按钮层同源(imageTagRegex.hasImageTagTrace):两侧漂移过一次——
   // 按钮只认开标签、这里认开也认闭,只剩 `</bbi_image>` 的楼就卡成「点了没反应」。
   // 单槽重写以「本楼已有 tag」为前提,选段保留旧 tag 增量插入,都不受此闸门拦截。
-  if (hasImageTagTrace(rawSource) && !opts.replace && !slot && !focus) {
+  if (hasStoryImageTagTrace(rawSource) && !opts.replace && !slot && !focus) {
     abort(
       floor,
       'already-has-image-tag',
@@ -313,10 +344,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
     if (!opts.manual) console.debug(`[柏宝绘] 第 ${floor} 楼已经含有 bbi_image tag，跳过自动分析`);
     return;
   }
-  // replace / slot:分析都基于剔除旧 tag 后的正文。写回时 replace 让旧 tag 随之消失,
-  // slot 按 seq 原位替换——别的 tag 在写回基底里原样保留。
-  // focus 不剔除:旧 tag 在段落口径里整块遮掉(focusStripTags),sourceLine 仍是原文物理行。
-  const source = opts.replace || slot ? stripImageTags(rawSource) : rawSource;
+  const source = focus ? rawSource : stripImageTags(rawSource);
   if (!source.trim()) {
     abort(floor, 'empty-source', opts.manual, '本楼正文是空的（或只剩生图 tag），没有可分析的内容');
     return;
@@ -415,6 +443,44 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
     const tagGenMode = selection.mode;
     const usePreset = tagGenMode !== 'independent';
     const presetName = selection.presetName;
+    const comicDirectorSnapshot = isNaiComicDirectorActive();
+
+  // 画集特典盲盒自动判定（仅非单槽重写路径）：前端先抽签 1~3 套，自动避开近期已抽与近 2 楼已出现的特典，防重不卡顿
+    const bonusCfg = ensureBonusSettings();
+    const triggerAutoBonus = !slot && !focusGroups && shouldTriggerAutoBonus(bonusCfg);
+    if (triggerAutoBonus) {
+      try { await loadBonusPresetPack(); }
+      catch (error) { console.warn('[柏宝绘] 附加特典词库未加载，本轮使用基础词库', error); }
+    }
+    const recentBonusIds = new Set<string>();
+    for (let f = floor; triggerAutoBonus && f >= Math.max(0, floor - 2); f -= 1) {
+      const m = context.chat[f];
+      if (!m?.mes) continue;
+      for (const t of parseImageTags(m.mes)) {
+        const bid = parseImageTagContent(t).bonus?.presetId;
+        if (bid) recentBonusIds.add(bid);
+      }
+    }
+    const rolledAutoBonus: BonusPreset[] = triggerAutoBonus
+      ? rollBonusPresets(bonusCfg, bonusCfg.countPerFloor, { excludeIds: recentBonusIds })
+      : [];
+    const sameRoundBonus =
+      triggerAutoBonus && rolledAutoBonus.length > 0 && bonusCfg.apiMode === 'same_round' && !profile.comic;
+    const separateRoundBonus = triggerAutoBonus && rolledAutoBonus.length > 0 && !sameRoundBonus;
+
+    const baseTaskNote = slot
+      ? buildSlotTaskNote(rawSource, slot.seq, undefined, slot.instruction ?? '')
+      : focusGroups
+        ? buildFocusTaskNote(focusGroups, profile.comic)
+        : buildWholeTaskNote(opts.note ?? '', profile.comic);
+    const sameRoundTaskNote = sameRoundBonus
+      ? buildSameRoundBonusInstruction(rolledAutoBonus, {
+          nlOn: profile.nl,
+          naiCharPrompts: profile.naiCharPrompts,
+        })
+      : '';
+    const combinedTaskNote = [baseTaskNote, sameRoundTaskNote].filter(Boolean).join('\n\n');
+
     const messages = await buildAutoTagMessages(
       context,
       floor,
@@ -422,11 +488,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       memory,
       preparedTarget,
       anchors.text,
-      slot
-        ? buildSlotTaskNote(rawSource, slot.seq)
-        : focusGroups
-          ? buildFocusTaskNote(focusGroups, profile.comic)
-          : buildWholeTaskNote(opts.note ?? '', profile.comic),
+      combinedTaskNote,
       profile,
       tagGenMode,
       focusGroups?.length ?? 0,
@@ -441,6 +503,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
     // 错误原样抛回这里走重试——显示与行为同口径。
     const retries = Math.max(0, Math.floor(Number(settings.autoTag.retryCount) || 0));
     let plan: ImagePlan | null = null;
+    let sameRoundBonusCards: ParsedBonusCard[] = [];
     let lastError = '';
     for (let attempt = 0; attempt <= retries && !plan; attempt++) {
       if (controller.signal.aborted) {
@@ -450,7 +513,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       try {
         // parsed 用对象壳装着:validate 闭包写入,await 之后读取——请求成功 + 验收通过才非空。
         // (直接 let 会被 TS 收窄成 null:闭包内的赋值控制流分析看不见。)
-        const parsed: { plan: ImagePlan | null } = { plan: null };
+        const parsed: { plan: ImagePlan | null; bonusCards: ParsedBonusCard[] } = { plan: null, bonusCards: [] };
         const validate = (raw: string) => {
           // 漫画不受张数上下限约束(页数由 AI 按内容定),只要求至少一页。
           // 选段的张数交给 assignFocusImages 按组核对,解析时先不卡(多出的那张可能正是某组要的)
@@ -476,6 +539,14 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
             throw new Error('NAI 4.5/V5 建档必须附带 nl 外貌描述');
           }
           parsed.plan = candidate;
+          if (sameRoundBonus) {
+            // 宽容解析同轮特典：即使副 API 偶发漏写 bonus，也绝不连累正文 images
+            parsed.bonusCards = parseBonusCards(raw, rolledAutoBonus, {
+              strict: false,
+              lockedSize: profile.lockedSize,
+              nlOn: profile.nl,
+            });
+          }
         };
         // 有重试时给 source 带上第几次,历史里两条记录一眼看出是重试关系
         const source = slot
@@ -512,6 +583,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
           return;
         }
         plan = parsed.plan;
+        sameRoundBonusCards = parsed.bonusCards;
       } catch (error) {
         if (controller.signal.aborted) {
           processed.delete(identity);
@@ -570,6 +642,10 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
         lockedNames,
       );
       if (tagRes.text) image.tag = tagRes.text;
+      // 仅当本次生成运行于 [漫画分镜] 模式时，代码层兜底确保 Base.tag 最前端具备高权重分格硬锚点（其他模式 100% 不碰）
+      if (comicDirectorSnapshot) {
+        image.tag = ensureComicPanelPositiveAnchor(image.tag);
+      }
       if (image.nl) {
         const nlRes = applyPositionedCharRefs(
           image.nl,
@@ -621,10 +697,14 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       toastr.info('模型没有给出新的提示词，本张保持原样', '柏宝绘');
       return;
     }
-    // 没有图片、没有角色变化、也没有旧楼层变化要清理时,保持原来的无写入早退。
-    if (!plan.images.length && !floorOps.length && !previousDelta) {
+    // 没有图片、没有特典、没有角色变化、也没有旧楼层变化要清理时,保持原来的无写入早退。
+    const totalNewCards = plan.images.length + sameRoundBonusCards.length;
+    if (!totalNewCards && !floorOps.length && !previousDelta) {
       if (opts.manual) toastr.info('模型认为本楼没有值得插图的画面', '柏宝绘');
       else console.debug(`[柏宝绘] 第 ${floor} 楼无需插图`);
+      if (separateRoundBonus) {
+        void requestFloorBonus(floor, { presets: rolledAutoBonus, auto: true });
+      }
       return;
     }
 
@@ -634,19 +714,38 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
     // 不受 autoTag.autoGenerate 开关约束,一律 force 出图。
     // 选段的新槽位 seq 要等 buildNext 按落盘那一刻的正文算出来,标记在那里挂(见下)。
     const markSwipeId = message.swipe_id ?? 0;
-    const marked =
-      plan.images.length > 0 && (settings.autoTag.autoGenerate || !!slot) && !focusGroups;
-    if (marked) {
+    const marked = !focusGroups && totalNewCards > 0 && (settings.autoTag.autoGenerate || !!slot);
+    const markedSeqs: number[] = [];
+    const applyAutoMarkSeqs = (preservedBonusCount: number) => {
+      if (!marked) return;
+      for (const prev of markedSeqs) {
+        consumeAutoGenerate(chatId, floor, markSwipeId, prev);
+      }
+      markedSeqs.length = 0;
       if (slot) {
         markForAutoGenerate(chatId, floor, markSwipeId, slot.seq, 'force');
-      } else {
-        for (let seq = 0; seq < plan.images.length; seq++) {
-          markForAutoGenerate(chatId, floor, markSwipeId, seq);
-        }
+        markedSeqs.push(slot.seq);
+        return;
       }
-    }
+      // 新正文图排在 0..plan.images.length-1，保留的旧盲盒排在中间不打标，
+      // 本轮同轮新出的特典排在最后（plan.images.length + preservedBonusCount 起）
+      for (let seq = 0; seq < plan.images.length; seq++) {
+        markForAutoGenerate(chatId, floor, markSwipeId, seq);
+        markedSeqs.push(seq);
+      }
+      const newBonusStart = plan.images.length + preservedBonusCount;
+      for (let i = 0; i < sameRoundBonusCards.length; i++) {
+        const seq = newBonusStart + i;
+        markForAutoGenerate(chatId, floor, markSwipeId, seq);
+        markedSeqs.push(seq);
+      }
+    };
+    const initialPreservedCount = slot ? 0 : extractBonusImageTags(message.mes ?? '').length;
+    applyAutoMarkSeqs(initialPreservedCount);
+
     // 正文在 buildNext 里基于「落盘那一刻的真实正文」现算:分析期间别的插件对正文的修改
-    // (翻译/润色/追加状态栏/改写句子)全部保留,tag 按叙事行重新定位后照常注入。
+    // (翻译/润色/追加状态栏/改写句子)与用户已开启的画集特典盲盒全部保留,
+    // 正文 tag 按叙事行重新定位后照常注入,原有盲盒稳稳拼回楼底并同步顺移其图片 slotSeq。
     let rebaseNote = '';
     // 选段写回的注入结果(新槽位 seq + 旧槽位平移表)与放弃原因见 focusState(在 try 外声明,
     // catch 里也要靠它撤标记)。
@@ -654,6 +753,7 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       key: BBI_CHAR_EXTRA_KEY,
       value: makeCharTagFloorDelta(floorOps, swipeId ?? 0),
     };
+    let preservedBonusTagsSnapshot: string[] = [];
     const result = await applyMessageText(
       floor,
       currentText => {
@@ -692,19 +792,38 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
           return injected.text;
         }
         // replace 路径同样以当前正文为基底剔除旧 tag,不能用旧快照
-        const base = opts.replace ? stripImageTags(currentText) : currentText;
-        if (!plan.images.length) return base;
-        // 请求期间用户/别的插件已经贴过 tag:再注入就是重复,交回 build-failed 走放弃分支
-        if (!opts.replace && hasImageTagTrace(currentText)) return null;
-        const rebased = rebaseImagePositions(
-          base,
-          preparedTarget.segments,
-          plan.images,
-          settings.excludes.customStripTags,
-        );
-        if (!rebased) return null;
-        rebaseNote = describeRebase(rebased.report);
-        return injectImageTags(base, rebased.images);
+        // 请求期间用户/别的插件已经贴过正文 tag:再注入就是重复,交回 build-failed 走放弃分支
+        // （仅检测正文 tag，楼底已有的画集特典盲盒不拦截正文生成）
+        if (!opts.replace && hasStoryImageTagTrace(currentText)) return null;
+
+        // 完整捞出本楼所有已有的画集特典盲盒，确保无论是先开盒再生正文还是重生成正文，绝不误删盲盒
+        const preservedBonusTags = extractBonusImageTags(currentText);
+        preservedBonusTagsSnapshot = preservedBonusTags;
+        if (preservedBonusTags.length !== initialPreservedCount) {
+          applyAutoMarkSeqs(preservedBonusTags.length);
+        }
+
+        const base = stripImageTags(currentText);
+        let nextText = base;
+        if (plan.images.length) {
+          const rebased = rebaseImagePositions(
+            base,
+            preparedTarget.segments,
+            plan.images,
+            settings.excludes.customStripTags,
+          );
+          if (!rebased) return null;
+          rebaseNote = describeRebase(rebased.report);
+          nextText = injectImageTags(base, rebased.images);
+        }
+        const allBonusTags = [
+          ...preservedBonusTags,
+          ...sameRoundBonusCards.map(card => serializeImageTag(card)),
+        ];
+        if (allBonusTags.length) {
+          nextText = `${nextText.trimEnd()}\n\n${allBonusTags.join('\n')}`;
+        }
+        return nextText;
       },
       chatId,
       swipeId,
@@ -724,7 +843,11 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
               }
               return updates;
             }
-          : charDelta,
+          : currentMessage => {
+              const store = readStore(currentMessage);
+              const next = remapBonusEntriesSlotSeqs(store, markSwipeId, preservedBonusTagsSnapshot, plan.images.length);
+              return next && next !== store ? [charDelta, { key: BBI_IMAGE_EXTRA_KEY, value: next }] : [charDelta];
+            },
     );
     if (result === 'saved') {
       if (slot) {
@@ -743,11 +866,12 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
           `已为第 ${floor} 楼选中的 ${focusGroups.length} 组段落插入 ${plan.images.length} ${profile.comic ? '页漫画分镜' : '个生图 tag'}`,
           '柏宝绘',
         );
-      } else if (plan.images.length) {
+      } else if (plan.images.length || sameRoundBonusCards.length) {
+        const bonusSuffix = sameRoundBonusCards.length ? ` + ${sameRoundBonusCards.length} 张画集特典` : '';
         toastr.success(
           profile.comic
-            ? `已在第 ${floor} 楼插入 ${plan.images.length} 页漫画分镜`
-            : `已在第 ${floor} 楼插入 ${plan.images.length} 个生图 tag`,
+            ? `已在第 ${floor} 楼插入 ${plan.images.length} 页漫画分镜${bonusSuffix}`
+            : `已在第 ${floor} 楼插入 ${plan.images.length} 个生图 tag${bonusSuffix}`,
           '柏宝绘',
         );
       } else if (opts.manual) {
@@ -755,12 +879,17 @@ async function runForFloor(floor: number, opts: RunOptions = {}): Promise<void> 
       } else {
         console.debug(`[柏宝绘] 第 ${floor} 楼无需插图`);
       }
+      if (separateRoundBonus) {
+        void requestFloorBonus(floor, { presets: rolledAutoBonus, auto: true });
+      }
       return;
     }
-    // 撤销标记只撤自己那一枚:clearAutoGenerateForFloor 会连累同楼其它槽位的待消费标记。
+    // 精确只撤销本次挂上的标记，不连累同楼已存在的盲盒待消费标记
     if (marked) {
-      if (slot) consumeAutoGenerate(chatId, floor, markSwipeId, slot.seq);
-      else clearAutoGenerateForFloor(chatId, floor);
+      for (const seq of markedSeqs) {
+        consumeAutoGenerate(chatId, floor, markSwipeId, seq);
+      }
+      markedSeqs.length = 0;
     }
     releaseFocusMarks();
     console.info(`[柏宝绘] 第 ${floor} 楼放弃写入生图 tag：${result}`);
@@ -845,14 +974,519 @@ export async function requestFocusedFloorTags(floor: number, selection: FocusSel
  * 分析基底剔除全部旧 tag(AI 不该把 tag 当正文),强制输出 1 张;本楼其它 tag 与图片
  * 一字不动,旧图留在该槽位历史里。本次 AI 输出的 changes 一律忽略(首次全量分析时已建档)。
  */
-export async function requestSlotTag(floor: number, seq: number): Promise<void> {
-  await runForFloor(floor, { manual: true, slot: { seq } });
+export async function requestSlotTag(
+  floor: number,
+  seq: number,
+  instruction = '',
+): Promise<void> {
+  await runForFloor(floor, { manual: true, slot: { seq, instruction } });
+}
+
+export interface SelectionPlanRequest {
+  floor: number;
+  selectedText: string;
+  imageCount: number;
+  instruction?: string;
+  currentDrafts?: ImageTagContent[];
+  signal?: AbortSignal;
+}
+
+/**
+ * 划线生图的第一步（0 生图额度消耗）：
+ * 仅向副 API / 主 API 请求针对划选片段的提示词草稿，并完成角色固定外貌锚定替换，
+ * 不写回楼层正文、不触发图片后端生图。供弹窗预览与反复 AI 修改，也可供「立即生图」直连落盘。
+ */
+export async function generateSelectionTagDrafts(
+  req: SelectionPlanRequest,
+): Promise<ImageTagContent[]> {
+  const context = getContext();
+  if (!context) throw new Error('SillyTavern 还没就绪，请稍后重试');
+  if (!settings.enabled) throw new Error('柏宝绘已停用，请先在插件设置里开启');
+  if (isCurrentChatExcluded()) throw new Error('该角色已被排除，不生成生图 tag');
+
+  const message = context.chat?.[req.floor];
+  if (!isAiStoryMessage(message)) {
+    throw new Error('这一楼不是可插图的剧情楼层（仅支持 AI 剧情楼划线生图）');
+  }
+
+  const profile = autoTagProfile();
+  const comicDirectorSnapshot = isNaiComicDirectorActive();
+  if (profile.comic) {
+    throw new Error('当前 ComfyUI 整楼漫画方案不支持局部划线生图，请切换为插画方案或 NovelAI 后端');
+  }
+
+  const rawSource = message.mes ?? '';
+  const cleanBase = stripImageTags(rawSource);
+  if (!cleanBase.trim()) {
+    throw new Error('本楼正文为空，没有可分析的内容');
+  }
+
+  const preparedTarget = prepareTargetText(cleanBase, settings.excludes.customStripTags);
+  if (!preparedTarget.segments.length) {
+    throw new Error('本楼正文清洗后没有可分析的叙事段落');
+  }
+
+  const located = locateSelectedSegment(preparedTarget.segments, req.selectedText);
+  if (!located) {
+    throw new Error('无法在正文中定位划选内容');
+  }
+
+  const count = Math.min(4, Math.max(1, Math.floor(Number(req.imageCount)) || 1));
+  const sdConfig = ensureSelectDrawSettings();
+  const scope = sdConfig.contextScope || 'follow_global';
+
+  // 按用户在「划线生图与修改」中选择的上下文范围决定携带多少正文：
+  // - follow_global: 携带全局设置的最近 AI 楼数 + 本楼完整正文（默认）
+  // - current_floor: 不带前序楼层（contextMessages = 1），仅发本楼完整正文
+  // - selection_only: 不带前序楼层，且目标正文仅保留用户划选的那段文字
+  const effectiveTarget =
+    scope === 'selection_only'
+      ? {
+          promptText: `${req.selectedText.trim()} ⟦P1⟧`,
+          segments: [
+            {
+              id: 'P1',
+              sourceLine: located.targetSegment.sourceLine,
+              text: req.selectedText.trim(),
+            },
+          ],
+        }
+      : preparedTarget;
+  const effectiveTargetPosition = scope === 'selection_only' ? 'P1' : located.targetSegment.id;
+  const effectiveCoveredIds = scope === 'selection_only' ? ['P1'] : located.coveredIds;
+  const effectiveContextMessages =
+    scope === 'follow_global' ? settings.autoTag.contextMessages : 1;
+
+  const memory = readBookMemory(
+    req.floor,
+    scope === 'selection_only' ? req.selectedText : rawSource,
+    context.name1,
+  );
+  // 包含本楼已有建档（若有），避免把本楼已建档角色误判为未建档
+  const entriesBefore = charTagsBeforeFloor(req.floor + 1);
+  const lockedNames = lockedCharTagNames();
+  const anchors = resolveCharAnchors(entriesBefore, lockedNames);
+
+  const promptOptions = {
+    ...settings.autoTag,
+    contextMessages: effectiveContextMessages,
+    minImages: count,
+    maxImages: count,
+  };
+  const taskNote = buildSelectionTaskNote({
+    selectedText: req.selectedText,
+    targetPosition: effectiveTargetPosition,
+    coveredIds: effectiveCoveredIds,
+    imageCount: count,
+    rawSource: scope === 'selection_only' ? '' : rawSource,
+    userInstruction: req.instruction,
+    currentDrafts: req.currentDrafts,
+  });
+
+  // 用户限定上下文时，划线请求只按所选范围组装材料。
+  const selection = scope === 'follow_global' ? resolveTagGenSelection() : undefined;
+  const tagGenMode = selection?.mode ?? 'independent';
+  const messages = await buildAutoTagMessages(
+    context,
+    req.floor,
+    promptOptions,
+    memory,
+    effectiveTarget,
+    anchors.text,
+    taskNote,
+    profile,
+    tagGenMode,
+  );
+  const worldInfoScanPrompts = tagGenMode === 'independent' ? undefined
+    : buildPresetWorldInfoScanPrompts(context, req.floor, promptOptions.contextMessages);
+
+  const channel = getTagGenChannel();
+  const retries = Math.max(0, Math.floor(Number(settings.autoTag.retryCount) || 0));
+  let plan: ImagePlan | null = null;
+  let lastError = '';
+
+  for (let attempt = 0; attempt <= retries && !plan; attempt += 1) {
+    if (req.signal?.aborted) throw new DOMException('已取消生成', 'AbortError');
+    try {
+      const parsed: { plan: ImagePlan | null } = { plan: null };
+      const validate = (raw: string) => {
+        const candidate = parseImagePlan(raw, effectiveTarget.segments, count, count);
+        parsed.plan = candidate;
+      };
+      const source = `划线生图 tag(第 ${req.floor} 楼 · ${count} 张${retries > 0 ? ` · 第 ${attempt + 1} 次` : ''})`;
+      if (tagGenMode !== 'independent') {
+        await requestViaPreset(messages, {
+          signal: req.signal, source, validate,
+          presetName: selection?.presetName, channel: channel ?? undefined, worldInfoScanPrompts,
+        });
+      } else if (channel) {
+        await requestCompletion(channel, messages, {
+          signal: req.signal,
+          source,
+          validate,
+        });
+      } else {
+        await requestViaMainApi(messages, {
+          signal: req.signal,
+          source,
+          validate,
+        });
+      }
+      if (req.signal?.aborted) throw new DOMException('已取消生成', 'AbortError');
+      plan = parsed.plan;
+    } catch (error) {
+      if (req.signal?.aborted || (error instanceof DOMException && error.name === 'AbortError')) {
+        throw new DOMException('已取消生成', 'AbortError');
+      }
+      lastError = error instanceof Error ? error.message : String(error);
+      console.warn(`[柏宝绘] 第 ${req.floor} 楼划线生图第 ${attempt + 1}/${retries + 1} 次失败`, error);
+    }
+  }
+
+  if (!plan || !plan.images.length) {
+    throw new Error(lastError || 'AI 未返回有效的生图 tag');
+  }
+
+  const planOps = planChangeOps(plan);
+  const effectiveOps = lockedNames.size
+    ? planOps.filter(item => !lockedNames.has(item.op.name))
+    : planOps;
+
+  const out: ImageTagContent[] = [];
+  for (const image of plan.images) {
+    if (!profile.nl) {
+      image.nl = '';
+      for (const ch of image.characters) ch.nl = '';
+    }
+    if (profile.lockedSize) image.size = profile.lockedSize;
+
+    const tagRes = applyPositionedCharRefs(
+      image.tag,
+      anchors.entries,
+      effectiveOps,
+      image.sourceLine,
+      'tag',
+      lockedNames,
+    );
+    const rawFinalTag = tagRes.text || image.tag;
+    const finalTag = comicDirectorSnapshot
+      ? ensureComicPanelPositiveAnchor(rawFinalTag)
+      : rawFinalTag;
+    const finalNl = image.nl
+      ? applyPositionedCharRefs(
+          image.nl,
+          anchors.entries,
+          effectiveOps,
+          image.sourceLine,
+          'nl',
+          lockedNames,
+        ).text
+      : '';
+    const finalChars = image.characters.map(character => ({
+      name: character.name,
+      tag: applyPositionedCharRefs(
+        character.tag,
+        anchors.entries,
+        effectiveOps,
+        image.sourceLine,
+        'tag',
+        lockedNames,
+      ).text,
+      nl: character.nl
+        ? applyPositionedCharRefs(
+            character.nl,
+            anchors.entries,
+            effectiveOps,
+            image.sourceLine,
+            'nl',
+            lockedNames,
+          ).text
+        : '',
+    }));
+
+    out.push({
+      tag: finalTag,
+      nl: finalNl,
+      negative: image.negative,
+      characters: finalChars,
+      size: image.size,
+    });
+  }
+
+  return out;
+}
+
+export interface CommitSelectionOptions {
+  chatId: string;
+  floor: number;
+  swipeId: number | null;
+  expectedMessage?: STMessage;
+  selectedText: string;
+  contents: ImageTagContent[];
+  /** true = 落盘后立即触发这些新卡片自动出图；false = 仅插入 tag 卡片（0 额度消耗，之后可在卡片手动点生成）。 */
+  triggerGenerate: boolean;
+}
+
+/**
+ * 划线生图的第二步：把确认好的 1～N 张 `<bbi_image>` 插入划选段落下方，
+ * 完整保留本楼原有全部 `<bbi_image>` 并顺移后续卡片的 `slotSeq` 历史指针，使旧图零丢失。
+ */
+export async function commitSelectionTagsToFloor(opts: CommitSelectionOptions): Promise<boolean> {
+  const context = getContext();
+  if (!context) {
+    toastr.error('SillyTavern 上下文不可用', '柏宝绘');
+    return false;
+  }
+  const message = context.chat?.[opts.floor];
+  if (!message) {
+    toastr.warning('目标楼层已不存在，生图 tag 未写入', '柏宝绘');
+    return false;
+  }
+  const validContents = opts.contents.filter(c => c.tag.trim().length > 0);
+  if (!validContents.length) {
+    toastr.warning('没有可写入的有效生图 tag', '柏宝绘');
+    return false;
+  }
+
+  const markSwipeId = message.swipe_id ?? 0;
+  const snapshotHolder: { value: ReturnType<typeof injectSelectionTagsPreservingExisting> } = {
+    value: null,
+  };
+
+  let blockedByGeneration = false;
+  let priorSlots = 0;
+  const clearMarks = () => {
+    if (opts.triggerGenerate && snapshotHolder.value) {
+      for (const seq of snapshotHolder.value.insertedSeqs) consumeAutoGenerate(opts.chatId, opts.floor, markSwipeId, seq);
+    }
+  };
+  let result: ApplyMessageResult;
+  try {
+    result = await applyMessageText(
+      opts.floor,
+      currentText => {
+        const inserted = injectSelectionTagsPreservingExisting(
+          currentText, opts.selectedText, validContents, settings.excludes.customStripTags,
+        );
+        if (!inserted) return null;
+        priorSlots = parseImageTags(currentText).length;
+        if (inserted.insertSeqStart < priorSlots && hasActiveGenInSwipe(opts.chatId, opts.floor, markSwipeId)) {
+          blockedByGeneration = true;
+          return null;
+        }
+        snapshotHolder.value = inserted;
+        if (opts.triggerGenerate) {
+          for (const seq of inserted.insertedSeqs) markForAutoGenerate(opts.chatId, opts.floor, markSwipeId, seq, 'force');
+        }
+        return inserted.nextText;
+      },
+      opts.chatId,
+      opts.swipeId,
+      opts.expectedMessage ?? message,
+      currentMessage => {
+        const store = readStore(currentMessage);
+        const insertion = snapshotHolder.value;
+        if (!store || !insertion) return [];
+        const shifted = shiftImageStoreSlotsForInsertion(store, markSwipeId, insertion.insertSeqStart, validContents.length);
+        return shifted && shifted !== store ? [{ key: BBI_IMAGE_EXTRA_KEY, value: shifted }] : [];
+      },
+    );
+  } catch (error) {
+    clearMarks();
+    toastr.error(error instanceof Error ? error.message : String(error), '柏宝绘');
+    return false;
+  }
+  if (result !== 'saved') {
+    clearMarks();
+    const reason = blockedByGeneration ? '本楼有图片正在生成，等出图后再插入划线卡片' : ABANDON_REASON[result];
+    toastr.warning(reason ?? '本次没有写入生图 tag', '柏宝绘');
+    return false;
+  }
+  if (snapshotHolder.value && snapshotHolder.value.insertSeqStart < priorSlots) {
+    const start = snapshotHolder.value.insertSeqStart;
+    const seqMap = Array.from({ length: priorSlots }, (_, i) => i < start ? i : i + validContents.length);
+    remapCollapsedSeqs(`${opts.chatId}|${opts.floor}|${markSwipeId}|`, seqMap, validContents.length);
+  }
+  const stillCurrent = () => {
+    const current = getContext();
+    if (!current || current.getCurrentChatId?.() !== opts.chatId) return null;
+    const active = current.chat[opts.floor];
+    return active === message && (active.swipe_id ?? 0) === markSwipeId ? current : null;
+  };
+  const current = stillCurrent();
+  if (!current) return true;
+  hydrateMessage(opts.floor, current);
+  setTimeout(() => {
+    const later = stillCurrent();
+    if (later) hydrateMessage(opts.floor, later);
+  }, 100);
+
+  toastr.success(
+    opts.triggerGenerate
+      ? `已在划选段落插入 ${validContents.length} 张生图卡片并开始生图`
+      : `已在划选段落插入 ${validContents.length} 个生图 tag（可在卡片上随时点生成）`,
+    '柏宝绘 · 划线生图',
+  );
+  return true;
 }
 
 /** 中止某楼在途的 tag 请求(全量分析与单槽重写共用同一把「每楼一把」的锁)。 */
 export function cancelFloorTags(floor: number): void {
   const chatId = getContext()?.getCurrentChatId?.() ?? '';
   running.get(`${chatId}\u0000${floor}`)?.abort();
+}
+
+export interface BonusRequestOptions {
+  /** 指定要生成的特典样式列表（1~3 套）；未传时按 count + category 前端真随机抽签。 */
+  presets?: BonusPreset[];
+  count?: 1 | 2 | 3;
+  category?: BonusCategory | 'all';
+  /** 手动勾选/增删后的人物阵容；未传时自动提取本楼角色库当前形象。 */
+  castMembers?: BonusCastMember[];
+  /** 是否携带本楼精简剧情氛围（默认 true）。 */
+  useStoryMood?: boolean;
+  /** 可选覆盖渠道 ID；未传则走设置的特典专用渠道（空则回落生图副 API / 主 API）。 */
+  channelId?: string;
+  /** true = 自动单独轮触发（保持安静提示）；false/缺省 = 手动开盒（立即强制出图并清晰反馈）。 */
+  auto?: boolean;
+}
+
+/**
+ * 独立生成「画集特典盲盒」并追加到指定楼层末尾。
+ * 供两处复用：① 单独一轮自动特典（分两批，不给笨副 API 加压）；② 楼层手动开盒弹窗。
+ */
+export async function requestFloorBonus(
+  floor: number,
+  opts: BonusRequestOptions = {},
+): Promise<boolean> {
+  const context = getContext();
+  const message = context?.chat?.[floor];
+  const chatId = context?.getCurrentChatId?.() ?? '';
+  if (!context || !message || !chatId) {
+    if (!opts.auto) toastr.warning('找不到当前楼层，无法生成画集特典', '画集特典');
+    return false;
+  }
+  const bonusCfg = ensureBonusSettings();
+  if (!opts.presets?.length) {
+    try {
+      await loadBonusPresetPack();
+    } catch {
+      if (!opts.auto) toastr.error('无法读取特典词库，请重新打开后再试', '画集特典');
+      return false;
+    }
+  }
+  const floorExistingBonusIds = new Set<string>();
+  for (const t of parseImageTags(message.mes ?? '')) {
+    const bid = parseImageTagContent(t).bonus?.presetId;
+    if (bid) floorExistingBonusIds.add(bid);
+  }
+  const presets = opts.presets?.length
+    ? opts.presets.slice(0, 3)
+    : rollBonusPresets(bonusCfg, opts.count ?? bonusCfg.countPerFloor, {
+        category: opts.category ?? 'all',
+        excludeIds: floorExistingBonusIds,
+      });
+  if (!presets.length) {
+    if (!opts.auto) toastr.warning('当前盲盒词库为空，请先在设置中启用至少一套特典样式', '画集特典');
+    return false;
+  }
+
+  const swipeId = activeSwipeId(message);
+  const rawMes = message.mes ?? '';
+  const cleanedStory = stripImageTags(rawMes).trim();
+  const entries = charTagsBeforeFloor(floor + 1);
+  const cast: BonusCastMember[] =
+    opts.castMembers !== undefined
+      ? opts.castMembers
+      : extractBonusCastFromEntries(entries);
+
+  const profile = autoTagProfile();
+  const jailbreak = (settings.autoTag.prompts?.jailbreak ?? '').trim() || DEFAULT_JAILBREAK_PROMPT;
+  const messages = buildSeparateBonusMessages({
+    presets,
+    cast,
+    storyExcerpt: cleanedStory,
+    useStoryMood: opts.useStoryMood ?? true,
+    nlOn: profile.nl,
+    naiCharPrompts: profile.naiCharPrompts,
+    lockedSize: profile.lockedSize,
+    jailbreak,
+  });
+
+  const channel = opts.channelId
+    ? (settings.channels.find(c => c.id === opts.channelId) ?? getBonusGenChannel())
+    : getBonusGenChannel();
+
+  const retries = Math.min(2, Math.max(0, Math.floor(Number(settings.autoTag.retryCount) || 0)));
+  let cards: ParsedBonusCard[] | null = null;
+  let lastErr = '';
+
+  for (let attempt = 0; attempt <= retries && !cards; attempt++) {
+    try {
+      const box: { cards: ParsedBonusCard[] | null } = { cards: null };
+      const validate = (raw: string) => {
+        box.cards = parseBonusCards(raw, presets, {
+          strict: true,
+          lockedSize: profile.lockedSize,
+          nlOn: profile.nl,
+          castNames: cast.map(c => c.name),
+        });
+      };
+      const source = `画集特典(第 ${floor} 楼 · ${presets.map(p => p.name).join('/')}${attempt > 0 ? ` · 重试 ${attempt}` : ''})`;
+      if (channel) {
+        await requestCompletion(channel, messages, { source, validate });
+      } else {
+        await requestViaMainApi(messages, { source, validate });
+      }
+      cards = box.cards;
+    } catch (error) {
+      lastErr = error instanceof Error ? error.message : String(error);
+      console.warn(`[柏宝绘] 第 ${floor} 楼画集特典生成失败 (attempt ${attempt + 1})`, error);
+    }
+  }
+
+  if (!cards?.length) {
+    if (!opts.auto) toastr.error(lastErr || '画集特典生成失败', '画集特典');
+    return false;
+  }
+
+  const markSwipeId = message.swipe_id ?? 0;
+  let appendedStartSeq = -1;
+  const serialized = cards.map(card => serializeImageTag(card)).join('\n');
+  const shouldAutoGen = !opts.auto || settings.autoTag.autoGenerate;
+
+  const result = await applyMessageText(
+    floor,
+    currentText => {
+      appendedStartSeq = parseImageTags(currentText).length;
+      if (shouldAutoGen) {
+        for (let i = 0; i < cards!.length; i++) {
+          markForAutoGenerate(chatId, floor, markSwipeId, appendedStartSeq + i, opts.auto ? undefined : 'force');
+        }
+      }
+      return `${currentText.trimEnd()}\n\n${serialized}`;
+    },
+    chatId,
+    swipeId,
+    message,
+  );
+
+  if (result === 'saved') {
+    const names = cards.map(c => `「${c.bonus.title}」`).join('、');
+    toastr.success(`已为第 ${floor} 楼开启 ${cards.length} 张画集特典：${names}`, '画集特典');
+    hydrateMessage(floor, context);
+    return true;
+  }
+
+  if (shouldAutoGen && appendedStartSeq >= 0) {
+    for (let i = 0; i < cards.length; i++) {
+      consumeAutoGenerate(chatId, floor, markSwipeId, appendedStartSeq + i);
+    }
+  }
+  if (!opts.auto) {
+    toastr.warning(ABANDON_REASON[result] ?? '画集特典未能写入本楼', '画集特典');
+  }
+  return false;
 }
 
 /** Only pair automatic tagging with the final render of a real ST generation. */

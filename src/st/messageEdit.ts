@@ -49,7 +49,7 @@ export interface MessageExtraUpdate {
  * 基于此刻的消息现算,适合「写什么取决于 buildNext 算出了什么」的场景(选段插入要按
  * 新旧 seq 对应关系平移图片存储,对应关系只有 buildNext 知道)。
  */
-export type MessageExtraUpdates = MessageExtraUpdate | ((message: STMessage) => MessageExtraUpdate[]);
+export type MessageExtraUpdates = MessageExtraUpdateInput;
 
 /** extra 的值随聊天存成 JSON。TT 切 swipe 时会深拷贝 extra，按键和值核对仍可撤销。 */
 function writeExtra(message: STMessage, updates: MessageExtraUpdate[]) {
@@ -101,13 +101,18 @@ export function isSameMessage(message: STMessage, expected: STMessage): boolean 
  * 而不是被请求开始时的旧快照覆盖。buildNext 返回 null 表示它认为这次不该写。
  * 保存失败时同时回滚正文与 extra，避免留下半写状态。
  */
+export type MessageExtraUpdateInput =
+  | MessageExtraUpdate
+  | MessageExtraUpdate[]
+  | ((message: STMessage, nextText: string) => MessageExtraUpdate | MessageExtraUpdate[] | undefined);
+
 export async function applyMessageText(
   floor: number,
   buildNext: (currentText: string) => string | null,
   expectedChatId: string,
   expectedSwipeId: number | null,
   expectedMessage?: STMessage,
-  extraUpdate?: MessageExtraUpdates,
+  extraUpdate?: MessageExtraUpdateInput,
 ): Promise<ApplyMessageResult> {
   const context = getContext();
   if (!context?.saveChat) return 'unavailable';
@@ -124,8 +129,8 @@ export async function applyMessageText(
   const nextText = buildNext(draft ?? message.mes);
   if (nextText === null) return 'build-failed';
   // 先算完再动消息:函数式更新若抛错,正文还没被改,不留半写状态
-  const updates =
-    typeof extraUpdate === 'function' ? extraUpdate(message) : extraUpdate ? [extraUpdate] : [];
+  const change = typeof extraUpdate === 'function' ? extraUpdate(message, nextText) : extraUpdate;
+  const updates = Array.isArray(change) ? change : change ? [change] : [];
 
   const previousText = message.mes;
   const swipeId = expectedSwipeId;

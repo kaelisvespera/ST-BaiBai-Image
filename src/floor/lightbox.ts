@@ -36,6 +36,8 @@ export interface LightboxSequence {
 export interface LightboxOptions {
   sequence?: LightboxSequence;
   src: string;
+  /** Single-image callers use the same canonical path index as the gallery sequence. */
+  favoritePath?: string;
   prompt?: string;
   filename?: string;
   /** 提供了才显示删除按钮;点删除先关灯箱再回调。 */
@@ -107,6 +109,7 @@ export function openLightbox(options: LightboxOptions): void {
   function draw() {
     render(h(Lightbox, {
       src: image.src, filename: image.filename, prompt,
+      favoritePath: sequence ? image.key : options.favoritePath,
       position: sequence ? index + 1 : undefined, total: remaining?.length ?? sequence?.length,
       deletable: sequence ? !!sequence.onDelete : !!options.onDelete, deleting,
       onMove: move, onClose: () => { if (!deleting) close(); },

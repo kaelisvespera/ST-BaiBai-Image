@@ -56,14 +56,16 @@ const props = defineProps<{
 const emit = defineEmits<{
   /** 应用;regenerate=true 表示写回后直接开跑出图。 */
   (e: 'apply', value: ImageTagContent, regenerate: boolean): void;
-  /** 请求 AI 重写这一张的提示词(落盘与出图由调用方做,本组件只负责把结果读回草稿)。 */
-  (e: 'rewrite'): void;
+  /** 请求 AI 重写这一张的提示词(可带用户的指定修改要求;落盘与出图由调用方做,本组件只负责把结果读回草稿)。 */
+  (e: 'rewrite', instruction: string): void;
   /** 取消在途的 AI 重写。 */
   (e: 'cancel-rewrite'): void;
   /** 草稿是否已改动(调用方据此决定关窗前要不要问「放弃修改?」)。 */
   (e: 'dirty', value: boolean): void;
   (e: 'close'): void;
 }>();
+
+const rewriteInstruction = ref('');
 
 /**
  * 显隐态。**初值必须是 false**:Vue 的 <Transition> 默认不给首次渲染播动画(没有 appear),
@@ -109,6 +111,7 @@ const draft = computed<ImageTagContent>(() => ({
     // 与 parseImageTagContent 同口径:name/tag 缺一条即丢弃(空行不落进正文)
     .filter(character => character.name && character.tag),
   size: size.value,
+  ...(props.content.bonus ? { bonus: props.content.bonus } : {}),
 }));
 
 function sameCharacters(a: ImageCharacterPrompt[], b: ImageCharacterPrompt[]): boolean {
@@ -197,7 +200,7 @@ function apply(regenerate: boolean): void {
 
 function rewrite(): void {
   if (props.busy || props.rewriting || drawBlocked.value) return;
-  emit('rewrite');
+  emit('rewrite', rewriteInstruction.value.trim());
 }
 
 /**
@@ -258,16 +261,25 @@ onBeforeUnmount(() => {
       <!-- AI 重写:手改与 AI 改是同一件事的两种手段,故聚在同一个弹窗里。
            跑完直接落盘并出图(见 promptEditor.ts),结果回填到下面的输入框。 -->
       <div class="bbi-rewrite-row">
-        <button
-          v-if="!rewriting"
-          class="bbi-btn bbi-btn-sm"
-          type="button"
-          :disabled="busy || !!drawBlocked"
-          :title="drawBlocked || '让 AI 重读本楼正文，把这一张的提示词重写一遍'"
-          @click="rewrite"
-        >
-          <Icon name="sparkles" /> AI 重写提示词
-        </button>
+        <template v-if="!rewriting">
+          <input
+            v-model="rewriteInstruction"
+            class="bbi-input bbi-rewrite-input"
+            type="text"
+            :disabled="busy || !!drawBlocked"
+            placeholder="可选：输入修改要求（如：换成第一人称俯视特写 / 加上 Q 版小人内心戏）"
+            @keydown.enter.prevent="rewrite"
+          />
+          <button
+            class="bbi-btn bbi-btn-sm bbi-btn-primary"
+            type="button"
+            :disabled="busy || !!drawBlocked"
+            :title="drawBlocked || '让 AI 结合修改要求与本楼正文重写这一张的提示词'"
+            @click="rewrite"
+          >
+            <Icon name="sparkles" /> {{ rewriteInstruction.trim() ? '按要求 AI 重写' : 'AI 重写提示词' }}
+          </button>
+        </template>
         <template v-else>
           <span class="bbi-rewrite-busy">
             <span class="bbi-rewrite-spin" />
@@ -487,6 +499,12 @@ onBeforeUnmount(() => {
   gap: 8px;
   align-items: center;
   flex-wrap: wrap;
+}
+
+.bbi-rewrite-input {
+  flex: 1 1 240px;
+  min-width: 0;
+  font-size: 12.5px;
 }
 
 .bbi-rewrite-busy {

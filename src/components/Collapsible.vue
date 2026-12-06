@@ -13,13 +13,19 @@ const props = withDefaults(
 );
 
 const expanded = ref(props.open);
+const emit = defineEmits<{ toggle: [expanded: boolean] }>();
+
+function toggle(): void {
+  expanded.value = !expanded.value;
+  emit('toggle', expanded.value);
+}
 
 // 用 grid-template-rows 0fr<->1fr 做高度过渡,无需测量 scrollHeight,内容自适应。
 </script>
 
 <template>
   <section class="bbi-collapsible" :class="{ 'is-open': expanded }">
-    <button class="bbi-collapsible-head" type="button" :aria-expanded="expanded" @click="expanded = !expanded">
+    <button class="bbi-collapsible-head" type="button" :aria-expanded="expanded" @click="toggle">
       <!-- 默认只放标题文本;需要在标题行放徽章/元信息时用 #header 插槽覆盖
            (插槽内不要放按钮等可交互元素——整个头本身就是一个 button)。 -->
       <slot name="header">

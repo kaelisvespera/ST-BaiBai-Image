@@ -1,4 +1,18 @@
 import {
+  bonusSettingsDefaults,
+  normalizeBonusSettings,
+  type BonusSettings,
+} from '@/autoTag/bonusPresets';
+import {
+  assembleDirectorSpec,
+  directorPresetsDefaults,
+  isValidDirectorModeId,
+  NAI_BASE_SKELETON,
+  normalizeDirectorPresets,
+  STYLE_MODE_INJECTORS,
+  type DirectorPresetsConfig,
+} from '@/autoTag/directorModes';
+import {
   normalizeSimpleConfig,
   simpleDefaults,
   type ComfyPresetMode,
@@ -22,6 +36,7 @@ import {
   vibeFingerprint,
   vibeMetaFromData,
 } from '@/backends/vibeStore';
+import { normalizeImagePath } from '@/floor/missingImages';
 import { getContext } from '@/st/context';
 import { reactive, watch } from 'vue';
 
@@ -344,7 +359,30 @@ export interface NaiCardPreciseRefSet {
  * 正/负面分别回落;智绘姬导入的预设也直接落成这三段,选中即整套生效。
  * 渠道级与方案级旧字段不再参与出图,避免同一份词出现多层覆盖。
  */
+export type NaiBoundParams = Pick<NaiPlan, 'model' | 'sampler' | 'steps' | 'scale' | 'cfgRescale' | 'noiseSchedule' | 'seed' | 'varietyBoost' | 'portraitSize' | 'landscapeSize'>;
+
+/** 快捷 Vibe 组内的单条成员引用：独立覆盖强度（undefined = 实时读取 Vibe 库内数值）。 */
+export interface NaiQuickVibeItem {
+  vibeId: string;
+  /** 独立设定的强度（0–1）；未设置时跟随 Vibe 库内原值。 */
+  strength?: number;
+}
+
+/** 一套自定义的「快捷 Vibe 组」：包含多张 Vibe 与各自独立强度，可启用至方案或绑定到画师串。 */
+export interface NaiQuickVibeGroup {
+  id: string;
+  name: string;
+  items: NaiQuickVibeItem[];
+}
+
 export interface NaiArtistPreset {
+  boundParams?: NaiBoundParams;
+  /** 可选绑定的导演模式 ID；选中该画师串时顶栏导演模式自动跟随切换（空串或未设置 = 不联动）。 */
+  boundDirectorMode?: string;
+  /** 可选绑定的快捷 Vibe 组 ID；选中该画师串时自动将该组 Vibe 与独立强度应用到方案。 */
+  boundQuickVibeGroupId?: string;
+  /** 画师串标签（最多 2 个，非空去重字符串）。 */
+  tags?: string[];
   id: string;
   /** 显示名(下拉列表与切换用;允许重名,以 id 为键)。 */
   name: string;
@@ -360,6 +398,10 @@ export interface NaiArtistPreset {
    * 删条目时按此路径删文件;复制条目不带走(否则两条目共指一个文件,删一边另一边破图)。
    */
   previewPath?: string;
+  /**
+   * 从原图导入画师串时提取留存的原图参考种子(纯文本记录,不参与生图请求与 boundParams 锁种)。
+   */
+  sourceSeed?: string;
 }
 
 /** 官方站地址。内置那条接入点的 url 恒为它(UI 禁改,normalize 也把脏数据纠回来)。 */
@@ -454,6 +496,11 @@ export interface NaiPlan extends SizePair {
    */
   usePreciseRefs: boolean;
   /**
+   * 本方案对单张 Vibe 单独设定的参考强度覆盖表（vibeId → 0–1）。
+   * 未记录在此表中的 Vibe 出图时自动实时抓取 Vibe 库内的 strength。
+   */
+  vibeStrengths?: Record<string, number>;
+  /**
    * 生成自然语言(仅 4.5/V5 有意义,默认开):开 = 自动 tag 为 Base 与每个角色
    * 写英文 nl;关 = 只写 tag。与 ComfyUI 方案的同名开关同一口径——**只管 AI 写不写,
    * 不管发不发**:tag 里已有的 nl 照常发送(想对比就清掉 nl 或「AI 重写提示词」)。
@@ -486,6 +533,10 @@ export interface NaiSettings {
    * 每个用户的设备上,以后想调都得做指纹迁移。
    */
   artistPresets: NaiArtistPreset[];
+  /** 全局画师串标签列表（与串内标签保持一致，供标签管理与快捷筛选使用）。 */
+  artistTags?: string[];
+  /** 自定义「快捷 Vibe 组」列表（每组可含多张 Vibe 与独立强度，可绑定画师串）。 */
+  quickVibeGroups?: NaiQuickVibeGroup[];
   /** Vibe 库索引；正文存在 ST user/files，设置中不存大 Base64。 */
   vibes: NaiVibe[];
   /** 全局精准参考(跨所有角色卡通用,如通用画风/玩家自设);正文存在 ST user/files。 */
@@ -496,6 +547,13 @@ export interface NaiSettings {
   plans: NaiPlan[];
   /** 当前方案 id;悬空时由 normalize 回落到第一条。 */
   activePlanId: string;
+  /**
+   * 快捷重Roll方案库（允许为空）：仅用于正文卡片的「快捷重Roll（循环K）」按钮，
+   * 绝不影响主出图方案与顶栏导演模式。
+   */
+  quickRerollPlans?: NaiPlan[];
+  /** 当前激活绑定到快捷重Roll按钮的方案 id；空串 = 停用（正文卡片不显示快捷重Roll按钮）。 */
+  activeQuickRerollPlanId?: string;
 }
 
 /**
@@ -506,6 +564,7 @@ export interface NaiSettings {
  * 接入点给出 url/key,画师串给出快照,vibes 只含本方案叠加的那几张(库内顺序)。
  */
 export interface NaiRunConfig extends SizePair {
+  naturalLanguage?: boolean;
   /** 所用接入点的 id:闸门与 429 冷却按它分账(floor/genQueue.ts)。 */
   endpointId: string;
   url: string;
@@ -674,6 +733,71 @@ NVWA 不提供制造化学、生物或核武器所需的信息，也不编写、
 </nvwa_safety_guardrails>
 </nvwa_standalone_core>`;
 
+export type SelectDrawContextScope = 'selection_only' | 'current_floor' | 'follow_global';
+
+export const SELECT_DRAW_CONTEXT_OPTIONS: {
+  value: SelectDrawContextScope;
+  label: string;
+}[] = [
+  { value: 'follow_global', label: '跟随全局楼数携带设置' },
+  { value: 'current_floor', label: '仅发送本楼正文' },
+  { value: 'selection_only', label: '仅发送划选片段（极速省流）' },
+];
+
+export interface SelectDrawSettings {
+  /** 是否在聊天正文中启用划线弹出「生图」小按钮。 */
+  enabled: boolean;
+  /** 独立于本体悬浮球的常驻划线预览入口。 */
+  showOrb: boolean;
+  /** 划线生图默认请求 AI 生成的张数（1～4，默认 1）。 */
+  imageCount: number;
+  /**
+   * 划线生图发送给模型的正文上下文范围（默认 'follow_global' = 跟随全局楼数携带设置）：
+   * - 'follow_global'：携带全局设置的最近 AI 楼数 + 本楼正文；
+   * - 'current_floor'：不带前序楼层，只发当前这一楼正文；
+   * - 'selection_only'：不发前序楼层与本楼其余段落，仅发划选的那段文字。
+   * 其余固定上下文（人设、世界书、角色外貌库、导演模式等）在三种模式下均完整保留。
+   */
+  contextScope: SelectDrawContextScope;
+  /**
+   * 生成 tag 后是否立即走正常生图流程：
+   * - true = 生成 tag 后直接插回对应段落并自动生图（不弹窗）；
+   * - false = 先只生成 tag（0 生图额度消耗）并弹出预览/修改窗口，可手动编辑或输入要求让 AI 重生，确认后再插回/生图。
+   */
+  immediateGenerate: boolean;
+}
+
+export function selectDrawDefaults(): SelectDrawSettings {
+  return {
+    enabled: true,
+    showOrb: false,
+    imageCount: 1,
+    contextScope: 'follow_global',
+    immediateGenerate: false,
+  };
+}
+
+export function normalizeSelectDraw(raw: unknown): SelectDrawSettings {
+  const def = selectDrawDefaults();
+  if (!raw || typeof raw !== 'object') return def;
+  const r = raw as Partial<SelectDrawSettings>;
+  const countNum = Math.floor(Number(r.imageCount));
+  const scope =
+    r.contextScope === 'selection_only' ||
+    r.contextScope === 'current_floor' ||
+    r.contextScope === 'follow_global'
+      ? r.contextScope
+      : def.contextScope;
+  return {
+    enabled: typeof r.enabled === 'boolean' ? r.enabled : def.enabled,
+    showOrb: typeof r.showOrb === 'boolean' ? r.showOrb : def.showOrb,
+    imageCount: Number.isFinite(countNum) ? Math.min(4, Math.max(1, countNum)) : def.imageCount,
+    contextScope: scope,
+    immediateGenerate:
+      typeof r.immediateGenerate === 'boolean' ? r.immediateGenerate : def.immediateGenerate,
+  };
+}
+
 export interface AutoTagSettings {
   /** 新 AI 正文落地后自动请求模型。 */
   enabled: boolean;
@@ -689,6 +813,12 @@ export interface AutoTagSettings {
   autoGenerate: boolean;
   /** 可编辑提示词集(破限/后端规范/思维链);空串 = 回落内置默认。 */
   prompts: AutoTagPrompts;
+  /** 导演模式配置(NAI 4.5/V5 模组化注入 + 自定义模式库)。可选键以便兼容直接构造 AutoTagSettings 的调用方。 */
+  directorPresets?: DirectorPresetsConfig;
+  /** 划线精准生图与划线 AI 修改配置。可选键以便兼容直接构造 AutoTagSettings 的调用方。 */
+  selectDraw?: SelectDrawSettings;
+  /** 画集特典盲盒设置（关闭/随机/常驻、1~3 张、同轮/单独副 API、自动收藏、内置+自定义词库）。 */
+  bonus?: BonusSettings;
 }
 
 /**
@@ -698,12 +828,15 @@ export interface AutoTagSettings {
 /** 落盘存储行为(影响新生成图片的保存格式)。 */
 export interface StoragePrefs {
   /**
-   * 新图统一转存 JPG(固定质量 0.9)再落盘,不再保存 PNG。
-   * 体积约为 PNG 的 10–20%;代价是图内嵌的生成参数(NAI tEXt / ComfyUI 工作流块,
-   * 即「拖回官方站复现」依赖的信息)随转码丢失——提示词与种子仍保存在 extra 里,
-   * 但无法再从图片本身提取。仅影响新图,存量 PNG 不动;转码失败自动回退 PNG。
+   * 自动转为 JPG 节省空间:新图统一转存 JPG(固定质量 0.9)再落盘,不再保存 PNG。
+   * 体积约为 PNG 的 10–20%;仅影响新图,存量 PNG 不动;转码失败自动回退原格式。
    */
   saveAsJpeg: boolean;
+  /**
+   * 压缩后仍保留生图元数据(写入 JPG 的 EXIF UserComment 段)。
+   * 默认 false(防对外分享图片时通过 EXIF 泄露画师串与提示词);仅当 saveAsJpeg=true 时生效。
+   */
+  keepJpegExif: boolean;
 }
 
 export interface ExcludesSettings {
@@ -1106,7 +1239,7 @@ V5 的一张图 = 一个 Base 块 + 每个本图可见的个体角色各一块�
   景别：<close-up / upper body / medium shot / full body / wide shot 中只选一个，且必须完整容纳下面的核心互动>
   核心互动：<多人共同参与的那个动作：谁的哪个身体部位接触了什么，先用中文点明接触点，再给英文 tag；单人画面本槽写 "-"，唯一角色的动作是他角色块的个人动作，不进 Base>
   场景：<地点 + 画面里实际可见的关键道具>
-  环境光：<光源 + 时间 + 色调>
+  环境光：<1 个贴合情景的物理光源或时间；仅当正文明确描写夕阳/月夜/烛火等强氛围时再适量补 1 个辅助光>
   size：<portrait / landscape>
 
 ■ P<编号>｜<角色名或正文指称>（每个本图可见的个体角色各写一块；【一次性】角色用正文的指称原词作块名）
@@ -1128,12 +1261,12 @@ V5 的一张图 = 一个 Base 块 + 每个本图可见的个体角色各一块�
    - 表情与视线填后端规范给出的标准 danbooru 词，不写中文感受也不自创词组（想写「温柔地笑」就填 smile）；只能从规范列出的词里挑，规范没列的词一律不许用，拿不准就填 expressionless / looking at another。两项都不得留空，面无表情也要主动填 expressionless。
    - 若正文明确为显式 NSFW 场景：每个角色镜头中实际可见的性器官与身体部位写进他自己的角色块（落其 characters[].tag），多人共同参与的性行为与整体接触写进 Base 的核心互动，并按后端规范用 source# / target# / mutual# 标明谁施谁受；不得只用 nsfw、nude、sex 泛化词代替关键解剖信息，被完全遮住或画面外的部位不得写成可见。
    - 可见服装照 C 中该角色当前状态的视觉指纹逐件写全，只写本景别看得见的部件；镜头外不可见的部件可以省略，但省略不等于脱掉，后续重新可见且中间没有变化时必须恢复。槽位里不许退回 school uniform、dress、pantyhose 这种笼统孤立词——C 段定的是 navy school blazer 就写 navy school blazer，写笼统词等于让模型自己重新设计这套衣服，同一角色每张图都会换个款式。
-   - 场景和环境光：场景只写正文、上下文或世界设定能支持的事实，地形、地面材质、天气痕迹和环境状态都算事实，没依据就别写；环境光则相反，光源、时间和色调正文不会写，必须由你主动定，缺了画面就是平庸的大头照。
+   - 场景和环境光：场景只写正文、上下文或世界设定能支持的事实，地形、地面材质、天气痕迹和环境状态都算事实，没依据就别写；环境光按场景自然匹配——日常场景给 1 个贴合环境的干净物理光源（如 window light、indoor lighting、natural light、soft lighting），仅在正文明确交代夕阳、月夜、烛火或戏剧逆光时再适量补 1 个辅助光影，色彩落回具体景物与材质本身，不凭空堆叠多层染色光或全局滤镜色调。
 
 第三层｜落笔前自查（只核对，不预写答案）
 
 这一层只逐张核对下面几条，每点写一句结论即可。<thinking> 里禁止出现任何最终答案的草稿——不写完整 tag 串、{{#nl}}不写完整 nl 句、{{/nl}}更不要写出 JSON 对象或 "JSON:" 之类的标题。答案只在 </thinking> 之后出现一次，在思考里先写一遍等于把整份输出付两遍钱。核对完直接闭合 </thinking> 并输出 JSON：
-   - 每张图的 Base tag 逐槽核对过：人数、景别、场景、环境光、多人画面的核心互动，每一项都能在 tag 里找到对应的词，环境光不许漏（光源/时间/色调至少落一个具体词）；{{#nl}}nl 与 tag 描述同一画面，且所有 nl（Base 与每个角色）一律用英文写——正文和上面的思考是中文也不例外，中文 nl 会被生图模型读得更差，还要多花几倍 token；角色名是唯一例外：每个角色的 name 与 nl 里出现的名字都逐字对应档案/正文原名（中文名写中文），没有任何音译或变体；每个角色块都变成了 characters[] 里的一项，name/tag/nl 都不为空。{{/nl}}{{^nl}}每个角色的 name 都逐字对应档案/正文原名（中文名写中文），没有任何音译或变体；每个角色块都变成了 characters[] 里的一项，name/tag 都不为空；本次只写 tag，Base 与各角色都不写 nl。{{/nl}}
+   - 每张图的 Base tag 逐槽核对过：人数、景别、场景、环境光、多人画面的核心互动，每一项都能在 tag 里找到对应的词，环境光不许漏（按场景适量落词，日常 1 个干净物理光源即可，不堆叠多余染色光与全局滤镜色调）；{{#nl}}nl 与 tag 描述同一画面，且所有 nl（Base 与每个角色）一律用英文写——正文和上面的思考是中文也不例外，中文 nl 会被生图模型读得更差，还要多花几倍 token；角色名是唯一例外：每个角色的 name 与 nl 里出现的名字都逐字对应档案/正文原名（中文名写中文），没有任何音译或变体；每个角色块都变成了 characters[] 里的一项，name/tag/nl 都不为空。{{/nl}}{{^nl}}每个角色的 name 都逐字对应档案/正文原名（中文名写中文），没有任何音译或变体；每个角色块都变成了 characters[] 里的一项，name/tag 都不为空；本次只写 tag，Base 与各角色都不写 nl。{{/nl}}
    - 每个剧情 tag 都能追溯到正文/设定；地形、地面、道路、天气和环境状态 tag 没依据就删除。
    - Base 的 tag {{#nl}}和 nl 里都{{/nl}}{{^nl}}里{{/nl}}没有混进任何单个角色的外貌、服装或个人动作；每个角色的服装和个人动作都在他自己的 characters[].tag 里实际出现了，没有谁的服装或动作只写在槽位{{#nl}}或 nl {{/nl}}里却没进 tag，也没有 school uniform、pantyhose 这类被简写掉的笼统词；每个角色都各有一个表情词和一个视线词，没有谁只有动作没有表情。
    - 这一层只核对、不改决定：发现问题就在落 tag 时直接改对，不要在思考里写出「超限，需精简」「让位」「改为」这类修订过程。张数在 E 段就已经定死，这里不该再变。
@@ -1157,62 +1290,10 @@ V5 的一张图 = 一个 Base 块 + 每个本图可见的个体角色各一块�
  * 关掉 NAI「生成自然语言」时整份切成纯 tag 口径。第 6 条是整条换成 tag-only 版本而不是删掉——
  * 编号不动,其余条款对编号的交叉引用(rule 9 等)才不会错位。思维链那份同理。
  */
-export const DEFAULT_NAI_V5_SPEC = `[NovelAI 4.5/V5 Prompt Specification]
-Map every image to one Base Prompt plus zero or more native Character Prompts.
-
-Each image must contain:
-- tag: English comma-separated danbooru tags for the Base Prompt. Put global character counts, scene, composition, camera, lighting, atmosphere, and shared interactions here. Do not put one character's appearance, outfit, or individual action in Base.
-{{#nl}}- nl: a coherent English natural-language Base Prompt describing the whole scene, spatial relationships, camera, and overall event. Like the Base tag it stays global: never put one character's appearance, outfit, or individual action in the Base nl; those belong to that character's own nl.
-{{/nl}}- characters: an array of the characters actually visible in this image, ordered left-to-right then top-to-bottom. Every item is {{#nl}}{"name":"...","tag":"...","nl":"..."}{{/nl}}{{^nl}}{"name":"...","tag":"..."}{{/nl}}. Membership is decided by the frame, not by the library: a character who is visible but has no library profile still gets an entry (see rule 9). Names of library characters must follow the Name consistency rules below.
-
-Character Prompt rules:
-1. tag uses English danbooru tags for that character's identity, sex, fixed appearance, current outfit, expression, gaze, pose, action, visible anatomy, and necessary relative position. Use girl/boy rather than 1girl/2girls; numeric counts belong only in Base. Expression and gaze are mandatory for every character and must use real danbooru tags rather than invented descriptive phrases: pick expressions from smile, grin, laughing, blush, embarrassed, frown, pout, puffy cheeks, surprised, crying, tears, angry, serious, sad, worried, scared, smug, seductive smile, expressionless, half-closed eyes, open mouth, clenched teeth; pick one gaze from looking at viewer, looking at another, looking away, looking down, looking up, looking back, closed eyes. Write smile rather than gentle smile and blush rather than shy expression; phrases like neutral curious expression are not tags and only dilute the prompt.{{#nl}} Save adjectival nuance for nl.{{/nl}} When the story does not state an expression, infer one; write expressionless explicitly rather than omitting it.
-2. First decide whether the named character is an original character or a fandom character. Treat a character as fandom only when the character card, lorebook, story, or an unambiguous well-known name reliably identifies an existing anime, game, novel, or other work. If the work is uncertain, do not guess; treat the character as original.
-3. For every fandom character, the model-recognized English Danbooru identity tag, formatted exactly as character name (copyright name), must be the first tag in that character's tag. The identity tag is stored in the fixed appearance library: when creating the entry (changes field:"new"), register it as the fields.fandom of that entry; when an existing entry lacks it and the character is fandom, add it via a changes item with field:"fandom"; then copy it verbatim every time. Do not escape the parentheses for NovelAI, do not translate the names literally, do not abbreviate the copyright, and do not put this per-character identity tag in Base. Original characters receive no copyright identity tag and no fandom field.
-4. For an explicit NSFW scene. Do not rely on vague tags such as nsfw, nude, or sex: name each actually visible, action-relevant anatomical feature or genital in the owning character's tag, such as breasts, nipples, penis, pussy, anus, or testicles. Do not claim fully covered or out-of-frame anatomy is visible.
-5. Put the shared sexual act and overall contact in Base. Use source# / target# / mutual# tags in Character Prompts when they clarify who acts, which body part is involved, and who or what receives the action. The tags must describe the exact visible contact rather than euphemize it.
-{{#nl}}6. nl uses English natural language for the same character's appearance, outfit, action, facing, interaction, visible anatomy, and approximate position. It may add relationship or spatial detail but must not conflict with tag.{{/nl}}{{^nl}}6. This output is tag-only: write no nl key anywhere, neither in Base nor in any Character Prompt. Everything rule 1 lists for a character — including facing, interaction, and necessary relative position — must be carried by that character's own tag; clarify who acts on whom with source# / target# / mutual# tags (rules 5 and 8).{{/nl}}
-7. For characters in the fixed appearance library, copy the library Tag fields into that character's tag, keeping the fandom identity tag (fields.fandom) first. Keep appearance wording verbatim, but convert the library sex count tag 1girl/1boy to girl/boy.{{#nl}} Library natural-language notes may inform that character's nl.{{/nl}} Tag fields remain canonical.
-8. For other multi-character interactions, use NovelAI source# / target# / mutual# tags when they clarify actor and target. Do not use ComfyUI's multi-person segmentation convention.
-9. Character Prompts are keyed to the frame, not to the library. Do not create Character Prompts for characters absent from this image. A visible character who has no library profile still belongs in characters[]: when the story treats someone as a single identifiable person — an opponent, a shopkeeper, a passer-by carrying a child — give them their own Character Prompt even though they will never be registered. Use the term the story uses for them as the name (三年级队长, 店主), and complete their appearance once, for this image only. Such an entry is valid for this image alone: never report it in changes, never add it to the library, and never carry it into a later floor. Never invent a personal name for them — a made-up name is indistinguishable from a real profile when this image tag is later read back as context.
-10. People the story treats as a mass rather than as individuals — crowds, soldiers, onlooking students — receive no Character Prompt. Only include them when the chosen frame needs the crowd; then describe them in Base as a group. When unsure whether people already selected for the frame are individuals or a mass, leave them in Base. This is a placement rule for visible people, not a reason to add bystanders or crowds to the image.
-
-Name consistency (critical — the plugin matches names verbatim):
-- Scope: these rules govern characters who have a library entry or are being registered in this output. They exist to protect verbatim matching against the library. A one-off character from rule 9 participates in no matching at all, so these rules do not apply to them — using a story term such as 三年级队长 as their name breaks nothing.
-- First-time registration: when you register a character via changes field:"new", the name must be exactly the name used for that character in the character card, lorebook, book memory, or story text — a Chinese name stays Chinese (小雪, never Xiaoxue or Snow). Never transliterate, translate, or pinyin-ize a name.
-- Existing profiles: when a character already has a library entry (or was just registered above), every reference to that character — characters[].name and any name appearing inside a tag{{#nl}} or nl{{/nl}} — must match the library entry name verbatim. A library entry written 小雪 must be referenced as 小雪, not as Xiaoxue or any other variant. A mismatched name can never be matched or replaced by the plugin, and the character loses its fixed appearance.
-
-{{#nl}}Both Base and Character Prompts must use Tag + English natural language. Write nl in English even when the story text and your own thinking are in another language: the image model reads English natural language far more reliably, and non-English sentences also cost several times more tokens against the shared prompt budget.{{/nl}}{{^nl}}Both Base and Character Prompts are tag-only: write English danbooru tags even when the story text and your own thinking are in another language.{{/nl}} Character names are the only exception: they must stay in their original language and spelling (see Name consistency above).{{#nl}} Tags stabilize identity and attributes; natural language supplies complex relations and spatial semantics.{{/nl}} Do not output quality tags, generic negative tags, artist presets, or XML. The backend adds artist and quality tags.
-
-Visual completion (important):
-The story text is prose, not a shot list. It will never state camera, lighting, or period costume — the things that only exist once something is drawn. Your job is not to transcribe the text but to complete it into a finished picture. Handle these four classes differently.
-
-1. Pictorial language (camera, composition, lighting, color, depth of field, mood) must be supplied by you, in Base.
-   Give every image a shot distance (close-up / upper body / medium shot / full body / wide shot), a light source and time of day (soft sunlight, candlelight, moonlight, backlighting, golden hour), and a color mood (warm colors, cold colors, muted colors, high contrast). The story not stating them is not a reason to omit them; without them the result is a bland headshot.
-   - Write exactly one shot distance. close-up / upper body / medium shot / full body / wide shot conflict with each other, and writing two (medium shot, upper body) leaves the model unsure where to crop.
-   - The shot distance must contain this image's core contact point. When the core action happens below the torso (a knee pressing, a foot stepping, sitting on a lap, lower-body contact on a bed), do not use close-up or upper body — those crop the contact out of frame. Use medium shot or full body, or a local close-up that frames the contact point completely.
-   - Keep body tags consistent with the shot distance. Having chosen upper body or close-up, do not then write shoes, socks, skirt length, legs, or full-body poses in any Character Prompt: tagging a body part that is outside the frame makes the model force it back in.
-
-2. Period and worldview (costume system, architecture, objects, environmental style) must be decided first and then made concrete.
-   Take evidence in priority order: lorebook world settings > character/persona settings > the forms of address, identities, objects, and environment in the story and context. Follow explicit settings strictly. Where nothing is specified, still actively choose one coherent, specific period, civilization, or original visual system that fits the available clues and the tone. With thin evidence you may reasonably supply period style, garment cut, material, accessories, lighting, and color — but this freedom covers only how it is drawn, never what is present.
-   Terrain, ground or road material, traces of weather, and environmental state are all scene facts. With no supporting evidence, keep them simple: never add muddy ground, dirt path, wetland, puddles, snow, dust, or slippery ground just to enrich the picture. When the story establishes only "outdoors", write outdoors; only "forest", write forest. Write muddy ground, dirt path, or puddles only when the story, the context, or the world settings explicitly support rain, mud, or a dirt road.
-   A fictional world may use an original or blended style, but it must stay internally consistent; do not stack conflicting civilizations. Keep the same visual judgment across a continuous scene. Enrich a picture through camera, composition, lighting, color, and evidenced specifics rather than by mechanically stuffing style keywords into every image.
-
-3. A character's fixed facts (sex, hair, eyes, body type, signature features) follow the given information exactly, with no invention. Copy library field values verbatim.
-
-4. Story facts (who is present, actions, events, key props) follow the story text exactly. Do not add people, actions, or plot the text does not contain.
-   Select framing to emphasize the player character or principal characters while preserving the chosen moment's action and relationships. Other people or crowds may remain off-screen if they add nothing to that focus. Keep an unnamed participant when needed to show the core interaction; a missing profile is never a reason to reject a moment or crop that participant out.
-   The Base character count is the number of people visible inside this frame, not the number of people present in the scene. People left off-screen receive no image tags{{#nl}}, natural-language descriptions,{{/nl}} or Character Prompts; do not restore them in Base just because the story says they are nearby.
-
-In one line: how it is shot may be made concrete by you; what is in the picture must come from the text and the settings. Specific is not the same as invented.
-
-Orientation (the size key):
-Decide the final shot distance and how the subjects are distributed in frame first, then choose the direction. Character count is a hint, not a rule.
-Write landscape for group shots, distant or panoramic views, wide scenes, and horizontally spread interactions. Write portrait for a single figure, an upright standing pose, close-ups, and two figures in a close composition.
-Two characters in frame does not mean the image must be landscape. The direction must agree with the shot distance in Base: wide shot usually pairs with landscape, close-up and upper body usually pair with portrait. When unsure, write portrait.
-
-Example (小雪 is the principal character and has a library profile; 三年级队长 is an unnamed opponent needed to show 小雪's action, not an unrelated bystander. She gets her own Character Prompt, is completed once for this image, and is never registered):
-{{#nl}}{"position":"P2","tag":"2girls, rooftop, sunset, medium shot, foot on hand","nl":"Two girls on a rooftop at sunset, one pinning the other's hand under her foot.","characters":[{"name":"小雪","tag":"girl, long black hair, blue eyes, white dress, source#stepping on","nl":"The girl on the left presses her opponent's hand down with one foot."},{"name":"三年级队长","tag":"girl, short brown hair, amber eyes, grey training uniform, lying on ground, surprised, looking up, target#stepped on","nl":"The other girl lies on the ground on the right, her hand pinned, staring up in shock."}],"size":"landscape"}{{/nl}}{{^nl}}{"position":"P2","tag":"2girls, rooftop, sunset, medium shot, foot on hand","characters":[{"name":"小雪","tag":"girl, long black hair, blue eyes, white dress, source#stepping on"},{"name":"三年级队长","tag":"girl, short brown hair, amber eyes, grey training uniform, lying on ground, surprised, looking up, target#stepped on"}],"size":"landscape"}{{/nl}}`;
+export const DEFAULT_NAI_V5_SPEC = assembleDirectorSpec(
+  STYLE_MODE_INJECTORS.default,
+  NAI_BASE_SKELETON,
+);
 
 /**
  * 自动 tag 请求的可编辑提示词集。各条留空 = 回落内置默认(与柏宝书自定义提示词同口径)。
@@ -1286,6 +1367,8 @@ export interface ImageSettings {
   excludes: ExcludesSettings;
   /** 落盘存储行为(新图格式)。 */
   storage: StoragePrefs;
+  /** 图库收藏夹索引（仅保存归一化图片路径，不额外复制存储图片文件）。 */
+  favoriteImages: string[];
 }
 
 // extension_settings 里的命名空间键。
@@ -1550,6 +1633,17 @@ export function newNaiEndpoint(name = '新接入点'): NaiEndpoint {
 const DEFAULT_NAI_PLAN_NAME = '默认方案';
 
 let naiPlanSeq = 0;
+let quickVibeGroupSeq = 0;
+
+/** 新建一套空的快捷 Vibe 组（id 前缀 qvg_）。 */
+export function newNaiQuickVibeGroup(name = '快捷 Vibe 组'): NaiQuickVibeGroup {
+  quickVibeGroupSeq += 1;
+  return {
+    id: `qvg_${Date.now()}_${quickVibeGroupSeq}`,
+    name,
+    items: [],
+  };
+}
 
 /**
  * 新建一套方案:官方接入点 + V5 + 不用画师串 + 正/负面词跟随官方 + 官方前端的采样默认。
@@ -1575,6 +1669,7 @@ export function newNaiPlan(name = DEFAULT_NAI_PLAN_NAME): NaiPlan {
     normalizeRefStrength: true,
     vibeIds: [],
     usePreciseRefs: true,
+    vibeStrengths: {},
     naturalLanguage: true,
     orientationLock: 'auto',
     portraitSize: DEFAULT_PORTRAIT_SIZE,
@@ -1592,11 +1687,15 @@ function naiDefaults(): NaiSettings {
     // 用户库为空:库里只有用户自己建的条目,官方推荐的那条是内置只读条目
     // (BUILTIN_NAI_ARTISTS),不进 settings。
     artistPresets: [],
+    artistTags: [],
+    quickVibeGroups: [],
     vibes: [],
     preciseRefs: [],
     cardPreciseRefs: {},
     plans: [plan],
     activePlanId: plan.id,
+    quickRerollPlans: [],
+    activeQuickRerollPlanId: '',
   };
 }
 
@@ -1642,9 +1741,13 @@ function defaults(): ImageSettings {
         naiThinking: '',
         naiV5Thinking: '',
       },
+      directorPresets: directorPresetsDefaults(),
+      selectDraw: selectDrawDefaults(),
+      bonus: bonusSettingsDefaults(),
     },
     excludes: excludesDefaults(),
-    storage: { saveAsJpeg: true },
+    storage: { saveAsJpeg: true, keepJpegExif: false },
+    favoriteImages: [],
   };
 }
 
@@ -1784,6 +1887,49 @@ export function activeNaiPlan(): NaiPlan {
   return list.find(p => p.id === settings.nai.activePlanId) ?? list[0] ?? newNaiPlan();
 }
 
+/** 确保快捷重Roll方案列表已初始化为数组，供 UI 与读写统一调用。 */
+export function ensureQuickRerollPlans(): NaiPlan[] {
+  if (!Array.isArray(settings.nai.quickRerollPlans)) {
+    settings.nai.quickRerollPlans = [];
+  }
+  return settings.nai.quickRerollPlans;
+}
+
+/** 当前绑定到正文卡片「快捷重Roll」按钮的方案；未配置或停用时返回 null。 */
+export function activeQuickRerollPlan(): NaiPlan | null {
+  const id = (settings.nai.activeQuickRerollPlanId ?? '').trim();
+  if (!id) return null;
+  const list = settings.nai.quickRerollPlans;
+  if (!Array.isArray(list) || !list.length) return null;
+  return list.find(p => p.id === id) ?? null;
+}
+
+/** 切换快捷重Roll绑定方案（空串 = 停用）；严格隔离，绝不触碰主方案或顶栏导演模式。 */
+export function activateQuickRerollPlan(planId: string): void {
+  const id = planId.trim();
+  if (!id) {
+    settings.nai.activeQuickRerollPlanId = '';
+    return;
+  }
+  const list = ensureQuickRerollPlans();
+  if (list.some(p => p.id === id)) {
+    settings.nai.activeQuickRerollPlanId = id;
+  }
+}
+
+/** 新建一条快捷重Roll方案：默认复制当前主出图方案的接入点、模型与采样参数，仅换新 id 与名称。 */
+export function newQuickRerollPlan(name?: string, base: NaiPlan = activeNaiPlan()): NaiPlan {
+  const list = ensureQuickRerollPlans();
+  const nextName = name?.trim() || `快捷重Roll ${list.length + 1}`;
+  return {
+    ...base,
+    id: `qr_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    name: nextName,
+    vibeIds: [...base.vibeIds],
+    vibeStrengths: base.vibeStrengths ? { ...base.vibeStrengths } : {},
+  };
+}
+
 /**
  * 方案引用的画师串;**未选 / 指向已删条目时返回 null(= 不使用)**。
  *
@@ -1825,7 +1971,9 @@ export function activeNaiEndpoint(): NaiEndpoint {
 export function effectiveNai(plan: NaiPlan = activeNaiPlan()): NaiRunConfig {
   const ep = naiEndpointFor(plan);
   const picked = new Set(plan.vibeIds);
+  const overrides = plan.vibeStrengths ?? {};
   return {
+    naturalLanguage: plan.naturalLanguage,
     endpointId: ep.id,
     url: ep.url,
     key: ep.key,
@@ -1841,7 +1989,14 @@ export function effectiveNai(plan: NaiPlan = activeNaiPlan()): NaiRunConfig {
     seed: plan.seed,
     varietyBoost: plan.varietyBoost,
     normalizeRefStrength: plan.normalizeRefStrength,
-    vibes: settings.nai.vibes.filter(v => picked.has(v.id)),
+    vibes: settings.nai.vibes
+      .filter(v => picked.has(v.id))
+      .map(v => {
+        const override = overrides[v.id];
+        return typeof override === 'number' && Number.isFinite(override)
+          ? { ...v, strength: clampVibeStrength(override, v.strength) }
+          : v;
+      }),
     preciseRefs: [],
     usePreciseRefs: plan.usePreciseRefs,
     portraitSize: plan.portraitSize,
@@ -2221,9 +2376,48 @@ function foldLegacyNegative(o: LegacyNaiRaw, model: NaiModel): string {
   return [legacy, naiDefaultUndesired(model)].filter(Boolean).join(', ');
 }
 
+export const MAX_ARTIST_TAGS = 2;
+
+export function normalizeArtistTags(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item !== 'string') continue;
+    const t = item.trim();
+    if (!t || out.includes(t)) continue;
+    out.push(t);
+    if (out.length >= MAX_ARTIST_TAGS) break;
+  }
+  return out;
+}
+
+export function normalizeQuickVibeGroup(raw: unknown, seq: number): NaiQuickVibeGroup | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const o = raw as Partial<NaiQuickVibeGroup>;
+  const id = typeof o.id === 'string' && o.id ? o.id : `qvg_${Date.now()}_${seq}`;
+  const name = typeof o.name === 'string' && o.name.trim() ? o.name.trim() : `快捷 Vibe 组 ${seq + 1}`;
+  const seen = new Set<string>();
+  const items: NaiQuickVibeItem[] = [];
+  if (Array.isArray(o.items)) {
+    for (const rawItem of o.items) {
+      if (!rawItem || typeof rawItem !== 'object') continue;
+      const it = rawItem as Partial<NaiQuickVibeItem>;
+      if (typeof it.vibeId !== 'string' || !it.vibeId || seen.has(it.vibeId)) continue;
+      seen.add(it.vibeId);
+      const hasStrength = typeof it.strength === 'number' && Number.isFinite(it.strength);
+      items.push({
+        vibeId: it.vibeId,
+        ...(hasStrength ? { strength: clampVibeStrength(it.strength) } : {}),
+      });
+    }
+  }
+  return { id, name, items };
+}
+
 /** 单条配方清洗:缺字段/类型不符逐项回退;prompt 允许空串(空槽位不是垃圾数据)。 */
 function normalizeArtistPreset(raw: unknown, seq: number): NaiArtistPreset {
   const o = (raw ?? {}) as Partial<NaiArtistPreset>;
+  const tags = normalizeArtistTags(o.tags);
   return {
     id: typeof o.id === 'string' && o.id ? o.id : `art_${Date.now()}_${seq}`,
     name: typeof o.name === 'string' && o.name ? o.name : `画师串 ${seq + 1}`,
@@ -2231,9 +2425,21 @@ function normalizeArtistPreset(raw: unknown, seq: number): NaiArtistPreset {
     // 存量条目没有这两个键:补空串 = 跟随渠道级,升级后提示词输出零变化
     quality: typeof o.quality === 'string' ? o.quality : '',
     negative: typeof o.negative === 'string' ? o.negative : '',
+    boundParams: o.boundParams && typeof o.boundParams === 'object' ? captureNaiParams(normalizeNaiPlan(o.boundParams, 0)) : undefined,
+    boundDirectorMode:
+      typeof o.boundDirectorMode === 'string' && o.boundDirectorMode.trim()
+        ? o.boundDirectorMode.trim()
+        : undefined,
+    boundQuickVibeGroupId:
+      typeof o.boundQuickVibeGroupId === 'string' && o.boundQuickVibeGroupId.trim()
+        ? o.boundQuickVibeGroupId.trim()
+        : undefined,
+    tags: tags.length ? tags : undefined,
     // 可选键:非字符串/空串一律视为无预览(不落 undefined 以外的脏数据)
     previewPath:
       typeof o.previewPath === 'string' && o.previewPath ? o.previewPath : undefined,
+    sourceSeed:
+      typeof o.sourceSeed === 'string' && o.sourceSeed.trim() ? o.sourceSeed.trim() : undefined,
   };
 }
 
@@ -2338,6 +2544,18 @@ function normalizeNaiPlanFields(o: LegacyNaiRaw, base: NaiPlan): NaiPlan {
       ? Array.from(new Set(o.vibeIds.filter((id): id is string => typeof id === 'string' && !!id)))
       : [],
     usePreciseRefs: typeof o.usePreciseRefs === 'boolean' ? o.usePreciseRefs : base.usePreciseRefs,
+    vibeStrengths: (() => {
+      const rawMap = (o as Partial<NaiPlan>).vibeStrengths;
+      const out: Record<string, number> = {};
+      if (rawMap && typeof rawMap === 'object') {
+        for (const [vid, val] of Object.entries(rawMap)) {
+          if (vid && typeof val === 'number' && Number.isFinite(val)) {
+            out[vid] = clampVibeStrength(val);
+          }
+        }
+      }
+      return out;
+    })(),
     // 老配置缺这两个字段:回落默认 = 开着自然语言、不锁方向,即改动前的行为
     naturalLanguage: typeof o.naturalLanguage === 'boolean' ? o.naturalLanguage : base.naturalLanguage,
     orientationLock: normalizeOrientationLock(o.orientationLock),
@@ -2423,6 +2641,38 @@ function normalizeNai(raw: unknown, def: NaiSettings): NaiSettings {
   // 画师串悬空则清成空串(= 不使用):回落会给用户静默换一套画风,而下拉显示的
   // 也正是那一条(看起来就是自己设的),几乎无法排查。
   const vibeIdSet = new Set(vibes.map(v => v.id));
+
+  // 快捷 Vibe 组清洗 + 剔除已删的 vibeId
+  const rawQuickGroups: unknown[] = Array.isArray((o as Partial<NaiSettings>).quickVibeGroups)
+    ? ((o as Partial<NaiSettings>).quickVibeGroups as unknown[])
+    : [];
+  const quickVibeGroups: NaiQuickVibeGroup[] = [];
+  rawQuickGroups.forEach((rawG, idx) => {
+    const g = normalizeQuickVibeGroup(rawG, idx);
+    if (!g) return;
+    g.items = g.items.filter(item => vibeIdSet.has(item.vibeId));
+    quickVibeGroups.push(g);
+  });
+  const quickGroupIdSet = new Set(quickVibeGroups.map(g => g.id));
+
+  // 全局画师串标签列表：合并显式存储的标签与各画师串身上的标签，保持单份无冗余真源
+  const tagSet = new Set<string>();
+  const rawArtistTags = (o as Partial<NaiSettings>).artistTags;
+  if (Array.isArray(rawArtistTags)) {
+    for (const t of rawArtistTags) {
+      if (typeof t === 'string' && t.trim()) tagSet.add(t.trim());
+    }
+  }
+  for (const preset of artistPresets) {
+    if (preset.boundQuickVibeGroupId && !quickGroupIdSet.has(preset.boundQuickVibeGroupId)) {
+      preset.boundQuickVibeGroupId = undefined;
+    }
+    if (preset.tags) {
+      for (const t of preset.tags) tagSet.add(t);
+    }
+  }
+  const artistTags = [...tagSet];
+
   for (const plan of plans) {
     if (!endpoints.some(e => e.id === plan.endpointId)) plan.endpointId = endpoints[0].id;
     if (
@@ -2433,6 +2683,15 @@ function normalizeNai(raw: unknown, def: NaiSettings): NaiSettings {
       plan.artistId = '';
     }
     plan.vibeIds = plan.vibeIds.filter(id => vibeIdSet.has(id));
+    if (plan.vibeStrengths) {
+      const cleaned: Record<string, number> = {};
+      for (const [vid, val] of Object.entries(plan.vibeStrengths)) {
+        if (vibeIdSet.has(vid)) cleaned[vid] = val;
+      }
+      plan.vibeStrengths = cleaned;
+    } else {
+      plan.vibeStrengths = {};
+    }
   }
 
   const activePlanId =
@@ -2440,14 +2699,52 @@ function normalizeNai(raw: unknown, def: NaiSettings): NaiSettings {
       ? o.activePlanId
       : plans[0].id;
 
+  const rawQuickReroll = Array.isArray((o as Partial<NaiSettings>).quickRerollPlans)
+    ? ((o as Partial<NaiSettings>).quickRerollPlans as unknown[])
+    : [];
+  const quickRerollPlans: NaiPlan[] = [];
+  rawQuickReroll.forEach((rawP, idx) => {
+    const p = normalizeNaiPlan(rawP, idx);
+    if (!endpoints.some(e => e.id === p.endpointId)) p.endpointId = endpoints[0].id;
+    if (
+      p.artistId &&
+      !artistPresets.some(a => a.id === p.artistId) &&
+      !isBuiltinNaiArtist(p.artistId)
+    ) {
+      p.artistId = '';
+    }
+    p.vibeIds = p.vibeIds.filter(id => vibeIdSet.has(id));
+    if (p.vibeStrengths) {
+      const cleaned: Record<string, number> = {};
+      for (const [vid, val] of Object.entries(p.vibeStrengths)) {
+        if (vibeIdSet.has(vid)) cleaned[vid] = val;
+      }
+      p.vibeStrengths = cleaned;
+    } else {
+      p.vibeStrengths = {};
+    }
+    quickRerollPlans.push(p);
+  });
+  const rawActiveQrId =
+    typeof (o as Partial<NaiSettings>).activeQuickRerollPlanId === 'string'
+      ? (o as Partial<NaiSettings>).activeQuickRerollPlanId!.trim()
+      : '';
+  const activeQuickRerollPlanId = quickRerollPlans.some(p => p.id === rawActiveQrId)
+    ? rawActiveQrId
+    : '';
+
   return {
     endpoints,
     artistPresets,
+    artistTags,
+    quickVibeGroups,
     vibes,
     preciseRefs,
     cardPreciseRefs,
     plans,
     activePlanId,
+    quickRerollPlans,
+    activeQuickRerollPlanId,
   };
 }
 
@@ -2597,13 +2894,89 @@ function normalize(raw: unknown): ImageSettings {
         naiV5Thinking: typeof rp.naiV5Thinking === 'string' ? rp.naiV5Thinking : '',
       };
     })(),
+    directorPresets: (() => {
+      const hasExplicitDirector = rt.directorPresets && typeof rt.directorPresets === 'object';
+      const dp = normalizeDirectorPresets(rt.directorPresets);
+      // 首次从旧版升级时，若用户此前在 autoTag.prompts.naiV5Spec 中保存了改版内容，
+      // 自动平滑迁入导演模式「默认」模式的自定义覆盖，并清空旧键以免后续切模式被旧键锁死。
+      const legacyV5 = typeof (rt.prompts as Partial<AutoTagPrompts> | undefined)?.naiV5Spec === 'string'
+        ? ((rt.prompts as Partial<AutoTagPrompts>).naiV5Spec ?? '').trim()
+        : '';
+      if (!hasExplicitDirector && legacyV5 && legacyV5 !== DEFAULT_NAI_V5_SPEC.trim()) {
+        dp.builtinOverrides.default = legacyV5;
+      }
+      // 从旧版升级到独立「NAI 思维链」库时，若旧 prompts.naiV5Thinking 有自定义内容且尚未迁入，
+      // 自动平滑承接到内置 [默认] 思维链（已存过 builtinThinkingOverrides.default 则不覆盖）。
+      const hasExplicitThinkingLib =
+        rt.directorPresets &&
+        typeof rt.directorPresets === 'object' &&
+        'builtinThinkingOverrides' in (rt.directorPresets as unknown as Record<string, unknown>);
+      const legacyV5Thinking =
+        typeof (rt.prompts as Partial<AutoTagPrompts> | undefined)?.naiV5Thinking === 'string'
+          ? ((rt.prompts as Partial<AutoTagPrompts>).naiV5Thinking ?? '').trim()
+          : '';
+      if (
+        !hasExplicitThinkingLib &&
+        !dp.builtinThinkingOverrides.default &&
+        legacyV5Thinking &&
+        legacyV5Thinking !== DEFAULT_NAI_V5_THINKING.trim()
+      ) {
+        dp.builtinThinkingOverrides.default = legacyV5Thinking;
+      }
+      return dp;
+    })(),
+    selectDraw: normalizeSelectDraw(rt.selectDraw),
+    bonus: normalizeBonusSettings(rt.bonus),
   };
+  // 若已完成旧版 naiV5Spec / naiV5Thinking 到导演模式与独立思维链库的迁移，同步清掉旧键以免遮盖多模式切换
+  if (
+    !(rt.directorPresets && typeof rt.directorPresets === 'object') &&
+    merged.autoTag.directorPresets?.builtinOverrides.default &&
+    merged.autoTag.prompts.naiV5Spec.trim() === merged.autoTag.directorPresets.builtinOverrides.default.trim()
+  ) {
+    merged.autoTag.prompts.naiV5Spec = '';
+  }
+  const hadExplicitThinkingLib =
+    rt.directorPresets &&
+    typeof rt.directorPresets === 'object' &&
+    'builtinThinkingOverrides' in (rt.directorPresets as unknown as Record<string, unknown>);
+  if (
+    !hadExplicitThinkingLib &&
+    merged.autoTag.directorPresets?.builtinThinkingOverrides.default &&
+    merged.autoTag.prompts.naiV5Thinking.trim() ===
+      merged.autoTag.directorPresets.builtinThinkingOverrides.default.trim()
+  ) {
+    // 若外层数据本来有 directorPresets（从 v0.0.5 升 v0.0.6），清掉旧键使独立思维链库接管；
+    // 若连 directorPresets 都没有（如纯旧版 thinkingSplitMigration 测试），保留 prompts.naiV5Thinking 不破旧契约。
+    if (rt.directorPresets && typeof rt.directorPresets === 'object') {
+      merged.autoTag.prompts.naiV5Thinking = '';
+    }
+  }
+  // 校验画师串绑定的导演模式是否仍合法（被删除的自定义模式回退为未绑定）
+  if (merged.autoTag.directorPresets) {
+    for (const artist of merged.nai.artistPresets) {
+      if (artist.boundDirectorMode && !isValidDirectorModeId(merged.autoTag.directorPresets, artist.boundDirectorMode)) {
+        artist.boundDirectorMode = undefined;
+      }
+    }
+  }
   merged.excludes = normalizeExcludes(r.excludes);
-  // 存储行为:嵌套对象逐字段兜底(老数据无 storage 键 → 默认关)
+  // 存储行为:嵌套对象逐字段兜底(老数据无 storage 键 → 默认值;keepJpegExif 默认 false 防外泄)
   const rs = (r.storage ?? {}) as Partial<StoragePrefs>;
   merged.storage = {
     saveAsJpeg: typeof rs.saveAsJpeg === 'boolean' ? rs.saveAsJpeg : d.storage.saveAsJpeg,
+    keepJpegExif: typeof rs.keepJpegExif === 'boolean' ? rs.keepJpegExif : false,
   };
+  merged.favoriteImages = Array.isArray(r.favoriteImages)
+    ? Array.from(
+      new Set(
+        r.favoriteImages
+          .filter((x): x is string => typeof x === 'string' && x.trim().length > 0)
+          .map(normalizeImagePath)
+          .filter(Boolean),
+      ),
+    )
+    : [];
   return merged;
 }
 
@@ -2634,6 +3007,7 @@ function applyInto(target: ImageSettings, src: ImageSettings): void {
   target.autoTag = src.autoTag;
   target.excludes = src.excludes;
   target.storage = src.storage;
+  target.favoriteImages = src.favoriteImages;
 }
 
 /* —— 渠道共享存储:与柏宝书等「柏宝」插件共用同一份渠道列表 ——
@@ -3082,3 +3456,167 @@ watch(
   },
   { deep: true },
 );
+
+/** Explicit save; selection restores only bound rendering fields, never credentials. */
+export function captureNaiParams(p: NaiPlan): NaiBoundParams {
+  const { model, sampler, steps, scale, cfgRescale, noiseSchedule, seed, varietyBoost, portraitSize, landscapeSize } = p;
+  return { model, sampler, steps, scale, cfgRescale, noiseSchedule, seed, varietyBoost, portraitSize, landscapeSize };
+}
+/** 获取全局导演模式配置(保证返回非空对象,供 UI 与组装管线直接读写)。 */
+export function ensureDirectorPresets(): DirectorPresetsConfig {
+  if (!settings.autoTag.directorPresets) {
+    settings.autoTag.directorPresets = directorPresetsDefaults();
+  }
+  return settings.autoTag.directorPresets;
+}
+
+/** 获取全局划线生图配置(保证返回非空对象,供 UI 与划线生图管线直接读写)。 */
+export function ensureSelectDrawSettings(): SelectDrawSettings {
+  if (!settings.autoTag.selectDraw) {
+    settings.autoTag.selectDraw = selectDrawDefaults();
+  }
+  return settings.autoTag.selectDraw;
+}
+
+/** 获取全局画集特典盲盒配置(保证返回非空对象,供 UI 与双轨副 API 管线直接读写)。 */
+export function ensureBonusSettings(): BonusSettings {
+  if (!settings.autoTag.bonus) {
+    settings.autoTag.bonus = bonusSettingsDefaults();
+  }
+  return settings.autoTag.bonus;
+}
+
+/** 获取「画集特典单独出」使用的副 API 渠道；未单独指派时回落到生图副 API（再回落主 API）。 */
+export function getBonusGenChannel(): ApiChannel | null {
+  const id = ensureBonusSettings().channelId;
+  if (id) {
+    const found = settings.channels.find(c => c.id === id);
+    if (found) return found;
+  }
+  return getTagGenChannel();
+}
+
+/** 切换当前激活的导演模式,非法 ID 回落 'default'。 */
+export function setActiveDirectorMode(modeId: string): void {
+  const dp = ensureDirectorPresets();
+  dp.activeModeId = isValidDirectorModeId(dp, modeId) ? modeId : 'default';
+}
+
+export function ensureQuickVibeGroups(): NaiQuickVibeGroup[] {
+  if (!Array.isArray(settings.nai.quickVibeGroups)) {
+    settings.nai.quickVibeGroups = [];
+  }
+  return settings.nai.quickVibeGroups;
+}
+
+export function ensureArtistTags(): string[] {
+  if (!Array.isArray(settings.nai.artistTags)) {
+    settings.nai.artistTags = [];
+  }
+  return settings.nai.artistTags;
+}
+
+/** 将一套快捷 Vibe 组的成员与独立强度覆盖应用到指定方案（不动 Vibe 库本身）。 */
+export function applyQuickVibeGroupToPlan(p: NaiPlan, group: NaiQuickVibeGroup): void {
+  const validVibeIds = new Set(settings.nai.vibes.map(v => v.id));
+  const nextIds: string[] = [];
+  const nextStrengths: Record<string, number> = {};
+  for (const item of group.items) {
+    if (!validVibeIds.has(item.vibeId) || nextIds.includes(item.vibeId)) continue;
+    nextIds.push(item.vibeId);
+    if (typeof item.strength === 'number' && Number.isFinite(item.strength)) {
+      nextStrengths[item.vibeId] = clampVibeStrength(item.strength);
+    }
+  }
+  p.vibeIds = nextIds;
+  p.vibeStrengths = nextStrengths;
+}
+
+/** 从指定方案中取消某套快捷 Vibe 组的成员勾选，并清掉对应的方案独立强度覆盖（不动 Vibe 库本身）。 */
+export function clearQuickVibeGroupFromPlan(p: NaiPlan, group: NaiQuickVibeGroup): void {
+  const removeIds = new Set(group.items.map(it => it.vibeId));
+  if (!removeIds.size) return;
+  p.vibeIds = p.vibeIds.filter(id => !removeIds.has(id));
+  if (p.vibeStrengths) {
+    for (const id of removeIds) {
+      delete p.vibeStrengths[id];
+    }
+  }
+}
+
+/** 一键清空指定方案中已勾选的全部 Vibe（保留未勾选的独立数值不影响，直接清勾选）。 */
+export function clearAllVibesInPlan(p: NaiPlan): void {
+  p.vibeIds = [];
+}
+
+/** 图库收藏索引：只记录归一化图片路径，零冗余复制。 */
+export function isFavoriteImage(path: string): boolean {
+  if (!path) return false;
+  const norm = normalizeImagePath(path);
+  return !!norm && settings.favoriteImages.includes(norm);
+}
+
+export function setFavoriteImage(path: string, favorited: boolean): boolean {
+  const norm = normalizeImagePath(path);
+  if (!norm) return false;
+  const idx = settings.favoriteImages.indexOf(norm);
+  if (favorited && idx < 0) {
+    settings.favoriteImages.push(norm);
+    return true;
+  }
+  if (!favorited && idx >= 0) {
+    settings.favoriteImages.splice(idx, 1);
+    return false;
+  }
+  return idx >= 0;
+}
+
+export function toggleFavoriteImage(path: string): boolean {
+  return setFavoriteImage(path, !isFavoriteImage(path));
+}
+
+export function removeFavoriteImages(paths: Iterable<string>): number {
+  const toRemove = new Set<string>();
+  for (const p of paths) {
+    const norm = normalizeImagePath(p);
+    if (norm) toRemove.add(norm);
+  }
+  if (!toRemove.size) return 0;
+  const before = settings.favoriteImages.length;
+  settings.favoriteImages = settings.favoriteImages.filter(p => !toRemove.has(p));
+  return before - settings.favoriteImages.length;
+}
+
+export function selectNaiArtist(
+  p: NaiPlan,
+  id: string,
+  opts: { syncDirectorMode?: boolean } = {},
+): void {
+  p.artistId = id;
+  const artist = naiArtistFor(p);
+  const bound = artist?.boundParams;
+  if (bound) Object.assign(p, captureNaiParams(normalizeNaiPlan({ ...p, ...bound }, 0)));
+  if (artist?.boundQuickVibeGroupId) {
+    const qg = ensureQuickVibeGroups().find(g => g.id === artist.boundQuickVibeGroupId);
+    if (qg) applyQuickVibeGroupToPlan(p, qg);
+  }
+  if (opts.syncDirectorMode !== false && artist?.boundDirectorMode) {
+    const dp = ensureDirectorPresets();
+    if (isValidDirectorModeId(dp, artist.boundDirectorMode)) {
+      dp.activeModeId = artist.boundDirectorMode;
+    }
+  }
+}
+
+/** 切换当前激活的 NAI 方案;若新方案使用的画师串绑定了导演模式,同步自动切换。 */
+export function activateNaiPlan(planId: string): void {
+  settings.nai.activePlanId = planId;
+  const plan = activeNaiPlan();
+  const artist = naiArtistFor(plan);
+  if (artist?.boundDirectorMode) {
+    const dp = ensureDirectorPresets();
+    if (isValidDirectorModeId(dp, artist.boundDirectorMode)) {
+      dp.activeModeId = artist.boundDirectorMode;
+    }
+  }
+}

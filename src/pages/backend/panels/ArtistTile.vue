@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { directorModeLabel, isValidDirectorModeId } from '@/autoTag/directorModes';
 import { artistPromptGist } from '@/backends/naiArtistLib';
 import Icon from '@/components/Icon.vue';
 import { artistPreviewSrc } from '@/pages/backend/panels/artistPreview';
-import type { NaiArtistPreset } from '@/state/settings';
+import { ensureDirectorPresets, type NaiArtistPreset } from '@/state/settings';
 
 /**
  * 一张画师串卡片:3:4 封面 + 名字。画师串库与方案的挑选弹窗共用,两处长得一样,
@@ -12,7 +13,7 @@ import type { NaiArtistPreset } from '@/state/settings';
  * 有图没图混着放:没上传预览图的把画师串本身(去掉 artist: 前缀)铺在色块上当封面,
  * 与有图卡片同尺寸同比例,网格依旧整齐,不看图也认得出。
  *
- * 整张是一个按钮,点击做什么由父组件决定(库 = 打开编辑,挑选 = 选中)。
+ * 封面左下轻量展示首个标签（若同时绑定了导演模式，标签与模式小胶囊紧凑错落，不影响排版与名称显示）。
  */
 
 const props = defineProps<{
@@ -26,6 +27,13 @@ const props = defineProps<{
 }>();
 
 const gist = computed(() => artistPromptGist(props.preset.prompt));
+const firstTag = computed(() => props.preset.tags?.[0]?.trim() ?? '');
+const boundModeText = computed(() => {
+  const id = props.preset.boundDirectorMode;
+  if (!id) return '';
+  const dp = ensureDirectorPresets();
+  return isValidDirectorModeId(dp, id) ? directorModeLabel(dp, id) : '';
+});
 </script>
 
 <template>
@@ -51,6 +59,14 @@ const gist = computed(() => artistPromptGist(props.preset.prompt));
       </span>
       <span v-else-if="active" class="at-badge" aria-hidden="true">
         <Icon name="check" :size="12" />
+      </span>
+      <span v-if="firstTag || boundModeText" class="at-corner-pills">
+        <span v-if="firstTag" class="at-tag-pill" :title="`标签：${(preset.tags ?? []).join(' / ')}`">
+          {{ firstTag }}
+        </span>
+        <span v-if="boundModeText" class="at-mode-pill" :title="`绑定导演模式：${boundModeText}`">
+          {{ boundModeText }}
+        </span>
       </span>
     </span>
     <span class="at-name">
@@ -166,6 +182,46 @@ const gist = computed(() => artistPromptGist(props.preset.prompt));
 .at-box.is-on {
   background: var(--bbi-accent);
   border-color: var(--bbi-accent);
+}
+/* 左下角轻量角标栈：首个标签在下，若有导演模式胶囊轻轻叠在其上，不挤占名称行 */
+.at-corner-pills {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  max-width: calc(100% - 10px);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 3px;
+  pointer-events: none;
+}
+.at-tag-pill {
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: var(--bbi-radius-pill);
+  background: oklch(0.18 0.02 250 / 0.68);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.45;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.at-mode-pill {
+  max-width: 100%;
+  padding: 1px 6px;
+  border-radius: var(--bbi-radius-pill);
+  background: var(--bbi-surface);
+  color: var(--bbi-accent);
+  border: 1px solid var(--bbi-line-strong);
+  font-size: 10px;
+  line-height: 1.45;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .at-name {

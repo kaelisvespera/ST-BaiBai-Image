@@ -34,7 +34,7 @@ import type { GenerationMeta } from '@/generationMeta';
 import { getContext } from '@/st/context';
 import { imageTagKind, type ImageTagContent } from '@/st/imageTagRegex';
 import { readCurrentCardInfo } from '@/state/activeCard';
-import { activeComfyPreset, activeComfyServer, activeNaiEndpoint, activeNaiPlan, activeOrientationLock, effectiveComfyConn, effectiveNai, settings, type BackendId, type ComfyKind } from '@/state/settings';
+import { activeComfyPreset, activeComfyServer, activeNaiEndpoint, activeNaiPlan, activeOrientationLock, effectiveComfyConn, effectiveNai, ensureDirectorPresets, naiEndpointFor, settings, type BackendId, type ComfyKind, type NaiPlan } from '@/state/settings';
 
 /** 一次生成的输入。与协议层 ImageInsertion 同形,但不含正文位置信息。 */
 export interface GenerateInput {
@@ -58,6 +58,11 @@ export interface GenerateInput {
    * MOSS layout JSON——bbox 是像素坐标,画幅定了才算得出来,所以不能提前存进 tag。
    */
   comic?: ComicLayout;
+  /**
+   * 可选覆盖本次 NAI 出图所用方案（供正文卡片「快捷重Roll（循环K）」按钮使用），
+   * 仅作用于这一次出图，绝不改动主出图方案或导演模式。
+   */
+  naiPlanOverride?: NaiPlan;
 }
 
 /** 生成过程中的进度上报(卡片用它显示排队位置与退避进度)。 */
@@ -190,10 +195,10 @@ export function tagBlockReason(
  * 口径:显式指定 > NAI 当前方案的固定种子(>0)> 随机。
  * NAI 与 ComfyUI 的随机上界不同(各自协议的合法范围),故分开取。
  */
-export function decideSeed(backend: BackendId, override?: number): number {
+export function decideSeed(backend: BackendId, override?: number, naiPlan?: NaiPlan): number {
   if (override !== undefined && Number.isFinite(override) && override > 0) return Math.floor(override);
   if (backend === 'nai') {
-    const fixed = activeNaiPlan().seed;
+    const fixed = (naiPlan ?? activeNaiPlan()).seed;
     return fixed > 0 ? fixed : naiRandomSeed();
   }
   return randomSeed();
@@ -223,25 +228,34 @@ export async function generateImage(
   if (!input.comic && kind === 'comic') throw new Error('当前出图方案是漫画方案，不能画插画 tag');
 
   const isNai = status.backend === 'nai';
+  const targetNaiPlan = isNai ? (input.naiPlanOverride ?? activeNaiPlan()) : null;
+  const targetNaiEp = targetNaiPlan ? naiEndpointFor(targetNaiPlan) : null;
+  if (isNai && targetNaiEp) {
+    if (!targetNaiEp.url.trim()) throw new Error('快捷重Roll方案的 NAI 接入点未填写服务地址');
+    if (!targetNaiEp.key.trim()) throw new Error('快捷重Roll方案的 NAI 接入点未填写 API Key');
+  }
   const characters = input.characters ?? [];
-  // 支持与否由后端说了算:ComfyUI 恒不支持;NAI 看模型是否 4.5/V5
-  const charactersApplied = characters.length > 0 && status.supportsCharacters;
+  // 支持与否由后端说了算:ComfyUI 恒不支持;NAI 看本次所用方案的模型是否 4.5/V5
+  const charactersApplied =
+    characters.length > 0 &&
+    (targetNaiPlan ? naiSupportsCharacterPrompts(targetNaiPlan.model) : status.supportsCharacters);
 
   let release: (() => void) | null = null;
   try {
     // 持槽:取到槽位后本函数内一直持有,直到 finally 释放。闸门按接入点分(各站各自限流)。
     // 参数仍在取到槽后才解开(排队期间改的步数等照样生效);排队中途切了方案换了站,
     // 本次也只是在旧站的闸门里排的队,下一张起就归新站,不值得为此重排。
-    if (isNai) release = await acquireNaiSlot(signal, activeNaiEndpoint().id);
+    if (isNai) release = await acquireNaiSlot(signal, (targetNaiEp ?? activeNaiEndpoint()).id);
     progress.onStart?.();
 
     // 画幅锁在这里统一生效(卡片与公开接口同走本函数):只决定这一次用哪格尺寸,
     // tag 里记的方向原样不动——promptHash 吃 tag 原文,改写会让老图无辜变 stale。
-    const size = effectiveOrientation(activeOrientationLock(), input.size ?? 'portrait');
+    const effectiveLock = targetNaiPlan ? targetNaiPlan.orientationLock : activeOrientationLock();
+    const size = effectiveOrientation(effectiveLock, input.size ?? 'portrait');
     let result: ComfyImageResult;
     let meta: GenerationMeta;
-    if (isNai) {
-      let runConfig = effectiveNai();
+    if (isNai && targetNaiPlan) {
+      let runConfig = effectiveNai(targetNaiPlan);
       // 按当前 ST 角色卡(跨聊天共享、换卡隔离) + 全局参考 + 本次出场角色解算精准参考
       const card = readCurrentCardInfo();
       const cardSet = card.key ? settings.nai.cardPreciseRefs[card.key] : undefined;
@@ -260,16 +274,24 @@ export async function generateImage(
       if (resolvedRefs.length) {
         runConfig = { ...runConfig, preciseRefs: resolvedRefs };
       }
+      const isComicDirector = ensureDirectorPresets().activeModeId === 'comic';
       const output = await generateNaiImage(
         runConfig,
         // characters 原样透传:不支持的模型由 buildNaiParameters 自己滤掉(同一口径
         // naiSupportsCharacterPrompts),在这儿再滤一遍只会多一处会漂的判据
-        { prompt: input.prompt, nl: input.nl ?? '', characters, seed: input.seed, size },
+        {
+          prompt: input.prompt,
+          nl: input.nl ?? '',
+          characters,
+          seed: input.seed,
+          size,
+          ...(isComicDirector ? { comicDirectorMode: true } : {}),
+        },
         signal,
         { onRetry: info => progress.onRetry?.({ attempt: info.attempt, max: info.max }) },
       );
       result = output.result;
-      meta = { backend: 'nai', model: status.model, ...output.usage };
+      meta = { backend: 'nai', model: targetNaiPlan.model, ...output.usage };
     } else {
       let conn = effectiveComfyConn();
       // 尺寸解析口径与 generateComfyImage 一致（未解析出时 0 = 用工作流自带尺寸）。

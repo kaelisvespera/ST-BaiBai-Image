@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ArtistDuplicateStrategy, ParsedArtistBackup } from '@/backends/artistBackup';
 import {
   CHATU8_SETTINGS_KEY,
   detectChatu8Artists,
@@ -60,9 +61,25 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue';
 import Icon from '@/components/Icon.vue';
 import ModalMask from '@/components/ModalMask.vue';
 import { activeCard, refreshActiveCard } from '@/state/activeCard';
+import { isValidDirectorModeId, listDirectorModeOptions } from '@/autoTag/directorModes';
 import { getContext } from '@/st/context';
 import { ui } from '@/state/ui';
 import {
+  activateNaiPlan,
+  activateQuickRerollPlan,
+  activeQuickRerollPlan,
+  applyQuickVibeGroupToPlan,
+  captureNaiParams,
+  clearAllVibesInPlan,
+  clearQuickVibeGroupFromPlan,
+  ensureArtistTags,
+  ensureDirectorPresets,
+  ensureQuickRerollPlans,
+  ensureQuickVibeGroups,
+  newNaiQuickVibeGroup,
+  newQuickRerollPlan,
+  selectNaiArtist,
+  setActiveDirectorMode,
   activeNaiPlan,
   effectiveNai,
   isOfficialNaiEndpoint,
@@ -77,9 +94,11 @@ import {
   settings,
   type NaiEndpoint,
   type NaiPlan,
+  type NaiQuickVibeGroup,
+  type NaiQuickVibeItem,
   type NaiVibe,
 } from '@/state/settings';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, shallowRef } from 'vue';
 
 /** 本渠道是否为当前出图渠道;「用 NovelAI 出图」按钮与设置页选择器、页签徽标同属一个开关。 */
 const inUse = computed(() => settings.defaultBackend === 'nai');
@@ -97,7 +116,7 @@ function modelLabel(model: string): string {
  * 方案与接入点共用一个删除确认框(同 ComfyUIPanel):同一时刻只会有一个待删对象。
  * 存 id 而非对象引用——确认前库可能被别处改动,删时按 id 现查。
  */
-type DeleteTarget = { type: 'plan' | 'endpoint'; id: string; name: string };
+type DeleteTarget = { type: 'plan' | 'quickRerollPlan' | 'endpoint'; id: string; name: string };
 const pendingDelete = ref<DeleteTarget | null>(null);
 const deleteOpen = computed({
   get: () => !!pendingDelete.value,
@@ -107,6 +126,7 @@ const deleteOpen = computed({
 });
 const DELETE_TITLES: Record<DeleteTarget['type'], string> = {
   plan: '删除出图方案',
+  quickRerollPlan: '删除快捷重Roll方案',
   endpoint: '删除接入点',
 };
 
@@ -115,6 +135,7 @@ function confirmDelete() {
   pendingDelete.value = null;
   if (!target) return;
   if (target.type === 'plan') removePlan(target.id);
+  else if (target.type === 'quickRerollPlan') removeQuickRerollPlan(target.id);
   else removeEndpoint(target.id);
 }
 
@@ -124,7 +145,9 @@ function planNames(plans: NaiPlan[]): string {
 
 /** 按**解析后**的引用统计:悬空引用回落到谁,就算谁在用(与出图实际取值同口径)。 */
 function plansUsingEndpoint(id: string): NaiPlan[] {
-  return settings.nai.plans.filter(p => naiEndpointFor(p).id === id);
+  return [...settings.nai.plans, ...ensureQuickRerollPlans()].filter(
+    p => naiEndpointFor(p).id === id,
+  );
 }
 
 /* ============ 出图方案 ============ */
@@ -136,24 +159,89 @@ const active = computed(() => activeNaiPlan());
 const canRemove = computed(() => settings.nai.plans.length > 1);
 
 function switchTo(target: { id: string }) {
-  settings.nai.activePlanId = target.id;
+  activateNaiPlan(target.id);
+}
+
+/* ============ 快捷重Roll方案（仅绑定正文卡片的循环K按钮，绝不影响主出图方案与导演模式） ============ */
+
+const quickRerollPlans = computed(() => ensureQuickRerollPlans());
+const activeQuickReroll = computed(() => activeQuickRerollPlan());
+
+function switchQuickRerollTo(target: { id: string } | null) {
+  if (!target) {
+    activateQuickRerollPlan('');
+    return;
+  }
+  // 再次点击当前已选中的项不取消（由「停用」或单选行清晰控制）；直接切过去即可
+  activateQuickRerollPlan(target.id);
+}
+
+function addQuickRerollPlan() {
+  const list = ensureQuickRerollPlans();
+  const created = newQuickRerollPlan(`快捷重Roll ${list.length + 1}`, active.value);
+  list.push(created);
+  // 首次新建或当前未启用时，顺手自动绑定到快捷重Roll按钮，省去再点一次
+  if (!activeQuickReroll.value) {
+    activateQuickRerollPlan(created.id);
+  }
+  openPlan(created);
+}
+
+function duplicateQuickRerollPlan(source: NaiPlan) {
+  const list = ensureQuickRerollPlans();
+  const created = newQuickRerollPlan(`${source.name || '未命名方案'} 副本`, source);
+  const index = list.findIndex(p => p.id === source.id);
+  list.splice(index < 0 ? list.length : index + 1, 0, created);
+  openPlan(created);
+}
+
+function askRemoveQuickRerollPlan(target: NaiPlan) {
+  pendingDelete.value = {
+    type: 'quickRerollPlan',
+    id: target.id,
+    name: target.name || '未命名快捷重Roll方案',
+  };
+}
+
+function removeQuickRerollPlan(id: string) {
+  const list = ensureQuickRerollPlans();
+  const index = list.findIndex(p => p.id === id);
+  if (index < 0) return;
+  const wasActive = activeQuickReroll.value?.id === id;
+  list.splice(index, 1);
+  if (editingPlanId.value === id) editingPlanId.value = '';
+  if (wasActive) {
+    // 删掉的是当前绑定项：还有剩余就顺位接上，删空则自动隐藏卡片上的快捷重Roll按钮
+    settings.nai.activeQuickRerollPlanId = list.length
+      ? list[Math.min(index, list.length - 1)].id
+      : '';
+  }
 }
 
 /**
- * 方案编辑弹窗的对象。编辑与「选中出图」脱钩:改哪套就点哪套的 ✎,不必先把它设成当前。
- * 弹窗关着时回落当前方案,让下面那些按方案取值的 computed 恒有对象可读。
- * 改动即时生效、没有草稿:与 ComfyUI 方案同一手感。
+ * 方案编辑弹窗的对象（主出图方案与快捷重Roll方案共用同一套弹窗）。
+ * 编辑与「选中出图」脱钩:改哪套就点哪套的 ✎,不必先把它设成当前。
  */
 const editingPlanId = ref('');
+const editingIsQuickReroll = computed(() =>
+  !!editingPlanId.value && ensureQuickRerollPlans().some(p => p.id === editingPlanId.value),
+);
 const plan = computed(
-  () => settings.nai.plans.find(p => p.id === editingPlanId.value) ?? active.value,
+  () =>
+    settings.nai.plans.find(p => p.id === editingPlanId.value) ??
+    ensureQuickRerollPlans().find(p => p.id === editingPlanId.value) ??
+    active.value,
 );
 const planOpen = computed(
-  () => !!editingPlanId.value && settings.nai.plans.some(p => p.id === editingPlanId.value),
+  () =>
+    !!editingPlanId.value &&
+    (settings.nai.plans.some(p => p.id === editingPlanId.value) ||
+      ensureQuickRerollPlans().some(p => p.id === editingPlanId.value)),
 );
 
 function openPlan(target: { id: string }) {
   planVibeSearch.value = '';
+  tuningPlanVibeId.value = '';
   editingPlanId.value = target.id;
 }
 
@@ -173,12 +261,13 @@ function addPlan() {
 }
 
 function duplicatePlan(source: NaiPlan) {
-  // 拷全部字段,只换 id 与名字;vibeIds 是数组,必须深拷——浅拷会让两套方案共享同一份勾选
+  // 拷全部字段,只换 id 与名字;vibeIds 与 vibeStrengths 必须深拷——浅拷会让两套方案共享同一份勾选/数值
   const created: NaiPlan = {
     ...source,
     id: newNaiPlan().id,
     name: `${source.name || '未命名方案'} 副本`,
     vibeIds: [...source.vibeIds],
+    vibeStrengths: source.vibeStrengths ? { ...source.vibeStrengths } : {},
   };
   const list = settings.nai.plans;
   const index = list.findIndex(p => p.id === source.id);
@@ -239,13 +328,7 @@ const planModel = computed<string>({
     const hit = NAI_MODELS.find(m => m.value === v);
     if (!hit) return;
     const target = plan.value;
-    // 只在用户从其它模型切进 4.5 时建议默认纯 tag;已有 4.5 方案、切方案与加载设置都不经过这里。
-    const entering45 = isNai45(hit.value) && !isNai45(target.model);
     target.model = hit.value;
-    if (entering45 && target.naturalLanguage) {
-      target.naturalLanguage = false;
-      toastr.info('已切换到 NAI 4.5，并关闭「生成自然语言」以避免提示词过长被截断；需要时可在下方重新开启。', '已关闭自然语言');
-    }
   },
 });
 
@@ -267,11 +350,33 @@ const planArtistBuiltin = computed(() =>
   planArtist.value ? isBuiltinNaiArtist(planArtist.value.id) : false,
 );
 
+const artistBoundModeOptions = computed(() => [
+  { value: '', label: '不绑定（保持当前档位）' },
+  ...listDirectorModeOptions(ensureDirectorPresets()).map(o => ({
+    value: o.id,
+    label: o.builtin ? `[${o.label}]` : o.label,
+  })),
+]);
+
+const planArtistBoundMode = computed<string>({
+  get: () => planArtist.value?.boundDirectorMode ?? '',
+  set: v => {
+    const artist = planArtist.value;
+    if (!artist || planArtistBuiltin.value) return;
+    artist.boundDirectorMode = v.trim() || undefined;
+    if (artist.boundDirectorMode && !editingIsQuickReroll.value && plan.value.id === active.value.id) {
+      setActiveDirectorMode(artist.boundDirectorMode);
+    }
+  },
+});
+
 /** 同一条画师串还被哪些别的方案用着:内容是共享的,改之前得知道会连带谁。 */
 const artistSharedWith = computed(() => {
   const a = planArtist.value;
   if (!a) return [];
-  return settings.nai.plans.filter(p => p.id !== plan.value.id && p.artistId === a.id);
+  return [...settings.nai.plans, ...ensureQuickRerollPlans()].filter(
+    p => p.id !== plan.value.id && p.artistId === a.id,
+  );
 });
 
 /** 挑选弹窗只服务正在编辑的这套方案(plan.id)。 */
@@ -302,10 +407,15 @@ function resetWords(key: WordsKey) {
   if (artist && !planArtistBuiltin.value) artist[key] = '';
 }
 
-/* —— 方案弹窗:Vibe —— */
+/* —— 方案弹窗:Vibe（双折叠栏：1. 快捷 Vibe 组 + 2. 快捷 Vibe 独立调参） —— */
 
 /** 弹窗里的 vibe 搜索(与下方 Vibe 库的搜索各管各的)。 */
 const planVibeSearch = ref('');
+const planQuickGroupOpen = ref(false);
+const planQuickListOpen = ref(false);
+/** 快捷 Vibe 列表中当前展开调节条的 vibeId */
+const tuningPlanVibeId = ref('');
+
 const planVibesSupported = computed(() => naiSupportsVibes(plan.value.model));
 const planVibeKey = computed(() => vibeModelKey(plan.value.model));
 const planVibeList = computed(() =>
@@ -401,6 +511,240 @@ async function confirmClearCard() {
     toastr.success(`已清理「${target.name}」的精准参考配置`, '柏宝绘');
   } finally {
     clearingCard.value = false;
+  }
+}
+
+/** 读取某张 Vibe 在当前方案中的生效强度（未单独设值时实时抓取库内数值）。 */
+function effectivePlanVibeStrength(target: NaiPlan, vibe: NaiVibe): number {
+  const override = target.vibeStrengths?.[vibe.id];
+  return typeof override === 'number' && Number.isFinite(override) ? override : vibe.strength;
+}
+
+function hasPlanVibeOverride(target: NaiPlan, vibeId: string): boolean {
+  const override = target.vibeStrengths?.[vibeId];
+  return typeof override === 'number' && Number.isFinite(override);
+}
+
+function setPlanVibeOverride(target: NaiPlan, vibe: NaiVibe, raw: unknown) {
+  if (!target.vibeStrengths) target.vibeStrengths = {};
+  target.vibeStrengths[vibe.id] = clampVibeStrength(raw, effectivePlanVibeStrength(target, vibe));
+}
+
+function commitPlanVibeOverride(target: NaiPlan, vibe: NaiVibe, event: Event) {
+  const input = event.target as HTMLInputElement;
+  setPlanVibeOverride(target, vibe, input.value);
+  input.value = String(effectivePlanVibeStrength(target, vibe));
+}
+
+function resetPlanVibeOverride(target: NaiPlan, vibeId: string) {
+  if (!target.vibeStrengths) return;
+  delete target.vibeStrengths[vibeId];
+}
+
+function toggleTunePlanVibe(vibeId: string) {
+  tuningPlanVibeId.value = tuningPlanVibeId.value === vibeId ? '' : vibeId;
+}
+
+/* —— 快捷 Vibe 组管理与画师串绑定 —— */
+const quickGroups = computed(() => ensureQuickVibeGroups());
+const filteredQuickGroups = computed(() => {
+  const q = planVibeSearch.value.trim().toLowerCase();
+  if (!q) return quickGroups.value;
+  const vibeById = new Map(settings.nai.vibes.map(v => [v.id, v]));
+  return quickGroups.value.filter(g => {
+    if (g.name.toLowerCase().includes(q)) return true;
+    return g.items.some(it => {
+      const v = vibeById.get(it.vibeId);
+      return v ? matchVibe(v, q) : false;
+    });
+  });
+});
+
+/** 快捷 Vibe 组编辑弹窗（新建 / 编辑成员与各张独立数值） */
+const qgModalOpen = ref(false);
+const qgEditingId = ref('');
+const qgDraftName = ref('');
+const qgDraftItems = ref<NaiQuickVibeItem[]>([]);
+const qgPickerSearch = ref('');
+
+const qgVibeMap = computed(() => new Map(settings.nai.vibes.map(v => [v.id, v])));
+const qgFilteredVibes = computed(() =>
+  settings.nai.vibes.filter(v => matchVibe(v, qgPickerSearch.value)),
+);
+
+function openCreateQuickGroup(seedFromCurrentPlan = false) {
+  qgEditingId.value = '';
+  qgDraftName.value = `快捷组 ${quickGroups.value.length + 1}`;
+  qgPickerSearch.value = '';
+  if (seedFromCurrentPlan) {
+    const validIds = new Set(settings.nai.vibes.map(v => v.id));
+    qgDraftItems.value = plan.value.vibeIds
+      .filter(id => validIds.has(id))
+      .map(vibeId => {
+        const ov = plan.value.vibeStrengths?.[vibeId];
+        return {
+          vibeId,
+          ...(typeof ov === 'number' && Number.isFinite(ov) ? { strength: ov } : {}),
+        };
+      });
+  } else {
+    qgDraftItems.value = [];
+  }
+  qgModalOpen.value = true;
+}
+
+function openEditQuickGroup(group: NaiQuickVibeGroup) {
+  qgEditingId.value = group.id;
+  qgDraftName.value = group.name;
+  qgPickerSearch.value = '';
+  qgDraftItems.value = group.items.map(it => ({ ...it }));
+  qgModalOpen.value = true;
+}
+
+function closeQuickGroupModal() {
+  qgModalOpen.value = false;
+  qgEditingId.value = '';
+}
+
+function qgDraftHas(vibeId: string): boolean {
+  return qgDraftItems.value.some(it => it.vibeId === vibeId);
+}
+
+function qgDraftItemFor(vibeId: string): NaiQuickVibeItem | undefined {
+  return qgDraftItems.value.find(it => it.vibeId === vibeId);
+}
+
+function toggleQgDraftVibe(vibe: NaiVibe, on: boolean) {
+  if (on && !qgDraftHas(vibe.id)) {
+    qgDraftItems.value.push({ vibeId: vibe.id });
+  } else if (!on && qgDraftHas(vibe.id)) {
+    qgDraftItems.value = qgDraftItems.value.filter(it => it.vibeId !== vibe.id);
+  }
+}
+
+function qgItemEffectiveStrength(vibe: NaiVibe): number {
+  const it = qgDraftItemFor(vibe.id);
+  return typeof it?.strength === 'number' && Number.isFinite(it.strength)
+    ? it.strength
+    : vibe.strength;
+}
+
+function qgItemHasCustomStrength(vibeId: string): boolean {
+  const it = qgDraftItemFor(vibeId);
+  return typeof it?.strength === 'number' && Number.isFinite(it.strength);
+}
+
+function setQgItemStrength(vibe: NaiVibe, raw: unknown) {
+  let it = qgDraftItemFor(vibe.id);
+  if (!it) {
+    it = { vibeId: vibe.id };
+    qgDraftItems.value.push(it);
+  }
+  it.strength = clampVibeStrength(raw, qgItemEffectiveStrength(vibe));
+}
+
+function commitQgItemStrength(vibe: NaiVibe, event: Event) {
+  const input = event.target as HTMLInputElement;
+  setQgItemStrength(vibe, input.value);
+  input.value = String(qgItemEffectiveStrength(vibe));
+}
+
+function resetQgItemStrength(vibeId: string) {
+  const it = qgDraftItemFor(vibeId);
+  if (it) delete it.strength;
+}
+
+function saveQuickGroup() {
+  const name = qgDraftName.value.trim() || `快捷组 ${quickGroups.value.length + 1}`;
+  const validSet = new Set(settings.nai.vibes.map(v => v.id));
+  const cleanItems = qgDraftItems.value
+    .filter(it => validSet.has(it.vibeId))
+    .map(it => ({
+      vibeId: it.vibeId,
+      ...(typeof it.strength === 'number' && Number.isFinite(it.strength)
+        ? { strength: clampVibeStrength(it.strength) }
+        : {}),
+    }));
+
+  const list = ensureQuickVibeGroups();
+  if (qgEditingId.value) {
+    const existing = list.find(g => g.id === qgEditingId.value);
+    if (existing) {
+      existing.name = name;
+      existing.items = cleanItems;
+      // 若当前编辑方案的画师串正绑定此组，同步刷新到方案
+      if (planArtist.value?.boundQuickVibeGroupId === existing.id) {
+        applyQuickVibeGroupToPlan(plan.value, existing);
+      }
+    }
+  } else {
+    const created = newNaiQuickVibeGroup(name);
+    created.items = cleanItems;
+    list.push(created);
+  }
+  closeQuickGroupModal();
+}
+
+function removeQuickGroup(group: NaiQuickVibeGroup) {
+  const list = ensureQuickVibeGroups();
+  const idx = list.findIndex(g => g.id === group.id);
+  if (idx >= 0) list.splice(idx, 1);
+  for (const artist of settings.nai.artistPresets) {
+    if (artist.boundQuickVibeGroupId === group.id) {
+      artist.boundQuickVibeGroupId = undefined;
+    }
+  }
+}
+
+/** 判断某套快捷 Vibe 组是否与当前方案的勾选 & 生效数值完全一致 */
+function isQuickGroupActiveInPlan(group: NaiQuickVibeGroup): boolean {
+  if (!group.items.length) return false;
+  const vibeMap = qgVibeMap.value;
+  const validItems = group.items.filter(it => vibeMap.has(it.vibeId));
+  if (!validItems.length) return false;
+  const planSet = new Set(plan.value.vibeIds.filter(id => vibeMap.has(id)));
+  if (planSet.size !== validItems.length) return false;
+  for (const it of validItems) {
+    if (!planSet.has(it.vibeId)) return false;
+    const v = vibeMap.get(it.vibeId)!;
+    const expected = typeof it.strength === 'number' ? it.strength : v.strength;
+    if (Math.abs(effectivePlanVibeStrength(plan.value, v) - expected) > 1e-6) return false;
+  }
+  return true;
+}
+
+function isQuickGroupPartlyActiveInPlan(group: NaiQuickVibeGroup): boolean {
+  if (!group.items.length || !plan.value.vibeIds.length) return false;
+  const planSet = new Set(plan.value.vibeIds);
+  return group.items.some(it => planSet.has(it.vibeId));
+}
+
+function applyQuickGroup(group: NaiQuickVibeGroup) {
+  applyQuickVibeGroupToPlan(plan.value, group);
+  toastr.success(`已套用快捷 Vibe 组「${group.name}」`, 'Vibe');
+}
+
+function cancelQuickGroup(group: NaiQuickVibeGroup) {
+  clearQuickVibeGroupFromPlan(plan.value, group);
+  toastr.info(`已取消快捷 Vibe 组「${group.name}」`, 'Vibe');
+}
+
+function clearAllPlanVibes() {
+  if (!plan.value.vibeIds.length) return;
+  clearAllVibesInPlan(plan.value);
+  toastr.info('已关闭当前方案的全部 Vibe', 'Vibe');
+}
+
+function toggleBindQuickGroupToArtist(group: NaiQuickVibeGroup) {
+  const artist = planArtist.value;
+  if (!artist || planArtistBuiltin.value) return;
+  if (artist.boundQuickVibeGroupId === group.id) {
+    artist.boundQuickVibeGroupId = undefined;
+    toastr.info(`已解除画师串「${artist.name}」的快捷 Vibe 组绑定`, '画师串');
+  } else {
+    artist.boundQuickVibeGroupId = group.id;
+    applyQuickVibeGroupToPlan(plan.value, group);
+    toastr.success(`已将「${group.name}」绑定到画师串「${artist.name}」`, '画师串');
   }
 }
 
@@ -537,7 +881,7 @@ function runArtistImport() {
   const switched = switchActiveArtist.value && !!result.activeArtistId;
   if (switched) {
     // 正/负面词存在画师串上,换引用即整套切换,不再复制进方案。
-    active.value.artistId = result.activeArtistId;
+    selectNaiArtist(active.value, result.activeArtistId);
   }
   const parts = [`新增 ${result.imported} 个`];
   if (result.overwritten) parts.push(`覆盖更新 ${result.overwritten} 个`);
@@ -663,12 +1007,12 @@ async function reencodeVibe(vibe: NaiVibe) {
   }
 }
 
-/* ============ Vibe 分组 ============ */
+/* ============ Vibe 分组（默认全折叠，搜索命中时自动临时展开） ============ */
 
 /** 归拢/搜索/生效判定的纯逻辑在 backends/vibeGroups.ts,此处只做交互与落盘。 */
 const vibeSearch = ref('');
-/** 收起的组 key 集合(默认全展开;只存「收起」的,新建组自然是展开的)。 */
-const collapsedGroups = ref<Set<string>>(new Set());
+/** 手动展开的组 key 集合（初始为空 = 默认全部折叠）。 */
+const expandedGroups = ref<Set<string>>(new Set());
 
 const vibeGroups = computed(() => groupVibes(settings.nai.vibes, vibeSearch.value));
 
@@ -695,7 +1039,7 @@ const groupOptions = computed(() => [
 ]);
 
 /** 选「新建分组」时就地问一个名字;取消或空名则维持原值(下拉是受控的,得回写)。 */
-function onGroupPick(vibe: NaiVibe, value: string) {
+function onGroupPick(vibe: NaiVibe, value: string, selectEl?: HTMLSelectElement) {
   if (value === UNGROUPED) {
     vibe.group = '';
     return;
@@ -705,17 +1049,27 @@ function onGroupPick(vibe: NaiVibe, value: string) {
     return;
   }
   const name = window.prompt('新分组名称')?.trim();
-  if (name) vibe.group = name;
+  if (name) {
+    vibe.group = name;
+    // 新建分组后顺手展开它，方便立即看到刚移进去的条目
+    const next = new Set(expandedGroups.value);
+    next.add(groupKey(name));
+    expandedGroups.value = next;
+  } else if (selectEl) {
+    // 取消新建时把原生 <select> 的显示值回写回当前真实分组
+    selectEl.value = groupKey(vibe.group);
+  }
 }
 
 function isGroupCollapsed(key: string): boolean {
-  return collapsedGroups.value.has(key);
+  if (vibeSearch.value.trim()) return false;
+  return !expandedGroups.value.has(key);
 }
 
 function toggleGroup(key: string) {
-  const next = new Set(collapsedGroups.value);
+  const next = new Set(expandedGroups.value);
   if (!next.delete(key)) next.add(key);
-  collapsedGroups.value = next;
+  expandedGroups.value = next;
 }
 
 function groupActive(group: VibeGroup): boolean {
@@ -753,13 +1107,13 @@ function renameGroup(group: VibeGroup) {
   for (const vibe of settings.nai.vibes) {
     if (vibe.group.trim() === group.name) vibe.group = name;
   }
-  // 收起状态跟着改名走(集合里存的是装箱 key),否则改完名字会莫名展开
+  // 展开状态跟着改名走(集合里存的是装箱 key),否则改完名字会莫名收起
   const from = groupKey(group.name);
-  if (collapsedGroups.value.has(from)) {
-    const next = new Set(collapsedGroups.value);
+  if (expandedGroups.value.has(from)) {
+    const next = new Set(expandedGroups.value);
     next.delete(from);
     next.add(groupKey(name));
-    collapsedGroups.value = next;
+    expandedGroups.value = next;
   }
 }
 
@@ -898,11 +1252,162 @@ async function removeVibe(vibe: NaiVibe) {
   }
   const index = settings.nai.vibes.indexOf(vibe);
   if (index >= 0) settings.nai.vibes.splice(index, 1);
-  // 各方案的勾选一并清掉,不留指向已删 vibe 的悬空 id
-  for (const p of settings.nai.plans) {
+  // 各方案（含快捷重Roll方案）的勾选、单独强度与快捷 Vibe 组引用一并清掉,不留指向已删 vibe 的悬空 id
+  for (const p of [...settings.nai.plans, ...ensureQuickRerollPlans()]) {
     if (p.vibeIds.includes(vibe.id)) p.vibeIds = p.vibeIds.filter(id => id !== vibe.id);
+    if (p.vibeStrengths && vibe.id in p.vibeStrengths) delete p.vibeStrengths[vibe.id];
+  }
+  for (const g of ensureQuickVibeGroups()) {
+    if (g.items.some(it => it.vibeId === vibe.id)) {
+      g.items = g.items.filter(it => it.vibeId !== vibe.id);
+    }
   }
   if (deleteError) toastr.warning(`索引已删除，但文件清理失败：${errorMessage(deleteError)}`, 'Vibe');
+}
+
+/* ============ 画师串备份（含预览图 ZIP 导入 / 导出） ============ */
+
+const backupExportModalOpen = ref(false);
+const backupSelectedIds = ref<Set<string>>(new Set());
+const backupExporting = ref(false);
+
+const backupImportFileInput = ref<HTMLInputElement | null>(null);
+const backupParsed = shallowRef<ParsedArtistBackup | null>(null);
+const backupImportModalOpen = ref(false);
+const backupStrategy = ref<ArtistDuplicateStrategy>('overwrite');
+const backupImporting = ref(false);
+
+const allBackupSelected = computed(
+  () =>
+    settings.nai.artistPresets.length > 0 &&
+    settings.nai.artistPresets.every(p => backupSelectedIds.value.has(p.id)),
+);
+
+function openBackupExportModal() {
+  // 默认全选自建画师串，可勾选部分导出
+  backupSelectedIds.value = new Set(settings.nai.artistPresets.map(p => p.id));
+  backupExportModalOpen.value = true;
+}
+
+function toggleBackupSelectAll() {
+  if (allBackupSelected.value) {
+    backupSelectedIds.value = new Set();
+  } else {
+    backupSelectedIds.value = new Set(settings.nai.artistPresets.map(p => p.id));
+  }
+}
+
+function toggleBackupItem(id: string) {
+  const next = new Set(backupSelectedIds.value);
+  if (!next.delete(id)) next.add(id);
+  backupSelectedIds.value = next;
+}
+
+async function runBackupExport(exportAll = false) {
+  if (backupExporting.value) return;
+  const targets = exportAll
+    ? settings.nai.artistPresets
+    : settings.nai.artistPresets.filter(p => backupSelectedIds.value.has(p.id));
+  if (!targets.length) {
+    toastr.info('请至少勾选一条要导出的画师串', '画师串备份');
+    return;
+  }
+  backupExporting.value = true;
+  try {
+    const { buildArtistBackupZip } = await import('@/backends/artistBackup');
+    const zipBytes = await buildArtistBackupZip(
+      targets,
+      ensureQuickVibeGroups(),
+      settings.nai.vibes,
+    );
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const blob = new Blob([zipBytes as unknown as BlobPart], { type: 'application/zip' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `柏宝绘_画师串备份_${stamp}.zip`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    backupExportModalOpen.value = false;
+    toastr.success(`已导出 ${targets.length} 条画师串（含预览图）`, '画师串备份');
+  } catch (error) {
+    toastr.error(errorMessage(error), '画师串导出失败');
+  } finally {
+    backupExporting.value = false;
+  }
+}
+
+async function onBackupImportFileChange(event: Event) {
+  const input = event.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = '';
+  if (!file || backupImporting.value) return;
+  backupImporting.value = true;
+  try {
+    const { parseArtistBackupZip, MAX_BACKUP_BYTES } = await import('@/backends/artistBackup');
+    if (file.size > MAX_BACKUP_BYTES) throw new Error('备份包超过 64 MiB，请拆分后再导入');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const parsed = await parseArtistBackupZip(bytes, settings.nai.artistPresets);
+    if (!parsed.manifest.artists.length) {
+      toastr.info('备份包内没有画师串条目', '画师串备份');
+      return;
+    }
+    if (parsed.duplicateNames.length > 0) {
+      backupParsed.value = parsed;
+      backupStrategy.value = 'overwrite';
+      backupImportModalOpen.value = true;
+    } else {
+      backupImporting.value = false;
+      await executeBackupImport(parsed, 'copy');
+    }
+  } catch (error) {
+    toastr.error(errorMessage(error), '读取画师串备份失败');
+  } finally {
+    backupImporting.value = false;
+  }
+}
+
+function cancelBackupImport() {
+  if (backupImporting.value) return;
+  backupImportModalOpen.value = false;
+  backupParsed.value = null;
+}
+
+async function confirmBackupImportModal() {
+  const parsed = backupParsed.value;
+  if (!parsed) return;
+  await executeBackupImport(parsed, backupStrategy.value);
+}
+
+async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistDuplicateStrategy) {
+  if (backupImporting.value) return;
+  backupImporting.value = true;
+  try {
+    const dp = ensureDirectorPresets();
+    const { applyArtistBackupImport } = await import('@/backends/artistBackup');
+    const summary = await applyArtistBackupImport(
+      parsed,
+      strategy,
+      settings.nai.artistPresets,
+      ensureArtistTags(),
+      ensureQuickVibeGroups(),
+      settings.nai.vibes,
+      id => isValidDirectorModeId(dp, id),
+    );
+    backupImportModalOpen.value = false;
+    backupParsed.value = null;
+    const parts: string[] = [];
+    if (summary.imported) parts.push(`新增 ${summary.imported} 条`);
+    if (summary.overwritten) parts.push(`覆盖更新 ${summary.overwritten} 条`);
+    if (summary.skipped) parts.push(`跳过同名 ${summary.skipped} 条`);
+    if (summary.previewUploaded) parts.push(`还原预览图 ${summary.previewUploaded} 张`);
+    if (summary.previewFailed) parts.push(`预览图上传失败 ${summary.previewFailed} 张`);
+    toastr.success(parts.join('，') || '导入完成', '画师串备份');
+  } catch (error) {
+    toastr.error(errorMessage(error), '画师串导入失败');
+  } finally {
+    backupImporting.value = false;
+  }
 }
 </script>
 
@@ -975,6 +1480,87 @@ async function removeVibe(vibe: NaiVibe) {
           >
             用 NovelAI 出图
           </button>
+        </div>
+      </Collapsible>
+
+      <Collapsible title="快捷重Roll方案" :open="false">
+        <p class="bbi-field-hint vibe-hint">
+          专为正文图片快速换画师串 / 换 Q 版串重 Roll 设计，自动绑定到图片菜单中重绘按钮左侧的「循环 K」按钮。仅影响快捷重Roll，绝不改动上方主出图方案与顶栏导演模式；未启用或清空时自动隐藏该按钮。
+        </p>
+        <div v-if="quickRerollPlans.length" class="grp" role="radiogroup" aria-label="快捷重Roll方案">
+          <div
+            v-for="p in quickRerollPlans"
+            :key="p.id"
+            class="grp-item plan-item"
+            :class="{ 'is-on': activeQuickReroll?.id === p.id }"
+          >
+            <button
+              class="item-main"
+              type="button"
+              role="radio"
+              :aria-checked="activeQuickReroll?.id === p.id"
+              :title="
+                activeQuickReroll?.id === p.id
+                  ? '当前绑定到快捷重Roll按钮的方案'
+                  : '改用这套方案绑定快捷重Roll按钮'
+              "
+              @click="switchQuickRerollTo(p)"
+            >
+              <span class="plan-radio" aria-hidden="true"></span>
+              <span class="item-name">{{ p.name || '未命名快捷重Roll方案' }}</span>
+            </button>
+            <span class="item-ops">
+              <button
+                class="icon-btn"
+                type="button"
+                title="编辑这套快捷重Roll方案"
+                aria-label="编辑这套快捷重Roll方案"
+                @click="openPlan(p)"
+              >
+                <Icon name="edit" :size="14" />
+              </button>
+              <button
+                class="icon-btn"
+                type="button"
+                title="复制这套快捷重Roll方案"
+                aria-label="复制这套快捷重Roll方案"
+                @click="duplicateQuickRerollPlan(p)"
+              >
+                <Icon name="copy" :size="14" />
+              </button>
+              <button
+                class="icon-btn is-danger"
+                type="button"
+                title="删除这套快捷重Roll方案"
+                aria-label="删除这套快捷重Roll方案"
+                @click="askRemoveQuickRerollPlan(p)"
+              >
+                <Icon name="trash" :size="14" />
+              </button>
+            </span>
+          </div>
+        </div>
+        <p v-else class="bbi-field-hint">
+          尚未新建快捷重Roll方案。点下方「新建方案」会自动复制当前主方案参数，只需换一条画师串即可一键换串重Roll。
+        </p>
+        <div class="list-foot">
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="addQuickRerollPlan">
+            <Icon name="plus" :size="12" />
+            新建方案
+          </button>
+          <span class="list-foot-spacer"></span>
+          <button
+            v-if="activeQuickReroll"
+            class="quiet-btn"
+            type="button"
+            title="停用快捷重Roll（保留方案列表，但正文图片上暂时隐藏循环K按钮）"
+            @click="switchQuickRerollTo(null)"
+          >
+            停用按钮
+          </button>
+          <span v-else-if="quickRerollPlans.length" class="bbi-field-hint" style="margin: 0">
+            已停用 · 点上方任一方案即可启用
+          </span>
         </div>
       </Collapsible>
 
@@ -1298,13 +1884,20 @@ async function removeVibe(vibe: NaiVibe) {
                     />
                   </div>
                   <div class="vibe-ops">
-                    <BbiSelect
-                      class="vibe-group-select"
-                      :model-value="groupKey(vibe.group)"
-                      :options="groupOptions"
+                    <select
+                      class="bbi-input bbi-select vibe-group-select"
+                      :value="groupKey(vibe.group)"
                       aria-label="所属分组"
-                      @update:model-value="onGroupPick(vibe, $event)"
-                    />
+                      @change="onGroupPick(vibe, ($event.target as HTMLSelectElement).value, $event.target as HTMLSelectElement)"
+                    >
+                      <option
+                        v-for="opt in groupOptions"
+                        :key="opt.value"
+                        :value="opt.value"
+                      >
+                        {{ opt.label }}
+                      </option>
+                    </select>
                     <button
                       v-if="vibesSupported && !vibe.modelKeys.includes(currentVibeKey) && vibe.hasImage"
                       class="bbi-btn bbi-btn-sm"
@@ -1391,6 +1984,42 @@ async function removeVibe(vibe: NaiVibe) {
             <Icon name="download" />
             导入智绘姬的提示词预设
           </button>
+        </div>
+      </Collapsible>
+
+      <Collapsible title="画师串备份" :open="false">
+        <p class="bbi-field-hint vibe-hint">
+          将自建画师串（含已上传预览图、标签、绑定采样参数与快捷 Vibe 组引用）打包为单个 .zip 备份包，方便跨设备迁移与分享。
+        </p>
+        <p class="bbi-field-hint">
+          当前库中有 {{ settings.nai.artistPresets.length }} 条自建画师串。
+        </p>
+        <div class="migrate-actions backup-actions">
+          <button
+            class="bbi-btn"
+            type="button"
+            :disabled="!settings.nai.artistPresets.length || backupExporting"
+            @click="openBackupExportModal"
+          >
+            <Icon name="upload" />
+            {{ backupExporting ? '正在打包…' : '导出画师串备份 (.zip)' }}
+          </button>
+          <button
+            class="bbi-btn"
+            type="button"
+            :disabled="backupImporting"
+            @click="backupImportFileInput?.click()"
+          >
+            <Icon name="download" />
+            {{ backupImporting ? '正在导入…' : '导入画师串备份 (.zip)' }}
+          </button>
+          <input
+            ref="backupImportFileInput"
+            type="file"
+            accept=".zip,application/zip"
+            hidden
+            @change="onBackupImportFileChange"
+          />
         </div>
       </Collapsible>
     </div>
@@ -1495,9 +2124,9 @@ async function removeVibe(vibe: NaiVibe) {
 
     <!-- ===== 方案编辑弹窗:按「来源 / 画风 / Vibe / 画面 / 采样」分组,改动即时生效 ===== -->
     <ModalMask :open="planOpen" @close="closePlan">
-      <div v-if="planOpen" class="bbi-modal plan-modal" role="dialog" aria-modal="true" aria-label="编辑出图方案">
+      <div v-if="planOpen" class="bbi-modal plan-modal" role="dialog" aria-modal="true" :aria-label="editingIsQuickReroll ? '编辑快捷重Roll方案' : '编辑出图方案'">
         <header class="bbi-modal-head">
-          <span class="bbi-modal-title">编辑方案</span>
+          <span class="bbi-modal-title">{{ editingIsQuickReroll ? '编辑快捷重Roll方案' : '编辑方案' }}</span>
           <button class="bbi-icon-mini" type="button" title="关闭" aria-label="关闭" @click="closePlan">
             <Icon name="close" />
           </button>
@@ -1559,6 +2188,24 @@ async function removeVibe(vibe: NaiVibe) {
                   <Icon name="chevron" class="ep-chevron" :size="14" />
                 </button>
               </span>
+            </div>
+            <div v-if="planArtist && !planArtistBuiltin" class="grp-row">
+              <span class="grp-label">参数绑定</span>
+              <span class="grp-ctl">
+                <button type="button" class="bbi-btn bbi-btn-sm artist-bind-btn" @click="planArtist.boundParams = captureNaiParams(plan)">绑定当前参数到画师串({{ planArtist.boundParams ? '已绑定' : '未绑定' }})</button>
+              </span>
+            </div>
+            <div v-if="planArtist && !planArtistBuiltin" class="grp-row">
+              <span class="grp-label">
+                绑定模式
+                <small class="grp-sub">选中该画师串时顶栏导演模式自动跟随切换</small>
+              </span>
+              <BbiSelect
+                class="grp-ctl-w"
+                v-model="planArtistBoundMode"
+                :options="artistBoundModeOptions"
+                aria-label="画师串绑定导演模式"
+              />
             </div>
             <div v-if="planArtist" class="grp-row is-stack">
               <span class="grp-note">
@@ -1741,38 +2388,247 @@ async function removeVibe(vibe: NaiVibe) {
                   aria-label="搜索 Vibe"
                 />
               </div>
-              <div class="pv-list">
-                <label v-for="v in planVibeList" :key="v.id" class="grp-row pv-row is-clickable">
-                  <img
-                    v-if="v.thumbnailPath"
-                    class="pv-thumb"
-                    :src="v.thumbnailPath"
-                    :alt="v.name"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span v-else class="pv-thumb pv-thumb--empty"><Icon name="generate" :size="14" /></span>
-                  <span class="pv-name">
-                    {{ v.name }}
-                    <small v-if="v.group" class="grp-sub">{{ v.group }} · 强度 {{ v.strength }}</small>
-                    <small v-else class="grp-sub">强度 {{ v.strength }}</small>
-                  </span>
-                  <span
-                    v-if="planVibesSupported && !v.modelKeys.includes(planVibeKey)"
-                    class="vibe-missing"
-                    title="缺这个模型的编码,出图时会跳过;在 Vibe 库里补编码"
+
+              <!-- 折叠栏 1：快捷 Vibe 组（自定义多 Vibe + 独立数值组，可绑定到画师串，不影响 Vibe 库） -->
+              <div class="pv-fold">
+                <div class="pv-fold-head">
+                  <button
+                    class="pv-fold-toggle"
+                    type="button"
+                    :aria-expanded="planQuickGroupOpen"
+                    @click="planQuickGroupOpen = !planQuickGroupOpen"
                   >
-                    缺编码
-                  </span>
-                  <input
-                    type="checkbox"
-                    class="bbi-checkbox"
-                    :checked="plan.vibeIds.includes(v.id)"
-                    @change="setPlanVibe(plan, v.id, ($event.target as HTMLInputElement).checked)"
-                  />
-                </label>
-                <div v-if="!planVibeList.length" class="grp-row">
-                  <span class="grp-note">没有匹配「{{ planVibeSearch }}」的 Vibe。</span>
+                    <Icon
+                      name="chevron"
+                      :size="13"
+                      class="vibe-group-chevron"
+                      :class="{ 'is-collapsed': !planQuickGroupOpen }"
+                    />
+                    <span class="pv-fold-title">快捷 Vibe 组</span>
+                    <span class="pv-fold-count">{{ quickGroups.length }} 组</span>
+                  </button>
+                  <button
+                    class="bbi-btn bbi-btn-sm"
+                    type="button"
+                    title="新建自定义快捷 Vibe 组"
+                    @click="openCreateQuickGroup(false); planQuickGroupOpen = true"
+                  >
+                    <Icon name="plus" :size="11" /> 新建组
+                  </button>
+                  <button
+                    v-if="planVibeCount > 0"
+                    class="quiet-btn"
+                    type="button"
+                    title="将当前方案已选的 Vibe 与数值存为快捷组"
+                    @click="openCreateQuickGroup(true); planQuickGroupOpen = true"
+                  >
+                    存当前为组
+                  </button>
+                </div>
+
+                <div v-show="planQuickGroupOpen" class="pv-fold-body">
+                  <div v-if="!filteredQuickGroups.length" class="grp-row">
+                    <span class="grp-note">
+                      {{ quickGroups.length ? `没有匹配「${planVibeSearch}」的快捷组。` : '还没有快捷 Vibe 组；点右上「新建组」搭配多张 Vibe 并单独设定数值（不影响 Vibe 库）。' }}
+                    </span>
+                  </div>
+                  <div v-else class="qg-list">
+                    <div
+                      v-for="g in filteredQuickGroups"
+                      :key="g.id"
+                      class="qg-row"
+                      :class="{ 'is-active': isQuickGroupActiveInPlan(g) }"
+                    >
+                      <div class="qg-info">
+                        <span class="qg-title">
+                          {{ g.name }}
+                          <span v-if="isQuickGroupActiveInPlan(g)" class="bbi-prompt-state is-custom">当前生效</span>
+                          <span
+                            v-if="planArtist && !planArtistBuiltin && planArtist.boundQuickVibeGroupId === g.id"
+                            class="bbi-prompt-state"
+                          >
+                            已绑当前画师串
+                          </span>
+                        </span>
+                        <small class="grp-sub">
+                          {{ g.items.length }} 张 Vibe<template v-if="g.items.length">
+                            ·
+                            {{
+                              g.items
+                                .map(it => {
+                                  const vb = qgVibeMap.get(it.vibeId);
+                                  if (!vb) return '';
+                                  const s = typeof it.strength === 'number' ? it.strength : vb.strength;
+                                  return `${vb.name}(${s})`;
+                                })
+                                .filter(Boolean)
+                                .join('、')
+                            }}
+                          </template>
+                        </small>
+                      </div>
+                      <div class="qg-ops">
+                        <button
+                          class="bbi-btn bbi-btn-sm bbi-btn-primary"
+                          type="button"
+                          :disabled="!g.items.length"
+                          title="将本组的 Vibe 与数值套用到当前方案"
+                          @click="applyQuickGroup(g)"
+                        >
+                          套用
+                        </button>
+                        <button
+                          class="bbi-btn bbi-btn-sm"
+                          type="button"
+                          :disabled="!isQuickGroupPartlyActiveInPlan(g)"
+                          title="取消本组 Vibe 在当前方案中的勾选与对应独立数值"
+                          @click="cancelQuickGroup(g)"
+                        >
+                          取消
+                        </button>
+                        <button
+                          v-if="planArtist && !planArtistBuiltin"
+                          class="bbi-btn bbi-btn-sm"
+                          type="button"
+                          :title="planArtist.boundQuickVibeGroupId === g.id ? '解除与当前画师串的绑定' : `绑定到画师串「${planArtist.name}」（切换该画师串时自动套用此组）`"
+                          @click="toggleBindQuickGroupToArtist(g)"
+                        >
+                          {{ planArtist.boundQuickVibeGroupId === g.id ? '解绑画师串' : '绑画师串' }}
+                        </button>
+                        <button
+                          class="bbi-icon-mini"
+                          type="button"
+                          title="编辑此快捷 Vibe 组"
+                          aria-label="编辑快捷组"
+                          @click="openEditQuickGroup(g)"
+                        >
+                          <Icon name="edit" :size="12" />
+                        </button>
+                        <button
+                          class="bbi-icon-mini"
+                          type="button"
+                          title="删除此快捷 Vibe 组"
+                          aria-label="删除快捷组"
+                          @click="removeQuickGroup(g)"
+                        >
+                          <Icon name="trash" :size="12" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 折叠栏 2：快捷 Vibe（原 Vibe 列表折叠，勾选框左侧带独立调节按钮） -->
+              <div class="pv-fold">
+                <div class="pv-fold-head">
+                  <button
+                    class="pv-fold-toggle"
+                    type="button"
+                    :aria-expanded="planQuickListOpen || !!planVibeSearch.trim()"
+                    @click="planQuickListOpen = !planQuickListOpen"
+                  >
+                    <Icon
+                      name="chevron"
+                      :size="13"
+                      class="vibe-group-chevron"
+                      :class="{ 'is-collapsed': !(planQuickListOpen || !!planVibeSearch.trim()) }"
+                    />
+                    <span class="pv-fold-title">快捷 Vibe</span>
+                    <span class="pv-fold-count">已勾 {{ planVibeCount }}/{{ settings.nai.vibes.length }}</span>
+                  </button>
+                  <button
+                    class="bbi-btn bbi-btn-sm"
+                    type="button"
+                    :disabled="planVibeCount === 0"
+                    title="取消当前方案已勾选的全部 Vibe"
+                    @click="clearAllPlanVibes"
+                  >
+                    全关
+                  </button>
+                </div>
+
+                <div v-show="planQuickListOpen || !!planVibeSearch.trim()" class="pv-list">
+                  <div v-for="v in planVibeList" :key="v.id" class="pv-item-wrap">
+                    <div class="grp-row pv-row">
+                      <img
+                        v-if="v.thumbnailPath"
+                        class="pv-thumb"
+                        :src="v.thumbnailPath"
+                        :alt="v.name"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span v-else class="pv-thumb pv-thumb--empty"><Icon name="generate" :size="14" /></span>
+                      <span class="pv-name" @click="setPlanVibe(plan, v.id, !plan.vibeIds.includes(v.id))">
+                        {{ v.name }}
+                        <small class="grp-sub">
+                          <template v-if="v.group">{{ v.group }} · </template>强度 {{ effectivePlanVibeStrength(plan, v) }}<template v-if="hasPlanVibeOverride(plan, v.id)">（方案独立值，库 {{ v.strength }}）</template>
+                        </small>
+                      </span>
+                      <span
+                        v-if="planVibesSupported && !v.modelKeys.includes(planVibeKey)"
+                        class="vibe-missing"
+                        title="缺这个模型的编码,出图时会跳过;在 Vibe 库里补编码"
+                      >
+                        缺编码
+                      </span>
+                      <button
+                        type="button"
+                        class="bbi-icon-mini pv-tune-btn"
+                        :class="{ 'is-on': tuningPlanVibeId === v.id || hasPlanVibeOverride(plan, v.id) }"
+                        title="单独调节本方案中该 Vibe 的强度（不影响 Vibe 库）"
+                        aria-label="单独调节强度"
+                        @click.stop="toggleTunePlanVibe(v.id)"
+                      >
+                        <Icon name="settings" :size="13" />
+                      </button>
+                      <input
+                        type="checkbox"
+                        class="bbi-checkbox"
+                        :checked="plan.vibeIds.includes(v.id)"
+                        @change="setPlanVibe(plan, v.id, ($event.target as HTMLInputElement).checked)"
+                      />
+                    </div>
+
+                    <!-- 单张 Vibe 方案级独立数值调节栏 -->
+                    <div v-if="tuningPlanVibeId === v.id" class="pv-tune-bar">
+                      <span class="vibe-strength-label">方案强度</span>
+                      <input
+                        class="bbi-range pv-tune-range"
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        :value="effectivePlanVibeStrength(plan, v)"
+                        aria-label="方案内 Vibe 强度"
+                        @input="setPlanVibeOverride(plan, v, ($event.target as HTMLInputElement).value)"
+                      />
+                      <input
+                        class="bbi-input vibe-strength-num pv-tune-num"
+                        type="number"
+                        min="0"
+                        max="1"
+                        step="any"
+                        :value="effectivePlanVibeStrength(plan, v)"
+                        aria-label="方案内 Vibe 强度数值"
+                        @change="commitPlanVibeOverride(plan, v, $event)"
+                      />
+                      <button
+                        type="button"
+                        class="bbi-icon-mini pv-reset-btn"
+                        :disabled="!hasPlanVibeOverride(plan, v.id)"
+                        :title="hasPlanVibeOverride(plan, v.id) ? `恢复跟随 Vibe 库数值 (${v.strength})` : `当前已跟随 Vibe 库数值 (${v.strength})`"
+                        aria-label="恢复跟随库内数值"
+                        @click="resetPlanVibeOverride(plan, v.id)"
+                      >
+                        <Icon name="refresh" :size="12" />
+                      </button>
+                    </div>
+                  </div>
+                  <div v-if="!planVibeList.length" class="grp-row">
+                    <span class="grp-note">没有匹配「{{ planVibeSearch }}」的 Vibe。</span>
+                  </div>
                 </div>
               </div>
             </template>
@@ -1780,7 +2636,9 @@ async function removeVibe(vibe: NaiVibe) {
           <p v-if="!planVibesSupported" class="grp-foot is-warn">
             {{ modelLabel(plan.model) }} 官方暂不支持 Vibe:出图时整批跳过,勾选照样保留——切回 4.5,或官方日后开放,就会生效。
           </p>
-          <p v-else class="grp-foot">强度挂在 vibe 上、所有方案共用,在面板的「Vibe 库」里调。</p>
+          <p v-else class="grp-foot">
+            未单独调节数值时自动实时抓取 Vibe 库内强度；在「快捷 Vibe 组」或调节按钮里改的值互不影响 Vibe 库原数值。多张强度总和超过 1 时按上方开关归一化。
+          </p>
         </section>
 
         <section class="grp-sec">
@@ -1832,9 +2690,9 @@ async function removeVibe(vibe: NaiVibe) {
             </label>
             <label class="grp-row is-clickable">
               <span class="grp-label">
-                生成自然语言
+                发送自然语言
                 <small class="grp-sub">
-                  开:AI 为画面与每个角色额外写一段英文描述;关:只写 tag。4.5 的提示词上限约 512 token,自然语言最占篇幅,画得怪可以关掉试试
+                  始终生成并保留自然语言；此开关仅控制发送给 NAI 的 Base 与角色描述，不删除面板内容。
                 </small>
               </span>
               <input v-model="plan.naturalLanguage" type="checkbox" class="bbi-checkbox" />
@@ -2035,6 +2893,252 @@ async function removeVibe(vibe: NaiVibe) {
         确定删除「{{ pendingClearCard.name }}」的全部 {{ pendingClearCard.total }} 张精准参考图及配置吗?已上传的参考图文件也会一并清理。
       </template>
     </ConfirmDialog>
+    <!-- ===== 快捷 Vibe 组编辑弹窗（叠在方案弹窗之上） ===== -->
+    <ModalMask :open="qgModalOpen" top-layer @close="closeQuickGroupModal">
+      <div
+        v-if="qgModalOpen"
+        class="bbi-modal qg-modal"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="qgEditingId ? '编辑快捷 Vibe 组' : '新建快捷 Vibe 组'"
+      >
+        <header class="bbi-modal-head">
+          <span class="bbi-modal-title">{{ qgEditingId ? '编辑快捷 Vibe 组' : '新建快捷 Vibe 组' }}</span>
+          <button class="bbi-icon-mini" type="button" title="关闭" @click="closeQuickGroupModal">
+            <Icon name="close" />
+          </button>
+        </header>
+
+        <label class="bbi-modal-field">
+          <span class="bbi-modal-label">组名称</span>
+          <input
+            v-model="qgDraftName"
+            class="bbi-input"
+            type="text"
+            placeholder="例如：清冷光影组 / 厚涂角色组"
+            spellcheck="false"
+          />
+        </label>
+
+        <div class="bbi-modal-field">
+          <span class="bbi-modal-label">
+            勾选要组合的 Vibe 并调节组内数值（已选 {{ qgDraftItems.length }} 张，不影响 Vibe 库原值）
+          </span>
+          <input
+            v-model="qgPickerSearch"
+            class="bbi-input"
+            type="search"
+            placeholder="筛选 Vibe 库…"
+            spellcheck="false"
+          />
+          <div class="qg-picker-list">
+            <div v-for="v in qgFilteredVibes" :key="v.id" class="qg-picker-item">
+              <label class="qg-picker-head">
+                <input
+                  type="checkbox"
+                  class="bbi-checkbox"
+                  :checked="qgDraftHas(v.id)"
+                  @change="toggleQgDraftVibe(v, ($event.target as HTMLInputElement).checked)"
+                />
+                <img
+                  v-if="v.thumbnailPath"
+                  class="pv-thumb"
+                  :src="v.thumbnailPath"
+                  :alt="v.name"
+                  loading="lazy"
+                />
+                <span v-else class="pv-thumb pv-thumb--empty"><Icon name="generate" :size="13" /></span>
+                <span class="pv-name">
+                  {{ v.name }}
+                  <small class="grp-sub">
+                    <template v-if="v.group">{{ v.group }} · </template>库默认强度 {{ v.strength }}
+                  </small>
+                </span>
+              </label>
+              <div v-if="qgDraftHas(v.id)" class="pv-tune-bar qg-item-tune">
+                <span class="vibe-strength-label">组内强度</span>
+                <input
+                  class="bbi-range pv-tune-range"
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.01"
+                  :value="qgItemEffectiveStrength(v)"
+                  @input="setQgItemStrength(v, ($event.target as HTMLInputElement).value)"
+                />
+                <input
+                  class="bbi-input vibe-strength-num pv-tune-num"
+                  type="number"
+                  min="0"
+                  max="1"
+                  step="any"
+                  :value="qgItemEffectiveStrength(v)"
+                  @change="commitQgItemStrength(v, $event)"
+                />
+                <button
+                  type="button"
+                  class="bbi-icon-mini pv-reset-btn"
+                  :disabled="!qgItemHasCustomStrength(v.id)"
+                  :title="qgItemHasCustomStrength(v.id) ? `恢复跟随 Vibe 库数值 (${v.strength})` : `当前已跟随 Vibe 库数值 (${v.strength})`"
+                  aria-label="恢复跟随库内数值"
+                  @click="resetQgItemStrength(v.id)"
+                >
+                  <Icon name="refresh" :size="12" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="bbi-modal-foot">
+          <span class="bbi-modal-foot-spacer"></span>
+          <button class="bbi-btn" type="button" @click="closeQuickGroupModal">取消</button>
+          <button class="bbi-btn bbi-btn-primary" type="button" @click="saveQuickGroup">保存快捷组</button>
+        </footer>
+      </div>
+    </ModalMask>
+
+    <!-- ===== 画师串备份导出弹窗（默认全选，可勾选部分或一键全部导出） ===== -->
+    <ModalMask :open="backupExportModalOpen" @close="backupExportModalOpen = false">
+      <div
+        v-if="backupExportModalOpen"
+        class="bbi-modal bk-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="导出画师串备份"
+      >
+        <header class="bbi-modal-head">
+          <span class="bbi-modal-title">导出画师串备份 (.zip)</span>
+          <button class="bbi-icon-mini" type="button" title="关闭" @click="backupExportModalOpen = false">
+            <Icon name="close" />
+          </button>
+        </header>
+
+        <p class="bbi-field-hint vibe-hint">
+          默认全选全部自建画师串，也可取消勾选不想导出的条目；已上传的预览图、标签、参数与快捷 Vibe 组引用将一并打入备份包。
+        </p>
+
+        <div class="bk-bar">
+          <span class="bk-count">已选 {{ backupSelectedIds.size }} / {{ settings.nai.artistPresets.length }} 条</span>
+          <button class="quiet-btn" type="button" @click="toggleBackupSelectAll">
+            {{ allBackupSelected ? '取消全选' : '全选' }}
+          </button>
+        </div>
+
+        <div class="bk-list">
+          <label
+            v-for="p in settings.nai.artistPresets"
+            :key="p.id"
+            class="bk-row"
+          >
+            <input
+              type="checkbox"
+              class="bbi-checkbox"
+              :checked="backupSelectedIds.has(p.id)"
+              @change="toggleBackupItem(p.id)"
+            />
+            <img
+              v-if="p.previewPath"
+              class="pv-thumb"
+              :src="artistPreviewSrc(p)"
+              alt=""
+              loading="lazy"
+            />
+            <span v-else class="pv-thumb pv-thumb--empty"><Icon name="palette" :size="13" /></span>
+            <span class="pv-name">
+              {{ p.name || '未命名画师串' }}
+              <small class="grp-sub">
+                <template v-if="p.tags?.length">[{{ p.tags.join(' / ') }}] </template>
+                {{ p.previewPath ? '含预览图' : '无预览图' }}
+              </small>
+            </span>
+          </label>
+        </div>
+
+        <footer class="bbi-modal-foot">
+          <button
+            class="bbi-btn"
+            type="button"
+            :disabled="backupExporting"
+            @click="runBackupExport(true)"
+          >
+            全部导出 ({{ settings.nai.artistPresets.length }})
+          </button>
+          <span class="bbi-modal-foot-spacer"></span>
+          <button class="bbi-btn" type="button" @click="backupExportModalOpen = false">取消</button>
+          <button
+            class="bbi-btn bbi-btn-primary"
+            type="button"
+            :disabled="!backupSelectedIds.size || backupExporting"
+            @click="runBackupExport(false)"
+          >
+            {{ backupExporting ? '打包中…' : `导出所选 (${backupSelectedIds.size})` }}
+          </button>
+        </footer>
+      </div>
+    </ModalMask>
+
+    <!-- ===== 画师串备份导入重名冲突选择弹窗 ===== -->
+    <ModalMask :open="backupImportModalOpen" @close="cancelBackupImport">
+      <div
+        v-if="backupImportModalOpen && backupParsed"
+        class="bbi-modal bk-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="导入画师串重名处理"
+      >
+        <header class="bbi-modal-head">
+          <span class="bbi-modal-title">发现同名画师串</span>
+          <button class="bbi-icon-mini" type="button" title="关闭" :disabled="backupImporting" @click="cancelBackupImport">
+            <Icon name="close" />
+          </button>
+        </header>
+
+        <p class="bbi-modal-label">
+          备份包共 {{ backupParsed.manifest.artists.length }} 条画师串，其中
+          <strong>{{ backupParsed.duplicateNames.length }}</strong> 条与当前库同名（{{
+            backupParsed.duplicateNames.slice(0, 6).map(n => `「${n}」`).join('、')
+          }}{{ backupParsed.duplicateNames.length > 6 ? '…' : '' }}）。请选择同名条目的处理方式：
+        </p>
+
+        <div class="bk-strategies">
+          <label class="bk-strategy-opt" :class="{ 'is-on': backupStrategy === 'overwrite' }">
+            <input type="radio" v-model="backupStrategy" value="overwrite" />
+            <div>
+              <strong>覆盖同名条目</strong>
+              <small class="grp-sub">用备份包中的内容、标签与预览图更新本地同名画师串，其余新条目正常导入</small>
+            </div>
+          </label>
+          <label class="bk-strategy-opt" :class="{ 'is-on': backupStrategy === 'skip' }">
+            <input type="radio" v-model="backupStrategy" value="skip" />
+            <div>
+              <strong>跳过同名条目</strong>
+              <small class="grp-sub">保留本地已有同名画师串不变，只导入本地没有的新画师串</small>
+            </div>
+          </label>
+          <label class="bk-strategy-opt" :class="{ 'is-on': backupStrategy === 'copy' }">
+            <input type="radio" v-model="backupStrategy" value="copy" />
+            <div>
+              <strong>保留两者（另存为副本）</strong>
+              <small class="grp-sub">本地同名画师串不动，备份包中的同名画师串自动加「副本」后缀新增入库</small>
+            </div>
+          </label>
+        </div>
+
+        <footer class="bbi-modal-foot">
+          <span class="bbi-modal-foot-spacer"></span>
+          <button class="bbi-btn" type="button" :disabled="backupImporting" @click="cancelBackupImport">取消</button>
+          <button
+            class="bbi-btn bbi-btn-primary"
+            type="button"
+            :disabled="backupImporting"
+            @click="confirmBackupImportModal"
+          >
+            {{ backupImporting ? '正在导入…' : '确认导入' }}
+          </button>
+        </footer>
+      </div>
+    </ModalMask>
   </div>
 </template>
 
@@ -2135,6 +3239,12 @@ async function removeVibe(vibe: NaiVibe) {
   font-size: 12px;
   line-height: 1.5;
   color: var(--bbi-ink-muted);
+}
+.artist-bind-btn {
+  margin-left: auto;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 .grp-ctl {
   display: flex;
@@ -2921,6 +4031,10 @@ async function removeVibe(vibe: NaiVibe) {
 }
 .vibe-group-select {
   width: 130px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: 12px;
+  cursor: pointer;
 }
 
 /* 以下为借用的「看起来全局」的类名:它们只在别的组件 scoped 块里声明,
@@ -2959,6 +4073,216 @@ async function removeVibe(vibe: NaiVibe) {
   color: var(--bbi-ink-muted);
   cursor: not-allowed;
   opacity: 0.6;
+}
+
+/* —— 方案弹窗 Vibe 双折叠栏 & 独立数值调节 —— */
+.pv-fold {
+  border-top: 1px solid var(--bbi-line);
+}
+.pv-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 14px;
+  background: var(--bbi-surface-2);
+}
+.pv-fold-toggle {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: var(--bbi-ink);
+  font-family: var(--bbi-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.pv-fold-title {
+  white-space: nowrap;
+}
+.pv-fold-count {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--bbi-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.pv-fold-body {
+  border-top: 1px solid var(--bbi-line);
+}
+.pv-item-wrap + .pv-item-wrap {
+  border-top: 1px solid var(--bbi-line);
+}
+.pv-name {
+  cursor: pointer;
+}
+.pv-tune-btn.is-on {
+  color: var(--bbi-accent);
+  border-color: var(--bbi-accent);
+  background: var(--bbi-accent-soft);
+}
+.pv-tune-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 56px;
+  background: var(--bbi-surface);
+  border-top: 1px dashed var(--bbi-line);
+}
+/* 显式画出清晰轨道(--bbi-line-strong),与 Vibe 库白底灰轨保持同款对比度,避免与底色融为一体看不见轨道 */
+.pv-tune-bar .pv-tune-range {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  height: 4px;
+  background: var(--bbi-line-strong);
+  border-radius: var(--bbi-radius-pill);
+}
+/* 数值框紧凑等宽:收窄至 44px(够填 0.xx,与小操作钮视觉同量级),配常驻占位的 26px 还原按钮,滑动时滑块零抖动不挤压 */
+.pv-tune-bar .pv-tune-num {
+  width: 44px;
+  height: 26px;
+  padding: 2px 4px;
+  font-size: 11.5px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pv-reset-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+.pv-reset-btn:disabled:hover {
+  color: var(--bbi-ink-soft);
+  border-color: var(--bbi-line-strong);
+}
+
+/* —— 快捷 Vibe 组列表与编辑弹窗 —— */
+.qg-list {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.qg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 12px 8px 14px;
+}
+.qg-row + .qg-row {
+  border-top: 1px solid var(--bbi-line);
+}
+.qg-row.is-active {
+  background: linear-gradient(90deg, var(--bbi-accent-soft), transparent 75%);
+}
+.qg-info {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.qg-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.qg-ops {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.qg-modal {
+  max-width: 540px;
+}
+.qg-picker-list {
+  max-height: 46vh;
+  overflow-y: auto;
+  border: 1px solid var(--bbi-line);
+  border-radius: var(--bbi-radius);
+  background: var(--bbi-surface);
+}
+.qg-picker-item + .qg-picker-item {
+  border-top: 1px solid var(--bbi-line);
+}
+.qg-picker-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.qg-item-tune {
+  padding-left: 38px;
+}
+
+/* —— 画师串备份区域与弹窗 —— */
+.backup-actions {
+  flex-wrap: wrap;
+}
+.bk-modal {
+  max-width: 520px;
+}
+.bk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bk-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--bbi-accent);
+}
+.bk-list {
+  max-height: 44vh;
+  overflow-y: auto;
+  border: 1px solid var(--bbi-line);
+  border-radius: var(--bbi-radius);
+  background: var(--bbi-surface);
+}
+.bk-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.bk-row + .bk-row {
+  border-top: 1px solid var(--bbi-line);
+}
+.bk-strategies {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bk-strategy-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--bbi-line);
+  border-radius: var(--bbi-radius);
+  background: var(--bbi-surface);
+  cursor: pointer;
+}
+.bk-strategy-opt input[type='radio'] {
+  margin-top: 3px;
+}
+.bk-strategy-opt.is-on {
+  border-color: var(--bbi-accent);
+  background: var(--bbi-accent-soft);
+}
+
+@media (max-width: 640px) {
+  .pv-tune-bar {
+    padding-left: 14px;
+  }
 }
 
 @media (max-width: 640px) {

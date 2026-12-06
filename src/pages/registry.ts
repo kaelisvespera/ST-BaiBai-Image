@@ -1,9 +1,10 @@
-import type { Component } from 'vue';
-import Backend from './backend/index.vue';
-import Characters from './characters/index.vue';
+import { defineAsyncComponent, type Component } from 'vue';
 import Gallery from './gallery/index.vue';
-import History from './history/index.vue';
-import Settings from './settings/index.vue';
+
+const Backend = defineAsyncComponent(() => import('./backend/index.vue'));
+const Characters = defineAsyncComponent(() => import('./characters/index.vue'));
+const History = defineAsyncComponent(() => import('./history/index.vue'));
+const Settings = defineAsyncComponent(() => import('./settings/index.vue'));
 
 export interface PageDef {
   /** 唯一 id,存进 ui.activePage / localStorage;同时作为 Icon 的 name */

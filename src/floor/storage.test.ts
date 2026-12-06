@@ -318,6 +318,40 @@ describe('saveImageResult', () => {
     settings.storage.saveAsJpeg = false;
   });
 
+  it.each(['move', 'switch'] as const)('rechecks the floor after upload (%s)', async change => {
+    const tag = '<bbi_image>a</bbi_image>';
+    const message = { ...fakeMessage(), mes: tag };
+    const other = fakeMessage();
+    const path = '/user/images/柏宝绘_c/bbi_seeded.png';
+    const saveChat = vi.fn(async () => undefined);
+    let active = true;
+    vi.stubGlobal('window', {
+      SillyTavern: { getContext: () => ({
+        chat: [active ? message : other], saveChat,
+        getCurrentChatId: () => active ? 'chat-a' : 'chat-b',
+        getRequestHeaders: () => ({}),
+      }) },
+    });
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === '/api/images/upload') {
+        if (change === 'switch') active = false;
+        else message.mes = `<bbi_image>b</bbi_image>\n${tag}`;
+      }
+      return new Response(JSON.stringify({ path }), { status: 200 });
+    }));
+    const result = { url: 'data:image/png;base64,AAAA', filename: 'x.png', format: 'png', revoke() {} };
+    const pending = saveImageResult(0, 0, 0, tag, 42, result, undefined, 'chat-a');
+
+    if (change === 'switch') {
+      await expect(pending).rejects.toThrow('图片已归档到图库');
+      expect(saveChat).not.toHaveBeenCalled();
+      expect(readStore(other)).toBeNull();
+    } else {
+      await expect(pending).resolves.toMatchObject({ path, slotSeq: 1 });
+      expect(saveChat).toHaveBeenCalledOnce();
+    }
+  });
+
   it.each([
     { name: ' 柏宝 ', name2: '柏宝', groupId: undefined, characterName: '柏宝', storedName: '柏宝' },
     { name: ' 小雪 ', name2: '另一位角色', groupId: 'group-a', characterName: '小雪', storedName: '小雪' },

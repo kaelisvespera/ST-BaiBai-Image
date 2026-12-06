@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import Icon from '@/components/Icon.vue';
+import { isFavoriteImage, toggleFavoriteImage } from '@/state/settings';
 import { vTtBack } from '@/components/tauriBack';
 import { saveImageFile } from '@/floor/download';
 import { copyText } from '@/st/clipboard';
@@ -36,6 +37,7 @@ const props = defineProps<{
   prompt?: string;
   /** 下载文件名。 */
   filename?: string;
+  favoritePath?: string;
   /** 有值才显示删除按钮。 */
   deletable?: boolean;
   deleting?: boolean;
@@ -195,6 +197,11 @@ function save(): void {
 }
 
 const promptText = computed(() => (props.prompt ?? '').trim());
+const isFavorite = computed(() => !!props.favoritePath && isFavoriteImage(props.favoritePath));
+
+function toggleFavorite(): void {
+  if (props.favoritePath) toggleFavoriteImage(props.favoritePath);
+}
 </script>
 
 <template>
@@ -207,6 +214,11 @@ const promptText = computed(() => (props.prompt ?? '').trim());
       <div class="bbi-lightbox__bar" @click.stop>
         <button v-if="total" class="bbi-lb-btn bbi-lb-btn--size" type="button" :aria-label="zoomed ? '适应屏幕' : '原始尺寸'" @click="zoomed = !zoomed">
           {{ zoomed ? '适应屏幕' : '原始尺寸' }}
+        </button>
+        <button v-if="favoritePath" class="bbi-lb-btn bbi-lb-favorite" type="button"
+          :aria-label="isFavorite ? '取消收藏' : '收藏图片'" :title="isFavorite ? '取消收藏' : '收藏图片'"
+          :aria-pressed="isFavorite" :disabled="deleting" @click="toggleFavorite">
+          <Icon :name="isFavorite ? 'star-fill' : 'star'" :size="18" />
         </button>
         <button v-if="!total" class="bbi-lb-btn" type="button" title="保存图片" @click="save">
           <Icon name="download" :size="18" />
@@ -385,6 +397,7 @@ const promptText = computed(() => (props.prompt ?? '').trim());
   background: oklch(1 0 0 / 0.2);
   border-color: oklch(1 0 0 / 0.4);
 }
+.bbi-lb-favorite[aria-pressed='true'] { color: #ffd883; }
 
 .bbi-lb-btn--danger:hover {
   background: var(--bbi-danger);

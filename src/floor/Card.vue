@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
+import { BONUS_CATEGORY_LABELS, type BonusTagMeta } from '@/autoTag/bonusPresets';
 import type { ImageCharacterPrompt } from '@/autoTag/protocol';
 import { cancelFloorTags, requestFloorTags } from '@/autoTag/runner';
 import type { ComicLayout } from '@/backends/mossLayout';
@@ -36,11 +37,24 @@ import {
 } from '@/floor/storage';
 import { isTagPlanning } from '@/floor/tagPlanState';
 import { formatGenerationMeta } from '@/generationMeta';
-import { activeComfyPreset, activeNaiPlan, activeOrientationLock, imageDisplayMaxHeight, settings, type ComfyKind } from '@/state/settings';
+import {
+  activeComfyPreset,
+  activeNaiPlan,
+  activeOrientationLock,
+  activeQuickRerollPlan,
+  ensureBonusSettings,
+  imageDisplayMaxHeight,
+  isFavoriteImage,
+  setFavoriteImage,
+  settings,
+  toggleFavoriteImage,
+  type ComfyKind,
+  type NaiPlan,
+} from '@/state/settings';
 import { beginImage, failImage, finishImage, safeHistory } from '@/state/history';
 import { copyText } from '@/st/clipboard';
 import { getContext } from '@/st/context';
-import { formatPromptText } from '@/st/imageTagRegex';
+import { formatPromptText, parseImageTags } from '@/st/imageTagRegex';
 
 /**
  * 楼层生图卡片(DESIGN-FLOOR-UI.md §8)。
@@ -71,6 +85,10 @@ const props = defineProps<{
   kind: ComfyKind;
   /** 漫画分镜(kind 为 comic 时;解析不了 = null,卡片报「格式损坏」不出图)。插画恒为 null。 */
   layout: ComicLayout | null;
+  /** 画集特典盲盒元数据(非空时切换为独立的特典画片美化样式并支持出图自动收藏)。 */
+  bonus?: BonusTagMeta | null;
+  /** true = 嵌入在 BonusDeckCard 盲盒容器内部，外框与顶部眉标/折叠栏由父容器统一呈现。 */
+  embeddedBonus?: boolean;
   /** tag 原文(含 <bbi_image> 壳):生成提交与 promptHash 的输入。 */
   tag: string;
   messageId: number;
@@ -309,17 +327,36 @@ const pendingHint = computed(() => {
     : '未配置 ComfyUI,请到柏宝绘「渠道」页填写工作流';
 });
 
-async function generate(): Promise<void> {
+/** 当前绑定的快捷重Roll方案（仅 NAI 渠道生效；未绑定或停用时为 null，卡片不展示该按钮）。 */
+const quickRerollPlan = computed(() => (naiActive.value ? activeQuickRerollPlan() : null));
+
+async function generate(naiPlanOverride?: NaiPlan): Promise<void> {
   if (busy.value || planning.value || !canGenerate.value) return;
   const slot = key.value;
   const currentHash = hash.value;
+  // 仅当调用方明确传入合法 NaiPlan 对象时才走快捷重Roll覆盖（防止 Vue 模板直接绑定 @click="generate" 时把 MouseEvent 误当作 override）
+  const validOverride =
+    naiPlanOverride && typeof naiPlanOverride === 'object' && Array.isArray(naiPlanOverride.vibeIds)
+      ? naiPlanOverride
+      : undefined;
+  // 快照快捷重Roll方案（若通过循环K触发），避免排队或重水合期间引用漂移
+  const planSnapshot: NaiPlan | undefined = validOverride
+    ? {
+        ...validOverride,
+        vibeIds: [...validOverride.vibeIds],
+        vibeStrengths: validOverride.vibeStrengths ? { ...validOverride.vibeStrengths } : {},
+      }
+    : undefined;
   // 本次任务的输入全部就地取值:请求在途时本组件很可能已被重水合销毁
   // (任一兄弟槽位出图都会触发全楼重建),销毁后再读 props 不可靠。
   const job = {
+    chatId: props.chatId,
+    message: getContext()?.chat[props.messageId],
     messageId: props.messageId,
     swipeId: props.swipeId,
     seq: props.seq,
     tag: props.tag,
+    isBonus: !!props.bonus,
     prompt: props.prompt,
     nl: props.nl,
     negative: props.negative,
@@ -327,6 +364,7 @@ async function generate(): Promise<void> {
     size: effectiveSize.value,
     // 深拷贝:分镜在途期间本组件可能已被重水合销毁
     comic: props.kind === 'comic' && props.layout ? (JSON.parse(JSON.stringify(props.layout)) as ComicLayout) : undefined,
+    ...(planSnapshot ? { naiPlanOverride: planSnapshot } : {}),
   };
   // 漫画没有 tag,历史里记人读形态的分镜,回溯时才看得出画的是哪一页
   const historyPrompt = job.comic ? promptText.value : job.prompt;
@@ -338,13 +376,13 @@ async function generate(): Promise<void> {
   try {
     // 发起时就确定种子(NAI 方案种子 > 0 时用固定值;否则随机),随结果落盘进 extra
     // (entry.seed),历史翻页可查/可复用。口径在 generate.ts,与公开接口同源。
-    const seed = decideSeed(settings.defaultBackend);
+    const seed = decideSeed(settings.defaultBackend, undefined, planSnapshot);
     // 历史埋点:seed 已定、请求将发,此刻登记。图片本身不进 store(dataURL 会爆内存,
     // 且图随后就落盘进 ST 了)——只留元信息 + 楼层坐标,够回溯「这张图是怎么来的」。
     historyId = safeHistory(() =>
       beginImage({
         backend: naiActive.value ? 'nai' : 'comfyui',
-        model: naiActive.value ? activeNaiPlan().model : activeComfyPreset().name,
+        model: naiActive.value ? (planSnapshot ?? activeNaiPlan()).model : activeComfyPreset().name,
         prompt: historyPrompt,
         nl: job.nl,
         negative: job.negative,
@@ -364,15 +402,32 @@ async function generate(): Promise<void> {
     });
     // 图已经拿到手:此时若发现本任务已被取代(取消后重绘 / reconcile),不要落盘,
     // 否则会把旧提示词的结果写进 extra,并触发一次多余的重水合打断新任务。
-    if (!isCurrentGen(slot, token)) {
+    // 特例：画集特典盲盒画图途中，若用户在前方插入正文图导致盲盒 seq 整体顺移，
+    // 盲盒 tag 仍在楼里只是换了位置——此时按最新消息重找其真实 seq 照常落盘并自动收藏，绝不白丢图。
+    const ctxNow = getContext();
+    const message = ctxNow?.chat[job.messageId];
+    const sameMessage = !!message && message === job.message && ctxNow?.getCurrentChatId() === job.chatId
+      && (message.swipe_id ?? 0) === job.swipeId;
+    let targetSeq = job.seq;
+    let relocatedBonus = false;
+    if (job.isBonus && sameMessage) {
+      const liveTags = parseImageTags(message.mes);
+      targetSeq = liveTags[job.seq] === job.tag ? job.seq : liveTags.indexOf(job.tag);
+      relocatedBonus = targetSeq >= 0 && targetSeq !== job.seq;
+    }
+    if (!sameMessage || targetSeq < 0 || (!isCurrentGen(slot, token) && !relocatedBonus)) {
       result.revoke();
       // 图出来了却被丢弃,历史里记成「已取消」——否则这条会永远停在「进行中」。
       if (historyId !== null) safeHistory(() => failImage(historyId!, '', true));
+      clearGen(slot, token);
       return;
     }
     // 落盘:图片进 ST 文件系统 + extra 写指针。成功后重水合,
     // 卡片从 extra 恢复为 ready(blob/dataURL 生命周期随之结束)。
-    await saveImageResult(job.messageId, job.swipeId, job.seq, job.tag, seed, result, meta);
+    const savedEntry = await saveImageResult(job.messageId, job.swipeId, targetSeq, job.tag, seed, result, meta, job.chatId);
+    if (job.isBonus && ensureBonusSettings().autoFavorite) {
+      setFavoriteImage(savedEntry.path, true);
+    }
     result.revoke();
     if (historyId !== null) safeHistory(() => finishImage(historyId!));
     // 先清运行态再重水合:重水合会重建本组件,清完才不会带着 generating 复活
@@ -423,10 +478,22 @@ function openImage(): void {
   const at = { messageId: props.messageId, swipeId: props.swipeId };
   openLightbox({
     src: entry.path,
+    favoritePath: entry.path,
     prompt: lightboxPrompt.value,
     filename: downloadFileName(entry),
     onDelete: () => void removeEntry(entry, at),
   });
+}
+
+const currentFavorited = computed(() =>
+  shownEntry.value ? isFavoriteImage(shownEntry.value.path) : false,
+);
+
+function toggleFavoriteCurrent(): void {
+  const entry = shownEntry.value;
+  if (!entry) return;
+  const nowFav = toggleFavoriteImage(entry.path);
+  toastr.success(nowFav ? '已加入图库收藏' : '已取消收藏', '图库');
 }
 
 /**
@@ -449,6 +516,7 @@ function openEditor(): void {
       negative: props.negative,
       characters: props.characters.map(character => ({ ...character })),
       size: props.size,
+      ...(props.bonus ? { bonus: props.bonus } : {}),
     },
     // 存活口径:文案要许诺「改回提示词即可找回」,被图库删掉的图找不回来,不能算进去
     historyCount: liveHistory.value.length,
@@ -543,6 +611,11 @@ onMounted(() => {
   <div
     ref="rootEl"
     class="bbi-figure"
+    :class="{
+      'bbi-figure--bonus': !!props.bonus && !props.embeddedBonus,
+      'bbi-figure--bonus-embedded': !!props.bonus && !!props.embeddedBonus,
+    }"
+    :data-bonus="props.bonus ? '1' : ''"
     :data-phase="phase"
     :data-capped="displayMaxHeight ? '1' : ''"
     :style="displayMaxHeight ? { '--bbi-figure-max-h': `${displayMaxHeight}px` } : undefined"
@@ -550,16 +623,16 @@ onMounted(() => {
     <!-- 折叠态:收成一条细条,职责只有「占位 + 展开」——整条点击展开,
          生成中/出错在条上给状态但不放操作按钮(要操作先展开)。 -->
     <button
-      v-if="collapsed"
+      v-if="collapsed && !props.embeddedBonus"
       class="bbi-figure__bar"
       type="button"
       title="展开图片"
       @click="collapsed = false"
     >
       <span v-if="busy || planning" class="bbi-figure__bar-spin" aria-hidden="true" />
-      <Icon v-else name="generate" :size="14" class="bbi-figure__bar-icon" />
+      <Icon v-else :name="props.bonus ? 'gift' : 'generate'" :size="14" class="bbi-figure__bar-icon" />
       <span class="bbi-figure__bar-text" :data-error="phase === 'error' && !busy && !planning ? '1' : ''">
-        {{ barText }}
+        {{ props.bonus ? `画集特典 · ${props.bonus.title}` : barText }}
       </span>
       <span v-if="liveHistory.length > 1 && !busy" class="bbi-figure__bar-count">
         {{ liveHistory.length }} 张
@@ -569,8 +642,22 @@ onMounted(() => {
 
     <!-- 折叠容器:常驻 DOM(grid-template-rows 1fr→0fr 过渡做高度动画),折叠时只是
          高度归零 + 淡出,<img> 不卸载——展开瞬间图就在,不会重新发起请求。 -->
-    <div class="bbi-figure__collapse" :data-collapsed="collapsed ? '1' : ''">
+    <div class="bbi-figure__collapse" :data-collapsed="collapsed && !props.embeddedBonus ? '1' : ''">
       <div class="bbi-figure__collapse-inner">
+        <!-- 画集特典专属画片眉标（非嵌入态时显示；嵌入 BonusDeckCard 时由顶栏统一展示） -->
+        <div v-if="props.bonus && !props.embeddedBonus" class="bbi-bonus-head">
+          <div class="bbi-bonus-head__left">
+            <span class="bbi-bonus-pill">
+              <Icon name="sparkles" :size="11" />
+              画集特典
+            </span>
+            <span class="bbi-bonus-title">{{ props.bonus.title }}</span>
+            <span class="bbi-bonus-cat">{{ BONUS_CATEGORY_LABELS[props.bonus.category] }}</span>
+          </div>
+          <div v-if="props.bonus.cast && props.bonus.cast.length" class="bbi-bonus-cast">
+            {{ props.bonus.cast.join(' · ') }}
+          </div>
+        </div>
     <div
       class="bbi-figure__stage"
       :data-size="effectiveSize"
@@ -614,7 +701,7 @@ onMounted(() => {
             按当前方案重新生成本楼
           </button>
         </template>
-        <button v-else-if="configured" class="bbi-figure__generate" type="button" @click="generate">
+        <button v-else-if="configured" class="bbi-figure__generate" type="button" @click="generate()">
           <Icon name="palette" :size="15" />
           {{ phase === 'error' ? '重试' : '生成图片' }}
         </button>
@@ -638,12 +725,27 @@ onMounted(() => {
         </button>
         <span class="bbi-figure__menu">
           <button
+            v-if="!props.embeddedBonus"
             class="bbi-fab"
             type="button"
             title="折叠图片"
             @click="menuOpen = false; collapsed = true"
           >
             <Icon name="chevron" :size="15" style="transform: rotate(180deg)" />
+          </button>
+          <button
+            v-if="shownEntry && quickRerollPlan"
+            class="bbi-fab bbi-fab--quick-reroll"
+            type="button"
+            :disabled="!canGenerate"
+            :title="
+              canGenerate
+                ? `快捷重Roll · ${quickRerollPlan.name || '未命名方案'}`
+                : blockReason || '请先在柏宝绘「渠道」页完成配置'
+            "
+            @click="menuOpen = false; generate(quickRerollPlan)"
+          >
+            <Icon name="refresh-k" :size="15" />
           </button>
           <button
             v-if="shownEntry"
@@ -654,6 +756,17 @@ onMounted(() => {
             @click="menuOpen = false; generate()"
           >
             <Icon name="refresh" :size="15" />
+          </button>
+          <button
+            v-if="shownEntry"
+            class="bbi-fab"
+            :class="{ 'bbi-fab--fav': currentFavorited }"
+            type="button"
+            :title="currentFavorited ? '取消收藏' : '收藏到图库'"
+            :aria-pressed="currentFavorited"
+            @click="menuOpen = false; toggleFavoriteCurrent()"
+          >
+            <Icon :name="currentFavorited ? 'star-fill' : 'star'" :size="15" />
           </button>
           <button
             v-if="shownEntry"
@@ -712,10 +825,20 @@ onMounted(() => {
       </span>
     </div>
 
+    <!-- 画集特典专属底部题记与收藏印记 -->
+    <div v-if="props.bonus && (props.bonus.note || currentFavorited)" class="bbi-bonus-foot">
+      <span v-if="props.bonus.note" class="bbi-bonus-note">「{{ props.bonus.note }}」</span>
+      <span v-else class="bbi-bonus-note bbi-bonus-note--muted">BONUS ARCHIVE</span>
+      <span v-if="currentFavorited" class="bbi-bonus-fav">
+        <Icon name="star-fill" :size="11" />
+        已入收藏
+      </span>
+    </div>
+
     <!-- 状态行:仅出错 / 提示词已改时出现,平时零占位 -->
     <p v-if="phase === 'error'" class="bbi-figure__status bbi-figure__status--error">
       {{ error
-      }}<button v-if="canGenerate" class="bbi-figure__retry" type="button" @click="generate">
+      }}<button v-if="canGenerate" class="bbi-figure__retry" type="button" @click="generate()">
         重试
       </button>
     </p>

@@ -11,6 +11,7 @@ import { formatGenerationMeta, type GenerationMeta } from '@/generationMeta';
 import { mapLimit } from '@/pool';
 import { randomUuid } from '@/randomUuid';
 import { getContext, type STContext } from '@/st/context';
+import { removeFavoriteImages, settings } from '@/state/settings';
 import { formatPromptText, parseImageTagContent } from '@/st/imageTagRegex';
 import { ARTIST_PREVIEW_FOLDER, listUserImageFolders, listUserImages } from '@/st/images';
 import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
@@ -22,6 +23,7 @@ import { findMissingLegacyFiles } from './legacyFiles';
 import { collectLegacyImages, isLegacyImagePath, legacyIndexIsPersistent, readGallerySources, readLegacyIndex, removeLegacyImages, saveGallerySources, saveLegacyImages, type LegacyImage } from './legacyImages';
 
 const FOLDER_PREFIX = '柏宝绘_';
+const FAVORITES = 'favorites';
 /** 打开预览后再请求当前图片的侧写，翻页时取消过时请求。 */
 const SIDECAR_TIMEOUT_MS = 4000;
 /**
@@ -452,6 +454,8 @@ const positions = new Map<string, GridAnchor>();
 let navigation = 0;
 
 const activeGroup = computed(() => groups.value.find(group => group.folder === activeFolder.value));
+const favoritesOpen = computed(() => activeFolder.value === FAVORITES);
+const albumName = computed(() => favoritesOpen.value ? '已收藏' : activeGroup.value?.name || '全部图片');
 const filteredRoles = computed(() => {
   const q = query.value.trim().toLowerCase();
   return q ? groups.value.filter(group => group.name.toLowerCase().includes(q)) : groups.value;
@@ -488,9 +492,14 @@ const orderedImages = computed(() => {
   }
   return [...families.values()].flat();
 });
-const displayImages = computed(() => activeFolder.value
-  ? orderedImages.value.filter(image => image.folder === activeFolder.value)
-  : orderedImages.value);
+const favoriteImages = computed(() => {
+  const keys = new Set(settings.favoriteImages);
+  return orderedImages.value.filter(image => keys.has(image.key));
+});
+const displayImages = computed(() => {
+  if (favoritesOpen.value) return favoriteImages.value;
+  return activeFolder.value ? orderedImages.value.filter(image => image.folder === activeFolder.value) : orderedImages.value;
+});
 const totalImages = computed(() => orderedImages.value.length);
 const hasUnlocatedImages = computed(() => sortOrder.value === 'source' && displayImages.value.some(image => !sourceOf(image)));
 
@@ -562,7 +571,7 @@ function changeOrder(event: Event): void {
 }
 
 watch(groups, () => {
-  if (activeFolder.value && !activeGroup.value) void changeAlbum('');
+  if (activeFolder.value && !favoritesOpen.value && !activeGroup.value) void changeAlbum('');
   if (selected.value.size) {
     selected.value = new Set(displayImages.value.filter(image => selected.value.has(image.key)).map(image => image.key));
   }
@@ -609,6 +618,12 @@ function deleteSelected(): Promise<Set<string>> {
   return deleteGalleryImages(displayImages.value.filter(image => selected.value.has(image.key)));
 }
 
+function unfavoriteSelected(): void {
+  if (!favoritesOpen.value || deleting.value || !selectedCount.value) return;
+  removeFavoriteImages(selected.value);
+  toggleSelecting();
+}
+
 async function deleteGalleryImages(targets: GalleryImage[], abovePreview = false): Promise<Set<string>> {
   const done = new Set<string>();
   if (!targets.length || deleting.value) return done;
@@ -643,6 +658,7 @@ async function deleteGalleryImages(targets: GalleryImage[], abovePreview = false
 
     if (done.size) {
       markImagesMissing(done);
+      removeFavoriteImages(done);
       for (const key of done) promptCache.delete(key);
       groups.value = groups.value
         .map(group => ({ ...group, images: group.images.filter(image => !done.has(image.key)) }))
@@ -667,7 +683,7 @@ async function deleteGalleryImages(targets: GalleryImage[], abovePreview = false
     return done;
   } finally {
     deleting.value = false;
-    if (activeFolder.value && !activeGroup.value) void changeAlbum('');
+    if (activeFolder.value && !favoritesOpen.value && !activeGroup.value) void changeAlbum('');
   }
 }
 
@@ -704,9 +720,10 @@ function open(image: GalleryImage): void {
         const item = sequence.find(photo => photo.key === key);
         return item ? (await deleteGalleryImages([item], true)).has(key) : false;
       },
-      onClose(key) {
-        if (key) void grid.value?.focusImage(key);
-        else void nextTick(() => (albumHeading.value ?? page.value?.querySelector<HTMLElement>('.gal-find-legacy'))?.focus({ preventScroll: true }));
+      async onClose(key) {
+        if (key && await grid.value?.focusImage(key)) return;
+        await nextTick();
+        (albumHeading.value ?? page.value?.querySelector<HTMLElement>('.gal-find-legacy'))?.focus({ preventScroll: true });
       },
     },
   });
@@ -764,6 +781,10 @@ function open(image: GalleryImage): void {
             <button class="gal-role" type="button" data-folder="" :aria-current="!activeFolder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum('')">
               <span>全部图片</span><span class="gal-role-count">{{ totalImages }} 张</span>
             </button>
+            <button class="gal-role gal-favorites" type="button" :data-folder="FAVORITES"
+              :aria-current="favoritesOpen ? 'true' : undefined" :disabled="deleting" @click="changeAlbum(FAVORITES)">
+              <span><Icon name="star" :size="13" />已收藏</span><span class="gal-role-count">{{ favoriteImages.length }} 张</span>
+            </button>
             <button v-for="group in filteredRoles" :key="group.folder" class="gal-role" type="button" :data-folder="group.folder"
               :aria-current="activeFolder === group.folder ? 'true' : undefined" :disabled="deleting" @click="changeAlbum(group.folder)">
               <span>{{ group.name }}</span><span class="gal-role-count">{{ group.images.length }} 张</span>
@@ -775,8 +796,8 @@ function open(image: GalleryImage): void {
 
       <div class="gal-main">
         <header class="gal-album">
-          <h3 ref="albumHeading" class="gal-heading" tabindex="-1">{{ activeGroup?.name || '全部图片' }}</h3>
-          <p class="gal-count"><template v-if="!activeGroup">{{ groups.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
+          <h3 ref="albumHeading" class="gal-heading" tabindex="-1">{{ albumName }}</h3>
+          <p class="gal-count"><template v-if="!activeFolder">{{ groups.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
           <p v-if="hasUnlocatedImages" class="gal-state-inline">未定位的图片按时间排列，可用「查找旧图」从聊天记录补齐所属。</p>
         </header>
         <div class="gal-tools" :class="{ 'is-selecting': selecting }">
@@ -813,6 +834,8 @@ function open(image: GalleryImage): void {
             <button class="bbi-btn bbi-btn-sm gal-select-album" type="button" :disabled="deleting" @click="toggleAlbumSelection">
               {{ entireAlbumSelected ? '清空选择' : '选中本图集' }}
             </button>
+            <button v-if="favoritesOpen" class="bbi-btn bbi-btn-sm gal-unfavorite" type="button"
+              :disabled="!selectedCount || deleting" @click="unfavoriteSelected">取消收藏</button>
             <button class="bbi-btn bbi-btn-sm bbi-btn-danger gal-delete" type="button"
               :disabled="!selectedCount || deleting || scanning || importing || loading" @click="deleteSelected">
               {{ deleting ? '删除中…' : selectedCount ? `删除 ${selectedCount} 张` : '删除' }}
@@ -821,7 +844,8 @@ function open(image: GalleryImage): void {
           <div v-if="narrow" ref="roleTarget" v-tt-back="closeRoles" class="gal-roles-host"></div>
         </div>
 
-        <GalleryGrid ref="grid" :images="displayImages" :name="activeGroup?.name || '图库'" :density="density"
+        <p v-if="favoritesOpen && !displayImages.length" class="gal-state-inline">打开图片预览，点星标即可收藏。</p>
+        <GalleryGrid v-else ref="grid" :images="displayImages" :name="albumName" :density="density"
           :selecting="selecting" :selected="selected" @activate="onThumbClick" />
         <footer v-if="displayImages.length > 48" class="gal-end">
           <span>共 {{ displayImages.length }} 张</span>
@@ -860,6 +884,7 @@ function open(image: GalleryImage): void {
   background: transparent; color: var(--bbi-ink); padding: 6px 8px; font: inherit; font-size: 13px; cursor: pointer;
 }
 .gal-role > :first-child { overflow-wrap: anywhere; }
+.gal-favorites > :first-child { display: inline-flex; align-items: center; gap: 5px; }
 .gal-role:hover, .gal-role[aria-current] { background: var(--bbi-surface-2); }
 .gal-role[aria-current] { border-color: var(--bbi-line-strong); color: var(--bbi-accent); font-weight: 600; }
 .gal-role-count { flex: none; color: var(--bbi-ink-muted); font-size: 12px; font-variant-numeric: tabular-nums; }

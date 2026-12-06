@@ -11,6 +11,7 @@ import { deleteImageFileOnly, promptHash, sidecarPathFor } from '@/floor/storage
 import { isImageMissing, resetMissingImages } from '@/floor/missingImages';
 import { openLightbox } from '@/floor/lightbox';
 import { confirmDialog } from '@/components/confirm';
+import { settings, toggleFavoriteImage } from '@/state/settings';
 
 declare const toastr: { success: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
 
@@ -145,7 +146,7 @@ async function change(target: TestNode, value: string): Promise<void> {
 }
 
 function roles(root: TestNode): TestNode[] {
-  return find(root, '.gal-role').filter(button => button.props['data-folder']);
+  return find(root, '.gal-role').filter(button => String(button.props['data-folder']).startsWith(prefix));
 }
 
 function roleCounts(root: TestNode): number[] {
@@ -179,6 +180,7 @@ async function mount(): Promise<TestNode> {
 }
 
 beforeEach(() => {
+  settings.favoriteImages = [];
   ctx = { chat: [], name2: 'Alpha', getRequestHeaders: () => ({}) } as unknown as STContext;
   vi.mocked(getContext).mockReturnValue(ctx);
   stored = new Map();
@@ -435,6 +437,23 @@ describe('gallery multi-select delete', () => {
     expect(text(find(root, '.gal-actionbar-count')[0])).toContain('0 张');
     expect(find(root, '.gal-thumb').every(button => button.props['aria-pressed'] === false)).toBe(true);
   });
+});
+
+it('opens collected images as an album and unstars a selection without deleting originals', async () => {
+  const a = keyOf(alpha, 'image-0.png');
+  const b = keyOf(beta, 'image-0.png');
+  toggleFavoriteImage(a);
+  toggleFavoriteImage(b);
+  const root = await mount();
+  await openRole(root, 'favorites');
+  expect(new Set(find(root, '.gal-thumb').map(button => button.props['data-image-key']))).toEqual(new Set([a, b]));
+  await click(find(root, '.gal-select-toggle')[0]);
+  await click(find(root, '.gal-thumb').find(button => button.props['data-image-key'] === a)!);
+  await click(find(root, '.gal-unfavorite')[0]);
+  expect(settings.favoriteImages).toEqual([b]);
+  expect(deleteImageFileOnly).not.toHaveBeenCalled();
+  await openRole(root, alpha);
+  expect(find(root, '.gal-thumb').some(button => button.props['data-image-key'] === a)).toBe(true);
 });
 
 describe('deleting the displayed gallery image', () => {

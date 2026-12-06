@@ -1,7 +1,8 @@
 import { h, render, watch, type VNode } from 'vue';
 
+import BonusDeckCard, { type BonusDeckItem } from '@/floor/BonusDeckCard.vue';
 import Card from '@/floor/Card.vue';
-import { clearAutoGenerateFlags } from '@/floor/autoGenerate';
+import { clearAutoGenerateFlags, hasAutoGenerate } from '@/floor/autoGenerate';
 import { cardStyleSheet, cardStyleTextFallback } from '@/floor/cardStyles';
 import { onChatMutation } from '@/floor/chatObserver';
 import { setNaiConcurrency } from '@/floor/genQueue';
@@ -126,6 +127,8 @@ function unmountAll(): void {
  * 每张图都重新发起请求(ST 静态服务 max-age=0,每次都要重验证)——楼层里图越多,
  * 一次出图完成的请求风暴越大。patch 路径下 src 不变则 DOM 不动,零请求。
  */
+const groupedAnchors = new WeakSet<HTMLElement>();
+
 export function hydrateMessage(messageId: number, ctx: STContext): void {
   const chatId = ctx.getCurrentChatId();
   const message = ctx.chat[messageId];
@@ -151,17 +154,50 @@ export function hydrateMessage(messageId: number, ctx: STContext): void {
           );
         }
         const count = Math.min(anchors.length, tags.length);
+        const store = readStore(message);
+        const bonusItems: BonusDeckItem[] = [];
+        let firstBonusSeq = -1;
 
         for (let seq = 0; seq < count; seq++) {
-          const key = slotRegistry.key(chatId, messageId, swipeId, seq);
-          // 从 extra 恢复:当前 tag 原文重算 hash 匹配同槽位历史 → ready(可翻页);
-          // 无匹配但有旧提示词结果 → stale(DESIGN-FLOOR-UI.md §7.1)。
-          const store = readStore(message);
           const hash = promptHash(tags[seq]);
-          const history = historyEntries(store, swipeId, hash, seq);
-          const entry = history.length ? history[history.length - 1] : null;
-          const staleEntry = entry ? null : latestStaleEntry(store, swipeId, hash, seq);
           const content = parseImageTagContent(tags[seq]);
+          const isBonus = !!content.bonus;
+          const history = historyEntries(store, swipeId, hash, seq, { isBonus });
+          const entry = history.length ? history[history.length - 1] : null;
+          const staleEntry = entry ? null : latestStaleEntry(store, swipeId, hash, seq, { isBonus });
+
+          if (content.bonus) {
+            if (firstBonusSeq < 0) firstBonusSeq = seq;
+            bonusItems.push({
+              prompt: content.tag,
+              nl: content.nl,
+              negative: content.negative,
+              characters: content.characters,
+              size: content.size,
+              kind: imageTagKind(content),
+              layout: content.layout ?? null,
+              bonus: content.bonus,
+              autoGeneratePending: hasAutoGenerate(chatId ?? '-', messageId, swipeId, seq),
+              tag: tags[seq],
+              messageId,
+              seq,
+              swipeId,
+              history,
+              staleEntry,
+              chatId: chatId ?? '-',
+            });
+            // 后续同楼特典锚点收起不占垂直空间，全部收敛进首个特典盲盒卡片中翻页展示
+            if (seq !== firstBonusSeq) {
+              if (!anchors[seq].hidden) {
+                anchors[seq].hidden = true;
+                groupedAnchors.add(anchors[seq]);
+              }
+            }
+            continue;
+          }
+
+          if (groupedAnchors.delete(anchors[seq])) anchors[seq].hidden = false;
+          const key = slotRegistry.key(chatId, messageId, swipeId, seq);
           desired.set(key, {
             anchor: anchors[seq],
             vnode: h(Card, {
@@ -172,6 +208,7 @@ export function hydrateMessage(messageId: number, ctx: STContext): void {
               size: content.size,
               kind: imageTagKind(content),
               layout: content.layout ?? null,
+              bonus: null,
               tag: tags[seq],
               messageId,
               seq,
@@ -180,6 +217,20 @@ export function hydrateMessage(messageId: number, ctx: STContext): void {
               staleEntry,
               // key 的一部分:与 registry.key 的占位口径一致(chatId 缺失时用 '-')
               chatId: chatId ?? '-',
+            }),
+          });
+        }
+
+        if (bonusItems.length > 0 && firstBonusSeq >= 0) {
+          if (groupedAnchors.delete(anchors[firstBonusSeq])) anchors[firstBonusSeq].hidden = false;
+          const deckSlotKey = slotRegistry.key(chatId, messageId, swipeId, firstBonusSeq);
+          desired.set(deckSlotKey, {
+            anchor: anchors[firstBonusSeq],
+            vnode: h(BonusDeckCard, {
+              chatId: chatId ?? '-',
+              messageId,
+              swipeId,
+              items: bonusItems,
             }),
           });
         }

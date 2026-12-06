@@ -4,8 +4,9 @@ import { normalizeImagePath } from '@/floor/missingImages';
 import { deleteUploadedFile, uploadBase64File } from '@/floor/upload';
 import type { GenerationMeta } from '@/generationMeta';
 import { getContext, type STContext, type STMessage } from '@/st/context';
+import { isBonusImageTag, parseImageTags } from '@/st/imageTagRegex';
 import { deleteUserImage, uploadUserImage } from '@/st/images';
-import { settings } from '@/state/settings';
+import { removeFavoriteImages, settings } from '@/state/settings';
 
 /**
  * 楼层卡片结果存储层（DESIGN-FLOOR-UI.md §7）。
@@ -136,16 +137,25 @@ function entrySeq(entry: BbiImageEntry): number {
   return entry.slotSeq ?? 0;
 }
 
-/** 同槽位的全部历史（时间正序，最新在末尾）。卡片翻页用。 */
+function isBonusEntry(entry: BbiImageEntry): boolean {
+  return !!entry.prompt && isBonusImageTag(entry.prompt);
+}
+
+/** 同槽位的全部历史（时间正序，最新在末尾）。卡片翻页用。
+ *  盲盒卡片在前方插入正文图后可能发生 seq 位移；若当前 seq 尚无记录但同 swipe 同 hash 下
+ *  已有盲盒历史，兜底按 hash 认领，避免已画好的盲盒图因位置顺移而短暂变空。 */
 export function historyEntries(
   store: BbiImageStore | null,
   swipeId: number,
   hash: string,
   seq: number,
+  opts?: { isBonus?: boolean },
 ): BbiImageEntry[] {
   const list = store?.[String(swipeId)]?.[hash];
   if (!list) return [];
-  return list.filter(entry => entrySeq(entry) === seq);
+  const exact = list.filter(entry => entrySeq(entry) === seq);
+  if (exact.length > 0 || !opts?.isBonus) return exact;
+  return list.filter(isBonusEntry);
 }
 
 /** hash 匹配且位于同一槽位的最新一条结果（卡片 ready）。 */
@@ -164,21 +174,25 @@ export function latestEntry(
 }
 
 /** 当前 hash 无该槽位结果时，其它提示词（stale）在同一槽位的最新一条（卡片 stale）。
- *  只取同槽位：相邻 tag 的结果不会被误当成这个 tag 的历史。 */
+ *  只取同槽位且严格隔离正文图与盲盒图：普通正文槽位绝不会把曾经占过同 seq 的盲盒图
+ *  错认成自己的旧图，盲盒槽位也绝不会认领普通正文图。 */
 export function latestStaleEntry(
   store: BbiImageStore | null,
   swipeId: number,
   hash: string,
   seq: number,
+  opts?: { isBonus?: boolean },
 ): BbiImageEntry | null {
   const bucket = store?.[String(swipeId)];
   if (!bucket) return null;
+  const wantBonus = !!opts?.isBonus;
   let latest: BbiImageEntry | null = null;
   for (const [key, list] of Object.entries(bucket)) {
     if (key === hash || list.length === 0) continue;
     for (let i = list.length - 1; i >= 0; i--) {
       if (entrySeq(list[i]) !== seq) continue;
       const candidate = list[i];
+      if (isBonusEntry(candidate) !== wantBonus) continue;
       if (!latest || candidate.createdAt > latest.createdAt) latest = candidate;
       break; // 该桶内最新的一条即可
     }
@@ -216,6 +230,47 @@ export function remapSlotSeqs(
     });
   }
   return changed ? { ...store, [swipeKey]: nextBucket } : store;
+}
+
+/**
+ * 不可变地把楼层中保留下来的盲盒图片条目的 slotSeq 重映射到新的楼底序号
+ * （例如先开盲盒占 seq=0，随后正文插入 2 张图导致盲盒挪到 seq=2）。
+ * 若无需改动则原样返回入参 store。
+ */
+export function remapBonusEntriesSlotSeqs(
+  store: BbiImageStore | null,
+  swipeId: number,
+  preservedBonusTags: readonly string[],
+  bonusStartSeq: number,
+): BbiImageStore | null {
+  if (!store || !preservedBonusTags.length) return store;
+  const swipeKey = String(swipeId);
+  const bucket = store[swipeKey];
+  if (!bucket) return store;
+
+  const targetSeqByHash = new Map<string, number>();
+  preservedBonusTags.forEach((tag, idx) => {
+    targetSeqByHash.set(promptHash(tag), bonusStartSeq + idx);
+  });
+
+  let changed = false;
+  const nextBucket: Record<string, BbiImageEntry[]> = { ...bucket };
+  for (const [hash, targetSeq] of targetSeqByHash) {
+    const list = bucket[hash];
+    if (!list || !list.length) continue;
+    let listChanged = false;
+    const nextList = list.map(entry => {
+      if (!isBonusEntry(entry) || entrySeq(entry) === targetSeq) return entry;
+      listChanged = true;
+      return { ...entry, slotSeq: targetSeq };
+    });
+    if (listChanged) {
+      nextBucket[hash] = nextList;
+      changed = true;
+    }
+  }
+  if (!changed) return store;
+  return { ...store, [swipeKey]: nextBucket };
 }
 
 /** 不可变式追加一条历史（返回新 store，原 store 不动）。 */
@@ -339,23 +394,93 @@ async function reencodeAsJpeg(source: Blob): Promise<Blob> {
   }
 }
 
+function uint8ToBase64Bytes(bytes: Uint8Array): string {
+  let binary = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
+}
+
 /**
- * 按设置准备待落盘的图片：开关开启时重编码为 JPG，关闭时原样返回。
+ * 组装供「JPG 保留元数据(写入 EXIF)」使用的紧凑 JSON 文本：
+ * - 若原 PNG 已带官方 `Comment` JSON（NAI 原生结构），直接保留并在顶层补充 `bbi_artist` 等无损回溯信息；
+ * - 否则按本次 `GenerationMeta` 快照组装结构化 JSON，支持本插件「原图导入」及专用 EXIF 读取工具 100% 精准读回。
+ */
+export async function buildExifMetadataPayload(
+  originalBytes: Uint8Array,
+  originalFormat: string,
+  seed?: number,
+  meta?: GenerationMeta,
+): Promise<string> {
+  if (originalFormat === 'png') {
+    const { parsePngTextChunksFromBytes } = await import('@/backends/imageMetadata');
+    const { metadata } = parsePngTextChunksFromBytes(originalBytes);
+    if (metadata.Comment && metadata.Comment.trim().startsWith('{')) {
+      try {
+        const parsed = JSON.parse(metadata.Comment) as Record<string, unknown>;
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          if (metadata.Source && !('Source' in parsed)) parsed.Source = metadata.Source;
+          return JSON.stringify(parsed);
+        }
+      } catch {
+        /* 回落下方 meta 组装 */
+      }
+    }
+  }
+  if (!meta) return '';
+  return JSON.stringify({
+    format: 'bbi-exif-meta',
+    backend: meta.backend,
+    model: meta.model,
+    width: meta.width,
+    height: meta.height,
+    seed: seed ?? null,
+    positive: meta.positive,
+    negative: meta.negative,
+    artist: meta.artist,
+    params: meta.params,
+  });
+}
+
+/**
+ * 按设置准备待落盘的图片：
+ * - 主开关 `saveAsJpeg` 开启时重编码为 JPG；
+ *   - 子开关 `keepJpegExif` 关闭（默认）：彻底抹除 PNG 块与 Alpha 隐写，零提示词残留防外泄；
+ *   - 子开关 `keepJpegExif` 开启：在压缩后将生图元数据写入 JPG 的 EXIF `UserComment` 段；
+ * - 主开关关闭时原样返回 PNG。
  * 转码链路任何一步失败都回退原格式——宁可多占磁盘也不能把图开坏或丢失。
  */
-export async function prepareImageForStorage(result: ComfyImageResult): Promise<{
+export async function prepareImageForStorage(
+  result: ComfyImageResult,
+  exifContext?: { seed?: number; meta?: GenerationMeta },
+): Promise<{
   base64: string;
   format: string;
 }> {
   if (settings.storage.saveAsJpeg) {
     try {
-      // data URL/blob URL 都能被 fetch 成 Blob
       const response = await fetch(result.url);
       if (!response.ok) throw new Error(`读取图片失败 (${response.status})`);
       const original = await response.blob();
-      // 本就是 JPG(webp 等不可再压)时直接跳过重编码，避免二次有损
       if (result.format !== 'jpg' && result.format !== 'jpeg') {
         const jpeg = await reencodeAsJpeg(original);
+        if (settings.storage.keepJpegExif) {
+          const origBytes = new Uint8Array(await original.arrayBuffer());
+          const commentJson = await buildExifMetadataPayload(
+            origBytes,
+            result.format,
+            exifContext?.seed,
+            exifContext?.meta,
+          );
+          if (commentJson) {
+            const { injectJpegUserComment } = await import('@/backends/jpegExif');
+            const jpegBytes = new Uint8Array(await jpeg.arrayBuffer());
+            const withExif = injectJpegUserComment(jpegBytes, commentJson);
+            return { base64: uint8ToBase64Bytes(withExif), format: 'jpg' };
+          }
+        }
         return { base64: await blobToBase64(jpeg), format: 'jpg' };
       }
       return { base64: await blobToBase64(original), format: result.format };
@@ -388,8 +513,8 @@ async function uploadImageWithSidecar(
   meta?: GenerationMeta,
 ): Promise<{ path: string; genId: string; createdAt: number; imageFile: string }> {
   const genId = generationId();
-  // 先按设置决定落盘格式(开关开启时重编码为 JPG),文件名后缀跟随实际格式
-  const { base64, format } = await prepareImageForStorage(result);
+  // 先按设置决定落盘格式(开关开启时重编码为 JPG,并按子开关决定是否写入 EXIF),文件名后缀跟随实际格式
+  const { base64, format } = await prepareImageForStorage(result, { seed, meta });
   const imageFile = imageFileName(characterName, swipeId, hash, genId, format);
   const path = await uploadUserImage(`柏宝绘_${characterName}`, imageFile, base64, format);
   const createdAt = Date.now();
@@ -450,14 +575,19 @@ export async function saveImageResult(
   seed: number,
   result: ComfyImageResult,
   meta?: GenerationMeta,
+  expectedChatId?: string,
 ): Promise<BbiImageEntry> {
   const ctx = getContext();
   if (!ctx?.saveChat) throw new Error('SillyTavern 上下文不可用');
   const chatId = ctx.getCurrentChatId();
-  if (!chatId) throw new Error('当前聊天不可用');
+  if (!chatId || (expectedChatId && chatId !== expectedChatId)) throw new Error('出图所在的聊天已切换');
+  const message = ctx.chat[messageId];
+  if (!message) throw new Error('出图所在的楼层已移除');
+  const trackSlot = expectedChatId && (message.swipe_id ?? 0) === swipeId &&
+    parseImageTags(message.mes ?? '')[seq] === tag;
 
   const hash = promptHash(tag);
-  const characterName = ctx.chat[messageId]?.name?.trim() || ctx.name2?.trim() || '未命名角色';
+  const characterName = message.name?.trim() || ctx.name2?.trim() || '未命名角色';
   const { path, genId, createdAt } = await uploadImageWithSidecar(
     characterName,
     swipeId,
@@ -468,6 +598,20 @@ export async function saveImageResult(
     meta,
   );
 
+  const live = getContext();
+  if (!live?.saveChat || live.getCurrentChatId() !== chatId || live.chat[messageId] !== message) {
+    throw new Error('图片已归档到图库，出图所在的聊天或楼层已切换');
+  }
+  if (trackSlot && (message.swipe_id ?? 0) === swipeId) {
+    const tags = parseImageTags(message.mes ?? '');
+    if (tags[seq] !== tag) {
+      const moved = tags.indexOf(tag);
+      if (moved < 0 || moved !== tags.lastIndexOf(tag)) {
+        throw new Error('图片已归档到图库，出图位置已修改');
+      }
+      seq = moved;
+    }
+  }
   const entry: BbiImageEntry = {
     generationId: genId,
     path,
@@ -480,7 +624,7 @@ export async function saveImageResult(
     ...(meta ? { meta } : {}),
   };
 
-  const saved = await mutateStore(ctx, messageId, store => appendEntry(store, swipeId, hash, entry));
+  const saved = await mutateStore(live, messageId, store => appendEntry(store, swipeId, hash, entry));
   if (!saved) {
     console.warn('[柏宝绘] 图片已上传但 extra 写入失败，文件留作孤儿', path);
     throw new Error('图片已上传，但聊天记录保存失败');
@@ -509,6 +653,7 @@ export async function saveImageResult(
 export async function deleteImageFileOnly(path: string): Promise<void> {
   const target = normalizeImagePath(path);
   await deleteUserImage(target);
+  removeFavoriteImages([target]);
   const sidecar = sidecarPathFor(target);
   if (!sidecar) return;
   try {
@@ -552,6 +697,7 @@ export async function deleteImageResult(
   });
   if (!removed) return false;
   if (/^\/?user\/images\//.test(pathToDelete)) {
+    removeFavoriteImages([pathToDelete]);
     try {
       await deleteUserImage(pathToDelete);
     } catch (error) {

@@ -2,6 +2,7 @@ import App from '@/App.vue';
 import { bindAutoTagging } from '@/autoTag/runner';
 import { bindTagActionButtons } from '@/floor/actionButton';
 import { bindFloorHydration } from '@/floor/hydrate';
+import { bindSelectionDraw } from '@/floor/selectionDraw';
 import { injectMenuButton } from '@/menu';
 import { registerPublicInterface } from '@/public/register';
 import { bindActiveCardSync } from '@/state/activeCard';
@@ -52,6 +53,7 @@ function mount() {
     host.id = HOST_ID;
     document.body.appendChild(host);
   }
+  host.dataset.bbiRuntime = '1';
 
   // host 不参与布局(窗口内部用 fixed 定位),并切断继承
   host.style.setProperty('display', 'contents', 'important');
@@ -77,10 +79,14 @@ function mount() {
   const app = createApp(App);
   app.mount(container);
 
-  $(window).on('pagehide', () => app.unmount());
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) app.unmount();
+  });
 }
 
 $(() => {
+  // TT 恢复聊天窗口或重复加载入口时沿用原运行态，不再安装一套消息监听。
+  if (document.getElementById(HOST_ID)?.dataset.bbiRuntime === '1') return;
   mount();
   injectMenuButton();
   // 顶栏快速打开按钮:按开关注入/移除。watch 在开关变化(含 hydrate 回灌真值)时同步。
@@ -105,6 +111,7 @@ async function hydrateWhenReady(attempt = 0) {
       bindAutoTagging();
       bindFloorHydration();
       bindTagActionButtons();
+      bindSelectionDraw();
       // 公开接口必须排在 hydrateSettings 之后:设置回灌前 getBackendStatus() 读的是
       // 默认值,会把配好的用户报成「未配置」。排在 bindCharTagSync 之后则是为了让
       // ready 事件里的 revision 已经对应真实角色库。

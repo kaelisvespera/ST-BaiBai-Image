@@ -1,5 +1,6 @@
 import { requestFloorTags, requestFocusedFloorTags } from '@/autoTag/runner';
 import { ensureChatObserver, onChatMutation } from '@/floor/chatObserver';
+import { openBonusDrawModal } from '@/floor/bonusDraw';
 import { openSegmentPicker } from '@/floor/segmentPicker';
 import { isCurrentChatExcluded, settings } from '@/state/settings';
 import { getContext, isAiStoryMessage, type STMessage } from '@/st/context';
@@ -34,6 +35,8 @@ const skipArea = '.mes_text,.mes_reasoning,.mes_reasoning_content,.mes_edit_butt
 // DOM 克隆会保留标记，但不会保留原节点的监听器。只清理本次加载产生的副本。
 const owner = Math.random().toString(36).slice(2);
 const buttons = new WeakMap<Element, HTMLDivElement>();
+const bonusButtons = new WeakMap<Element, HTMLDivElement>();
+const runningBonus = new WeakSet<STMessage>();
 const recent = new WeakMap<STMessage, WeakRef<HTMLDivElement>>();
 const pending = new WeakMap<STMessage, HTMLDivElement>();
 const eligibility = new WeakMap<Element, boolean>();
@@ -44,9 +47,9 @@ let lastExcluded = false;
 
 let bound = false;
 
-function setRunning(button: HTMLElement, running: boolean): void {
+function setRunning(button: HTMLElement, running: boolean, icon = ICON_CLASS): void {
   button.dataset.running = running ? '1' : '';
-  button.classList.toggle(ICON_CLASS, !running);
+  button.classList.toggle(icon, !running);
   button.classList.toggle('fa-spinner', running);
   button.classList.toggle('fa-spin', running);
 }
@@ -84,23 +87,55 @@ async function onActivate(button: HTMLDivElement): Promise<void> {
   }
 }
 
-function createButton(): HTMLDivElement {
-  const button = document.createElement('div');
-  // mes_button 与 .extraMesButtons 里的 ST 原生扩展按钮同类(menu_button 是通用菜单按钮,样式不同)
-  button.className = `mes_button fa-solid ${ICON_CLASS} ${BUTTON_CLASS}`;
-  button.title = BUTTON_TITLE;
-  button.dataset.bbiFloorAction = owner;
+function enableButton(button: HTMLDivElement, activate: () => void): void {
   button.setAttribute('role', 'button');
   button.setAttribute('tabindex', '0');
-  originalShape ??= button.cloneNode(false) as HTMLDivElement;
-
-  const activate = () => void onActivate(button);
   button.addEventListener('click', activate);
   button.addEventListener('keydown', event => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       activate();
     }
+  });
+}
+
+function createButton(): HTMLDivElement {
+  const button = document.createElement('div');
+  // mes_button 与 .extraMesButtons 里的 ST 原生扩展按钮同类(menu_button 是通用菜单按钮,样式不同)
+  button.className = `mes_button fa-solid ${ICON_CLASS} ${BUTTON_CLASS}`;
+  button.title = BUTTON_TITLE;
+  button.dataset.bbiFloorAction = owner;
+  enableButton(button, () => void onActivate(button));
+  originalShape ??= button.cloneNode(false) as HTMLDivElement;
+  return button;
+}
+
+function createBonusButton(): HTMLDivElement {
+  const button = document.createElement('div');
+  button.className = 'mes_button fa-solid fa-gift bbi-bonus-action';
+  button.dataset.bbiBonusAction = owner;
+  button.title = '画集特典盲盒';
+  enableButton(button, () => {
+    const row = button.closest('.mes');
+    if (!row || row.parentElement !== document.getElementById('chat') || bonusButtons.get(row) !== button) return;
+    const floor = floorId(row);
+    const message = getContext()?.chat?.[floor];
+    if (!message || !isAiStoryMessage(message) || isCurrentChatExcluded()) return;
+    if (runningBonus.has(message)) {
+      toastr.info('本楼特典正在生成中', '画集特典');
+      return;
+    }
+    void openBonusDrawModal(floor, {
+      onRunningChange: running => {
+        if (running) runningBonus.add(message);
+        else runningBonus.delete(message);
+        if (getContext()?.chat[floor] !== message) return;
+        for (const host of document.querySelectorAll(`#chat > .mes[mesid="${floor}"]`)) {
+          const current = bonusButtons.get(host);
+          if (current) setRunning(current, running, 'fa-gift');
+        }
+      },
+    });
   });
   return button;
 }
@@ -129,14 +164,17 @@ function isOurAction(node: HTMLDivElement, original: HTMLDivElement | undefined)
 // 主题可在楼头和操作栏外再包容器；只核对本楼菜单和带本实例标记的节点。
 function floorControls(row: Element, original: HTMLDivElement | undefined) {
   const actions: HTMLDivElement[] = [];
+  const bonuses: HTMLDivElement[] = [];
   let menu: Element | undefined;
-  for (const node of row.querySelectorAll(`.extraMesButtons,[data-bbi-floor-action="${owner}"]`)) {
+  for (const node of row.querySelectorAll(`.extraMesButtons,[data-bbi-floor-action="${owner}"],[data-bbi-bonus-action="${owner}"]`)) {
     if (node.closest('.mes') !== row || node.closest(skipArea)) continue;
     if (node.classList.contains('extraMesButtons')) menu ??= node;
-    else if (node instanceof HTMLDivElement && row.contains(node.parentElement?.closest(actionArea) ?? null)
-      && isOurAction(node, original)) actions.push(node);
+    else if (node instanceof HTMLDivElement && row.contains(node.parentElement?.closest(actionArea) ?? null)) {
+      if (node.dataset.bbiBonusAction === owner && node.classList.contains('bbi-bonus-action')) bonuses.push(node);
+      else if (isOurAction(node, original)) actions.push(node);
+    }
   }
-  return { actions, menu };
+  return { actions, bonuses, menu };
 }
 
 /**
@@ -171,7 +209,7 @@ function syncButtons(targets?: ReadonlySet<Element>): void {
     let button = buttons.get(row);
     const previous = message && recent.get(message)?.deref();
     const original = button ?? active ?? previous;
-    const { actions, menu } = floorControls(row, original);
+    const { actions, bonuses, menu } = floorControls(row, original);
     if (!button && original && !original.isConnected) button = original;
     // 虚拟列表交接时同一条消息可能暂时有两个楼层节点，不从仍在用的另一楼抢按钮。
     if (active && (!active.isConnected || actions.includes(active))) button = active;
@@ -187,6 +225,18 @@ function syncButtons(targets?: ReadonlySet<Element>): void {
       }
     } else buttons.delete(row);
     for (const action of actions) if (action !== button) action.remove();
+    let bonus = wanted ? bonusButtons.get(row) : undefined;
+    if (wanted && !bonus && menu) bonus = createBonusButton();
+    if (bonus) {
+      bonusButtons.set(row, bonus);
+      if (!bonuses.includes(bonus)) {
+        if (bonuses.length) bonuses[0].replaceWith(bonus);
+        else menu?.appendChild(bonus);
+      }
+      const running = runningBonus.has(message);
+      if ((bonus.dataset.running === '1') !== running) setRunning(bonus, running, 'fa-gift');
+    } else bonusButtons.delete(row);
+    for (const clone of bonuses) if (clone !== bonus) clone.remove();
   }
 }
 

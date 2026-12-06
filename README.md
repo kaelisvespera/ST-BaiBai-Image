@@ -91,3 +91,5 @@ https://github.com/kaelisvespera/ST-BaiBai-Image
 ---
 
 作者：柏柏 / kaelisvespera · 欢迎反馈与建议。
+
+R3 冬雪版功能经 Dtpqs 授权合入。[R3 项目与提交历史](https://github.com/Dtpqs/ST-BaiBai-Image-R3)

@@ -37,6 +37,11 @@ export function markForAutoGenerate(
   flags.set(key(chatId, messageId, swipeId, seq), mode);
 }
 
+/** 已折叠的特典只需要为正在等待自动出图的槽位挂载卡片。 */
+export function hasAutoGenerate(chatId: string, messageId: number, swipeId: number, seq: number): boolean {
+  return flags.has(key(chatId, messageId, swipeId, seq));
+}
+
 /** 消费本槽位的自动生成标记:有则删除并返回其模式(只触发一次),无则 null。 */
 export function consumeAutoGenerate(
   chatId: string,
