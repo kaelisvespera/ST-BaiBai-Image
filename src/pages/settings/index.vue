@@ -608,6 +608,17 @@ async function confirmUpdate() {
     </div>
 
     <div class="bbi-sections">
+      <Collapsible title="版本更新说明" :open="false">
+        <div class="bbi-field">
+          <h3 class="bbi-field-label">v0.3.9-tt.3</h3>
+          <p class="bbi-field-hint">打开图库会自动收录当前聊天里 v0.2.4 之前生成的图片。点「查找旧图」可搜索其他角色聊天和群聊。聊天已删除时，点「从原图找回」，选择保留原文件名的图片，也可以从解压后的备份中选取。酒馆里缺少的原图会从所选文件恢复。</p>
+        </div>
+        <div class="bbi-field">
+          <h3 class="bbi-field-label">v0.3.9-tt.2</h3>
+          <p class="bbi-field-hint">在 TT 2.5.1 的长聊天里，滚回旧楼或重绘正文后，图片卡会重新显示。手机收起键盘后悬浮球会回到原位，系统返回键会先关闭最上层弹窗。</p>
+        </div>
+      </Collapsible>
+
       <!-- 基本设置:主题 / 导航 / 入口 / 悬浮球等界面项,置于首位 -->
       <Collapsible title="基本设置" :open="false">
         <div class="bbi-select-row">

@@ -4,8 +4,10 @@ import * as Vue from 'vue';
 import { createRenderer, nextTick, ssrContextKey } from 'vue';
 import { compileScript, compileTemplate, parse } from 'vue/compiler-sfc';
 import Gallery from './index.vue';
+import { getContext, type STContext } from '@/st/context';
+import { readLegacyIndex } from './legacyImages';
 import { listUserImageFolders, listUserImages, probeUserImage } from '@/st/images';
-import { deleteImageFileOnly } from '@/floor/storage';
+import { deleteImageFileOnly, sidecarPathFor } from '@/floor/storage';
 import { isImageMissing, resetMissingImages } from '@/floor/missingImages';
 import { openLightbox } from '@/floor/lightbox';
 import { confirmDialog } from '@/components/confirm';
@@ -15,12 +17,13 @@ declare const toastr: { success: ReturnType<typeof vi.fn>; error: ReturnType<typ
 vi.mock('@/components/Icon.vue', () => ({ default: () => null }));
 vi.mock('@/components/confirm', () => ({ confirmDialog: vi.fn() }));
 vi.mock('@/floor/lightbox', () => ({ openLightbox: vi.fn() }));
-vi.mock('@/floor/storage', () => ({
+vi.mock('@/floor/storage', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/floor/storage')>()),
   readStore: vi.fn(),
   sidecarPathFor: vi.fn(),
   deleteImageFileOnly: vi.fn(),
 }));
-vi.mock('@/st/context', () => ({ getContext: () => ({ chat: [], name2: 'Alpha' }) }));
+vi.mock('@/st/context', () => ({ getContext: vi.fn() }));
 vi.mock('@/st/images', () => ({
   ARTIST_PREVIEW_FOLDER: 'artist-previews',
   listUserImageFolders: vi.fn(),
@@ -127,6 +130,7 @@ const beta = `${prefix}Beta`;
 const expandedKey = 'bbi.ui.galleryExpanded.v1';
 /** 删除调用要的是归一化 key（解码、无前导斜杠），与组件 image.key、markImagesMissing 同一口径；<img> 用的编码 src 是另一回事（见 imageSrc）。 */
 const keyOf = (folder: string, file: string) => `user/images/${folder}/${file}`;
+let ctx: STContext;
 let stored: Map<string, string>;
 let app: ReturnType<typeof renderer.createApp> | undefined;
 
@@ -141,6 +145,8 @@ async function mount(): Promise<TestNode> {
 }
 
 beforeEach(() => {
+  ctx = { chat: [], name2: 'Alpha', getRequestHeaders: () => ({}) } as unknown as STContext;
+  vi.mocked(getContext).mockReturnValue(ctx);
   stored = new Map();
   resetMissingImages();
   vi.stubGlobal('localStorage', {
@@ -455,5 +461,188 @@ describe('gallery multi-select delete', () => {
     const root = await selectMode();
     const box = find(root, '.gal-group-check')[0].children[0];
     expect(String(box.props.class ?? '')).toContain('bbi-checkbox');
+  });
+});
+
+describe('legacy gallery from the user controls', () => {
+  const file = 'bbi_First-Chat_0_0123456789abcd-g1abc.png';
+  const key = 'user/files/' + file;
+
+  function message(name = 'Alpha') {
+    return {
+      name, is_user: false, is_system: false, mes: 'synthetic message',
+      extra: { bbiImage: { 0: { hash: [{
+        path: '/' + key, status: 'ready', prompt: '<bbi_image><tag>blue heron</tag></bbi_image>',
+        seed: 42, createdAt: 1234,
+      }] } } },
+    };
+  }
+
+  function host(files = new Set([key])) {
+    const fetch = vi.fn(async (url: string, options: RequestInit) => {
+      const body = JSON.parse(String(options.body));
+      if (url === '/api/files/verify') {
+        return Response.json(Object.fromEntries(body.urls.map((path: string) => [path, files.has(path)])));
+      }
+      if (url === '/api/files/delete') {
+        files.delete(body.path);
+        return new Response('', { status: 200 });
+      }
+      if (url === '/api/characters/chats') return Response.json([{ file_name: 'earlier.jsonl' }]);
+      if (url === '/api/chats/get') return Response.json([message('Remote')]);
+      throw new Error('Unexpected request to ' + url);
+    });
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  }
+
+  it('shows old and modern files with the same basename and previews the old prompt and seed directly', async () => {
+    ctx.chat = [message()];
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue([file]);
+    const fetch = host();
+    const root = await mount();
+    expect(find(root, '.gal-badge').map(text)).toEqual(['2']);
+    await click(find(root, '.gal-fold-trigger')[0]);
+    const thumbs = find(root, '.gal-thumb');
+    const sources = thumbs.map(thumb => find(thumb, 'img')[0].props.src);
+    expect(sources).toEqual(expect.arrayContaining(['/' + key, '/user/images/' + encodeURIComponent(alpha) + '/' + file]));
+    fetch.mockClear();
+    await click(thumbs[sources.indexOf('/' + key)]);
+    await flush();
+    expect(openLightbox).toHaveBeenCalledWith(expect.objectContaining({
+      src: '/' + key, prompt: expect.stringMatching(/blue heron[\s\S]*Seed: 42/),
+    }));
+    expect(sidecarPathFor).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('lets the user open modern images while old file verification is pending, then adds old images to the open group', async () => {
+    ctx.chat = [message()];
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(['modern.png']);
+    let release!: (response: Response) => void;
+    const verification = new Promise<Response>(resolve => { release = resolve; });
+    const fetch = host();
+    fetch.mockImplementationOnce(async () => verification);
+    const root = await mount();
+    try {
+      expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/files/verify']);
+      expect(find(root, '.gal-badge').map(text)).toEqual(['1']);
+      await click(find(root, '.gal-fold-trigger')[0]);
+      expect(find(root, 'img').map(img => img.props.src))
+        .toEqual(['/user/images/' + encodeURIComponent(alpha) + '/modern.png']);
+    } finally {
+      release(Response.json({ [key]: true }));
+      await flush();
+    }
+    expect(find(root, '.gal-fold-trigger')).toHaveLength(1);
+    expect(find(root, '.gal-badge').map(text)).toEqual(['2']);
+    expect(find(root, 'img').map(img => img.props.src)).toContain('/' + key);
+  });
+
+  it('cancels a pending scan from the same button without issuing a second character listing', async () => {
+    ctx.characters = [{ name: 'Remote', avatar: 'Remote.png' }];
+    vi.mocked(listUserImageFolders).mockResolvedValue([]);
+    const fetch = host();
+    fetch.mockImplementationOnce((_url, init) => new Promise<Response>((_resolve, reject) => {
+      init.signal!.addEventListener('abort', () => reject(init.signal!.reason), { once: true });
+    }));
+    const root = await mount();
+    const button = find(root, '.gal-find-legacy')[0];
+    await click(button);
+    const actionLabel = () => [text(button), button.props.title, button.props['aria-label']].join(' ');
+    expect(actionLabel()).toContain('取消');
+    expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/characters/chats']);
+    const [{ signal }] = fetch.mock.calls.map(call => call[1]);
+    expect(signal!.aborted).toBe(false);
+    await click(button);
+    await flush();
+    expect(signal!.aborted).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(actionLabel()).not.toContain('取消');
+    expect(text(root)).toContain('已取消');
+    expect(await readLegacyIndex(ctx)).toEqual([]);
+  });
+
+  it('looks up an inactive character only on demand and remembers that result when the gallery reopens', async () => {
+    ctx.characters = [{ name: 'Remote', avatar: 'Remote.png' }];
+    vi.mocked(listUserImageFolders).mockResolvedValue([]);
+    const fetch = host();
+    const root = await mount();
+    expect(find(root, '.gal-badge')).toHaveLength(0);
+    expect(fetch).not.toHaveBeenCalled();
+    await click(find(root, '.gal-find-legacy')[0]);
+    await flush();
+    expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/characters/chats', '/api/chats/get', '/api/files/verify']);
+    expect(find(root, '.gal-fold-trigger').map(text).join('')).toContain('Remote');
+    expect(find(root, '.gal-badge').map(text)).toEqual(['1']);
+    fetch.mockClear();
+    const reopened = await mount();
+    expect(find(reopened, '.gal-badge').map(text)).toEqual(['1']);
+    expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/files/verify']);
+  });
+
+  it('recovers an existing original file without any surviving chat and finds it on the next visit', async () => {
+    ctx.name2 = '';
+    vi.mocked(listUserImageFolders).mockResolvedValue([]);
+    const fetch = host();
+    const root = await mount();
+    await click(find(root, '.gal-find-legacy')[0]);
+    await flush();
+    const input = Object.assign(find(root, '.gal-legacy-input')[0], {
+      click: vi.fn(), files: [new File(['synthetic png'], file, { type: 'image/png' })], value: file,
+    });
+    const picker = find(root, 'button').find(button => text(button).includes('从原图找回'))!;
+    await click(picker);
+    expect(input.click).toHaveBeenCalledOnce();
+    const selectFiles = input.props.onChange as (event: object) => void;
+    selectFiles({ target: input, currentTarget: input });
+    await flush();
+    expect(fetch.mock.calls.length).toBeGreaterThan(0);
+    expect(fetch.mock.calls.every(call => call[0] === '/api/files/verify')).toBe(true);
+    expect((await readLegacyIndex(ctx)).map(row => row.key)).toEqual([key]);
+    const reopened = await mount();
+    await click(find(reopened, '.gal-fold-trigger')[0]);
+    expect(find(reopened, 'img').map(img => img.props.src)).toEqual(['/' + key]);
+  });
+
+  it('prunes a file confirmed missing after it was previously indexed, preserving the modern gallery', async () => {
+    const files = new Set([key]);
+    host(files);
+    ctx.chat = [message()];
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(['modern.png']);
+    const root = await mount();
+    expect(find(root, '.gal-badge').map(text)).toEqual(['2']);
+    expect((await readLegacyIndex(ctx)).map(row => row.key)).toEqual([key]);
+    files.delete(key);
+    const reloaded = await mount();
+    expect(find(reloaded, '.gal-badge').map(text)).toEqual(['1']);
+    expect(await readLegacyIndex(ctx)).toEqual([]);
+    await click(find(reloaded, '.gal-fold-trigger')[0]);
+    expect(find(reloaded, 'img')[0].props.src).toContain('modern.png');
+  });
+
+  it('deletes the old copy through files/delete, removes its index entry and leaves the same-named modern image selectable', async () => {
+    const fetch = host();
+    ctx.chat = [message()];
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue([file]);
+    const root = await mount();
+    await click(find(root, '.gal-select-toggle')[0]);
+    await click(find(root, '.gal-fold-trigger')[0]);
+    const oldThumb = find(root, '.gal-thumb').find(thumb => find(thumb, 'img')[0].props.src === '/' + key)!;
+    await click(oldThumb);
+    fetch.mockClear();
+    await click(find(root, '.bbi-btn-danger')[0]);
+    await flush();
+    expect(fetch.mock.calls.map(([path, request]) => [path, JSON.parse(String(request.body))]))
+      .toEqual([['/api/files/delete', { path: key }]]);
+    expect(deleteImageFileOnly).not.toHaveBeenCalled();
+    expect(await readLegacyIndex(ctx)).toEqual([]);
+    expect(isImageMissing(key)).toBe(true);
+    expect(find(root, '.gal-badge').map(text)).toEqual(['1']);
+    expect(find(root, 'img')[0].props.src).toContain('/user/images/');
   });
 });

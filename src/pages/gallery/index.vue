@@ -4,14 +4,19 @@ import Icon from '@/components/Icon.vue';
 import { confirmDialog } from '@/components/confirm';
 import { imageDownloadFileName } from '@/floor/download';
 import { openLightbox } from '@/floor/lightbox';
+import { deleteUploadedFile } from '@/floor/upload';
 import { markImagesMissing, normalizeImagePath } from '@/floor/missingImages';
 import { deleteImageFileOnly, readStore, sidecarPathFor, type BbiImageSidecar } from '@/floor/storage';
 import { formatGenerationMeta, type GenerationMeta } from '@/generationMeta';
 import { mapLimit } from '@/pool';
-import { getContext } from '@/st/context';
+import { getContext, type STContext } from '@/st/context';
 import { formatPromptText, parseImageTagContent } from '@/st/imageTagRegex';
 import { ARTIST_PREVIEW_FOLDER, listUserImageFolders, listUserImages, probeUserImage } from '@/st/images';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { importLegacyFiles } from './legacyFileImport';
+import { scanLegacyChats } from './legacyChatScan';
+import { findMissingLegacyFiles } from './legacyFiles';
+import { collectLegacyImages, isLegacyImagePath, legacyIndexIsPersistent, readLegacyIndex, removeLegacyImages, saveLegacyImages, type LegacyImage } from './legacyImages';
 
 /**
  * 图库页 —— 按角色名分组浏览已生成的图片（GALLERY-STORAGE-DESIGN.md）。
@@ -53,6 +58,7 @@ interface GalleryImage {
   src: string;
   /** 另存文件名 */
   download: string;
+  legacy?: LegacyImage;
 }
 
 interface GalleryGroup {
@@ -69,6 +75,18 @@ const error = ref('');
 /** 部分目录读取失败的条数:整页不失败,但要如实说明少了几组。 */
 const partialFailed = ref(0);
 const query = ref('');
+const scanning = ref(false);
+const scanStatus = ref('');
+const temporaryIndex = ref(false);
+let scanController: AbortController | undefined;
+const importing = ref(false);
+const showFileRecovery = ref(false);
+const fileInput = ref<HTMLInputElement>();
+let importController: AbortController | undefined;
+onUnmounted(() => {
+  scanController?.abort();
+  importController?.abort();
+});
 
 /**
  * 静态路由 /user/images/* 服务端做 decodeURIComponent(users.js createRouteHandler),
@@ -111,17 +129,20 @@ function renderPrompt(rawTag: string, seed: number | null, meta?: GenerationMeta
  * 只扫当前这一个聊天:跨全库反查提示词曾评估过,单个角色的 chats 目录就能到 GB 级、
  * 且 /api/chats/get 整文件返回无分页,扫下去必然卡死。本聊天已在内存里,白拿。
  */
-function seedPromptsFromChat(): void {
-  const chat = getContext()?.chat;
+function seedPromptsFromChat(ctx: STContext | null): void {
+  const chat = ctx?.chat;
   if (!Array.isArray(chat)) return;
   const next = new Map(promptCache.value);
   for (const message of chat) {
+    if (!message || typeof message !== 'object') continue;
     const store = readStore(message);
     if (!store) continue;
     for (const bucket of Object.values(store)) {
+      if (!bucket || typeof bucket !== 'object') continue;
       for (const list of Object.values(bucket)) {
+        if (!Array.isArray(list)) continue;
         for (const entry of list) {
-          if (!entry?.path || !entry.prompt) continue;
+          if (typeof entry?.path !== 'string' || typeof entry.prompt !== 'string' || !entry.prompt || isLegacyImagePath(entry.path)) continue;
           next.set(normalizeImagePath(entry.path), renderPrompt(entry.prompt, entry.seed ?? null, entry.meta));
         }
       }
@@ -154,65 +175,216 @@ async function fetchSidecarPrompt(imagePath: string): Promise<string | null> {
   }
 }
 
-async function load(): Promise<void> {
+async function listModernGroups(): Promise<GalleryGroup[]> {
+  // 只列 /folders 报上来的目录:/api/images/list 对不存在的目录会 mkdir,
+  // 凭空猜名字会在 user/images 下攒出空文件夹。
+  const folders = (await listUserImageFolders()).filter(
+    folder => folder.startsWith(FOLDER_PREFIX) && folder !== ARTIST_PREVIEW_FOLDER,
+  );
+  const listings = await mapLimit(folders, REQUEST_CONCURRENCY, async folder => {
+    try {
+      return { folder, files: await listUserImages(folder) };
+    } catch (error) {
+      partialFailed.value++;
+      console.warn('[柏宝绘] 读取图库目录失败', folder, error);
+      return null;
+    }
+  });
+
+  const next: GalleryGroup[] = [];
+  for (const listing of listings) {
+    if (!listing?.files.length) continue; // 删空后的残留目录不占位
+    const { folder, files } = listing;
+    const name = folder.slice(FOLDER_PREFIX.length) || '未命名角色';
+    next.push({
+      folder,
+      name,
+      images: files.map(file => ({
+        file,
+        key: `user/images/${folder}/${file}`,
+        src: imageSrc(folder, file),
+        download: downloadName(name, file),
+      })),
+    });
+  }
+
+  return next;
+}
+
+async function loadLegacy(ctx: STContext, scanned: LegacyImage[]): Promise<LegacyImage[]> {
+  const saved = await readLegacyIndex(ctx);
+  const previous = new Map(saved.map(row => [row.key, row]));
+  const rows = new Map(previous);
+  const current = collectLegacyImages(ctx.chat ?? [], currentOwner(ctx));
+  for (const row of [...scanned, ...current]) {
+    const old = rows.get(row.key);
+    rows.set(row.key, old ? {
+      ...row, prompt: row.prompt || old.prompt, seed: row.seed ?? old.seed, createdAt: row.createdAt || old.createdAt,
+    } : row);
+  }
+  const missing = await findMissingLegacyFiles(ctx, [...rows.keys()]);
+  const keep: LegacyImage[] = [];
+  const changed: LegacyImage[] = [];
+  const expired: string[] = [];
+  for (const row of rows.values()) {
+    if (missing.has(row.key)) {
+      if (previous.has(row.key)) expired.push(row.key);
+      continue;
+    }
+    keep.push(row);
+    const old = previous.get(row.key);
+    if (!old || old.name !== row.name || old.prompt !== row.prompt || old.seed !== row.seed || old.createdAt !== row.createdAt) changed.push(row);
+  }
+  if (expired.length) await removeLegacyImages(ctx, expired);
+  if (changed.length) await saveLegacyImages(ctx, changed);
+  temporaryIndex.value = keep.length > 0 && !legacyIndexIsPersistent(ctx);
+  return keep.sort((a, b) => b.createdAt - a.createdAt);
+}
+
+function currentOwner(ctx: STContext | null): string {
+  const group = ctx?.groupId == null ? undefined : ctx.groups?.find(item => String(item.id) === String(ctx.groupId));
+  return (group?.name || ctx?.name2 || '').trim();
+}
+
+const collator = new Intl.Collator('zh-Hans-CN');
+function sortedGroups(list: GalleryGroup[], current: string): GalleryGroup[] {
+  return list.sort((a, b) => Number(b.name === current) - Number(a.name === current) || collator.compare(a.name, b.name));
+}
+
+function mergeGroups(modern: GalleryGroup[], legacy: LegacyImage[], current: string): GalleryGroup[] {
+  const byFolder = new Map(modern.map(group => [group.folder, { ...group, images: [...group.images] }]));
+  for (const row of legacy) {
+    const name = row.name || '未命名角色';
+    const folder = FOLDER_PREFIX + name;
+    // ST 在上传时会去掉角色文件夹中的非法字符。优先合入宿主实际列出的目录。
+    const diskFolder = folder.replace(/[<>:"\/\\|?*\u0000-\u001f\u0080-\u009f]/g, '').replace(/[. ]+$/, '');
+    let group = byFolder.get(folder) ?? byFolder.get(diskFolder);
+    if (!group) {
+      group = { folder, name, images: [] };
+      byFolder.set(folder, group);
+    }
+    const file = row.key.slice('user/files/'.length);
+    group.images.push({
+      file, key: row.key, src: '/user/files/' + encodeURIComponent(file),
+      download: downloadName(name, file), legacy: row,
+    });
+  }
+  return sortedGroups([...byFolder.values()], current);
+}
+
+async function load(scanned: LegacyImage[] = [], ctx = getContext(), refreshed?: Promise<GalleryGroup[]>): Promise<void> {
+  if (loading.value) return;
   loading.value = true;
   error.value = '';
-  partialFailed.value = 0;
-  // 刷新时重扫当前聊天:期间可能又生成了几张图,也可能切了聊天
-  seedPromptsFromChat();
+  if (!refreshed) partialFailed.value = 0;
   try {
-    // 只列 /folders 报上来的目录:/api/images/list 对不存在的目录会 mkdir,
-    // 凭空猜名字会在 user/images 下攒出空文件夹。
-    const folders = (await listUserImageFolders()).filter(
-      folder => folder.startsWith(FOLDER_PREFIX) && folder !== ARTIST_PREVIEW_FOLDER,
-    );
-    const listings = await mapLimit(folders, REQUEST_CONCURRENCY, async folder => {
-      try {
-        return { folder, files: await listUserImages(folder) };
-      } catch (error) {
-        partialFailed.value++;
-        console.warn('[柏宝绘] 读取图库目录失败', folder, error);
-        return null;
-      }
+    seedPromptsFromChat(ctx);
+    const current = currentOwner(ctx);
+    const modernGroups = (refreshed ?? listModernGroups()).then(next => {
+      // 旧图库可能包含数千张图片，已列出的新图可先浏览。
+      if (!groups.value.length && next.length) groups.value = sortedGroups([...next], current);
+      return next;
     });
-
-    const next: GalleryGroup[] = [];
-    for (const listing of listings) {
-      if (!listing?.files.length) continue; // 删空后的残留目录不占位
-      const { folder, files } = listing;
-      const name = folder.slice(FOLDER_PREFIX.length) || '未命名角色';
-      next.push({
-        folder,
-        name,
-        images: files.map(file => ({
-          file,
-          key: `user/images/${folder}/${file}`,
-          src: imageSrc(folder, file),
-          download: downloadName(name, file),
-        })),
-      });
-    }
-
-    // 当前聊天角色排最前,其余按名字排序——刚生成的图不用翻着找。
-    const current = getContext()?.name2?.trim() ?? '';
-    const collator = new Intl.Collator('zh-Hans-CN');
-    next.sort((a, b) => {
-      const rank = Number(b.name === current) - Number(a.name === current);
-      return rank || collator.compare(a.name, b.name);
-    });
-    groups.value = next;
-    // ⚠ 暂时禁用分组体积统计:作者不满意当前方案——逐张 HEAD 读 Content-Length,
-    // 请求数随图库规模线性增长,进一次图库就是几百上千个后台请求。
-    // 体积相关的计算、模板、CSS 与测试全部原样保留,恢复时解注下面这一行即可。
-    // void measureSizes(next);
+    const [modern, legacy] = await Promise.allSettled([modernGroups, ctx ? loadLegacy(ctx, scanned) : Promise.resolve([])]);
+    const errors: string[] = [];
+    if (modern.status === 'rejected') errors.push('角色目录读取失败，可重新读取图库。');
+    if (legacy.status === 'rejected') errors.push('旧图读取失败，可稍后重试。');
+    error.value = errors.join(' ');
+    groups.value = mergeGroups(modern.status === 'fulfilled' ? modern.value : [], legacy.status === 'fulfilled' ? legacy.value : [], current);
   } catch (e) {
-    error.value = e instanceof Error ? e.message : String(e);
+    console.warn('[柏宝绘] 读取图库失败', e);
+    error.value = '暂时无法读取图库，请稍后重试。';
   } finally {
     loading.value = false;
   }
 }
 
-onMounted(load);
+onMounted(() => load());
+
+async function findOldImages(): Promise<void> {
+  if (importing.value) { importController?.abort(); return; }
+  if (scanning.value) {
+    scanController?.abort();
+    return;
+  }
+  const ctx = getContext();
+  if (!ctx || loading.value || deleting.value) return;
+  const controller = new AbortController();
+  scanController = controller;
+  scanning.value = true;
+  scanStatus.value = '正在读取聊天列表…';
+  showFileRecovery.value = false;
+  partialFailed.value = 0;
+  const refreshed = listModernGroups();
+  // 若用户中途取消，目录请求仍可独立结束。
+  void refreshed.catch(() => {});
+  const found = new Map<string, LegacyImage>();
+  try {
+    const { failed } = await scanLegacyChats(ctx, (messages, owner) => {
+      for (const row of collectLegacyImages(messages, owner)) found.set(row.key, row);
+    }, (done, total) => {
+      scanStatus.value = `已查找 ${done} / ${total} 个聊天`;
+    }, controller.signal);
+    if (controller.signal.aborted) return;
+    scanStatus.value = '正在核对旧图文件…';
+    await load([...found.values()], ctx, refreshed);
+    const count = groups.value.reduce((n, group) => n + group.images.filter(image => image.legacy && found.has(image.key)).length, 0);
+    scanStatus.value = `本次找到 ${count} 张旧图。` + (failed ? `有 ${failed} 项聊天或列表未能读取，可稍后重试。` : '');
+  } catch (e) {
+    if (!controller.signal.aborted) {
+      console.warn('[柏宝绘] 查找旧图中断', e);
+      scanStatus.value = '聊天未能读完，可稍后重试。';
+    }
+  } finally {
+    if (controller.signal.aborted) scanStatus.value = '已取消查找。';
+    scanning.value = false;
+    scanController = undefined;
+    showFileRecovery.value = true;
+  }
+}
+
+async function recoverFromFiles(event: Event): Promise<void> {
+  const input = event.target as HTMLInputElement;
+  const files = Array.from(input.files ?? []);
+  input.value = '';
+  const ctx = getContext();
+  if (!files.length || !ctx || importing.value || scanning.value || deleting.value || loading.value) return;
+  const controller = new AbortController();
+  importController = controller;
+  importing.value = true;
+  try {
+    const known = await readLegacyIndex(ctx);
+    const result = await importLegacyFiles(ctx, files, known, controller.signal, (done, total) => {
+      scanStatus.value = `正在找回原图 ${done} / ${total}`;
+    });
+    if (result.rows.length) {
+      await saveLegacyImages(ctx, result.rows);
+      const existing = new Map<string, LegacyImage>();
+      const modern = groups.value.map(group => ({
+        ...group,
+        images: group.images.filter(image => {
+          if (image.legacy) existing.set(image.key, image.legacy);
+          return !image.legacy;
+        }),
+      })).filter(group => group.images.length);
+      for (const row of result.rows) existing.set(row.key, row);
+      const legacy = [...existing.values()].sort((a, b) => b.createdAt - a.createdAt);
+      groups.value = mergeGroups(modern, legacy, currentOwner(ctx));
+      temporaryIndex.value = !legacyIndexIsPersistent(ctx);
+    }
+    const detail = [controller.signal.aborted ? '已停止。' : '', `已收录 ${result.rows.length} 张旧图。`];
+    if (result.restored) detail.push(`其中 ${result.restored} 张已从所选文件恢复。`);
+    if (result.ignored) detail.push(`${result.ignored} 个文件重名或不符合旧版文件名。`);
+    if (result.unverified || result.failed) detail.push(`${result.unverified + result.failed} 个文件未能处理，可重试。`);
+    scanStatus.value = detail.join('');
+  } catch (e) {
+    console.warn('[柏宝绘] 从原图找回失败', e);
+    scanStatus.value = '暂时无法从所选文件找回旧图，请稍后重试。';
+  } finally {
+    importController = undefined;
+    importing.value = false;
+  }
+}
 
 /* —— 体积统计(⚠ 暂时禁用:load() 里的 measureSizes 调用已注释,理由见该处) —— */
 
@@ -421,7 +593,7 @@ function onThumbClick(image: GalleryImage): void {
  * 就地从列表摘掉(不重新 load,免得把用户的展开态和已加载批次全重置)、清理体积缓存。
  */
 async function deleteSelected(): Promise<void> {
-  if (!selectedCount.value || deleting.value) return;
+  if (!selectedCount.value || deleting.value || scanning.value || importing.value || loading.value) return;
   const targets = groups.value
     .flatMap(group => group.images)
     .filter(image => selected.value.has(image.key));
@@ -430,7 +602,7 @@ async function deleteSelected(): Promise<void> {
   const ok = await confirmDialog({
     title: `删除 ${targets.length} 张图片`,
     text:
-      `将从磁盘删除这 ${targets.length} 张图片及其提示词侧写文件，无法恢复。\n\n` +
+      `将从磁盘删除这 ${targets.length} 张原图及已有的提示词侧写文件，无法恢复。\n\n` +
       '聊天记录不会被改动：楼层卡片会显示「图片文件已删除」并退回可重新生成的状态。',
     confirmText: '删除',
     tone: 'danger',
@@ -445,7 +617,8 @@ async function deleteSelected(): Promise<void> {
         // 传 key 而非 src:src 是给 <img> 用的逐段编码路径,而删除接口要的是解码后的
         // 磁盘路径(ST /api/images/delete 直接 path.join,不做 decodeURIComponent)。
         // key 与 markImagesMissing / sizes 同一口径,中文目录名不会打偏到 404。
-        await deleteImageFileOnly(image.key);
+        if (image.legacy) await deleteUploadedFile(image.key);
+        else await deleteImageFileOnly(image.key);
         return { key: image.key, ok: true };
       } catch (e) {
         console.warn('[柏宝绘] 删除图片失败', image.key, e);
@@ -466,6 +639,9 @@ async function deleteSelected(): Promise<void> {
       const nextSizes = new Map(sizes.value);
       done.forEach(key => nextSizes.delete(key));
       sizes.value = nextSizes;
+      const removedLegacy = [...done].filter(isLegacyImagePath);
+      const ctx = getContext();
+      if (ctx && removedLegacy.length) await removeLegacyImages(ctx, removedLegacy);
     }
 
     selected.value = new Set([...selected.value].filter(key => !done.has(key)));
@@ -488,7 +664,7 @@ const pending = ref('');
  * props 不是响应式的,晚到的提示词补不进去。
  */
 async function open(image: GalleryImage): Promise<void> {
-  let prompt = promptCache.value.get(image.key);
+  let prompt = image.legacy ? renderPrompt(image.legacy.prompt, image.legacy.seed) : promptCache.value.get(image.key);
   if (prompt === undefined) {
     pending.value = image.key;
     try {
@@ -507,8 +683,10 @@ async function open(image: GalleryImage): Promise<void> {
   <section class="bbi-page">
     <div class="bbi-page-head">
       <h2 class="bbi-title bbi-title-sub">图库</h2>
-      <button class="gal-icon-btn" type="button" title="重新读取" :disabled="loading" @click="load">
+      <button class="bbi-btn bbi-btn-sm gal-icon-btn gal-find-legacy" type="button" title="重新读取图库并查找旧图"
+        :disabled="loading || deleting" @click="findOldImages">
         <Icon name="refresh" />
+        {{ importing ? '停止找回' : scanning ? '取消查找' : '查找旧图' }}
       </button>
     </div>
     <hr class="bbi-rule" />
@@ -550,7 +728,7 @@ async function open(image: GalleryImage): Promise<void> {
       <button
         class="bbi-btn bbi-btn-sm bbi-btn-danger"
         type="button"
-        :disabled="!selectedCount || deleting"
+        :disabled="!selectedCount || deleting || scanning || importing || loading"
         @click="deleteSelected"
       >
         <Icon name="trash" />
@@ -558,6 +736,14 @@ async function open(image: GalleryImage): Promise<void> {
       </button>
     </div>
 
+    <p v-if="scanStatus" class="gal-state-inline" role="status">{{ scanStatus }}</p>
+    <div v-if="showFileRecovery && !scanning" class="gal-file-recovery">
+      <span>聊天已删除？可选择保留原文件名的图片。缺少的原图会从所选文件恢复。</span>
+      <button class="bbi-btn bbi-btn-sm" type="button" :disabled="importing || loading || deleting" @click="fileInput?.click()">从原图找回</button>
+      <input ref="fileInput" type="file" class="gal-legacy-input" multiple accept="image/*,.jxl,.avif,.apng" hidden @change="recoverFromFiles" />
+    </div>
+    <p v-if="temporaryIndex" class="gal-warn">当前浏览器只能临时保存旧图索引。重新打开后，可再次查找旧图。</p>
+    <p v-if="error && groups.length" class="gal-warn">{{ error }}</p>
     <p v-if="partialFailed" class="gal-warn">
       有 {{ partialFailed }} 个角色目录读取失败，未在下方列出（详情见控制台）。
     </p>
@@ -568,17 +754,17 @@ async function open(image: GalleryImage): Promise<void> {
       <p class="gal-state-title">正在读取图库…</p>
     </div>
 
-    <div v-else-if="error" class="gal-state">
+    <div v-else-if="error && !groups.length" class="gal-state">
       <Icon name="gallery" :size="34" />
       <p class="gal-state-title">读取失败</p>
       <p class="gal-state-hint">{{ error }}</p>
-      <button class="bbi-btn bbi-btn-sm" type="button" @click="load"><Icon name="refresh" /> 重试</button>
+      <button class="bbi-btn bbi-btn-sm" type="button" @click="load()"><Icon name="refresh" /> 重试</button>
     </div>
 
     <div v-else-if="!groups.length" class="gal-state">
       <Icon name="gallery" :size="34" />
       <p class="gal-state-title">还没有图片</p>
-      <p class="gal-state-hint">在聊天里生成图片后，会按角色自动归类到这里。</p>
+      <p class="gal-state-hint">新生成的图片会按角色显示。要找回 v0.2.4 之前的图片，点「查找旧图」。</p>
     </div>
 
     <p v-else-if="!filtered.length" class="gal-state-inline">没有匹配「{{ query }}」的角色。</p>
@@ -626,7 +812,7 @@ async function open(image: GalleryImage): Promise<void> {
           <div class="gal-fold-inner">
             <div v-if="mounted.has(group.folder)" class="gal-fold-body">
               <ul class="gal-grid">
-                <li v-for="image in visibleImages(group)" :key="image.file" class="gal-cell">
+                <li v-for="image in visibleImages(group)" :key="image.key" class="gal-cell">
                   <button
                     class="gal-thumb"
                     :class="{
@@ -666,31 +852,11 @@ async function open(image: GalleryImage): Promise<void> {
 </template>
 
 <style scoped>
-/* —— 题首右侧刷新 —— */
-.gal-icon-btn {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--bbi-radius-sm);
-  background: transparent;
-  color: var(--bbi-ink-muted);
-  cursor: pointer;
-  transition:
-    color 0.15s,
-    background 0.15s;
-}
-.gal-icon-btn:hover:not(:disabled) {
-  color: var(--bbi-accent);
-  background: var(--bbi-surface-2);
-}
-.gal-icon-btn:disabled {
-  cursor: default;
-  opacity: 0.5;
+/* —— 题首操作与查找结果 —— */
+.gal-find-legacy { margin-inline-start: auto; }
+.gal-file-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--bbi-ink-muted); }
+@media (pointer: coarse) {
+  .gal-find-legacy, .gal-file-recovery button { min-height: 44px; }
 }
 
 /* —— 工具条 —— */

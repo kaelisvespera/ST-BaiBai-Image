@@ -89,4 +89,4 @@ https://github.com/kaelisvespera/ST-BaiBai-Image
 
 ---
 
-作者：柏柏 · 欢迎反馈与建议。
+作者：柏柏 / kaelisvespera · 欢迎反馈与建议。
