@@ -47,4 +47,29 @@ describe('画师串备份范围与兼容性', () => {
     }, { level: 0 });
     await expect(parseArtistBackupZip(bytes, [])).rejects.toThrow('超过限制');
   });
+
+  it('只导入勾选的画师串，并在覆盖同名时保留出图方案引用的 ID', async () => {
+    const keep = newNaiArtist('A');
+    const local = newNaiArtist('本地画师');
+    const target = [keep, local];
+    const archive = await parseArtistBackupZip(zipSync({
+      'manifest.json': manifest([
+        { name: 'A', prompt: 'artist:a' },
+        { name: 'B', prompt: 'artist:b' },
+      ]),
+    }), target);
+
+    const merged = await applyArtistBackupImport(archive, 'skip', target, [], [], [], undefined, {
+      selectedIndices: new Set([1]),
+    });
+    expect(merged).toMatchObject({ imported: 1, overwritten: 0, skipped: 0 });
+    expect(target.map(artist => artist.name)).toEqual(['A', '本地画师', 'B']);
+
+    const replaced = await applyArtistBackupImport(archive, 'overwrite', target, [], [], [], undefined, {
+      mode: 'replace',
+      selectedIndices: new Set([0]),
+    });
+    expect(replaced).toMatchObject({ imported: 1 });
+    expect(target).toEqual([expect.objectContaining({ id: keep.id, name: 'A', prompt: 'artist:a' })]);
+  });
 });

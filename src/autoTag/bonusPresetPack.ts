@@ -2249,5 +2249,1675 @@ export default [
     "enabled": true,
     "builtin": false,
     "prompt": "【私密限定 · 天光空房间的最后一道光】一间几乎搬空的房间，只剩窗、一面剥落的墙与地上一块旧布。太阳快落山，最后一道长光从窗里斜进来，把墙照成暖橙、其余全是深灰；角色坐在地上的旧布上，只穿着一件宽松的薄衣，膝盖曲起、双臂环着腿，侧脸朝着那道将熄的光，头发被风吹得轻轻动，脸上是那种什么都不想想的空白。极简、安静、告别感的画面。参考词感：((an almost empty room with the last light coming in)), nsfw, only a window a peeling wall and an old cloth on the floor, low sun pouring one long band of warm orange across the wall with deep grey elsewhere, sitting on the cloth in a loose thin garment with knees drawn up and arms around them, profile toward the fading light, hair stirring slightly in a draft, a completely blank expression, minimal quiet with a sense of farewell."
+  },
+  {
+    "id": "bn_photo_daily_01",
+    "name": "街角抓拍 · 被偷拍的一瞬",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 街角抓拍】成片本身是一張被朋友隨手拍下的街頭照片：角色與身邊人並肩走路，正聊得投入，完全沒注意鏡頭；一人側頭笑、另一人抬手比劃。前景由路人肩膀或店門框自然遮住一角，午後街道柔光，像真實保存下來的生活瞬間。畫面只呈現照片，不出現拍照者、手機或相機。參考詞感：finished candid street photograph, two people unaware of the camera, mid-conversation, natural laughter, foreground obstruction, spontaneous snapshot, soft afternoon light, no visible photographer or camera.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_02",
+    "name": "失焦自拍 · 誤觸快門",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 誤觸快門】成片本身就是一張意外按下快門的前置鏡頭自拍：角色與身邊人靠得很近，兩張臉被裁掉一部分，畫面略微失焦、傾斜，手指或袖口不小心遮住鏡頭一角，燈光拖出短短的模糊光痕。仍看得出親密表情，不要糊到完全認不出人。這是手機鏡頭拍到的畫面，手機不入鏡。參考詞感：accidental front-camera selfie photograph, smartphone camera viewpoint, two people close to lens, slightly out of focus, tilted framing, fingertip partly covering lens, subtle motion blur, phone itself out of frame.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_03",
+    "name": "拍立得 · 一人一手拼成心",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 拍立得合心】一張已沖印完成的白邊拍立得照片：角色與身邊人肩靠肩、直視鏡頭，各舉一隻手，在兩人中間拼成完整愛心；手勢清楚、兩張臉都入鏡，笑得自然。略暖的直閃光、輕微膠片顆粒、簡潔背景。畫面是拍立得照片成品，不出現拍立得相機或拍照過程。參考詞感：finished instant Polaroid photograph, two people facing the lens, one hand each forming one complete heart together, clear hands and faces, relaxed smiles, white photo border, gentle direct flash, subtle film grain, no camera visible.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_04",
+    "name": "四格自拍亭 · 四種默契",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 自拍亭四格】畫面本身是一張完整的直式四格自拍亭相紙，不是拍攝亭內的場景。四格由上至下依序是：兩人正常微笑、一起裝可愛貓爪、轉頭互相對視、輕輕親吻；同一角色與同一位同行者、，表情和動作逐格變化。每格邊界清晰，恰好四格，不多出第五格。參考詞感：finished vertical four-frame photo booth strip, same two people in every panel, smiling, playful cat-paw pose, looking at each other, gentle kiss, exactly four distinct panels, clear panel borders, no booth or camera visible.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_05",
+    "name": "Y2K 自拍 · 銀色閃光與貼紙",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · Y2K 自拍】成片本身是一張早期數位相機或翻蓋手機拍下的 Y2K 雙人自拍：角色與身邊人靠近前置鏡頭，兩張臉佔據畫面中央，直閃帶來明亮高光；銀色亮片、彩色塑膠飾物和小貼紙營造千禧年派對感。可有模糊的日期戳風格裝飾，但不要生成可讀文字或品牌標誌。鏡頭就是觀看者視角，拍照設備不入鏡。參考詞感：finished Y2K digital-camera selfie, front-facing camera viewpoint, two friends close to lens, early-2000s party aesthetic, direct flash, silver glitter, colorful plastic accessories, playful stickers, nostalgic compact-camera look, no visible device, no legible text.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_06",
+    "name": "暗場自拍 · 電影開場前",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 電影院開場前】成片本身是一張電影院裡的低光自拍：角色與身邊人坐在相鄰座位，靠近手機前置鏡頭，兩張臉被微弱的銀幕冷光照亮；身後座椅與零星觀眾化成暗色背景，手邊有爆米花或飲料。低照度但五官清楚，神情安靜期待；銀幕內容不入鏡，手機不出現在照片裡。參考詞感：finished cinema selfie before the film, front-camera viewpoint, two people seated together looking into the lens, dim blue screen glow on faces, dark theater seats, popcorn and drinks, low light but readable faces, no visible phone, no movie screen content.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_07",
+    "name": "日常自拍 · 一人對鏡頭一人忙碌",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 忙碌中的自拍】成片本身是一張手機前置鏡頭自拍：角色的臉在前景清晰入鏡、自然看向鏡頭；身邊人留在背景，正專心沖咖啡、翻書、整理桌面或挑選唱片，沒有看鏡頭。前後景都能辨認，背景活動略柔，像熟悉日常裡順手留下的一張照片。觀看者就是手機鏡頭，手機不入鏡，不要畫成角色拿手機給旁人看的場景。參考詞感：finished casual selfie photograph, smartphone front-camera viewpoint, one person looking into the lens in foreground, companion absorbed in an everyday activity in the background, making coffee or reading, natural candid moment, clear depth separation, phone out of frame.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_08",
+    "name": "餐桌自拍 · 開飯前一刻",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 餐桌自拍】成片本身是一張開飯前的手機自拍：角色與身邊人坐在餐桌旁，靠近前置鏡頭，兩人自然看向鏡頭微笑；桌上有剛上桌的家常菜、碗筷與飲料，一人手裡拿著筷子或舉起杯子。暖而清爽的室內燈光，食物和人物都清楚，桌面不遮臉。鏡頭就是觀看者視角，手機不入鏡。參考詞感：finished dining-table selfie, front-facing smartphone camera viewpoint, two people looking into lens, fresh home-cooked meal, bowls and chopsticks, one person holding chopsticks or a drink, relaxed smiles, cozy clean indoor light, faces unobstructed, no phone visible.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_09",
+    "name": "生日照片 · 蛋糕前許願",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 生日許願】成片本身是一張生日紀念照片：角色坐在生日蛋糕前閉眼許願，雙手合十或輕握在胸前；身邊人也入鏡，靠近角色一起看向鏡頭，像由畫外朋友替兩人拍下。燭光映亮臉龐，背景有少量氣球與暖色燈串，親密自然，不出現可讀的蛋糕文字。只呈現照片成品，不要畫出拍照者或拍照設備。參考詞感：finished birthday snapshot, one person making a wish before a candlelit cake, companion beside them in frame, warm candlelight on faces, a few balloons and fairy lights, intimate celebration, no visible photographer or device, no readable text.",
+    "builtin": false
+  },
+  {
+    "id": "bn_photo_daily_10",
+    "name": "新年自拍 · 煙火下合照",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 新年煙火】成片本身就是一張新年雙人自拍：角色與身邊人肩並肩靠近手機前置鏡頭，兩人看向鏡頭，夜空煙火在身後綻放；人物臉部由柔和補光與煙火反光照亮，保留夜色，煙火有層次但不遮臉。手機鏡頭是觀看者視角，手機不入鏡；不要畫成旁人拍攝角色自拍的場面。參考詞感：finished New Year couple selfie, front-camera viewpoint, two people close to lens looking at it, fireworks blooming behind them, faces softly lit by fill light and fireworks, festive night snapshot, phone out of frame, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_01",
+    "name": "阿爾巴尼亞 · 培拉特白色奧斯曼老城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 阿爾巴尼亞】成片本身是一張已拍好的旅行照片，培拉特白色奧斯曼老城與城堡山。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採石巷俯瞰屋舍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 阿爾巴尼亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 石巷俯瞰屋舍, warm stone tones, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_02",
+    "name": "安道爾 · 安道爾城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 安道爾】成片本身是一張已拍好的旅行照片，安道爾城的山谷與石屋。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採山城觀景台合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 安道爾, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 山城觀景台合照, clear Pyrenean light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_03",
+    "name": "奧地利 · 維也納美泉宮花園",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 奧地利】成片本身是一張已拍好的旅行照片，維也納美泉宮花園。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採噴泉前半身自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 奧地利, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 噴泉前半身自拍, formal garden symmetry, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_04",
+    "name": "白俄羅斯 · 明斯克勝利廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 白俄羅斯】成片本身是一張已拍好的旅行照片，明斯克勝利廣場與方尖碑。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場邊散步抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 白俄羅斯, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場邊散步抓拍, wide open square, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_05",
+    "name": "比利時 · 布魯塞爾大廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 比利時】成片本身是一張已拍好的旅行照片，布魯塞爾大廣場的金色行會屋。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採傍晚抬頭看建築，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 比利時, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 傍晚抬頭看建築, golden-hour facade, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_06",
+    "name": "波斯尼亞與黑塞哥維那 · 莫斯塔爾古橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 波斯尼亞與黑塞哥維那】成片本身是一張已拍好的旅行照片，莫斯塔爾古橋與內雷特瓦河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採河岸回頭合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 波斯尼亞與黑塞哥維那, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 河岸回頭合照, emerald river, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_07",
+    "name": "保加利亞 · 里拉修道院",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 保加利亞】成片本身是一張已拍好的旅行照片，里拉修道院的彩色拱廊。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採拱廊前旅行照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 保加利亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 拱廊前旅行照, painted arches, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_08",
+    "name": "克羅地亞 · 杜布羅夫尼克古城紅瓦屋頂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 克羅地亞】成片本身是一張已拍好的旅行照片，杜布羅夫尼克古城紅瓦屋頂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城牆觀景點自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 克羅地亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城牆觀景點自拍, Adriatic blue, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_09",
+    "name": "捷克 · 布拉格查理大橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 捷克】成片本身是一張已拍好的旅行照片，布拉格查理大橋與城堡天際線。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採橋上清晨合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 捷克, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 橋上清晨合照, misty morning, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_10",
+    "name": "丹麥 · 哥本哈根新港彩色房屋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 丹麥】成片本身是一張已拍好的旅行照片，哥本哈根新港彩色房屋。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採運河邊拿咖啡自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 丹麥, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 運河邊拿咖啡自拍, soft Nordic daylight, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_11",
+    "name": "愛沙尼亞 · 塔林中世紀老城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 愛沙尼亞】成片本身是一張已拍好的旅行照片，塔林中世紀老城與亞歷山大涅夫斯基主教座堂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採觀景台遠望屋頂，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 愛沙尼亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 觀景台遠望屋頂, crisp northern light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_12",
+    "name": "芬蘭 · 赫爾辛基大教堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 芬蘭】成片本身是一張已拍好的旅行照片，赫爾辛基大教堂與參議院廣場。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場階梯上的合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 芬蘭, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場階梯上的合照, pale winter light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_13",
+    "name": "法國 · 巴黎艾菲爾鐵塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 法國】成片本身是一張已拍好的旅行照片，巴黎艾菲爾鐵塔與塞納河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採河岸自拍入鏡鐵塔，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 法國, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 河岸自拍入鏡鐵塔, Parisian dusk, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_14",
+    "name": "德國 · 科隆大教堂雙塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 德國】成片本身是一張已拍好的旅行照片，科隆大教堂雙塔。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場仰拍合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 德國, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場仰拍合照, dramatic Gothic silhouette, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_15",
+    "name": "希臘 · 雅典衛城帕德嫩神廟",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 希臘】成片本身是一張已拍好的旅行照片，雅典衛城帕德嫩神廟。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採石階邊逆光合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 希臘, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 石階邊逆光合照, sunlit marble, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_16",
+    "name": "匈牙利 · 布達佩斯國會大廈",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 匈牙利】成片本身是一張已拍好的旅行照片，布達佩斯國會大廈與多瑙河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採河岸藍調時刻自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 匈牙利, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 河岸藍調時刻自拍, blue-hour reflections, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_17",
+    "name": "冰島 · 斯科加瀑布",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 冰島】成片本身是一張已拍好的旅行照片，斯科加瀑布與水霧。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採瀑布旁水霧合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 冰島, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 瀑布旁水霧合照, mist and moss, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_18",
+    "name": "愛爾蘭 · 莫赫懸崖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 愛爾蘭】成片本身是一張已拍好的旅行照片，莫赫懸崖與大西洋。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採安全觀景步道抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 愛爾蘭, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 安全觀景步道抓拍, windy coastal light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_19",
+    "name": "意大利 · 羅馬競技場外觀",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 意大利】成片本身是一張已拍好的旅行照片，羅馬競技場外觀。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採石牆前街拍自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 意大利, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 石牆前街拍自拍, warm Roman stone, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_20",
+    "name": "拉脫維亞 · 里加黑頭宮",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 拉脫維亞】成片本身是一張已拍好的旅行照片，里加黑頭宮與老城廣場。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場散步合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 拉脫維亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場散步合照, storybook square, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_21",
+    "name": "列支敦士登 · 瓦杜茲城堡俯瞰萊茵河谷",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 列支敦士登】成片本身是一張已拍好的旅行照片，瓦杜茲城堡俯瞰萊茵河谷。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採山坡觀景合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 列支敦士登, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 山坡觀景合照, alpine valley, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_22",
+    "name": "立陶宛 · 維爾紐斯老城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 立陶宛】成片本身是一張已拍好的旅行照片，維爾紐斯老城與格迪米納斯塔。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採紅瓦屋頂前自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 立陶宛, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 紅瓦屋頂前自拍, soft pastel rooftops, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_23",
+    "name": "盧森堡 · 盧森堡市阿道夫橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 盧森堡】成片本身是一張已拍好的旅行照片，盧森堡市阿道夫橋與佩特羅斯峽谷。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採橋上遠景合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 盧森堡, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 橋上遠景合照, deep green gorge, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_24",
+    "name": "馬爾他 · 瓦萊塔大港",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 馬爾他】成片本身是一張已拍好的旅行照片，瓦萊塔大港與聖約翰副主教座堂外觀。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海港城牆邊自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 馬爾他, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海港城牆邊自拍, limestone and sea, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_25",
+    "name": "摩爾多瓦 · 基希訥烏凱旋門",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 摩爾多瓦】成片本身是一張已拍好的旅行照片，基希訥烏凱旋門與大教堂公園。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採公園散步抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 摩爾多瓦, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 公園散步抓拍, bright civic square, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_26",
+    "name": "摩納哥 · 蒙地卡羅賭場廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 摩納哥】成片本身是一張已拍好的旅行照片，蒙地卡羅賭場廣場。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場前時尚合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 摩納哥, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場前時尚合照, glossy Riviera light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_27",
+    "name": "黑山 · 科托爾灣",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 黑山】成片本身是一張已拍好的旅行照片，科托爾灣與古城城牆。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城牆觀景台自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 黑山, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城牆觀景台自拍, dramatic bay, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_28",
+    "name": "荷蘭 · 阿姆斯特丹運河",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 荷蘭】成片本身是一張已拍好的旅行照片，阿姆斯特丹運河與窄身山形屋。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採運河橋上自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 荷蘭, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 運河橋上自拍, overcast canal reflections, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_29",
+    "name": "北馬其頓 · 奧赫里德湖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 北馬其頓】成片本身是一張已拍好的旅行照片，奧赫里德湖與聖約翰教堂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採湖畔回頭合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 北馬其頓, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 湖畔回頭合照, clear lake blue, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_30",
+    "name": "挪威 · 卑爾根布呂根木屋碼頭",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 挪威】成片本身是一張已拍好的旅行照片，卑爾根布呂根木屋碼頭。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採木屋前雨後合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 挪威, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 木屋前雨後合照, wet timber colors, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_31",
+    "name": "波蘭 · 克拉科夫中央集市廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 波蘭】成片本身是一張已拍好的旅行照片，克拉科夫中央集市廣場與聖母聖殿。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場邊旅行自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 波蘭, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場邊旅行自拍, warm historic square, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_32",
+    "name": "葡萄牙 · 里斯本貝倫塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 葡萄牙】成片本身是一張已拍好的旅行照片，里斯本貝倫塔與塔霍河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採河岸逆光合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 葡萄牙, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 河岸逆光合照, Atlantic sunset, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_33",
+    "name": "羅馬尼亞 · 布拉索夫黑教堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 羅馬尼亞】成片本身是一張已拍好的旅行照片，布拉索夫黑教堂與喀爾巴阡山背景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場上回頭抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 羅馬尼亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場上回頭抓拍, mountain-town light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_34",
+    "name": "俄羅斯 · 莫斯科聖巴西爾大教堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 俄羅斯】成片本身是一張已拍好的旅行照片，莫斯科聖巴西爾大教堂與紅場。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採紅場邊仰拍合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 俄羅斯, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 紅場邊仰拍合照, bold colorful domes, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_35",
+    "name": "聖馬力諾 · 瓜伊塔塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 聖馬力諾】成片本身是一張已拍好的旅行照片，瓜伊塔塔與蒂塔諾山山脊。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採古塔前紀念照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 聖馬力諾, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 古塔前紀念照, high ridge panorama, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_36",
+    "name": "塞爾維亞 · 貝爾格勒卡萊梅格丹堡壘",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 塞爾維亞】成片本身是一張已拍好的旅行照片，貝爾格勒卡萊梅格丹堡壘與薩瓦河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城牆邊黃昏合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 塞爾維亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城牆邊黃昏合照, river confluence, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_37",
+    "name": "斯洛伐克 · 布拉提斯拉瓦城堡俯瞰多瑙河",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 斯洛伐克】成片本身是一張已拍好的旅行照片，布拉提斯拉瓦城堡俯瞰多瑙河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城堡露台自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 斯洛伐克, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城堡露台自拍, bright river view, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_38",
+    "name": "斯洛維尼亞 · 布萊德湖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 斯洛維尼亞】成片本身是一張已拍好的旅行照片，布萊德湖與湖心教堂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採湖邊木棧道合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 斯洛維尼亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 湖邊木棧道合照, alpine lake reflection, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_39",
+    "name": "西班牙 · 巴塞隆納聖家堂外觀",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 西班牙】成片本身是一張已拍好的旅行照片，巴塞隆納聖家堂外觀。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場前廣角自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 西班牙, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場前廣角自拍, sunlit modernist detail, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_40",
+    "name": "瑞典 · 斯德哥爾摩老城大廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 瑞典】成片本身是一張已拍好的旅行照片，斯德哥爾摩老城大廣場。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採彩色立面前合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 瑞典, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 彩色立面前合照, clean Scandinavian color, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_41",
+    "name": "瑞士 · 琉森卡佩爾木橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 瑞士】成片本身是一張已拍好的旅行照片，琉森卡佩爾木橋與湖畔山景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採橋邊旅行自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 瑞士, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 橋邊旅行自拍, clear alpine air, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_42",
+    "name": "烏克蘭 · 基輔聖索菲亞大教堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 烏克蘭】成片本身是一張已拍好的旅行照片，基輔聖索菲亞大教堂與金色圓頂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場前安靜合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 烏克蘭, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場前安靜合照, golden domes, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_43",
+    "name": "英國 · 倫敦大笨鐘",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 英國】成片本身是一張已拍好的旅行照片，倫敦大笨鐘與西敏宮。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採泰晤士河畔自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 英國, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 泰晤士河畔自拍, overcast London light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_44",
+    "name": "梵蒂岡 · 聖彼得廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 梵蒂岡】成片本身是一張已拍好的旅行照片，聖彼得廣場與聖彼得大教堂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採柱廊前仰拍合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 梵蒂岡, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 柱廊前仰拍合照, grand colonnade, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_eu_45",
+    "name": "科索沃 · 普里什蒂納新生紀念碑",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 科索沃】成片本身是一張已拍好的旅行照片，普里什蒂納新生紀念碑與市中心街景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採市中心散步自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 科索沃, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 市中心散步自拍, bright Balkan city light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_46",
+    "name": "阿富汗 · 巴米揚山谷佛像遺址",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 阿富汗】成片本身是一張已拍好的旅行照片，巴米揚山谷佛像遺址的崖壁景觀。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採遠景觀景點紀念照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 阿富汗, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 遠景觀景點紀念照, ochre mountain cliffs, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_47",
+    "name": "亞美尼亞 · 埃奇米阿津主教座堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 亞美尼亞】成片本身是一張已拍好的旅行照片，埃奇米阿津主教座堂與亞拉拉特山遠景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採石庭園中合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 亞美尼亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 石庭園中合照, Armenian stonework, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_48",
+    "name": "阿塞拜疆 · 巴庫少女塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 阿塞拜疆】成片本身是一張已拍好的旅行照片，巴庫少女塔與里海濱海大道。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海濱散步自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 阿塞拜疆, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海濱散步自拍, modern skyline and old stone, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_49",
+    "name": "巴林 · 巴林堡",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 巴林】成片本身是一張已拍好的旅行照片，巴林堡與海灣夕照。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採遺址前旅行合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 巴林, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 遺址前旅行合照, warm Gulf sunset, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_50",
+    "name": "孟加拉 · 達卡拉爾巴格堡紅色城門",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 孟加拉】成片本身是一張已拍好的旅行照片，達卡拉爾巴格堡紅色城門。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採庭院入口自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 孟加拉, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 庭院入口自拍, red brick architecture, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_51",
+    "name": "不丹 · 帕羅虎穴寺",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 不丹】成片本身是一張已拍好的旅行照片，帕羅虎穴寺與山崖步道。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採遠景步道合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 不丹, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 遠景步道合照, Himalayan morning haze, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_52",
+    "name": "汶萊 · 斯里巴加灣奧瑪阿里賽義夫丁清真寺",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 汶萊】成片本身是一張已拍好的旅行照片，斯里巴加灣奧瑪阿里賽義夫丁清真寺。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採湖畔自拍入鏡金頂，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 汶萊, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 湖畔自拍入鏡金頂, golden dome reflection, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_53",
+    "name": "柬埔寨 · 吳哥窟蓮花塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 柬埔寨】成片本身是一張已拍好的旅行照片，吳哥窟蓮花塔與護城河。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採日出後石橋合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 柬埔寨, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 日出後石橋合照, tropical temple light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_54",
+    "name": "中國 · 北京故宮太和殿",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 中國】成片本身是一張已拍好的旅行照片，北京故宮太和殿與紅牆。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採宮門前旅行合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 中國, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 宮門前旅行合照, imperial red and gold, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_55",
+    "name": "塞浦路斯 · 帕福斯考古公園",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 塞浦路斯】成片本身是一張已拍好的旅行照片，帕福斯考古公園與地中海海岸。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海岸遺址邊自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 塞浦路斯, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海岸遺址邊自拍, Mediterranean blue, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_56",
+    "name": "格魯吉亞 · 第比利斯舊城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 格魯吉亞】成片本身是一張已拍好的旅行照片，第比利斯舊城與納里卡拉堡壘。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採陽台俯瞰老城合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 格魯吉亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 陽台俯瞰老城合照, warm hillside rooftops, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_57",
+    "name": "印度 · 泰姬陵",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 印度】成片本身是一張已拍好的旅行照片，泰姬陵與倒影池。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採花園中對稱構圖合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 印度, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 花園中對稱構圖合照, white marble symmetry, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_58",
+    "name": "印度尼西亞 · 峇里島海神廟",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 印度尼西亞】成片本身是一張已拍好的旅行照片，峇里島海神廟與海浪。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海岸步道抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 印度尼西亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海岸步道抓拍, sunset sea spray, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_59",
+    "name": "伊朗 · 伊斯法罕伊瑪目廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 伊朗】成片本身是一張已拍好的旅行照片，伊斯法罕伊瑪目廣場與清真寺穹頂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場邊仰望藍色瓷磚，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 伊朗, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場邊仰望藍色瓷磚, Persian tilework, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_60",
+    "name": "伊拉克 · 巴格達穆斯坦西里亞學院歷史拱門",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 伊拉克】成片本身是一張已拍好的旅行照片，巴格達穆斯坦西里亞學院歷史拱門。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採庭院拱廊前紀念照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 伊拉克, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 庭院拱廊前紀念照, historic brick arches, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_61",
+    "name": "以色列 · 耶路撒冷老城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 以色列】成片本身是一張已拍好的旅行照片，耶路撒冷老城與圓頂清真寺遠景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城牆觀景點合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 以色列, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城牆觀景點合照, golden-stone skyline, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_62",
+    "name": "日本 · 京都清水寺木舞台",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 日本】成片本身是一張已拍好的旅行照片，京都清水寺木舞台與古都街景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採木台旁旅行自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 日本, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 木台旁旅行自拍, soft Kyoto evening, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_63",
+    "name": "約旦 · 佩特拉卡茲尼神殿玫瑰色岩壁",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 約旦】成片本身是一張已拍好的旅行照片，佩特拉卡茲尼神殿玫瑰色岩壁。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採峽谷出口仰拍合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 約旦, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 峽谷出口仰拍合照, rose-red sandstone, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_64",
+    "name": "哈薩克 · 阿斯塔納巴伊傑列克觀景塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 哈薩克】成片本身是一張已拍好的旅行照片，阿斯塔納巴伊傑列克觀景塔與現代天際線。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 哈薩克, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場自拍, clean futuristic skyline, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_65",
+    "name": "科威特 · 科威特城科威特塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 科威特】成片本身是一張已拍好的旅行照片，科威特城科威特塔與海灣。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採濱海長廊合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 科威特, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 濱海長廊合照, blue Gulf light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_66",
+    "name": "吉爾吉斯 · 伊塞克湖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 吉爾吉斯】成片本身是一張已拍好的旅行照片，伊塞克湖與天山雪峰。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採湖岸風中抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 吉爾吉斯, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 湖岸風中抓拍, wide alpine lake, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_67",
+    "name": "寮國 · 琅勃拉邦香通寺金色屋頂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 寮國】成片本身是一張已拍好的旅行照片，琅勃拉邦香通寺金色屋頂。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採寺院庭院旅行照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 寮國, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 寺院庭院旅行照, golden temple roof, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_68",
+    "name": "黎巴嫩 · 貝魯特鴿子岩",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 黎巴嫩】成片本身是一張已拍好的旅行照片，貝魯特鴿子岩與地中海海岸。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海邊觀景台自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 黎巴嫩, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海邊觀景台自拍, coastal blue, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_69",
+    "name": "馬來西亞 · 吉隆坡雙子星塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 馬來西亞】成片本身是一張已拍好的旅行照片，吉隆坡雙子星塔與城市夜色。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場仰拍自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 馬來西亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場仰拍自拍, illuminated skyline, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_70",
+    "name": "馬爾代夫 · 馬累大清真寺金色圓頂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 馬爾代夫】成片本身是一張已拍好的旅行照片，馬累大清真寺金色圓頂與海港。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海港邊合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 馬爾代夫, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海港邊合照, tropical harbor light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_71",
+    "name": "蒙古 · 烏蘭巴托甘丹寺",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 蒙古】成片本身是一張已拍好的旅行照片，烏蘭巴托甘丹寺與城市山景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採寺院外旅行合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 蒙古, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 寺院外旅行合照, clear steppe sky, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_72",
+    "name": "緬甸 · 蒲甘佛塔群",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 緬甸】成片本身是一張已拍好的旅行照片，蒲甘佛塔群與熱氣球晨景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採平原觀景點合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 緬甸, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 平原觀景點合照, hazy sunrise, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_73",
+    "name": "尼泊爾 · 加德滿都斯瓦揚布納特佛塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 尼泊爾】成片本身是一張已拍好的旅行照片，加德滿都斯瓦揚布納特佛塔與山谷。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採白色佛塔階梯自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 尼泊爾, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 白色佛塔階梯自拍, Himalayan valley light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_74",
+    "name": "朝鮮 · 平壤主體思想塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 朝鮮】成片本身是一張已拍好的旅行照片，平壤主體思想塔與大同江。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採河岸遠景合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 朝鮮, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 河岸遠景合照, broad riverfront, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_75",
+    "name": "阿曼 · 馬斯喀特蘇丹卡布斯大清真寺",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 阿曼】成片本身是一張已拍好的旅行照片，馬斯喀特蘇丹卡布斯大清真寺。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採庭院拱門前自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 阿曼, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 庭院拱門前自拍, white marble courtyard, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_76",
+    "name": "巴基斯坦 · 拉合爾巴德夏希清真寺紅砂岩庭院",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 巴基斯坦】成片本身是一張已拍好的旅行照片，拉合爾巴德夏希清真寺紅砂岩庭院。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採庭院廣角合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 巴基斯坦, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 庭院廣角合照, red sandstone grandeur, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_77",
+    "name": "巴勒斯坦 · 伯利恆主誕教堂古老入口",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 巴勒斯坦】成片本身是一張已拍好的旅行照片，伯利恆主誕教堂古老入口。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採石街與教堂門前紀念照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 巴勒斯坦, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 石街與教堂門前紀念照, ancient stone street, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_78",
+    "name": "菲律賓 · 馬尼拉王城區聖地牙哥堡石門",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 菲律賓】成片本身是一張已拍好的旅行照片，馬尼拉王城區聖地牙哥堡石門。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城門旁抓拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 菲律賓, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城門旁抓拍, sunlit colonial stone, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_79",
+    "name": "卡塔爾 · 多哈伊斯蘭藝術博物館",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 卡塔爾】成片本身是一張已拍好的旅行照片，多哈伊斯蘭藝術博物館與濱海天際線。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海濱步道自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 卡塔爾, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海濱步道自拍, modern Gulf skyline, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_80",
+    "name": "沙特阿拉伯 · 利雅德王國中心塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 沙特阿拉伯】成片本身是一張已拍好的旅行照片，利雅德王國中心塔與城市夜景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採城市觀景點自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 沙特阿拉伯, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 城市觀景點自拍, desert-city night, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_81",
+    "name": "新加坡 · 濱海灣金沙",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 新加坡】成片本身是一張已拍好的旅行照片，濱海灣金沙與魚尾獅公園。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海灣前夜景合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 新加坡, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海灣前夜景合照, bright Marina Bay reflections, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_82",
+    "name": "南韓 · 首爾景福宮勤政殿",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 南韓】成片本身是一張已拍好的旅行照片，首爾景福宮勤政殿與宮牆。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採宮門前自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 南韓, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 宮門前自拍, crisp palace colors, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_83",
+    "name": "斯里蘭卡 · 獅子岩",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 斯里蘭卡】成片本身是一張已拍好的旅行照片，獅子岩與周圍綠色平原。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採遠景觀景點旅行照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 斯里蘭卡, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 遠景觀景點旅行照, tropical green plain, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_84",
+    "name": "敘利亞 · 大馬士革倭馬亞清真寺庭院",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 敘利亞】成片本身是一張已拍好的旅行照片，大馬士革倭馬亞清真寺庭院。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採庭院拱廊紀念照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 敘利亞, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 庭院拱廊紀念照, historic courtyard, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_85",
+    "name": "台灣 · 台北一〇一",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 台灣】成片本身是一張已拍好的旅行照片，台北一〇一與信義區街景。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採街角夜色自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 台灣, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 街角夜色自拍, Taipei city lights, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_86",
+    "name": "塔吉克 · 杜尚別國家博物館",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 塔吉克】成片本身是一張已拍好的旅行照片，杜尚別國家博物館與帕米爾山意象廣場。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場遠景合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 塔吉克, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場遠景合照, mountain-country light, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_87",
+    "name": "泰國 · 曼谷大皇宮玉佛寺金色佛塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 泰國】成片本身是一張已拍好的旅行照片，曼谷大皇宮玉佛寺金色佛塔。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採庭院前旅行自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 泰國, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 庭院前旅行自拍, golden temple detail, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_88",
+    "name": "東帝汶 · 帝力基督像",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 東帝汶】成片本身是一張已拍好的旅行照片，帝力基督像與海岸線。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海邊山坡合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 東帝汶, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海邊山坡合照, tropical coast, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_89",
+    "name": "土耳其 · 伊斯坦堡藍色清真寺",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 土耳其】成片本身是一張已拍好的旅行照片，伊斯坦堡藍色清真寺與博斯普魯斯海峽。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採海峽邊自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 土耳其, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 海峽邊自拍, minarets at dusk, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_90",
+    "name": "土庫曼 · 阿什哈巴德中立紀念碑",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 土庫曼】成片本身是一張已拍好的旅行照片，阿什哈巴德中立紀念碑與白色大理石建築。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採寬闊廣場合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 土庫曼, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 寬闊廣場合照, white marble city, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_91",
+    "name": "阿聯酋 · 杜拜哈里發塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 阿聯酋】成片本身是一張已拍好的旅行照片，杜拜哈里發塔與噴泉湖。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採湖邊夜景自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 阿聯酋, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 湖邊夜景自拍, tower and fountain lights, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_92",
+    "name": "烏茲別克 · 撒馬爾罕雷吉斯坦廣場藍色馬賽克經學院",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 烏茲別克】成片本身是一張已拍好的旅行照片，撒馬爾罕雷吉斯坦廣場藍色馬賽克經學院。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採廣場前旅行合照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 烏茲別克, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 廣場前旅行合照, intricate turquoise mosaics, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_93",
+    "name": "越南 · 會安古鎮日本廊橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 越南】成片本身是一張已拍好的旅行照片，會安古鎮日本廊橋與燈籠街。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採河岸燈籠下自拍，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 越南, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 河岸燈籠下自拍, warm lantern reflections, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_asia_94",
+    "name": "也門 · 薩那老城高塔泥磚屋群",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 也門】成片本身是一張已拍好的旅行照片，薩那老城高塔泥磚屋群。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請從以下拍攝方式中隨機選一種，並只生成這一種照片：角色伸手以手機前置鏡頭拍近距離自拍；角色用自拍杆拍較遠的廣角自拍；手機放在畫外支撐物上拍較遠的定時自拍；同行者從畫外替兩人拍自然合照；同行者從畫外抓拍兩人交談或散步的瞬間。無論選哪一種，畫面都是照片成品，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡，他拍時攝影者與設備不入鏡。構圖採老城屋頂遠景紀念照，地標特徵自然可辨；角色與同行者姿勢自然。光線與色彩保留自然，保留現場環境細節，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photograph, 也門, iconic landmark, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer selfie, posed photo taken by a companion, or candid travel snapshot; actual photo viewpoint, recognizable landmark, 老城屋頂遠景紀念照, traditional tower houses, no scene of taking a photo, no visible phone or photographer, no text, no watermark.",
+    "builtin": false
+  },
+  {
+    "id": "bn_trip_americas_01",
+    "name": "美洲旅行 · 美國 · 紐約自由女神像",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到紐約自由女神像，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海港渡輪上的合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以blue harbor light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Statue of Liberty, New York Harbor, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 海港渡輪上的合照, blue harbor light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_02",
+    "name": "美洲旅行 · 美國 · 大峽谷南緣",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到大峽谷南緣，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為峽谷觀景台廣角旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以layered red canyon at sunset為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Grand Canyon South Rim, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 峽谷觀景台廣角旅行照, layered red canyon at sunset, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_03",
+    "name": "美洲旅行 · 美國 · 舊金山金門大橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到舊金山金門大橋，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海灣步道上的旅行自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以cool coastal fog為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Golden Gate Bridge, San Francisco, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 海灣步道上的旅行自拍, cool coastal fog, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_04",
+    "name": "美洲旅行 · 美國 · 黃石國家公園老忠實噴泉",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到黃石國家公園老忠實噴泉，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為噴泉遠景抓拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以steaming geothermal landscape為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Old Faithful geyser, Yellowstone, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 噴泉遠景抓拍, steaming geothermal landscape, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_05",
+    "name": "美洲旅行 · 美國 · 拉斯維加斯大道",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到拉斯維加斯大道，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為霓虹街景夜間合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以bright neon night為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Las Vegas Strip, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 霓虹街景夜間合照, bright neon night, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_06",
+    "name": "美洲旅行 · 美國 · 好萊塢標誌",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到好萊塢標誌，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為山坡觀景點合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以sunny California haze為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Hollywood Sign, Los Angeles, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 山坡觀景點合照, sunny California haze, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_07",
+    "name": "美洲旅行 · 美國 · 華盛頓國家廣場與華盛頓紀念碑",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到華盛頓國家廣場與華盛頓紀念碑，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為草坪前遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以clear monumental vista為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, National Mall and Washington Monument, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 草坪前遠景合照, clear monumental vista, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_08",
+    "name": "美洲旅行 · 美國 · 紐約時代廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 美國】成片本身是一張已拍好的美國旅行照片：角色與同行者來到紐約時代廣場，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為人潮與巨型螢幕間的夜景自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以colorful city lights為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Times Square, New York, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 人潮與巨型螢幕間的夜景自拍, colorful city lights, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_09",
+    "name": "美洲旅行 · 加拿大 · 尼加拉瀑布",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 加拿大】成片本身是一張已拍好的加拿大旅行照片：角色與同行者來到尼加拉瀑布，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為瀑布觀景台雨霧合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以misty waterfall為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Niagara Falls, Canada, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 瀑布觀景台雨霧合照, misty waterfall, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_10",
+    "name": "美洲旅行 · 加拿大 · 班夫夢蓮湖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 加拿大】成片本身是一張已拍好的加拿大旅行照片：角色與同行者來到班夫夢蓮湖，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖畔木棧道旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以turquoise alpine lake為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Moraine Lake, Banff National Park, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 湖畔木棧道旅行照, turquoise alpine lake, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_11",
+    "name": "美洲旅行 · 加拿大 · 露易絲湖與維多利亞冰川",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 加拿大】成片本身是一張已拍好的加拿大旅行照片：角色與同行者來到露易絲湖與維多利亞冰川，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖邊近景自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以glacier reflections為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Lake Louise and Victoria Glacier, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 湖邊近景自拍, glacier reflections, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_12",
+    "name": "美洲旅行 · 加拿大 · 多倫多加拿大國家電視塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 加拿大】成片本身是一張已拍好的加拿大旅行照片：角色與同行者來到多倫多加拿大國家電視塔，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為市中心街道仰拍合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以modern skyline為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, CN Tower, Toronto, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 市中心街道仰拍合照, modern skyline, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_13",
+    "name": "美洲旅行 · 加拿大 · 魁北克老城芳堤娜城堡",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 加拿大】成片本身是一張已拍好的加拿大旅行照片：角色與同行者來到魁北克老城芳堤娜城堡，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為石板街道上的旅行抓拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以storybook old-town light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Château Frontenac, Old Quebec City, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 石板街道上的旅行抓拍, storybook old-town light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_14",
+    "name": "美洲旅行 · 加拿大 · 溫哥華史丹利公園與海港",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 加拿大】成片本身是一張已拍好的加拿大旅行照片：角色與同行者來到溫哥華史丹利公園與海港，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海堤步道廣角合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以Pacific coast daylight為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Stanley Park and Vancouver Harbour, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 海堤步道廣角合照, Pacific coast daylight, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_15",
+    "name": "美洲旅行 · 墨西哥 · 奇琴伊察庫庫爾坎金字塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 墨西哥】成片本身是一張已拍好的墨西哥旅行照片：角色與同行者來到奇琴伊察庫庫爾坎金字塔，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為草地前正面紀念照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以sunlit Maya pyramid為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, El Castillo, Chichen Itza, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 草地前正面紀念照, sunlit Maya pyramid, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_16",
+    "name": "美洲旅行 · 墨西哥 · 特奧蒂瓦坎太陽金字塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 墨西哥】成片本身是一張已拍好的墨西哥旅行照片：角色與同行者來到特奧蒂瓦坎太陽金字塔，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為古城大道上的遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以wide ancient avenue為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Pyramid of the Sun, Teotihuacan, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 古城大道上的遠景合照, wide ancient avenue, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_17",
+    "name": "美洲旅行 · 墨西哥 · 坎昆加勒比海白沙灘",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 墨西哥】成片本身是一張已拍好的墨西哥旅行照片：角色與同行者來到坎昆加勒比海白沙灘，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海邊明亮自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以white sand and turquoise sea為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Cancun Caribbean beach, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 海邊明亮自拍, white sand and turquoise sea, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_18",
+    "name": "美洲旅行 · 巴西 · 里約熱內盧基督救世主像",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 巴西】成片本身是一張已拍好的巴西旅行照片：角色與同行者來到里約熱內盧基督救世主像，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為山頂俯瞰城市合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以sunlit bay panorama為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Christ the Redeemer, Rio de Janeiro, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 山頂俯瞰城市合照, sunlit bay panorama, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_19",
+    "name": "美洲旅行 · 巴西 · 伊瓜蘇瀑布",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 巴西】成片本身是一張已拍好的巴西旅行照片：角色與同行者來到伊瓜蘇瀑布，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為觀景步道上的水霧抓拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以powerful tropical waterfalls為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Iguazu Falls, Brazil, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 觀景步道上的水霧抓拍, powerful tropical waterfalls, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_20",
+    "name": "美洲旅行 · 秘魯 · 馬丘比丘印加古城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 秘魯】成片本身是一張已拍好的秘魯旅行照片：角色與同行者來到馬丘比丘印加古城，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為梯田觀景點遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以Andean mountain mist為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Machu Picchu, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 梯田觀景點遠景合照, Andean mountain mist, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_21",
+    "name": "美洲旅行 · 阿根廷 · 莫雷諾冰川",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 阿根廷】成片本身是一張已拍好的阿根廷旅行照片：角色與同行者來到莫雷諾冰川，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖岸冰川觀景照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以blue glacier and mountains為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Perito Moreno Glacier, Patagonia, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 湖岸冰川觀景照, blue glacier and mountains, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_22",
+    "name": "美洲旅行 · 阿根廷 · 布宜諾斯艾利斯方尖碑與七月九日大道",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 阿根廷】成片本身是一張已拍好的阿根廷旅行照片：角色與同行者來到布宜諾斯艾利斯方尖碑與七月九日大道，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為城市街角旅行自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以warm Buenos Aires evening為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Obelisk and Avenida 9 de Julio, Buenos Aires, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 城市街角旅行自拍, warm Buenos Aires evening, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_23",
+    "name": "美洲旅行 · 智利 · 復活節島摩艾石像",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 智利】成片本身是一張已拍好的智利旅行照片：角色與同行者來到復活節島摩艾石像，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為草坡上的石像遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以dramatic Pacific sky為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Moai statues, Rapa Nui Easter Island, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 草坡上的石像遠景合照, dramatic Pacific sky, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_24",
+    "name": "美洲旅行 · 哥倫比亞 · 卡塔赫納城牆與彩色老城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 哥倫比亞】成片本身是一張已拍好的哥倫比亞旅行照片：角色與同行者來到卡塔赫納城牆與彩色老城，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為殖民街道上的自然合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以bright Caribbean colors為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, walled Old Town of Cartagena, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 殖民街道上的自然合照, bright Caribbean colors, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_25",
+    "name": "美洲旅行 · 古巴 · 哈瓦那海濱大道與老式汽車",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 古巴】成片本身是一張已拍好的古巴旅行照片：角色與同行者來到哈瓦那海濱大道與老式汽車，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海濱老爺車旁抓拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以vintage Havana sunset為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, El Malecón and classic cars, Havana, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 海濱老爺車旁抓拍, vintage Havana sunset, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_26",
+    "name": "美洲旅行 · 玻利維亞 · 烏尤尼鹽沼天空之鏡",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 玻利維亞】成片本身是一張已拍好的玻利維亞旅行照片：角色與同行者來到烏尤尼鹽沼天空之鏡，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為地平線倒影中的遠景自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以infinite mirror-like salt flat為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Salar de Uyuni, Bolivia, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 地平線倒影中的遠景自拍, infinite mirror-like salt flat, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_27",
+    "name": "美洲旅行 · 厄瓜多 · 加拉巴哥群島巨型陸龜與火山海岸",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 厄瓜多】成片本身是一張已拍好的厄瓜多旅行照片：角色與同行者來到加拉巴哥群島巨型陸龜與火山海岸，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為自然步道上的旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以volcanic island wildlife為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Galapagos Islands giant tortoises and volcanic coast, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 自然步道上的旅行照, volcanic island wildlife, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_28",
+    "name": "美洲旅行 · 巴拿馬 · 巴拿馬運河米拉弗洛雷斯船閘",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 巴拿馬】成片本身是一張已拍好的巴拿馬旅行照片：角色與同行者來到巴拿馬運河米拉弗洛雷斯船閘，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為觀景平台上的合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以canal ship and lock gates為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Miraflores Locks, Panama Canal, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 觀景平台上的合照, canal ship and lock gates, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_29",
+    "name": "美洲旅行 · 瓜地馬拉 · 蒂卡爾神廟一號與雨林",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 瓜地馬拉】成片本身是一張已拍好的瓜地馬拉旅行照片：角色與同行者來到蒂卡爾神廟一號與雨林，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為雨林觀景點仰拍合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以Maya temple rising above jungle為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Temple I, Tikal National Park, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 雨林觀景點仰拍合照, Maya temple rising above jungle, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_americas_30",
+    "name": "美洲旅行 · 哥斯大黎加 · 阿雷納火山與阿雷納湖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 美洲 · 哥斯大黎加】成片本身是一張已拍好的哥斯大黎加旅行照片：角色與同行者來到阿雷納火山與阿雷納湖，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的旅行照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖畔火山遠景旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以lush rainforest and volcano為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Arenal Volcano and Lake Arenal, randomly choose exactly one photo style: arm's-length front-camera selfie, distant selfie-stick wide selfie, phone-timer photo with the phone outside the frame, posed photo taken by an off-frame companion, or candid travel snapshot, 湖畔火山遠景旅行照, lush rainforest and volcano, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_46",
+    "name": "歐洲旅行 · 法國 · 巴黎羅浮宮玻璃金字塔",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 法國】成片本身是一張已拍好的法國旅行照片：角色與同行者來到巴黎羅浮宮玻璃金字塔，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為金字塔前仰拍合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以soft Paris daylight為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Louvre Pyramid, Paris, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 金字塔前仰拍合照, soft Paris daylight, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_47",
+    "name": "歐洲旅行 · 法國 · 凡爾賽宮鏡廳與花園",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 法國】成片本身是一張已拍好的法國旅行照片：角色與同行者來到凡爾賽宮鏡廳與花園，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為花園長軸遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以golden garden light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Hall of Mirrors and gardens of Versailles, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 花園長軸遠景合照, golden garden light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_48",
+    "name": "歐洲旅行 · 義大利 · 羅馬競技場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 義大利】成片本身是一張已拍好的義大利旅行照片：角色與同行者來到羅馬競技場，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為古蹟外圍街道旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以warm Roman stone為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Colosseum, Rome, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 古蹟外圍街道旅行照, warm Roman stone, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_49",
+    "name": "歐洲旅行 · 義大利 · 比薩斜塔與奇蹟廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 義大利】成片本身是一張已拍好的義大利旅行照片：角色與同行者來到比薩斜塔與奇蹟廣場，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為草坪上的廣角旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以bright Tuscan light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Leaning Tower of Pisa, Piazza dei Miracoli, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 草坪上的廣角旅行照, bright Tuscan light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_50",
+    "name": "歐洲旅行 · 義大利 · 威尼斯大運河與貢多拉",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 義大利】成片本身是一張已拍好的義大利旅行照片：角色與同行者來到威尼斯大運河與貢多拉，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為運河邊旅行自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以soft lagoon reflections為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Grand Canal and gondolas, Venice, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 運河邊旅行自拍, soft lagoon reflections, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_51",
+    "name": "歐洲旅行 · 義大利 · 佛羅倫斯聖母百花大教堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 義大利】成片本身是一張已拍好的義大利旅行照片：角色與同行者來到佛羅倫斯聖母百花大教堂，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為廣場邊仰望圓頂，人物自然入鏡，不遮住地標；保留現場環境細節，光線以clear Renaissance city light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Florence Cathedral, Duomo di Firenze, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 廣場邊仰望圓頂, clear Renaissance city light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_52",
+    "name": "歐洲旅行 · 西班牙 · 格拉納達阿爾罕布拉宮",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 西班牙】成片本身是一張已拍好的西班牙旅行照片：角色與同行者來到格拉納達阿爾罕布拉宮，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為庭院拱門前合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以warm Andalusian light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Alhambra, Granada, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 庭院拱門前合照, warm Andalusian light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_53",
+    "name": "歐洲旅行 · 西班牙 · 巴塞隆納桂爾公園馬賽克露台",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 西班牙】成片本身是一張已拍好的西班牙旅行照片：角色與同行者來到巴塞隆納桂爾公園馬賽克露台，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為彩色長椅上的合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以vivid Mediterranean colors為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Park Guell mosaic terrace, Barcelona, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 彩色長椅上的合照, vivid Mediterranean colors, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_54",
+    "name": "歐洲旅行 · 英國 · 倫敦塔橋與泰晤士河",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 英國】成片本身是一張已拍好的英國旅行照片：角色與同行者來到倫敦塔橋與泰晤士河，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為河岸夜景自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以blue-hour city lights為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Tower Bridge over the River Thames, London, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 河岸夜景自拍, blue-hour city lights, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_55",
+    "name": "歐洲旅行 · 英國 · 威爾特郡巨石陣",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 英國】成片本身是一張已拍好的英國旅行照片：角色與同行者來到威爾特郡巨石陣，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為草原遠景紀念照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以open green landscape為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Stonehenge, Wiltshire, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 草原遠景紀念照, open green landscape, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_56",
+    "name": "歐洲旅行 · 德國 · 新天鵝堡與阿爾卑斯山",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 德國】成片本身是一張已拍好的德國旅行照片：角色與同行者來到新天鵝堡與阿爾卑斯山，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為山谷觀景台遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以misty alpine light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Neuschwanstein Castle and the Alps, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 山谷觀景台遠景合照, misty alpine light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_57",
+    "name": "歐洲旅行 · 德國 · 柏林勃蘭登堡門",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 德國】成片本身是一張已拍好的德國旅行照片：角色與同行者來到柏林勃蘭登堡門，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為廣場中央旅行合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以clear urban evening為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Brandenburg Gate, Berlin, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 廣場中央旅行合照, clear urban evening, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_58",
+    "name": "歐洲旅行 · 希臘 · 聖托里尼伊亞藍頂教堂與白色屋舍",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 希臘】成片本身是一張已拍好的希臘旅行照片：角色與同行者來到聖托里尼伊亞藍頂教堂與白色屋舍，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海景步道自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以Aegean sunset為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, blue-domed churches and white houses of Oia, Santorini, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 海景步道自拍, Aegean sunset, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_59",
+    "name": "歐洲旅行 · 希臘 · 邁泰奧拉修道院與石柱山峰",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 希臘】成片本身是一張已拍好的希臘旅行照片：角色與同行者來到邁泰奧拉修道院與石柱山峰，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為山谷觀景點遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以dramatic mountain haze為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Meteora monasteries on towering rock pillars, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 山谷觀景點遠景合照, dramatic mountain haze, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_60",
+    "name": "歐洲旅行 · 瑞士 · 馬特洪峰與采爾馬特村",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 瑞士】成片本身是一張已拍好的瑞士旅行照片：角色與同行者來到馬特洪峰與采爾馬特村，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為山村步道旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以crisp alpine air為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Matterhorn above Zermatt, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 山村步道旅行照, crisp alpine air, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_61",
+    "name": "歐洲旅行 · 瑞士 · 勞特布рун嫩山谷與施陶河瀑布",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 瑞士】成片本身是一張已拍好的瑞士旅行照片：角色與同行者來到勞特布рун嫩山谷與施陶河瀑布，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為瀑布前遠景自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以lush alpine valley為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Lauterbrunnen Valley and Staubbach Falls, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 瀑布前遠景自拍, lush alpine valley, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_62",
+    "name": "歐洲旅行 · 奧地利 · 哈爾施塔特湖畔小鎮",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 奧地利】成片本身是一張已拍好的奧地利旅行照片：角色與同行者來到哈爾施塔特湖畔小鎮，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖岸木棧道合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以still lake reflection為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Hallstatt lakeside village, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 湖岸木棧道合照, still lake reflection, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_63",
+    "name": "歐洲旅行 · 荷蘭 · 桑斯安斯風車村",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 荷蘭】成片本身是一張已拍好的荷蘭旅行照片：角色與同行者來到桑斯安斯風車村，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為河岸風車遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以bright Dutch sky為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, windmills of Zaanse Schans, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 河岸風車遠景合照, bright Dutch sky, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_64",
+    "name": "歐洲旅行 · 比利時 · 布魯日運河與鐘樓",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 比利時】成片本身是一張已拍好的比利時旅行照片：角色與同行者來到布魯日運河與鐘樓，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為石橋上的旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以storybook canal light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, canals and Belfry of Bruges, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 石橋上的旅行照, storybook canal light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_65",
+    "name": "歐洲旅行 · 克羅地亞 · 十六湖國家公園瀑布與湖群",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 克羅地亞】成片本身是一張已拍好的克羅地亞旅行照片：角色與同行者來到十六湖國家公園瀑布與湖群，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為木棧道上的自然合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以emerald water and forest為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, waterfalls and lakes of Plitvice Lakes National Park, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 木棧道上的自然合照, emerald water and forest, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_66",
+    "name": "歐洲旅行 · 愛爾蘭 · 巨人堤道玄武岩石柱海岸",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 愛爾蘭】成片本身是一張已拍好的愛爾蘭旅行照片：角色與同行者來到巨人堤道玄武岩石柱海岸，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海岸步道抓拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以windy Atlantic coast為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Giant's Causeway basalt columns, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 海岸步道抓拍, windy Atlantic coast, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_67",
+    "name": "歐洲旅行 · 冰島 · 傑古沙龍冰河湖與浮冰",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 冰島】成片本身是一張已拍好的冰島旅行照片：角色與同行者來到傑古沙龍冰河湖與浮冰，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為黑沙岸邊遠景旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以blue ice and black sand為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Jokulsarlon Glacier Lagoon, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 黑沙岸邊遠景旅行照, blue ice and black sand, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_68",
+    "name": "歐洲旅行 · 挪威 · 蓋朗厄爾峽灣與七姊妹瀑布",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 挪威】成片本身是一張已拍好的挪威旅行照片：角色與同行者來到蓋朗厄爾峽灣與七姊妹瀑布，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為峽灣觀景台合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以deep fjord panorama為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Geirangerfjord and Seven Sisters waterfall, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 峽灣觀景台合照, deep fjord panorama, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_69",
+    "name": "歐洲旅行 · 葡萄牙 · 辛特拉佩納宮彩色山頂外牆",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 葡萄牙】成片本身是一張已拍好的葡萄牙旅行照片：角色與同行者來到辛特拉佩納宮彩色山頂外牆，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為宮殿露台旅行自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以bright romantic colors為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, colorful Pena Palace in Sintra, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 宮殿露台旅行自拍, bright romantic colors, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_eu_70",
+    "name": "歐洲旅行 · 捷克 · 布拉格老城天文鐘與舊城廣場",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 歐洲 · 捷克】成片本身是一張已拍好的捷克旅行照片：角色與同行者來到布拉格老城天文鐘與舊城廣場，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為廣場街角抓拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以warm historic square為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Prague Astronomical Clock and Old Town Square, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 廣場街角抓拍, warm historic square, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_01",
+    "name": "大洋洲旅行 · 澳洲 · 雪梨歌劇院與港灣大橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 澳洲】成片本身是一張已拍好的澳洲旅行照片：角色與同行者來到雪梨歌劇院與港灣大橋，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為港邊廣角旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以clear harbor light為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Sydney Opera House and Harbour Bridge, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 港邊廣角旅行照, clear harbor light, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_02",
+    "name": "大洋洲旅行 · 澳洲 · 大堡礁與珊瑚海",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 澳洲】成片本身是一張已拍好的澳洲旅行照片：角色與同行者來到大堡礁與珊瑚海，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海上觀景船遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以turquoise tropical water為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Great Barrier Reef and Coral Sea, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 海上觀景船遠景合照, turquoise tropical water, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_03",
+    "name": "大洋洲旅行 · 澳洲 · 烏魯魯巨岩與紅土平原",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 澳洲】成片本身是一張已拍好的澳洲旅行照片：角色與同行者來到烏魯魯巨岩與紅土平原，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為遠景紀念照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以red desert at sunset為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Uluru and the red desert plain, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 遠景紀念照, red desert at sunset, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_04",
+    "name": "大洋洲旅行 · 澳洲 · 十二門徒岩與大洋路海岸",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 澳洲】成片本身是一張已拍好的澳洲旅行照片：角色與同行者來到十二門徒岩與大洋路海岸，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為海岸觀景台合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以dramatic ocean cliffs為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Twelve Apostles along the Great Ocean Road, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 海岸觀景台合照, dramatic ocean cliffs, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_05",
+    "name": "大洋洲旅行 · 澳洲 · 雪梨海港大橋與環形碼頭",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 澳洲】成片本身是一張已拍好的澳洲旅行照片：角色與同行者來到雪梨海港大橋與環形碼頭，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為渡輪上的城市自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以sparkling harbor afternoon為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Sydney Harbour Bridge and Circular Quay, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 渡輪上的城市自拍, sparkling harbor afternoon, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_06",
+    "name": "大洋洲旅行 · 紐西蘭 · 米爾福德峽灣與米特峰",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 紐西蘭】成片本身是一張已拍好的紐西蘭旅行照片：角色與同行者來到米爾福德峽灣與米特峰，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為遊船甲板遠景合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以misty fjord為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Milford Sound and Mitre Peak, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 遊船甲板遠景合照, misty fjord, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_07",
+    "name": "大洋洲旅行 · 紐西蘭 · 霍比屯綠龍酒館與牧場山丘",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 紐西蘭】成片本身是一張已拍好的紐西蘭旅行照片：角色與同行者來到霍比屯綠龍酒館與牧場山丘，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為綠龍酒館前旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以lush pastoral green為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Hobbiton Movie Set and rolling hills, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 綠龍酒館前旅行照, lush pastoral green, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_08",
+    "name": "大洋洲旅行 · 紐西蘭 · 蒂卡波湖好牧羊人教堂",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 紐西蘭】成片本身是一張已拍好的紐西蘭旅行照片：角色與同行者來到蒂卡波湖好牧羊人教堂，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖岸星空合照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以deep blue lake and starry sky為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Church of the Good Shepherd, Lake Tekapo, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 湖岸星空合照, deep blue lake and starry sky, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_09",
+    "name": "大洋洲旅行 · 紐西蘭 · 庫克山與普卡基湖",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 紐西蘭】成片本身是一張已拍好的紐西蘭旅行照片：角色與同行者來到庫克山與普卡基湖，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為湖邊山景遠景自拍，人物自然入鏡，不遮住地標；保留現場環境細節，光線以glacial turquoise water為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Aoraki Mount Cook above Lake Pukaki, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 湖邊山景遠景自拍, glacial turquoise water, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_trip_oceania_10",
+    "name": "大洋洲旅行 · 紐西蘭 · 羅托魯瓦地熱間歇泉與蒸氣池",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【旅行紀念照 · 大洋洲 · 紐西蘭】成片本身是一張已拍好的紐西蘭旅行照片：角色與同行者來到羅托魯瓦地熱間歇泉與蒸氣池，地標清晰可辨。地標只需保留足以辨認的代表性特徵；鏡頭按人物距離與現場構圖自然取景，整體可以完整入鏡，也可以只呈現局部或自然出框。不為了塞進全貌而強行拉遠人物、使用誇張廣角或扭曲透視。每次生成時，請隨機選一種拍法且只選一種：伸手拿手機拍近距離前置鏡頭自拍、用自拍杆拍較遠的廣角自拍、手機放在畫外支撐物上拍定時自拍、由畫外同行者拍自然合照，或由畫外同行者抓拍交談散步的瞬間。不論選哪種，輸出都必須是一張已拍好的照片，不描繪拍攝過程；自拍時鏡頭就是觀看者視角、人物看向鏡頭且手機不入鏡；他拍時攝影者與設備不入鏡。構圖為木步道上的旅行照，人物自然入鏡，不遮住地標；保留現場環境細節，光線以colorful geothermal pools為主，不加文字或水印。參考詞感：recognizable landmark features, natural framing and perspective, full landmark or partial crop both acceptable, do not force the entire structure into frame, no exaggerated wide-angle distortion, finished travel photo, two people, Rotorua geothermal geyser and steaming pools, randomly choose exactly one: arm's-length front-camera selfie, selfie-stick wide selfie, distant phone-timer photo, posed photo taken by an off-frame companion, or candid travel snapshot, 木步道上的旅行照, colorful geothermal pools, recognizable landmark, natural perspective, no scene of taking a photo, no visible phone or photographer, no text, no watermark."
+  },
+  {
+    "id": "bn_photo_daily_11",
+    "name": "電梯鏡面自拍 · 下班路上",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 電梯鏡面自拍】成片本身就是一張由手機對著電梯鏡面拍下的鏡面自拍；畫面呈現的是鏡子裡的倒影，不是直接拍到站在電梯中的真人。鏡面佔據主要畫面，能看見鏡面邊緣或接縫，以及被鏡面反射的電梯按鈕、金屬牆面和頂燈。角色與同行者並肩站在鏡前，兩人的臉和手機都以倒影形式出現；手機背面朝向鏡子、清楚映在倒影中，兩人看著鏡中的手機螢幕。只出現一組自然的鏡中倒影，不要複製人物、製造無限鏡像或畫成旁觀者視角。參考詞感：finished elevator mirror-selfie photograph, the entire image is the reflection in one flat mirror, reflected people rather than a direct view, visible mirror edge or seam, reflected elevator buttons and ceiling lights, phone back clearly visible in the reflection, both subjects looking at the phone screen in the mirror, one clean reflection, no recursive mirrors, no third-person photographer."
+  },
+  {
+    "id": "bn_photo_daily_12",
+    "name": "洗衣店等待 · 滾筒倒影",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 洗衣店等待】成片本身是一張在自助洗衣店拍下的生活照片：角色坐在滾筒洗衣機旁等待，同行者坐在旁邊低頭看滾筒轉動；圓形玻璃門映出兩人的模糊倒影和店內燈光，前景有幾台洗衣機形成自然景深。像朋友安靜拍下的真實日常，不出現拍攝者或拍照設備，也不把洗衣機畫成奇幻裝置。參考詞感：finished candid photograph in a laundromat, two people waiting beside front-loading washing machines, circular glass doors reflecting them and the fluorescent lights, natural depth, quiet everyday moment, no visible photographer or camera."
+  },
+  {
+    "id": "bn_photo_daily_13",
+    "name": "共用耳機 · 同一首歌",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 共用耳機】成片本身是一張雙人前置鏡頭自拍：角色與同行者肩靠肩，各戴著同一副有線耳機的一邊，耳機線自然垂在兩人之間；一人望向鏡頭微笑，另一人正側頭聽歌。近距離手機自拍構圖，背景簡單，表情放鬆。鏡頭就是觀看者視角，手機不入鏡，不描繪拍照動作。參考詞感：finished front-camera couple selfie, two people sharing one pair of wired earphones, close shoulders, one smiling at the lens, the other listening with head tilted, natural earphone cable, phone-camera viewpoint, phone out of frame."
+  },
+  {
+    "id": "bn_photo_daily_14",
+    "name": "夾娃娃成功 · 戰利品舉高",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 夾娃娃成功】成片本身是一張遊戲中心的即時照片：角色剛夾中一隻玩偶，將戰利品舉到胸前，同行者在旁笑出來；兩人和發亮的娃娃機同時入鏡，玻璃裡可見排列整齊的毛絨玩偶與彩色燈光。像朋友在旁按下快門的自然合照，不要畫角色拿著手機自拍，也不要出現拍照者或相機。參考詞感：finished candid arcade photo, one person holding up a newly won plush toy, companion laughing beside them, illuminated claw machine full of plushies, colorful reflections on glass, spontaneous happy moment, no selfie phone, no visible photographer or camera."
+  },
+  {
+    "id": "bn_photo_daily_15",
+    "name": "通勤車窗倒影 · 手機鏡中自拍",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【日常紀念照 · 通勤車窗倒影】成片本身是一張利用通勤列車車窗倒影拍下的鏡面自拍：角色坐在車窗旁，舉起手機對著玻璃拍自己與同行者；倒影中清楚看見手機、持手機的手、兩人的臉，以及窗外掠過的城市燈影。車廂內部保持昏暗，玻璃反射與窗外夜景自然重疊，構圖像真實手機鏡面自拍，手機必須出現在倒影裡。參考詞感：finished train-window reflection selfie, two people seated by the window, smartphone and the hand holding it clearly visible in the reflection, faces reflected in the glass, blurred city lights outside, dim realistic commuter carriage, believable mirror-selfie composition."
   }
 ] satisfies BonusPreset[];

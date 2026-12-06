@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  applyBonusBackupImport,
   BONUS_API_MODES,
   BONUS_BOX_THEMES,
   BONUS_CATEGORY_LABELS,
@@ -7,24 +8,35 @@ import {
   isBuiltinBonusEdited,
   listAllBonusPresets,
   loadBonusPresetPack,
-  parseBonusBackup,
+  listBonusBackupEntries,
+  parseBonusBackupLibrary,
   serializeBonusBackup,
   type BonusApiMode,
+  type BonusBackupLibrary,
   type BonusBoxTheme,
   type BonusCategory,
   type BonusPreset,
   type BonusTriggerMode,
 } from '@/autoTag/bonusPresets';
 import {
+  applyDirectorPresetsImport,
   directorModeLabel,
   isValidDirectorModeId,
+  listDirectorBackupEntries,
   listDirectorModeOptions,
   listDirectorThinkingOptions,
   parseDirectorPresetsBackup,
   resolveBoundThinkingIdForMode,
   serializeDirectorPresetsBackup,
   setThinkingBoundCustomModes,
+  type DirectorPresetsConfig,
 } from '@/autoTag/directorModes';
+import BackupSelectModal, {
+  type BackupFilterTab,
+  type BackupModalDupStrategy,
+  type BackupModalImportMode,
+  type BackupSelectableItem,
+} from '@/components/BackupSelectModal.vue';
 import BbiSelect from '@/components/BbiSelect.vue';
 import BbiTextarea from '@/components/BbiTextarea.vue';
 import BonusPresetEditorModal from '@/components/BonusPresetEditorModal.vue';
@@ -39,6 +51,7 @@ import { fetchModels, listStPresetNames, testChannel } from '@/api/client';
 import {
   BACKENDS,
   DEFAULT_JAILBREAK_PROMPT,
+  DEFAULT_NAI_V5_THINKING,
   ensureBonusSettings,
   ensureDirectorPresets,
   IMAGE_DISPLAY_SIZES,
@@ -324,23 +337,55 @@ function boundModeNamesText(opt: {
   return parts.join('、');
 }
 
+const directorBackupOpen = ref(false);
+const directorBackupKind = ref<'export' | 'import'>('export');
+const directorBackupItems = ref<BackupSelectableItem[]>([]);
+const directorBackupFilters = ref<BackupFilterTab[]>([]);
+const directorIncomingConfig = ref<DirectorPresetsConfig | null>(null);
+
+function closeDirectorBackup(): void {
+  directorBackupOpen.value = false;
+  directorIncomingConfig.value = null;
+  directorBackupItems.value = [];
+}
+
+function directorKindBadge(kind: ReturnType<typeof listDirectorBackupEntries>[number]['kind']): {
+  badge: string;
+  subBadge?: string;
+  group: string;
+} {
+  if (kind === 'custom_mode') return { badge: '导演模式', subBadge: '自定义', group: 'custom' };
+  if (kind === 'custom_thinking') return { badge: '思维链', subBadge: '自定义', group: 'custom' };
+  if (kind === 'builtin_mode') return { badge: '导演模式', subBadge: '内置', group: 'builtin' };
+  return { badge: '思维链', subBadge: '内置', group: 'builtin' };
+}
+
 function exportDirectorPresets() {
-  try {
-    const json = serializeDirectorPresetsBackup(directorPresets.value);
-    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    const stamp = new Date().toISOString().slice(0, 10);
-    a.href = url;
-    a.download = `柏宝绘_导演模式备份_${stamp}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    const toastr = (globalThis as Record<string, any>).toastr;
-    toastr?.success?.('导演模式已导出为 JSON 备份文件', '导演模式');
-  } catch (err) {
-    const toastr = (globalThis as Record<string, any>).toastr;
-    toastr?.error?.(err instanceof Error ? err.message : String(err), '导出失败');
-  }
+  const editedEntries = listDirectorBackupEntries(directorPresets.value);
+  const allEntries = listDirectorBackupEntries(directorPresets.value, undefined, {
+    includeUnmodifiedBuiltins: true,
+  });
+  const editedKeys = new Set(editedEntries.map(e => e.key));
+  const hasEdited = editedKeys.size > 0;
+  directorBackupKind.value = 'export';
+  directorIncomingConfig.value = null;
+  directorBackupFilters.value = [
+    { value: 'all', label: '全部' },
+    { value: 'custom', label: '自定义' },
+    { value: 'builtin', label: '内置' },
+  ];
+  directorBackupItems.value = allEntries.map(e => {
+    const meta = directorKindBadge(e.kind);
+    return {
+      key: e.key,
+      name: e.name,
+      badge: meta.badge,
+      subBadge: e.builtin && editedKeys.has(e.key) ? '已编辑' : meta.subBadge,
+      group: meta.group,
+      defaultChecked: hasEdited ? editedKeys.has(e.key) : true,
+    };
+  });
+  directorBackupOpen.value = true;
 }
 
 async function onDirectorImportChange(event: Event) {
@@ -350,17 +395,80 @@ async function onDirectorImportChange(event: Event) {
   if (!file) return;
   const toastr = (globalThis as Record<string, any>).toastr;
   try {
-    const restored = parseDirectorPresetsBackup(await file.text());
-    settings.autoTag.directorPresets = restored;
-    for (const artist of settings.nai.artistPresets) {
-      if (artist.boundDirectorMode && !isValidDirectorModeId(restored, artist.boundDirectorMode)) {
-        artist.boundDirectorMode = undefined;
-      }
+    const parsed = parseDirectorPresetsBackup(await file.text());
+    const entries = listDirectorBackupEntries(parsed, directorPresets.value);
+    if (!entries.length) {
+      toastr?.info?.('该备份文件里没有可导入的导演模式或思维链条目', '导演模式');
+      return;
     }
-    toastr?.success?.('导演模式已从备份恢复', '导演模式');
+    directorBackupKind.value = 'import';
+    directorIncomingConfig.value = parsed;
+    directorBackupFilters.value = [];
+    directorBackupItems.value = entries.map(e => {
+      const meta = directorKindBadge(e.kind);
+      return {
+        key: e.key,
+        name: e.name,
+        badge: meta.badge,
+        subBadge: e.builtin ? '内置修改' : '自定义',
+        conflict: e.conflict,
+        defaultChecked: true,
+      };
+    });
+    directorBackupOpen.value = true;
   } catch (err) {
     toastr?.error?.(err instanceof Error ? err.message : String(err), '导入导演模式失败');
   }
+}
+
+function handleDirectorBackupConfirm(payload: {
+  selectedKeys: Set<string>;
+  mode: BackupModalImportMode;
+  duplicateStrategy: BackupModalDupStrategy;
+}) {
+  const toastr = (globalThis as Record<string, any>).toastr;
+  if (directorBackupKind.value === 'export') {
+    try {
+      const json = serializeDirectorPresetsBackup(
+        directorPresets.value,
+        payload.selectedKeys,
+        settings.autoTag.prompts.naiV5Thinking.trim() || DEFAULT_NAI_V5_THINKING,
+      );
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `柏宝绘_导演模式备份_${stamp}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      closeDirectorBackup();
+      toastr?.success?.(`已导出 ${payload.selectedKeys.size} 项导演模式 / 思维链`, '导演模式');
+    } catch (err) {
+      toastr?.error?.(err instanceof Error ? err.message : String(err), '导出失败');
+    }
+    return;
+  }
+
+  const incoming = directorIncomingConfig.value;
+  if (!incoming) return;
+  const { next, summary } = applyDirectorPresetsImport(directorPresets.value, incoming, {
+    mode: payload.mode,
+    duplicateStrategy: payload.duplicateStrategy,
+    selectedKeys: payload.selectedKeys,
+  });
+  settings.autoTag.directorPresets = next;
+  for (const artist of settings.nai.artistPresets) {
+    if (artist.boundDirectorMode && !isValidDirectorModeId(next, artist.boundDirectorMode)) {
+      artist.boundDirectorMode = undefined;
+    }
+  }
+  closeDirectorBackup();
+  const parts: string[] = [];
+  if (summary.added) parts.push(`新增 ${summary.added} 项`);
+  if (summary.overwritten) parts.push(`覆盖 ${summary.overwritten} 项`);
+  if (summary.skipped) parts.push(`跳过 ${summary.skipped} 项`);
+  toastr?.success?.(parts.join('，') || '导入完成', '导演模式');
 }
 
 // 正在编辑的提示词;draft 是草稿,点「完成」才写回 settings(取消则丢弃)。
@@ -783,16 +891,58 @@ function deleteCustomBonusPreset(id: string): void {
   bonusEditorOpen.value = false;
 }
 
-function exportBonusPresets(): void {
-  const json = serializeBonusBackup(bonusSettings.value);
-  const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `baibai-bonus-presets-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toastr.success('画集特典配置与词库已导出', '画集特典');
+const bonusBackupOpen = ref(false);
+const bonusBackupKind = ref<'export' | 'import'>('export');
+const bonusBackupItems = ref<BackupSelectableItem[]>([]);
+const bonusBackupFilters = ref<BackupFilterTab[]>([]);
+const bonusIncomingLibrary = ref<BonusBackupLibrary | null>(null);
+
+function closeBonusBackup(): void {
+  bonusBackupOpen.value = false;
+  bonusIncomingLibrary.value = null;
+  bonusBackupItems.value = [];
+}
+
+async function exportBonusPresets(): Promise<void> {
+  try {
+    await loadBonusPresetPack();
+  } catch {
+    toastr.error('特典词库读取失败，请重试', '画集特典');
+    return;
+  }
+  const all = listAllBonusPresets(bonusSettings.value);
+  const customOrEditedIds = new Set(
+    all
+      .filter(p => !p.builtin || isBuiltinBonusEdited(bonusSettings.value, p.id))
+      .map(p => p.id),
+  );
+  const hasCustomOrEdited = customOrEditedIds.size > 0;
+  bonusBackupKind.value = 'export';
+  bonusIncomingLibrary.value = null;
+  bonusBackupFilters.value = [
+    { value: 'all', label: '全部' },
+    { value: 'custom', label: '自定义与已改' },
+    { value: 'editorial', label: BONUS_CATEGORY_LABELS.editorial },
+    { value: 'daily', label: BONUS_CATEGORY_LABELS.daily },
+    { value: 'au', label: BONUS_CATEGORY_LABELS.au },
+    { value: 'nsfw', label: BONUS_CATEGORY_LABELS.nsfw },
+  ];
+  bonusBackupItems.value = [
+    ...all.filter(p => !p.builtin),
+    ...all.filter(p => p.builtin && isBuiltinBonusEdited(bonusSettings.value, p.id)),
+    ...all.filter(p => p.builtin && !isBuiltinBonusEdited(bonusSettings.value, p.id)),
+  ].map(p => {
+    const isEdited = !p.builtin || isBuiltinBonusEdited(bonusSettings.value, p.id);
+    return {
+      key: p.id,
+      name: p.name,
+      badge: BONUS_CATEGORY_LABELS[p.category],
+      subBadge: !p.builtin ? '自定义' : isEdited ? '已编辑' : '内置',
+      group: isEdited ? ['custom', p.category] : p.category,
+      defaultChecked: hasCustomOrEdited ? customOrEditedIds.has(p.id) : true,
+    };
+  });
+  bonusBackupOpen.value = true;
 }
 
 async function onBonusImportChange(e: Event): Promise<void> {
@@ -801,13 +951,63 @@ async function onBonusImportChange(e: Event): Promise<void> {
   input.value = '';
   if (!file) return;
   try {
-    const text = await file.text();
-    const restored = parseBonusBackup(text, bonusSettings.value.channelId);
-    settings.autoTag.bonus = restored;
-    toastr.success(`已恢复画集特典词库（共 ${listAllBonusPresets(restored).length} 套）`, '画集特典');
+    await loadBonusPresetPack();
+    const lib = parseBonusBackupLibrary(await file.text());
+    const entries = listBonusBackupEntries(lib, bonusSettings.value);
+    if (!entries.length) {
+      toastr.info('该备份文件里没有可导入的盲盒词条', '画集特典');
+      return;
+    }
+    bonusBackupKind.value = 'import';
+    bonusIncomingLibrary.value = lib;
+    bonusBackupFilters.value = [];
+    bonusBackupItems.value = entries.map(item => ({
+      key: item.id,
+      name: item.name,
+      badge: BONUS_CATEGORY_LABELS[item.category],
+      subBadge: item.builtin ? '内置修改' : '自定义',
+      conflict: item.conflict,
+      defaultChecked: true,
+    }));
+    bonusBackupOpen.value = true;
   } catch (err) {
     toastr.error(err instanceof Error ? err.message : '导入失败', '画集特典');
   }
+}
+
+function handleBonusBackupConfirm(payload: {
+  selectedKeys: Set<string>;
+  mode: BackupModalImportMode;
+  duplicateStrategy: BackupModalDupStrategy;
+}): void {
+  if (bonusBackupKind.value === 'export') {
+    const json = serializeBonusBackup(bonusSettings.value, payload.selectedKeys);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `柏宝绘_画集特典词库_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    closeBonusBackup();
+    toastr.success(`已导出 ${payload.selectedKeys.size} 套画集特典词条`, '画集特典');
+    return;
+  }
+
+  const incoming = bonusIncomingLibrary.value;
+  if (!incoming) return;
+  const { next, summary } = applyBonusBackupImport(bonusSettings.value, incoming, {
+    mode: payload.mode,
+    duplicateStrategy: payload.duplicateStrategy,
+    selectedIds: payload.selectedKeys,
+  });
+  settings.autoTag.bonus = next;
+  closeBonusBackup();
+  const parts: string[] = [];
+  if (summary.added) parts.push(`新增 ${summary.added} 套`);
+  if (summary.overwritten) parts.push(`覆盖 ${summary.overwritten} 套`);
+  if (summary.skipped) parts.push(`跳过 ${summary.skipped} 套`);
+  toastr.success(parts.join('，') || '导入完成', '画集特典');
 }
 
 const updateConfirmOpen = ref(false);
@@ -1005,12 +1205,12 @@ async function confirmUpdate() {
 
         <Collapsible title="版本更新说明" :open="false" lazy>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.14</h3>
-            <p class="bbi-field-hint">反复打开图库会复用已读取的角色目录和旧图记录。生成、找回或删除图片后，图库会更新。间隔较久再打开时，先显示已有图片，再核对文件是否有变化。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.15</h3>
+            <p class="bbi-field-hint">合入冬雪版 0.0.7.2 的词库备份。画师串、导演模式与思维链、画集特典可勾选条目导入或导出，兼容旧备份。新增 15 套日常自拍与生活照、159 套旅行照片，打开特典时载入。</p>
           </div>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.13</h3>
-            <p class="bbi-field-hint">同一提示词下补的图会自动跟在原图后面。图库和「已收藏」都可以选「最新优先」或「最早优先」，按每组第一张图的时间排列，并记住你的选择。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.14</h3>
+            <p class="bbi-field-hint">反复打开图库会复用已读取的角色目录和旧图记录。生成、找回或删除图片后，图库会更新。间隔较久再打开时，先显示已有图片，再核对文件是否有变化。</p>
           </div>
         </Collapsible>
       </div>
@@ -1925,6 +2125,30 @@ async function confirmUpdate() {
       @save="saveBonusPreset"
       @reset-builtin="resetBuiltinBonusPreset"
       @delete-custom="deleteCustomBonusPreset"
+    />
+
+    <BackupSelectModal
+      :open="directorBackupOpen"
+      :kind="directorBackupKind"
+      :title="directorBackupKind === 'export' ? '导出导演模式与思维链' : '导入导演模式与思维链'"
+      :hint="directorBackupKind === 'export' ? '仅导出词库与绑定关系，不含当前模式与悬浮球设置。' : '仅导入词库与绑定关系，不影响个人界面设置。'"
+      replace-warning="将清空原有自定义模式/思维链并重置内置修改，个人界面设置不受影响。"
+      :items="directorBackupItems"
+      :filter-tabs="directorBackupFilters"
+      @close="closeDirectorBackup"
+      @confirm="handleDirectorBackupConfirm"
+    />
+
+    <BackupSelectModal
+      :open="bonusBackupOpen"
+      :kind="bonusBackupKind"
+      :title="bonusBackupKind === 'export' ? '导出画集特典词库' : '导入画集特典词库'"
+      :hint="bonusBackupKind === 'export' ? '仅导出盲盒词库条目，不含触发、外观、音效与 NSFW 开关。' : '仅导入盲盒词库条目，不影响你的触发、外观与开关设置。'"
+      replace-warning="将清空原有自定义特典并重置内置修改，触发/外观/开关设置不受影响。"
+      :items="bonusBackupItems"
+      :filter-tabs="bonusBackupFilters"
+      @close="closeBonusBackup"
+      @confirm="handleBonusBackupConfirm"
     />
 
     <ConfirmDialog

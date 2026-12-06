@@ -1,5 +1,15 @@
 import { expect, it } from 'vitest';
-import { bonusSettingsDefaults, listAllBonusPresets, loadBonusPresetPack, normalizeBonusSettings, rollBonusPresets } from './bonusPresets';
+import {
+  applyBonusBackupImport,
+  bonusSettingsDefaults,
+  listAllBonusPresets,
+  listBonusBackupEntries,
+  loadBonusPresetPack,
+  normalizeBonusSettings,
+  parseBonusBackupLibrary,
+  rollBonusPresets,
+  serializeBonusBackup,
+} from './bonusPresets';
 import { bonusPresetPackIds } from './bonusPresetPackIds';
 
 it('keeps the additional catalog lazy and preserves existing edits when the pack is loaded', async () => {
@@ -18,9 +28,9 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   await Promise.all([loadBonusPresetPack(), loadBonusPresetPack()]);
   const { default: pack } = await import('./bonusPresetPack');
   expect(pack.map(row => row.id)).toEqual(bonusPresetPackIds);
-  expect(new Set(bonusPresetPackIds).size).toBe(226);
+  expect(new Set(bonusPresetPackIds).size).toBe(400);
   const baseRows = listAllBonusPresets(defaults);
-  expect(baseRows).toHaveLength(251);
+  expect(baseRows).toHaveLength(425);
   const base = new Map(baseRows.map(row => [row.id, row]));
   for (const row of pack) expect(base.get(row.id)).toEqual({ ...row, builtin: true });
   const personalized = listAllBonusPresets(cfg);
@@ -34,4 +44,29 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
     builtinOverrides: Object.fromEntries(baseRows.filter(row => row.category === 'daily').map(row => [row.id, { enabled: false }])),
   };
   expect(rollBonusPresets(withoutDaily, 1, { category: 'daily' })).toEqual([]);
+
+  const photo = base.get('bn_photo_daily_01')!;
+  const backup = parseBonusBackupLibrary(serializeBonusBackup(defaults, new Set([photo.id])));
+  expect(backup.builtinOverrides[photo.id]).toMatchObject({ name: photo.name, prompt: photo.prompt });
+  expect(listBonusBackupEntries(backup).map(row => row.id)).toEqual([photo.id]);
+
+  const legacy = parseBonusBackupLibrary(JSON.stringify({
+    version: 1, settings: { mode: 'always', customPresets: [{ ...photo, prompt: 'personalized photo prompt' }] },
+  }));
+  const { next, summary } = applyBonusBackupImport(defaults, legacy);
+  expect(summary).toEqual({ added: 0, overwritten: 1, skipped: 0 });
+  expect(next.mode).toBe('off');
+  expect(listAllBonusPresets(next)).toHaveLength(425);
+  expect(listAllBonusPresets(next).find(row => row.id === photo.id)?.prompt).toBe('personalized photo prompt');
+
+  const renamed = applyBonusBackupImport(next, {
+    ...legacy,
+    customPresets: [{ ...legacy.customPresets[0]!, name: '我的生活照' }],
+  }).next;
+  expect(renamed.customPresets).toHaveLength(1);
+  expect(renamed.customPresets[0]).toMatchObject({ id: photo.id, name: '我的生活照' });
+
+  const copied = applyBonusBackupImport(renamed, backup, { duplicateStrategy: 'copy' }).next;
+  expect(copied.customPresets.map(row => row.name)).toEqual(['我的生活照', `${photo.name} 副本`]);
+  expect(copied.customPresets[1]?.prompt).toBe(photo.prompt);
 });

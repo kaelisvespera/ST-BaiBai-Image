@@ -1189,48 +1189,129 @@ export function parseBonusCards(
   return cards;
 }
 
-/* ============ 备份导出与导入恢复 ============ */
+/* ============ 备份导出与导入恢复（纯词库内容，不含触发/皮肤/音效等个人偏好设置） ============ */
 
-export interface BonusBackupPayload {
-  version: 1;
-  exportedAt: string;
-  settings: Pick<
-    BonusSettings,
-    | 'mode'
-    | 'probability'
-    | 'countPerFloor'
-    | 'apiMode'
-    | 'autoFavorite'
-    | 'allowNsfwInRandom'
-    | 'boxTheme'
-    | 'boxSfx'
-    | 'builtinOverrides'
-    | 'customPresets'
-  >;
+export interface BonusBackupLibrary {
+  builtinOverrides: BonusSettings['builtinOverrides'];
+  customPresets: BonusPreset[];
 }
 
-export function serializeBonusBackup(cfg: BonusSettings): string {
+export interface BonusBackupPayload {
+  type?: 'baibai-bonus-presets';
+  version: 1 | 2;
+  exportedAt: string;
+  /** v2 起纯词库字段（不含个人开关与外观设置）；兼容读取 v1 的 settings 字段 */
+  library?: BonusBackupLibrary;
+  settings?: Partial<BonusSettings>;
+}
+
+export interface BonusBackupEntry {
+  id: string;
+  name: string;
+  category: BonusCategory;
+  builtin: boolean;
+  /** 是否与本地存在同名自定义词条或同内置修改冲突 */
+  conflict: boolean;
+}
+
+export type BonusImportMode = 'merge' | 'replace';
+export type BonusDuplicateStrategy = 'overwrite' | 'skip' | 'copy';
+
+export interface BonusImportSummary {
+  added: number;
+  overwritten: number;
+  skipped: number;
+}
+
+/** 列出词库备份里的可选条目（用于导入弹窗；或用于导出弹窗按全部/仅自定义展示）。 */
+export function listBonusBackupEntries(
+  library: BonusBackupLibrary,
+  localForConflict?: BonusSettings,
+): BonusBackupEntry[] {
+  const local = localForConflict ? normalizeBonusSettings(localForConflict) : null;
+  const localCustomNames = new Set(local ? local.customPresets.map(p => p.name.trim()) : []);
+  const localCustomIds = new Set(local?.customPresets.map(p => p.id));
+  const customIds = new Set(library.customPresets.map(p => p.id));
+  const builtinById = new Map(catalog.value.map(p => [p.id, p]));
+  const out: BonusBackupEntry[] = [];
+
+  for (const c of library.customPresets) {
+    out.push({
+      id: c.id,
+      name: c.name,
+      category: c.category,
+      builtin: false,
+      conflict: !!local && (localCustomNames.has(c.name.trim()) || localCustomIds.has(c.id) || builtinIds.has(c.id)),
+    });
+  }
+  for (const [id, ov] of Object.entries(library.builtinOverrides)) {
+    if (customIds.has(id)) continue;
+    const base = builtinById.get(id);
+    if (!base || !ov || !Object.keys(ov).length) continue;
+    out.push({
+      id,
+      name: ov.name?.trim() || base.name,
+      category: ov.category ?? base.category,
+      builtin: true,
+      conflict: localCustomIds.has(id) || isBuiltinBonusEdited(local, id),
+    });
+  }
+  return out;
+}
+
+/**
+ * 导出画集特典纯词库 JSON（不含模式/概率/张数/渠道/皮肤/音效/NSFW开关等个人设置）。
+ * - 未传 `selectedIds`：导出全部自定义词条 + 已编辑的内置覆盖；
+ * - 传入 `selectedIds`：精确导出所勾选的自定义词条与内置词条（若勾选了未改动内置词条也会完整快照，便于单条分享）。
+ */
+export function serializeBonusBackup(cfg: BonusSettings, selectedIds?: ReadonlySet<string>): string {
   const norm = normalizeBonusSettings(cfg);
+  const builtinOverrides: BonusSettings['builtinOverrides'] = {};
+  const builtinById = new Map(catalog.value.map(p => [p.id, p]));
+  const customIds = new Set(norm.customPresets.map(p => p.id));
+
+  if (!selectedIds) {
+    for (const [id, ov] of Object.entries(norm.builtinOverrides)) {
+      if (ov && Object.keys(ov).length) builtinOverrides[id] = { ...ov };
+    }
+  } else {
+    for (const id of selectedIds) {
+      const base = builtinById.get(id);
+      if (!base || customIds.has(id)) continue;
+      const ov = norm.builtinOverrides[id];
+      if (ov && Object.keys(ov).length) {
+        builtinOverrides[id] = { ...ov };
+      } else {
+        builtinOverrides[id] = {
+          name: base.name,
+          category: base.category,
+          restyleOutfit: base.restyleOutfit,
+          orientation: base.orientation,
+          enabled: base.enabled,
+          prompt: base.prompt,
+        };
+      }
+    }
+  }
+
+  const customPresets = selectedIds
+    ? norm.customPresets.filter(c => selectedIds.has(c.id))
+    : norm.customPresets;
+
   const payload: BonusBackupPayload = {
-    version: 1,
+    type: 'baibai-bonus-presets',
+    version: 2,
     exportedAt: new Date().toISOString(),
-    settings: {
-      mode: norm.mode,
-      probability: norm.probability,
-      countPerFloor: norm.countPerFloor,
-      apiMode: norm.apiMode,
-      autoFavorite: norm.autoFavorite,
-      allowNsfwInRandom: norm.allowNsfwInRandom,
-      boxTheme: norm.boxTheme,
-      boxSfx: norm.boxSfx,
-      builtinOverrides: norm.builtinOverrides,
-      customPresets: norm.customPresets,
+    library: {
+      builtinOverrides,
+      customPresets,
     },
   };
   return JSON.stringify(payload, null, 2);
 }
 
-export function parseBonusBackup(jsonText: string, currentChannelId = ''): BonusSettings {
+/** 解析纯词库 JSON（完全向后兼容 v1 带 settings 包装壳的老备份，仅提取词库条目，忽略其中的个人设置）。 */
+export function parseBonusBackupLibrary(jsonText: string): BonusBackupLibrary {
   let raw: unknown;
   try {
     raw = JSON.parse(jsonText);
@@ -1241,7 +1322,163 @@ export function parseBonusBackup(jsonText: string, currentChannelId = ''): Bonus
     throw new Error('备份文件格式不正确');
   }
   const obj = raw as Record<string, unknown>;
-  const inner = (obj.settings && typeof obj.settings === 'object' ? obj.settings : obj) as Partial<BonusSettings>;
-  const normalized = normalizeBonusSettings(inner);
-  return { ...normalized, channelId: currentChannelId };
+  const source =
+    obj.library && typeof obj.library === 'object' && !Array.isArray(obj.library)
+      ? (obj.library as Partial<BonusSettings>)
+      : obj.settings && typeof obj.settings === 'object' && !Array.isArray(obj.settings)
+        ? (obj.settings as Partial<BonusSettings>)
+        : (obj as Partial<BonusSettings>);
+
+  if (!('builtinOverrides' in source) && !('customPresets' in source)) {
+    throw new Error('未识别到有效的画集特典词库字段');
+  }
+  const normalized = normalizeBonusSettings(source);
+  return {
+    builtinOverrides: normalized.builtinOverrides,
+    customPresets: normalized.customPresets,
+  };
+}
+
+/** 兼容旧调用签名：基于默认设置壳返回解析后的词库对象（不覆盖外部调用方个人设置时请改用 applyBonusBackupImport）。 */
+export function parseBonusBackup(jsonText: string, currentChannelId = ''): BonusSettings {
+  const lib = parseBonusBackupLibrary(jsonText);
+  return {
+    ...bonusSettingsDefaults(),
+    channelId: currentChannelId,
+    builtinOverrides: lib.builtinOverrides,
+    customPresets: lib.customPresets,
+  };
+}
+
+/**
+ * 将解析好的盲盒词库合入当前本地配置：
+ * - **永远不动本地个人设置**（mode / probability / countPerFloor / apiMode / channelId / autoFavorite / allowNsfwInRandom / boxTheme / boxSfx 全部原样保留）；
+ * - 支持增量合并（merge）与全量覆盖（replace），支持同名覆盖 / 跳过 / 另存副本与逐条勾选。
+ */
+export function applyBonusBackupImport(
+  current: BonusSettings,
+  incoming: BonusBackupLibrary,
+  opts: {
+    mode?: BonusImportMode;
+    duplicateStrategy?: BonusDuplicateStrategy;
+    selectedIds?: ReadonlySet<string>;
+  } = {},
+): { next: BonusSettings; summary: BonusImportSummary } {
+  const cur = normalizeBonusSettings(current);
+  const importMode: BonusImportMode = opts.mode === 'replace' ? 'replace' : 'merge';
+  const dupStrategy: BonusDuplicateStrategy = opts.duplicateStrategy ?? 'overwrite';
+  const selected = opts.selectedIds;
+
+  const nextBuiltinOverrides: BonusSettings['builtinOverrides'] =
+    importMode === 'replace' ? {} : { ...cur.builtinOverrides };
+  const nextCustomPresets: BonusPreset[] =
+    importMode === 'replace' ? [] : cur.customPresets.map(c => ({ ...c, builtin: false }));
+
+  let added = 0;
+  let overwritten = 0;
+  let skipped = 0;
+
+  const usedIds = new Set<string>([
+    ...builtinIds,
+    ...nextCustomPresets.map(c => c.id),
+  ]);
+  const usedNames = new Set(nextCustomPresets.map(c => c.name.trim()));
+
+  const uniqueCopyName = (baseName: string): string => {
+    const candidate = `${baseName} 副本`;
+    if (!usedNames.has(candidate)) return candidate;
+    let n = 1;
+    while (usedNames.has(`${candidate} (${n})`)) n++;
+    return `${candidate} (${n})`;
+  };
+
+  const uniqueCustomId = (): string => {
+    let id = `bn_custom_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    while (usedIds.has(id)) {
+      id = `bn_custom_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+    return id;
+  };
+
+  for (const item of incoming.customPresets) {
+    if (selected && !selected.has(item.id)) continue;
+    const cleanName = item.name.trim();
+    const existing = nextCustomPresets.find(c => c.id === item.id)
+      ?? (importMode === 'merge' ? nextCustomPresets.find(c => c.name.trim() === cleanName) : undefined);
+    const matchesBuiltin = builtinIds.has(item.id);
+    if (existing || (importMode === 'merge' && matchesBuiltin)) {
+      if (dupStrategy === 'skip') {
+        skipped++;
+        continue;
+      }
+      if (existing && dupStrategy === 'overwrite') {
+        existing.name = cleanName;
+        usedNames.add(cleanName);
+        existing.category = item.category;
+        existing.restyleOutfit = item.restyleOutfit;
+        existing.orientation = item.orientation;
+        existing.enabled = item.enabled;
+        existing.prompt = item.prompt;
+        overwritten++;
+        continue;
+      }
+      if (dupStrategy === 'copy') {
+        const nextId = uniqueCustomId();
+        const nextName = uniqueCopyName(cleanName);
+        usedIds.add(nextId);
+        usedNames.add(nextName);
+        nextCustomPresets.push({ ...item, id: nextId, name: nextName, builtin: false });
+        added++;
+        continue;
+      }
+    }
+    // 老备份可能把现在随插件提供的词条存为了自定义。保留其 ID 才能覆盖同一套特典。
+    usedIds.add(item.id);
+    usedNames.add(cleanName);
+    nextCustomPresets.push({ ...item, name: cleanName, builtin: false });
+    if (matchesBuiltin) overwritten++;
+    else added++;
+  }
+
+  const customById = new Map(nextCustomPresets.map(preset => [preset.id, preset]));
+  for (const [id, ov] of Object.entries(incoming.builtinOverrides)) {
+    if (!ov || !Object.keys(ov).length) continue;
+    if (selected && !selected.has(id)) continue;
+    const custom = customById.get(id);
+    const localOverride = nextBuiltinOverrides[id];
+    const hasLocal = custom || (localOverride && Object.keys(localOverride).length > 0);
+    if (importMode === 'merge' && hasLocal) {
+      if (dupStrategy === 'skip') {
+        skipped++;
+        continue;
+      }
+      if (dupStrategy === 'copy') {
+        const base = catalog.value.find(preset => preset.id === id);
+        if (base) {
+          const copyId = uniqueCustomId();
+          const copyName = uniqueCopyName(ov.name ?? base.name);
+          usedIds.add(copyId);
+          usedNames.add(copyName);
+          nextCustomPresets.push({ ...base, ...ov, id: copyId, name: copyName, builtin: false });
+          added++;
+        } else {
+          skipped++;
+        }
+        continue;
+      }
+      if (custom) Object.assign(custom, ov);
+      else nextBuiltinOverrides[id] = { ...ov };
+      overwritten++;
+    } else {
+      nextBuiltinOverrides[id] = { ...ov };
+      added++;
+    }
+  }
+
+  const next = normalizeBonusSettings({
+    ...cur,
+    builtinOverrides: nextBuiltinOverrides,
+    customPresets: nextCustomPresets,
+  });
+  return { next, summary: { added, overwritten, skipped } };
 }

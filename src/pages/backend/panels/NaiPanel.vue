@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import type { ArtistDuplicateStrategy, ParsedArtistBackup } from '@/backends/artistBackup';
+import BackupSelectModal, {
+  type BackupModalImportMode,
+  type BackupSelectableItem,
+} from '@/components/BackupSelectModal.vue';
 import {
   CHATU8_SETTINGS_KEY,
   detectChatu8Artists,
@@ -1274,46 +1278,24 @@ async function removeVibe(vibe: NaiVibe) {
 /* ============ 画师串备份（含预览图 ZIP 导入 / 导出） ============ */
 
 const backupExportModalOpen = ref(false);
-const backupSelectedIds = ref<Set<string>>(new Set());
 const backupExporting = ref(false);
 
 const backupImportFileInput = ref<HTMLInputElement | null>(null);
 const backupParsed = shallowRef<ParsedArtistBackup | null>(null);
-const backupImportModalOpen = ref(false);
-const backupStrategy = ref<ArtistDuplicateStrategy>('overwrite');
+const backupImportItems = ref<BackupSelectableItem[]>([]);
 const backupImporting = ref(false);
 
-const allBackupSelected = computed(
-  () =>
-    settings.nai.artistPresets.length > 0 &&
-    settings.nai.artistPresets.every(p => backupSelectedIds.value.has(p.id)),
-);
+const backupExportItems = computed<BackupSelectableItem[]>(() => backupExportModalOpen.value
+  ? settings.nai.artistPresets.map(preset => ({
+    key: preset.id,
+    name: preset.name || '未命名画师串',
+    badge: preset.previewPath ? '含预览图' : undefined,
+  }))
+  : []);
 
-function openBackupExportModal() {
-  // 默认全选自建画师串，可勾选部分导出
-  backupSelectedIds.value = new Set(settings.nai.artistPresets.map(p => p.id));
-  backupExportModalOpen.value = true;
-}
-
-function toggleBackupSelectAll() {
-  if (allBackupSelected.value) {
-    backupSelectedIds.value = new Set();
-  } else {
-    backupSelectedIds.value = new Set(settings.nai.artistPresets.map(p => p.id));
-  }
-}
-
-function toggleBackupItem(id: string) {
-  const next = new Set(backupSelectedIds.value);
-  if (!next.delete(id)) next.add(id);
-  backupSelectedIds.value = next;
-}
-
-async function runBackupExport(exportAll = false) {
+async function runBackupExport({ selectedKeys }: { selectedKeys: ReadonlySet<string> }) {
   if (backupExporting.value) return;
-  const targets = exportAll
-    ? settings.nai.artistPresets
-    : settings.nai.artistPresets.filter(p => backupSelectedIds.value.has(p.id));
+  const targets = settings.nai.artistPresets.filter(p => selectedKeys.has(p.id));
   if (!targets.length) {
     toastr.info('请至少勾选一条要导出的画师串', '画师串备份');
     return;
@@ -1358,14 +1340,22 @@ async function onBackupImportFileChange(event: Event) {
       toastr.info('备份包内没有画师串条目', '画师串备份');
       return;
     }
-    if (parsed.duplicateNames.length > 0) {
-      backupParsed.value = parsed;
-      backupStrategy.value = 'overwrite';
-      backupImportModalOpen.value = true;
-    } else {
-      backupImporting.value = false;
-      await executeBackupImport(parsed, 'copy');
+    const localNames = new Set(settings.nai.artistPresets.map(preset => preset.name.trim()));
+    backupImportItems.value = parsed.manifest.artists.flatMap((entry, index) => {
+      if (!entry || typeof entry !== 'object') return [];
+      const name = typeof entry.name === 'string' ? entry.name.trim() || '导入画师串' : '导入画师串';
+      return [{
+        key: String(index),
+        name,
+        badge: entry.previewFile ? '含预览图' : undefined,
+        conflict: localNames.has(name),
+      }];
+    });
+    if (!backupImportItems.value.length) {
+      toastr.info('备份包内没有可导入的画师串', '画师串备份');
+      return;
     }
+    backupParsed.value = parsed;
   } catch (error) {
     toastr.error(errorMessage(error), '读取画师串备份失败');
   } finally {
@@ -1375,33 +1365,41 @@ async function onBackupImportFileChange(event: Event) {
 
 function cancelBackupImport() {
   if (backupImporting.value) return;
-  backupImportModalOpen.value = false;
   backupParsed.value = null;
+  backupImportItems.value = [];
 }
 
-async function confirmBackupImportModal() {
+async function confirmBackupImportModal(payload: {
+  selectedKeys: ReadonlySet<string>;
+  mode: BackupModalImportMode;
+  duplicateStrategy: ArtistDuplicateStrategy;
+}) {
   const parsed = backupParsed.value;
-  if (!parsed) return;
-  await executeBackupImport(parsed, backupStrategy.value);
-}
-
-async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistDuplicateStrategy) {
-  if (backupImporting.value) return;
+  if (!parsed || backupImporting.value) return;
   backupImporting.value = true;
   try {
     const dp = ensureDirectorPresets();
     const { applyArtistBackupImport } = await import('@/backends/artistBackup');
     const summary = await applyArtistBackupImport(
       parsed,
-      strategy,
+      payload.duplicateStrategy,
       settings.nai.artistPresets,
       ensureArtistTags(),
       ensureQuickVibeGroups(),
       settings.nai.vibes,
       id => isValidDirectorModeId(dp, id),
+      { mode: payload.mode, selectedIndices: new Set([...payload.selectedKeys].map(Number)) },
     );
-    backupImportModalOpen.value = false;
+    if (payload.mode === 'replace') {
+      const retained = new Set(settings.nai.artistPresets.map(preset => preset.id));
+      for (const plan of [...settings.nai.plans, ...ensureQuickRerollPlans()]) {
+        if (plan.artistId && !retained.has(plan.artistId) && !isBuiltinNaiArtist(plan.artistId)) {
+          plan.artistId = '';
+        }
+      }
+    }
     backupParsed.value = null;
+    backupImportItems.value = [];
     const parts: string[] = [];
     if (summary.imported) parts.push(`新增 ${summary.imported} 条`);
     if (summary.overwritten) parts.push(`覆盖更新 ${summary.overwritten} 条`);
@@ -1959,7 +1957,7 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
             class="bbi-btn"
             type="button"
             :disabled="!settings.nai.artistPresets.length || backupExporting"
-            @click="openBackupExportModal"
+            @click="backupExportModalOpen = true"
           >
             <Icon name="upload" />
             {{ backupExporting ? '正在打包…' : '导出画师串备份 (.zip)' }}
@@ -3009,147 +3007,29 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
       </div>
     </ModalMask>
 
-    <!-- ===== 画师串备份导出弹窗（默认全选，可勾选部分或一键全部导出） ===== -->
-    <ModalMask :open="backupExportModalOpen" @close="backupExportModalOpen = false">
-      <div
-        v-if="backupExportModalOpen"
-        class="bbi-modal bk-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="导出画师串备份"
-      >
-        <header class="bbi-modal-head">
-          <span class="bbi-modal-title">导出画师串备份 (.zip)</span>
-          <button class="bbi-icon-mini" type="button" title="关闭" @click="backupExportModalOpen = false">
-            <Icon name="close" />
-          </button>
-        </header>
+    <BackupSelectModal
+      :open="backupExportModalOpen"
+      kind="export"
+      title="导出画师串备份"
+      hint="勾选要导出的画师串，ZIP 将一并打包预览图、标签、参数和快捷 Vibe 引用。"
+      :items="backupExportItems"
+      :busy="backupExporting"
+      busy-text="正在打包…"
+      @close="backupExportModalOpen = false"
+      @confirm="runBackupExport"
+    />
 
-        <p class="bbi-field-hint vibe-hint">
-          默认全选全部自建画师串，也可取消勾选不想导出的条目；已上传的预览图、标签、参数与快捷 Vibe 组引用将一并打入备份包。
-        </p>
-
-        <div class="bk-bar">
-          <span class="bk-count">已选 {{ backupSelectedIds.size }} / {{ settings.nai.artistPresets.length }} 条</span>
-          <button class="quiet-btn" type="button" @click="toggleBackupSelectAll">
-            {{ allBackupSelected ? '取消全选' : '全选' }}
-          </button>
-        </div>
-
-        <div class="bk-list">
-          <label
-            v-for="p in settings.nai.artistPresets"
-            :key="p.id"
-            class="bk-row"
-          >
-            <input
-              type="checkbox"
-              class="bbi-checkbox"
-              :checked="backupSelectedIds.has(p.id)"
-              @change="toggleBackupItem(p.id)"
-            />
-            <img
-              v-if="p.previewPath"
-              class="pv-thumb"
-              :src="artistPreviewSrc(p)"
-              alt=""
-              loading="lazy"
-            />
-            <span v-else class="pv-thumb pv-thumb--empty"><Icon name="palette" :size="13" /></span>
-            <span class="pv-name">
-              {{ p.name || '未命名画师串' }}
-              <small class="grp-sub">
-                <template v-if="p.tags?.length">[{{ p.tags.join(' / ') }}] </template>
-                {{ p.previewPath ? '含预览图' : '无预览图' }}
-              </small>
-            </span>
-          </label>
-        </div>
-
-        <footer class="bbi-modal-foot">
-          <button
-            class="bbi-btn"
-            type="button"
-            :disabled="backupExporting"
-            @click="runBackupExport(true)"
-          >
-            全部导出 ({{ settings.nai.artistPresets.length }})
-          </button>
-          <span class="bbi-modal-foot-spacer"></span>
-          <button class="bbi-btn" type="button" @click="backupExportModalOpen = false">取消</button>
-          <button
-            class="bbi-btn bbi-btn-primary"
-            type="button"
-            :disabled="!backupSelectedIds.size || backupExporting"
-            @click="runBackupExport(false)"
-          >
-            {{ backupExporting ? '打包中…' : `导出所选 (${backupSelectedIds.size})` }}
-          </button>
-        </footer>
-      </div>
-    </ModalMask>
-
-    <!-- ===== 画师串备份导入重名冲突选择弹窗 ===== -->
-    <ModalMask :open="backupImportModalOpen" @close="cancelBackupImport">
-      <div
-        v-if="backupImportModalOpen && backupParsed"
-        class="bbi-modal bk-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label="导入画师串重名处理"
-      >
-        <header class="bbi-modal-head">
-          <span class="bbi-modal-title">发现同名画师串</span>
-          <button class="bbi-icon-mini" type="button" title="关闭" :disabled="backupImporting" @click="cancelBackupImport">
-            <Icon name="close" />
-          </button>
-        </header>
-
-        <p class="bbi-modal-label">
-          备份包共 {{ backupParsed.manifest.artists.length }} 条画师串，其中
-          <strong>{{ backupParsed.duplicateNames.length }}</strong> 条与当前库同名（{{
-            backupParsed.duplicateNames.slice(0, 6).map(n => `「${n}」`).join('、')
-          }}{{ backupParsed.duplicateNames.length > 6 ? '…' : '' }}）。请选择同名条目的处理方式：
-        </p>
-
-        <div class="bk-strategies">
-          <label class="bk-strategy-opt" :class="{ 'is-on': backupStrategy === 'overwrite' }">
-            <input type="radio" v-model="backupStrategy" value="overwrite" />
-            <div>
-              <strong>覆盖同名条目</strong>
-              <small class="grp-sub">用备份包中的内容、标签与预览图更新本地同名画师串，其余新条目正常导入</small>
-            </div>
-          </label>
-          <label class="bk-strategy-opt" :class="{ 'is-on': backupStrategy === 'skip' }">
-            <input type="radio" v-model="backupStrategy" value="skip" />
-            <div>
-              <strong>跳过同名条目</strong>
-              <small class="grp-sub">保留本地已有同名画师串不变，只导入本地没有的新画师串</small>
-            </div>
-          </label>
-          <label class="bk-strategy-opt" :class="{ 'is-on': backupStrategy === 'copy' }">
-            <input type="radio" v-model="backupStrategy" value="copy" />
-            <div>
-              <strong>保留两者（另存为副本）</strong>
-              <small class="grp-sub">本地同名画师串不动，备份包中的同名画师串自动加「副本」后缀新增入库</small>
-            </div>
-          </label>
-        </div>
-
-        <footer class="bbi-modal-foot">
-          <span class="bbi-modal-foot-spacer"></span>
-          <button class="bbi-btn" type="button" :disabled="backupImporting" @click="cancelBackupImport">取消</button>
-          <button
-            class="bbi-btn bbi-btn-primary"
-            type="button"
-            :disabled="backupImporting"
-            @click="confirmBackupImportModal"
-          >
-            {{ backupImporting ? '正在导入…' : '确认导入' }}
-          </button>
-        </footer>
-      </div>
-    </ModalMask>
+    <BackupSelectModal
+      :open="!!backupParsed"
+      kind="import"
+      title="导入画师串备份"
+      replace-warning="自建画师串库将只保留本次勾选的条目，内置画师串继续可用。"
+      :items="backupImportItems"
+      :busy="backupImporting"
+      busy-text="正在导入…"
+      @close="cancelBackupImport"
+      @confirm="confirmBackupImportModal"
+    />
   </div>
 </template>
 
@@ -4257,60 +4137,6 @@ async function executeBackupImport(parsed: ParsedArtistBackup, strategy: ArtistD
 .backup-actions {
   flex-wrap: wrap;
 }
-.bk-modal {
-  max-width: 520px;
-}
-.bk-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.bk-count {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--bbi-accent);
-}
-.bk-list {
-  max-height: 44vh;
-  overflow-y: auto;
-  border: 1px solid var(--bbi-line);
-  border-radius: var(--bbi-radius);
-  background: var(--bbi-surface);
-}
-.bk-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 12px;
-  cursor: pointer;
-}
-.bk-row + .bk-row {
-  border-top: 1px solid var(--bbi-line);
-}
-.bk-strategies {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.bk-strategy-opt {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 9px 12px;
-  border: 1px solid var(--bbi-line);
-  border-radius: var(--bbi-radius);
-  background: var(--bbi-surface);
-  cursor: pointer;
-}
-.bk-strategy-opt input[type='radio'] {
-  margin-top: 3px;
-}
-.bk-strategy-opt.is-on {
-  border-color: var(--bbi-accent);
-  background: var(--bbi-accent-soft);
-}
-
 @media (max-width: 640px) {
   .pv-tune-bar {
     padding-left: 14px;

@@ -346,6 +346,11 @@ export interface ArtistBackupImportSummary {
   previewFailed: number;
 }
 
+interface ArtistBackupImportOptions {
+  mode?: 'merge' | 'replace';
+  selectedIndices?: ReadonlySet<number>;
+}
+
 /**
  * 执行画师串备份导入落盘（含上传预览图到 user/images/柏宝绘_画师串/、同步全局标签池与快捷 Vibe 组引用）。
  */
@@ -357,7 +362,17 @@ export async function applyArtistBackupImport(
   quickVibeGroups: NaiQuickVibeGroup[],
   vibes: readonly NaiVibe[],
   isValidModeId?: (id: string) => boolean,
+  options: ArtistBackupImportOptions = {},
 ): Promise<ArtistBackupImportSummary> {
+  const replacing = options.mode === 'replace';
+  const destination = replacing ? [] : targetPresets;
+  const previousByName = new Map<string, NaiArtistPreset>();
+  const byName = new Map<string, NaiArtistPreset>();
+  for (const preset of targetPresets) {
+    const name = preset.name.trim();
+    if (!previousByName.has(name)) previousByName.set(name, preset);
+    if (!replacing && !byName.has(name)) byName.set(name, preset);
+  }
   let imported = 0;
   let overwritten = 0;
   let skipped = 0;
@@ -365,18 +380,18 @@ export async function applyArtistBackupImport(
   let previewFailed = 0;
 
   const ensureUniqueCopyName = (baseName: string): string => {
-    const used = new Set(targetPresets.map(p => p.name.trim()));
-    if (!used.has(baseName)) return baseName;
+    if (!byName.has(baseName)) return baseName;
     let n = 1;
-    while (used.has(`${baseName} (${n})`)) n++;
+    while (byName.has(`${baseName} (${n})`)) n++;
     return `${baseName} (${n})`;
   };
 
   for (const [index, entry] of parsed.manifest.artists.entries()) {
     if (index && index % 32 === 0) await yieldToPage();
+    if (options.selectedIndices && !options.selectedIndices.has(index)) continue;
     if (!entry || typeof entry !== 'object') continue;
     const rawName = typeof entry.name === 'string' && entry.name.trim() ? entry.name.trim() : '导入画师串';
-    const existing = targetPresets.find(p => p.name.trim() === rawName);
+    const existing = replacing ? undefined : byName.get(rawName);
 
     if (existing && strategy === 'skip') {
       skipped++;
@@ -423,8 +438,10 @@ export async function applyArtistBackupImport(
       overwritten++;
     } else {
       const finalName = existing && strategy === 'copy' ? ensureUniqueCopyName(`${rawName} 副本`) : rawName;
+      const previous = replacing && !byName.has(rawName) ? previousByName.get(rawName) : undefined;
       target = {
         ...newNaiArtist(finalName),
+        ...(previous ? { id: previous.id } : {}),
         prompt: typeof entry.prompt === 'string' ? entry.prompt : '',
         quality: typeof entry.quality === 'string' ? entry.quality : '',
         negative: typeof entry.negative === 'string' ? entry.negative : '',
@@ -434,7 +451,8 @@ export async function applyArtistBackupImport(
         boundQuickVibeGroupId,
         sourceSeed: cleanSourceSeed,
       };
-      targetPresets.push(target);
+      destination.push(target);
+      if (!byName.has(finalName)) byName.set(finalName, target);
       imported++;
     }
 
@@ -457,5 +475,6 @@ export async function applyArtistBackupImport(
     }
   }
 
+  if (replacing && destination.length) targetPresets.splice(0, targetPresets.length, ...destination);
   return { imported, overwritten, skipped, previewUploaded, previewFailed };
 }
