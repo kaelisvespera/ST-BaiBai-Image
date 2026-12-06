@@ -41,6 +41,47 @@ describe('图库大图序列', () => {
     expect(onClose).toHaveBeenCalledExactlyOnceWith('user/files/image-3');
   });
 
+  it('等待确认时锁住当前图，取消和失败保持位置，再次成功后顺次前移、退一张、删空关闭', async () => {
+    const getImage = vi.fn((i: number) => ({ key: 'folder/' + i, src: '/' + i }));
+    const onClose = vi.fn();
+    let resolve!: (value: boolean) => void;
+    const onDelete = vi.fn((key: string) => new Promise<boolean>(done => { resolve = done; }));
+    openLightbox({ src: '/1', sequence: { length: 3, initialIndex: 1, getImage, onDelete, onClose } });
+    const deleting = displayed().onDelete();
+    displayed().onMove(1);
+    displayed().onClose();
+    await displayed().onDelete();
+    expect(onDelete).toHaveBeenCalledExactlyOnceWith('folder/1');
+    expect(displayed()).toMatchObject({ deletable: true, deleting: true, src: '/1', position: 2, total: 3 });
+    expect(onClose).not.toHaveBeenCalled();
+    resolve(false);
+    await deleting;
+    expect(displayed()).toMatchObject({ deleting: false, position: 2, total: 3 });
+    onDelete.mockRejectedValueOnce(Error('删除失败'));
+    await displayed().onDelete();
+    expect(displayed()).toMatchObject({ src: '/1', position: 2, total: 3 });
+    onDelete.mockResolvedValue(true);
+    await displayed().onDelete();
+    expect(displayed()).toMatchObject({ src: '/2', position: 2, total: 2 });
+    await displayed().onDelete();
+    expect(displayed()).toMatchObject({ src: '/0', position: 1, total: 1 });
+    await displayed().onDelete();
+    expect(onClose).toHaveBeenCalledExactlyOnceWith('');
+    expect(vi.mocked(render).mock.lastCall?.[0]).toBe(null);
+    expect(getImage.mock.calls).toEqual([[1], [2], [0]]);
+  });
+
+  it('旧灯箱的删除稍后结束时不会改写新打开的预览', async () => {
+    let resolve!: (value: boolean) => void;
+    const onDelete = () => new Promise<boolean>(done => { resolve = done; });
+    openLightbox({ src: '/old', sequence: { length: 2, initialIndex: 0, getImage: () => ({ key: 'old', src: '/old' }), onDelete } });
+    const pending = displayed().onDelete();
+    openLightbox({ src: '/new' });
+    resolve(true);
+    await pending;
+    expect(displayed().src).toBe('/new');
+  });
+
   it('两端不回绕，旧式楼层调用保留下载、提示词和删除回调', () => {
     const getImage = vi.fn(() => ({ key: 'first', src: '/first', prompt: 'p' }));
     openLightbox({ src: '/first', sequence: { length: 1, initialIndex: 0, getImage } });

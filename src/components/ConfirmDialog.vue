@@ -10,8 +10,9 @@
 import Icon from '@/components/Icon.vue';
 import { vTtBack } from '@/components/tauriBack';
 import { modalHost } from '@/state/ui';
+import { onMounted, ref } from 'vue';
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     open: boolean;
     title: string;
@@ -29,6 +30,8 @@ withDefaults(
     busyText?: string;
     /** 叠加在其它弹窗之上(更高 z-index),如渠道弹窗里再开删除确认 */
     topLayer?: boolean;
+    /** 图库预览中的删除确认盖在灯箱上。 */
+    abovePreview?: boolean;
   }>(),
   {
     confirmText: '确定',
@@ -38,8 +41,14 @@ withDefaults(
     busy: false,
     busyText: '',
     topLayer: false,
+    abovePreview: false,
   },
 );
+
+const cancelButton = ref<HTMLButtonElement>();
+onMounted(() => {
+  if (props.abovePreview) cancelButton.value?.focus({ preventScroll: true });
+});
 
 const emit = defineEmits<{
   (e: 'update:open', v: boolean): void;
@@ -54,6 +63,13 @@ function cancel() {
 function confirm() {
   emit('confirm');
 }
+
+function cancelOnEscape(event: KeyboardEvent) {
+  if (!props.abovePreview) return;
+  event.preventDefault();
+  event.stopPropagation();
+  cancel();
+}
 </script>
 
 <template>
@@ -63,10 +79,10 @@ function confirm() {
         v-if="open"
         v-tt-back="cancel"
         class="bbi-modal-mask"
-        :class="{ 'bbi-modal-mask-top': topLayer }"
+        :class="{ 'bbi-modal-mask-top': topLayer, 'bbi-modal-mask-preview': abovePreview }"
         @mousedown.self="cancel"
       >
-        <div class="bbi-modal bbi-modal-confirm" role="dialog" aria-modal="true" :aria-label="title">
+        <div class="bbi-modal bbi-modal-confirm" role="dialog" aria-modal="true" :aria-label="title" @keydown.esc="cancelOnEscape">
           <header class="bbi-modal-head">
             <span class="bbi-modal-title">{{ title }}</span>
           </header>
@@ -75,7 +91,7 @@ function confirm() {
           </p>
           <footer class="bbi-modal-foot">
             <span class="bbi-modal-foot-spacer"></span>
-            <button class="bbi-btn" type="button" @click="cancel">{{ cancelText }}</button>
+            <button ref="cancelButton" class="bbi-btn" type="button" @click="cancel">{{ cancelText }}</button>
             <button
               class="bbi-btn"
               :class="tone === 'danger' ? 'bbi-btn-danger' : 'bbi-btn-primary'"
@@ -97,6 +113,9 @@ function confirm() {
 /* 确认弹窗特有样式(基础 .bbi-modal* 在 base.css 全局)。 */
 .bbi-modal-mask-top {
   z-index: 10002;
+}
+.bbi-modal-mask-preview {
+  z-index: 10051;
 }
 .bbi-modal-confirm {
   max-width: 380px;

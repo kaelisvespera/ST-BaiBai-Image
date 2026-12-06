@@ -27,6 +27,9 @@ export interface LightboxSequence {
   length: number;
   initialIndex: number;
   getImage(index: number): LightboxImage;
+  /** 成功后灯箱从当前序列移除该项；getImage 始终以打开时的原索引取图。 */
+  onDelete?(key: string): Promise<boolean>;
+  /** 删空时没有可恢复焦点的图片，此时 key 为空字符串。 */
   onClose?(key: string): void;
 }
 
@@ -55,6 +58,8 @@ export function openLightbox(options: LightboxOptions): void {
   let image: LightboxImage;
   let prompt: string | undefined;
   let controller: AbortController | undefined;
+  let deleting = false;
+  let remaining: number[] | undefined;
 
   const close = () => {
     if (closeCurrent !== close) return;
@@ -62,30 +67,56 @@ export function openLightbox(options: LightboxOptions): void {
     controller?.abort();
     render(null, container);
     container.remove();
-    if (sequence) sequence.onClose?.(image.key);
+    if (sequence) sequence.onClose?.(remaining?.length === 0 ? '' : image.key);
   };
 
   function move(step: number) {
-    if (!sequence || (step !== 1 && step !== -1)) return;
+    if (!sequence || deleting || (step !== 1 && step !== -1)) return;
     const next = index + step;
-    if (next < 0 || next >= sequence.length) return;
+    if (next < 0 || next >= (remaining?.length ?? sequence.length)) return;
     index = next;
+    showCurrent();
+  }
+
+  async function removeCurrent() {
+    if (deleting || closeCurrent !== close) return;
+    if (!sequence) {
+      close();
+      options.onDelete?.();
+      return;
+    }
+    if (!sequence.onDelete) return;
+    deleting = true;
+    draw();
+    let removed = false;
+    try {
+      removed = await sequence.onDelete(image.key);
+    } catch {
+      // 图库负责呈现删除结果，原件和页码在失败时保持可重试。
+    }
+    deleting = false;
+    if (closeCurrent !== close) return;
+    if (!removed) { draw(); return; }
+    remaining ??= Array.from({ length: sequence.length }, (_, i) => i);
+    remaining.splice(index, 1);
+    if (!remaining.length) { close(); return; }
+    index = Math.min(index, remaining.length - 1);
     showCurrent();
   }
 
   function draw() {
     render(h(Lightbox, {
       src: image.src, filename: image.filename, prompt,
-      position: sequence ? index + 1 : undefined, total: sequence?.length,
-      deletable: !sequence && !!options.onDelete,
-      onMove: move, onClose: close,
-      onDelete: () => { close(); options.onDelete?.(); },
+      position: sequence ? index + 1 : undefined, total: remaining?.length ?? sequence?.length,
+      deletable: sequence ? !!sequence.onDelete : !!options.onDelete, deleting,
+      onMove: move, onClose: () => { if (!deleting) close(); },
+      onDelete: removeCurrent,
     }), container);
   }
 
   function showCurrent() {
     controller?.abort();
-    image = sequence ? sequence.getImage(index) : { ...options, key: options.src };
+    image = sequence ? sequence.getImage(remaining?.[index] ?? index) : { ...options, key: options.src };
     prompt = image.prompt;
     draw();
     if (prompt !== undefined || !image.loadPrompt) return;

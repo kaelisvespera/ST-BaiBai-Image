@@ -9,6 +9,7 @@ export interface ConfirmOptions {
   confirmText?: string;
   cancelText?: string;
   tone?: 'primary' | 'danger';
+  abovePreview?: boolean;
 }
 
 // 与 index.ts 的 HOST_ID 保持一致:插件宿主元素,其 shadow root 里有 dist/index.css
@@ -46,6 +47,7 @@ export function confirmDialog(options: ConfirmOptions): Promise<boolean> {
           confirmText: options.confirmText,
           cancelText: options.cancelText,
           tone: options.tone,
+          abovePreview: options.abovePreview,
           // 聊天侧呼出时可能压在插件窗口/其它弹窗之上
           topLayer: true,
           onConfirm: () => settle(true),

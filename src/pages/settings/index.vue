@@ -610,12 +610,12 @@ async function confirmUpdate() {
     <div class="bbi-sections">
       <Collapsible title="版本更新说明" :open="false">
         <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.4</h3>
-          <p class="bbi-field-hint">图库里可以一路滑完全部图片，也可按角色查看。缩略图有紧凑、标准和大图三档，并支持按生成时间排序。预览时可翻图、切换原始尺寸，关闭后会回到刚看过的图片。</p>
+          <h3 class="bbi-field-label">v0.3.9-tt.5</h3>
+          <p class="bbi-field-hint">图库的大图预览可以直接删除当前图片，确认后会接着显示相邻图片。角色、排序和缩略图大小收进同一条工具栏，「查找旧图」和「从原图找回」也采用同一套主题样式。</p>
         </div>
         <div class="bbi-field">
-          <h3 class="bbi-field-label">v0.3.9-tt.3</h3>
-          <p class="bbi-field-hint">打开图库会自动收录当前聊天里 v0.2.4 之前生成的图片。点「查找旧图」可搜索其他角色聊天和群聊。聊天已删除时，点「从原图找回」，选择保留原文件名的图片，也可以从解压后的备份中选取。酒馆里缺少的原图会从所选文件恢复。</p>
+          <h3 class="bbi-field-label">v0.3.9-tt.4</h3>
+          <p class="bbi-field-hint">图库里可以一路滑完全部图片，也可按角色查看。缩略图有紧凑、标准和大图三档，并支持按生成时间排序。预览时可翻图、切换原始尺寸，关闭后会回到刚看过的图片。</p>
         </div>
       </Collapsible>
 

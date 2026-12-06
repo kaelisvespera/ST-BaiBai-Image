@@ -38,6 +38,7 @@ const props = defineProps<{
   filename?: string;
   /** 有值才显示删除按钮。 */
   deletable?: boolean;
+  deleting?: boolean;
   position?: number;
   total?: number;
 }>();
@@ -50,6 +51,7 @@ const zoomed = ref(false);
 /** 滚动容器(放大后平移用)。 */
 const stage = ref<HTMLElement | null>(null);
 const closeButton = ref<HTMLButtonElement | null>(null);
+const deleteButton = ref<HTMLButtonElement | null>(null);
 
 /** 拖动平移后的那次 click 要吞掉,否则一拖完图片就缩回去了。 */
 let suppressClick = false;
@@ -143,14 +145,25 @@ function ignoreSwipeClick(event: MouseEvent) {
   }
 }
 
-watch(() => props.position, () => {
+watch([() => props.position, () => props.src], () => {
   zoomed.value = false;
   pan = null;
   suppressClick = false;
   stage.value?.scrollTo(0, 0);
 });
 
+let deleteSource = '';
+watch(() => props.deleting, busy => {
+  if (busy) {
+    deleteSource = props.src;
+  } else {
+    const target = props.src === deleteSource ? deleteButton : closeButton;
+    target.value?.focus({ preventScroll: true });
+  }
+}, { flush: 'post' });
+
 function onKeydown(event: KeyboardEvent): void {
+  if (props.deleting) return;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (props.total && props.total > 1 && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) {
     event.preventDefault();
@@ -190,7 +203,7 @@ const promptText = computed(() => (props.prompt ?? '').trim());
        与 ConfirmDialog 同款手法。 -->
   <Teleport :to="modalHost" :disabled="!modalHost">
     <!-- 遮罩自身承接关闭点击;图片与操作栏 stop 掉,避免误关 -->
-    <div v-tt-back="() => emit('close')" class="bbi-lightbox" role="dialog" aria-modal="true" aria-label="图片预览" @click="emit('close')">
+    <div v-tt-back="() => emit('close')" class="bbi-lightbox" role="dialog" :aria-busy="deleting || undefined" aria-modal="true" aria-label="图片预览" @click="emit('close')">
       <div class="bbi-lightbox__bar" @click.stop>
         <button v-if="total" class="bbi-lb-btn bbi-lb-btn--size" type="button" :aria-label="zoomed ? '适应屏幕' : '原始尺寸'" @click="zoomed = !zoomed">
           {{ zoomed ? '适应屏幕' : '原始尺寸' }}
@@ -209,6 +222,8 @@ const promptText = computed(() => (props.prompt ?? '').trim());
         </button>
         <button
           v-if="deletable"
+          ref="deleteButton"
+          :disabled="deleting"
           class="bbi-lb-btn bbi-lb-btn--danger"
           type="button"
           title="删除这张图"
@@ -216,7 +231,7 @@ const promptText = computed(() => (props.prompt ?? '').trim());
         >
           <Icon name="trash" :size="18" />
         </button>
-        <button ref="closeButton" class="bbi-lb-btn" type="button" title="关闭 (Esc)" aria-label="关闭预览" @click="emit('close')">
+        <button ref="closeButton" :disabled="deleting" class="bbi-lb-btn" type="button" title="关闭 (Esc)" aria-label="关闭预览" @click="emit('close')">
           <Icon name="close" :size="18" />
         </button>
       </div>
@@ -248,11 +263,11 @@ const promptText = computed(() => (props.prompt ?? '').trim());
 
       <div v-if="total" class="bbi-lightbox__footer" @click.stop>
         <nav class="bbi-lightbox__navigation" aria-label="预览图片导航">
-          <button class="bbi-lb-btn" type="button" aria-label="上一张" title="上一张" :disabled="position === 1" @click="emit('move', -1)">
+          <button class="bbi-lb-btn" type="button" aria-label="上一张" title="上一张" :disabled="deleting || position === 1" @click="emit('move', -1)">
             <Icon name="chevron" :size="18" class="bbi-lightbox__previous" />
           </button>
           <span class="bbi-lightbox__position" aria-live="polite">{{ position }} / {{ total }}</span>
-          <button class="bbi-lb-btn" type="button" aria-label="下一张" title="下一张" :disabled="position === total" @click="emit('move', 1)">
+          <button class="bbi-lb-btn" type="button" aria-label="下一张" title="下一张" :disabled="deleting || position === total" @click="emit('move', 1)">
             <Icon name="chevron" :size="18" class="bbi-lightbox__next" />
           </button>
         </nav>

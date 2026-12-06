@@ -547,16 +547,17 @@ function onThumbClick(image: GalleryImage): void {
   else open(image);
 }
 
-/**
- * 删除选中的图。**只删文件,不碰聊天记录**(理由见文件顶部注释)。
- *
- * 删完做三件事:标记缺失(让本会话里已打开的楼层卡片立刻降级,不必等它自己 404)、
- * 然后在当前图集中移除，省去重新读取整库。
- */
-async function deleteSelected(): Promise<void> {
-  if (!selectedCount.value || deleting.value || scanning.value || importing.value || loading.value) return;
-  const targets = displayImages.value.filter(image => selected.value.has(image.key));
-  if (!targets.length) return;
+function deleteSelected(): Promise<Set<string>> {
+  return deleteGalleryImages(displayImages.value.filter(image => selected.value.has(image.key)));
+}
+
+async function deleteGalleryImages(targets: GalleryImage[], abovePreview = false): Promise<Set<string>> {
+  const done = new Set<string>();
+  if (!targets.length || deleting.value) return done;
+  if (scanning.value || importing.value || loading.value) {
+    if (abovePreview) toastr.info('图库正在更新，请稍后再删除图片。', '柏宝绘');
+    return done;
+  }
 
   deleting.value = true;
   try {
@@ -567,44 +568,45 @@ async function deleteSelected(): Promise<void> {
         '聊天记录不会被改动，楼层卡片可以重新生成图片。',
       confirmText: '删除',
       tone: 'danger',
+      ...(abovePreview ? { abovePreview: true } : {}),
     });
-    if (!ok) return;
+    if (!ok) return done;
 
-    // 逐张容错:一张失败不该中断其余的(mapLimit 会 reject 整体,故在回调里自己接住)
-    const results = await mapLimit(targets, REQUEST_CONCURRENCY, async image => {
+    // 使用解码后的完整路径，避免现代图和同名旧图互相影响。
+    await mapLimit(targets, REQUEST_CONCURRENCY, async image => {
       try {
-        // 传 key 而非 src:src 是给 <img> 用的逐段编码路径,而删除接口要的是解码后的
-        // 磁盘路径(ST /api/images/delete 直接 path.join,不做 decodeURIComponent)。
-        // key 与 markImagesMissing 使用同一口径。
         if (image.legacy) await deleteUploadedFile(image.key);
         else await deleteImageFileOnly(image.key);
-        return { key: image.key, ok: true };
-      } catch (e) {
-        console.warn('[柏宝绘] 删除图片失败', image.key, e);
-        return { key: image.key, ok: false };
+        done.add(image.key);
+      } catch (error) {
+        console.warn('[柏宝绘] 删除图片失败', image.key, error);
       }
     });
 
-    const done = new Set(results.filter(r => r.ok).map(r => r.key));
-    const failed = results.length - done.size;
-
     if (done.size) {
-      // 已打开的楼层卡片据此立刻降级(key 本就是归一化路径,与 missingImages 同口径)
       markImagesMissing(done);
-      // 删除成功的图片就地移除。
+      for (const key of done) promptCache.delete(key);
       groups.value = groups.value
         .map(group => ({ ...group, images: group.images.filter(image => !done.has(image.key)) }))
         .filter(group => group.images.length > 0);
-      const removedLegacy = [...done].filter(isLegacyImagePath);
+      const legacyKeys = [...done].filter(isLegacyImagePath);
       const ctx = getContext();
-      if (ctx && removedLegacy.length) await removeLegacyImages(ctx, removedLegacy);
+      if (ctx && legacyKeys.length) {
+        try {
+          await removeLegacyImages(ctx, legacyKeys);
+        } catch (error) {
+          // 原件已经删除。即使本机索引暂时不可写，也要更新当前图集和预览序列。
+          console.warn('[柏宝绘] 清理旧图索引失败', error);
+        }
+      }
     }
 
     selected.value = new Set([...selected.value].filter(key => !done.has(key)));
     if (!selected.value.size) selecting.value = false;
-
-    if (failed) toastr.error(`${failed} 张删除失败，详情见控制台`, '柏宝绘');
+    const failed = targets.length - done.size;
+    if (failed) toastr.error(`${failed} 张删除失败，请稍后重试`, '柏宝绘');
     else toastr.success(`已删除 ${done.size} 张图片`, '柏宝绘');
+    return done;
   } finally {
     deleting.value = false;
     if (activeFolder.value && !activeGroup.value) void changeAlbum('');
@@ -640,7 +642,14 @@ function open(image: GalleryImage): void {
           } : undefined,
         };
       },
-      onClose(key) { void grid.value?.focusImage(key); },
+      async onDelete(key) {
+        const item = sequence.find(photo => photo.key === key);
+        return item ? (await deleteGalleryImages([item], true)).has(key) : false;
+      },
+      onClose(key) {
+        if (key) void grid.value?.focusImage(key);
+        else void nextTick(() => (albumHeading.value ?? page.value?.querySelector<HTMLElement>('.gal-find-legacy'))?.focus({ preventScroll: true }));
+      },
     },
   });
 }
@@ -648,11 +657,12 @@ function open(image: GalleryImage): void {
 
 <template>
   <section ref="page" class="bbi-page gal-page" @keydown.esc="closeRoles" @pointerdown="dismissRoles">
-    <div class="bbi-page-head">
+    <div class="bbi-page-head gal-page-head">
       <h2 class="bbi-title bbi-title-sub">图库</h2>
-      <button class="bbi-btn bbi-btn-sm gal-icon-btn gal-find-legacy" type="button" title="重新读取图库并查找旧图"
+      <button class="bbi-btn bbi-btn-sm gal-icon-btn gal-recovery-button gal-find-legacy" type="button"
+        :title="importing ? '停止找回' : scanning ? '取消查找' : '重新读取图库并查找旧图'"
         :disabled="loading || deleting" @click="findOldImages">
-        <Icon name="refresh" />
+        <Icon name="refresh" :size="15" :class="{ 'gal-spin': scanning || importing }" />
         {{ importing ? '停止找回' : scanning ? '取消查找' : '查找旧图' }}
       </button>
     </div>
@@ -661,7 +671,10 @@ function open(image: GalleryImage): void {
     <p v-if="scanStatus" class="gal-state-inline" role="status">{{ scanStatus }}</p>
     <div v-if="showFileRecovery && !scanning" class="gal-file-recovery">
       <span>聊天已删除？可选择保留原文件名的图片。缺少的原图会从所选文件恢复。</span>
-      <button class="bbi-btn bbi-btn-sm" type="button" :disabled="importing || loading || deleting" @click="fileInput?.click()">从原图找回</button>
+      <button class="bbi-btn bbi-btn-sm gal-recovery-button gal-recover-file" type="button"
+        :disabled="importing || loading || deleting" @click="fileInput?.click()">
+        <Icon name="upload" :size="15" />从原图找回
+      </button>
       <input ref="fileInput" type="file" class="gal-legacy-input" multiple accept="image/*,.jxl,.avif,.apng" hidden @change="recoverFromFiles" />
     </div>
     <p v-if="temporaryIndex" class="gal-warn">当前浏览器只能临时保存旧图索引。重新打开后，可再次查找旧图。</p>
@@ -711,24 +724,27 @@ function open(image: GalleryImage): void {
           <div class="gal-toolbar">
             <button v-if="narrow" ref="roleTrigger" class="bbi-btn bbi-btn-sm gal-roles-trigger" type="button" aria-controls="bbi-gallery-roles"
               :aria-expanded="rolesOpen" :disabled="deleting" @click="toggleRoles">
-              角色 <Icon name="chevron" :size="13" />
+              <Icon name="characters" :size="16" />角色<Icon class="gal-role-arrow" name="chevron" :size="11" />
             </button>
-            <label class="gal-preference gal-order-label">
-              <span>排序</span>
+            <label class="gal-preference">
+              <span class="gal-pref-label">排序</span>
               <select class="gal-sort" aria-label="图片排序" :value="sortOrder" @change="changeOrder">
                 <option value="new">最新优先</option>
                 <option value="old">最早优先</option>
               </select>
+              <Icon class="gal-pref-arrow" name="chevron" :size="11" />
             </label>
             <label class="gal-preference">
-              <span>大小</span>
+              <Icon class="gal-density-icon" name="grid" :size="15" /><span class="gal-pref-label">大小</span>
               <select class="gal-density" aria-label="缩略图大小" :value="density" @change="changeDensity">
                 <option value="compact">紧凑</option>
                 <option value="standard">标准</option>
                 <option value="large">大图</option>
               </select>
+              <Icon class="gal-pref-arrow" name="chevron" :size="11" />
             </label>
             <button class="bbi-btn bbi-btn-sm gal-select-toggle" type="button" :aria-pressed="selecting" :disabled="deleting || !displayImages.length" @click="toggleSelecting">
+              <Icon class="gal-select-icon" :name="selecting ? 'close' : 'checklist'" :size="15" />
               {{ selecting ? '取消选择' : '选择' }}
             </button>
           </div>
@@ -757,7 +773,17 @@ function open(image: GalleryImage): void {
 </template>
 
 <style scoped>
+.gal-page-head { align-items: center; }
 .gal-find-legacy { margin-inline-start: auto; }
+.gal-recovery-button {
+  position: relative; isolation: isolate; min-height: 44px; padding: 0 11px;
+  gap: 5px; border: 0; border-radius: var(--bbi-radius-pill); background: transparent; color: var(--bbi-ink-soft);
+}
+.gal-recovery-button::before {
+  content: ''; position: absolute; z-index: -1; inset: 6px 0;
+  border-radius: inherit; background: var(--bbi-surface-2);
+}
+.gal-recovery-button:not(:disabled):hover::before { background: var(--bbi-accent-soft); }
 .gal-layout { display: grid; grid-template-columns: minmax(142px, 24%) minmax(0, 1fr); align-items: start; gap: 20px; }
 .gal-layout.is-narrow { display: block; }
 .gal-main { min-width: 0; }
@@ -785,24 +811,38 @@ function open(image: GalleryImage): void {
 .gal-album { margin-bottom: 10px; }
 .gal-heading { color: var(--bbi-ink); margin: 0; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
 .gal-count { margin: 4px 0 0; color: var(--bbi-ink-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.gal-tools { position: sticky; top: 0; z-index: 2; background: var(--bbi-bg); border-block: 1px solid var(--bbi-line); margin-bottom: 7px; }
+.gal-tools { position: sticky; top: 0; z-index: 2; background: var(--bbi-bg); padding-block: 2px 6px; margin-bottom: 4px; }
 .gal-toolbar, .gal-actionbar, .gal-end, .gal-file-recovery { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.gal-toolbar { min-height: 49px; padding: 3px 0; }
-.gal-select-toggle { margin-inline-start: auto; }
-.gal-select-toggle[aria-pressed="true"] { color: var(--bbi-accent); }
-.gal-preference {
-  display: inline-flex; align-items: center; gap: 3px; min-height: 36px; padding: 0 3px 0 6px;
-  border: 1px solid var(--bbi-line); border-radius: var(--bbi-radius-sm);
-  background: var(--bbi-surface); color: var(--bbi-ink-muted); font-size: 12px; white-space: nowrap;
+.gal-toolbar { gap: 2px; padding: 1px 4px; background: var(--bbi-surface-2); border-radius: var(--bbi-radius); }
+.gal-roles-trigger, .gal-select-toggle, .gal-preference {
+  display: inline-flex; position: relative; align-items: center; justify-content: center; gap: 4px;
+  min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; border-radius: var(--bbi-radius-sm);
+  background: transparent; color: var(--bbi-ink); font: inherit; font-size: 13px; white-space: nowrap;
 }
+.gal-pref-label, .gal-pref-arrow, .gal-role-arrow, .gal-density-icon { color: var(--bbi-ink-soft); }
+.gal-density-icon { display: none; }
+.gal-pref-label { font-size: 12px; }
+.gal-preference { padding-inline-end: 0; }
+.gal-pref-arrow { pointer-events: none; position: absolute; inset-inline-end: 5px; }
 .gal-preference select {
-  min-height: 34px; max-width: 100%; padding: 0 1px; border: 0; background: var(--bbi-surface);
-  border-radius: var(--bbi-radius-sm); color: var(--bbi-ink); font: inherit; cursor: pointer;
+  appearance: none; min-height: 44px; min-width: 44px; padding: 0 19px 0 0; border: 0;
+  background: transparent; color: var(--bbi-ink); font: inherit; cursor: pointer;
 }
-.gal-actionbar { padding: 0 0 6px; }
+.gal-preference select option { background: var(--bbi-surface); color: var(--bbi-ink); }
+.gal-preference select:focus-visible, .gal-toolbar button:focus-visible { outline: 2px solid var(--bbi-accent); outline-offset: -2px; border-radius: var(--bbi-radius-sm); }
+.gal-roles-trigger[aria-expanded="true"] { color: var(--bbi-accent); }
+.gal-roles-trigger[aria-expanded="true"] .gal-role-arrow { transform: rotate(180deg); }
+.gal-select-toggle { isolation: isolate; margin-inline-start: auto; font-weight: 600; }
+.gal-select-toggle::before {
+  content: ''; position: absolute; z-index: -1; inset: 5px 0;
+  border-radius: var(--bbi-radius-pill); background: var(--bbi-accent-soft);
+}
+.gal-select-toggle[aria-pressed="true"]::before { box-shadow: inset 0 0 0 1px var(--bbi-accent); }
+.gal-actionbar { padding: 4px 3px 0; }
 .gal-actionbar-count { margin-inline-end: auto; color: var(--bbi-ink-soft); font-size: 13px; }
 .gal-end { justify-content: center; padding: 12px 0 0; color: var(--bbi-ink-muted); font-size: 13px; }
-.gal-file-recovery { margin: 0 0 14px; color: var(--bbi-ink-muted); font-size: 13px; }
+.gal-file-recovery { margin: 0 0 14px; gap: 2px 10px; color: var(--bbi-ink-soft); font-size: 13px; }
+.gal-file-recovery > span { flex: 1 1 23em; min-width: 0; overflow-wrap: anywhere; }
 .gal-warn {
   margin: 0 0 12px; padding: 8px 12px; border-radius: var(--bbi-radius-sm);
   background: var(--bbi-warning-soft); color: var(--bbi-warning); font-size: 12px;
@@ -813,12 +853,20 @@ function open(image: GalleryImage): void {
 .gal-spin { animation: gal-rotate 1s linear infinite; }
 @keyframes gal-rotate { to { transform: rotate(1turn); } }
 @media (max-width: 680px) {
-  .gal-toolbar { column-gap: 4px; }
-  .gal-order-label > span { display: none; }
+  .gal-toolbar { gap: 0; }
+  .gal-pref-label { display: none; }
+  .gal-density-icon { display: block; }
   .gal-heading { font-size: 21px; }
-  .gal-roles-trigger, .gal-select-toggle, .gal-preference select, .gal-role, .gal-search { min-height: 44px; }
-  .gal-roles-trigger, .gal-select-toggle { padding-inline: 7px; }
-  .gal-find-legacy, .gal-actionbar button, .gal-file-recovery button { min-height: 44px; }
+  .gal-role, .gal-search { min-height: 44px; }
+  .gal-roles-trigger, .gal-select-toggle { padding-inline: 6px; }
+  .gal-actionbar button { min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .gal-preference { padding-inline-start: 3px; gap: 2px; }
+  .gal-select-icon { display: none; }
+}
+@media (max-width: 340px) {
+  .gal-role-arrow { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .gal-spin { animation: none; } }
 </style>

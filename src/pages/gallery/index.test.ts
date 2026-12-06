@@ -395,6 +395,54 @@ describe('gallery multi-select delete', () => {
   });
 });
 
+describe('deleting the displayed gallery image', () => {
+  async function showAlpha() {
+    const root = await mount();
+    await openRole(root, alpha);
+    await click(find(root, '.gal-thumb')[0]);
+    const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
+    return { root, sequence };
+  }
+
+  it('keeps the image in the album when the confirmation is cancelled or the file operation fails', async () => {
+    const { root, sequence } = await showAlpha();
+    const key = sequence.getImage(0).key;
+    vi.mocked(confirmDialog).mockResolvedValueOnce(false);
+    expect(await sequence.onDelete!(key)).toBe(false);
+    expect(deleteImageFileOnly).not.toHaveBeenCalled();
+
+    vi.mocked(deleteImageFileOnly).mockRejectedValueOnce(new Error('synthetic storage failure'));
+    expect(await sequence.onDelete!(key)).toBe(false);
+    expect(isImageMissing(key)).toBe(false);
+    expect(roleCounts(root)).toEqual([53, 5]);
+    expect(find(root, '.gal-thumb')[0].props['data-image-key']).toBe(key);
+
+    expect(await sequence.onDelete!(key)).toBe(true);
+    await flush();
+    expect(isImageMissing(key)).toBe(true);
+    expect(roleCounts(root)).toEqual([52, 5]);
+    expect(deleteImageFileOnly).toHaveBeenCalledTimes(2);
+    expect(listUserImages).toHaveBeenCalledTimes(2);
+  });
+
+  it('uses the displayed key after navigation and only deletes it once while the confirmation is pending', async () => {
+    const { root, sequence } = await showAlpha();
+    const next = sequence.getImage(2).key;
+    let accept!: (value: boolean) => void;
+    vi.mocked(confirmDialog).mockImplementationOnce(() => new Promise(resolve => { accept = resolve; }));
+    const pending = sequence.onDelete!(next);
+    expect(await sequence.onDelete!(next)).toBe(false);
+    expect(confirmDialog).toHaveBeenCalledOnce();
+    expect(deleteImageFileOnly).not.toHaveBeenCalled();
+    accept(true);
+    expect(await pending).toBe(true);
+    await flush();
+    expect(vi.mocked(deleteImageFileOnly).mock.calls.map(args => args[0])).toEqual([next]);
+    expect(find(root, '.gal-thumb')[0].props['data-image-key']).toBe(sequence.getImage(0).key);
+    expect(isImageMissing(next)).toBe(true);
+  });
+});
+
 
 describe('legacy gallery from the user controls', () => {
   const file = 'bbi_First-Chat_0_0123456789abcd-g1abc.png';
@@ -579,5 +627,24 @@ describe('legacy gallery from the user controls', () => {
     expect(isImageMissing(key)).toBe(true);
     expect(roleCounts(root)).toEqual([1]);
     expect(find(root, 'img')[0].props.src).toContain('/user/images/');
+  });
+
+  it('removes a previewed legacy file from its index without deleting the modern file of the same name', async () => {
+    const fetch = host();
+    ctx.chat = [message()];
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue([file]);
+    const root = await mount();
+    const original = find(root, '.gal-thumb').find(thumb => thumb.props['data-image-key'] === key)!;
+    await click(original);
+    const sequence = vi.mocked(openLightbox).mock.calls[0][0].sequence!;
+    fetch.mockClear();
+    expect(await sequence.onDelete!(key)).toBe(true);
+    await flush();
+    expect(fetch.mock.calls.map(([url, options]) => [url, JSON.parse(String(options.body))]))
+      .toEqual([['/api/files/delete', { path: key }]]);
+    expect(deleteImageFileOnly).not.toHaveBeenCalled();
+    expect(await readLegacyIndex(ctx)).toEqual([]);
+    expect(find(root, '.gal-thumb').map(thumb => thumb.props['data-image-key'])).toEqual([keyOf(alpha, file)]);
   });
 });
