@@ -720,7 +720,7 @@ function open(image: GalleryImage): void {
           <h3 ref="albumHeading" class="gal-heading" tabindex="-1">{{ activeGroup?.name || '全部图片' }}</h3>
           <p class="gal-count"><template v-if="!activeGroup">{{ groups.length }} 个角色 · </template>{{ displayImages.length }} 张</p>
         </header>
-        <div class="gal-tools">
+        <div class="gal-tools" :class="{ 'is-selecting': selecting }">
           <div class="gal-toolbar">
             <button v-if="narrow" ref="roleTrigger" class="bbi-btn bbi-btn-sm gal-roles-trigger" type="button" aria-controls="bbi-gallery-roles"
               :aria-expanded="rolesOpen" :disabled="deleting" @click="toggleRoles">
@@ -803,7 +803,7 @@ function open(image: GalleryImage): void {
 .gal-role:hover, .gal-role[aria-current] { background: var(--bbi-surface-2); }
 .gal-role[aria-current] { border-color: var(--bbi-line-strong); color: var(--bbi-accent); font-weight: 600; }
 .gal-role-count { flex: none; color: var(--bbi-ink-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.gal-roles-host { position: absolute; top: calc(100% + 5px); left: 0; right: 0; }
+.gal-roles-host { position: absolute; top: calc(100% + 5px); left: 0; right: 0; pointer-events: auto; }
 .gal-roles.is-popover {
   position: static; background: var(--bbi-bg); border: 1px solid var(--bbi-line-strong);
   border-radius: var(--bbi-radius); box-shadow: var(--bbi-shadow); padding: 8px; max-height: 48vh; max-height: 48dvh;
@@ -811,9 +811,11 @@ function open(image: GalleryImage): void {
 .gal-album { margin-bottom: 10px; }
 .gal-heading { color: var(--bbi-ink); margin: 0; font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
 .gal-count { margin: 4px 0 0; color: var(--bbi-ink-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.gal-tools { position: sticky; top: 0; z-index: 2; background: var(--bbi-bg); padding-block: 2px 6px; margin-bottom: 4px; }
+.gal-tools { position: sticky; top: 0; z-index: 2; padding-block: 2px 6px; margin-bottom: 4px; pointer-events: none; }
 .gal-toolbar, .gal-actionbar, .gal-end, .gal-file-recovery { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-.gal-toolbar { gap: 2px; padding: 1px 4px; background: var(--bbi-surface-2); border-radius: var(--bbi-radius); }
+.gal-toolbar, .gal-actionbar { background: var(--bbi-surface-2); pointer-events: auto; }
+.gal-toolbar { gap: 2px; padding: 1px 4px; border-radius: var(--bbi-radius); }
+.gal-tools.is-selecting .gal-toolbar { border-end-start-radius: 0; border-end-end-radius: 0; }
 .gal-roles-trigger, .gal-select-toggle, .gal-preference {
   display: inline-flex; position: relative; align-items: center; justify-content: center; gap: 4px;
   min-height: 44px; min-width: 44px; padding: 0 8px; border: 0; border-radius: var(--bbi-radius-sm);
@@ -838,7 +840,7 @@ function open(image: GalleryImage): void {
   border-radius: var(--bbi-radius-pill); background: var(--bbi-accent-soft);
 }
 .gal-select-toggle[aria-pressed="true"]::before { box-shadow: inset 0 0 0 1px var(--bbi-accent); }
-.gal-actionbar { padding: 4px 3px 0; }
+.gal-actionbar { padding: 0 8px 4px; border-radius: 0 0 var(--bbi-radius) var(--bbi-radius); }
 .gal-actionbar-count { margin-inline-end: auto; color: var(--bbi-ink-soft); font-size: 13px; }
 .gal-end { justify-content: center; padding: 12px 0 0; color: var(--bbi-ink-muted); font-size: 13px; }
 .gal-file-recovery { margin: 0 0 14px; gap: 2px 10px; color: var(--bbi-ink-soft); font-size: 13px; }
