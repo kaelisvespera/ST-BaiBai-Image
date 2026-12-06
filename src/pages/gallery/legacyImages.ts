@@ -139,6 +139,10 @@ function indexFor(ctx: STContext): Index {
   return index;
 }
 
+export function galleryAccountIdentity(ctx: STContext): object {
+  return indexFor(ctx);
+}
+
 function openDatabase(namespace: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open('bbi.legacyGallery.' + namespace, 2);

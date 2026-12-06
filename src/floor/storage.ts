@@ -1,5 +1,6 @@
 import type { ComfyImageResult } from '@/backends/comfyui';
 import { utf8ToBase64 } from '@/base64';
+import { galleryFileRevision } from '@/floor/galleryRevision';
 import { normalizeImagePath } from '@/floor/missingImages';
 import { deleteUploadedFile, uploadBase64File } from '@/floor/upload';
 import type { GenerationMeta } from '@/generationMeta';
@@ -559,6 +560,7 @@ export async function saveExternalImage(
 ): Promise<string> {
   const name = characterName.trim() || '未命名角色';
   const { path } = await uploadImageWithSidecar(name, 0, promptHash(tag), tag, seed, result, meta);
+  galleryFileRevision.value++;
   return path;
 }
 
@@ -598,38 +600,42 @@ export async function saveImageResult(
     meta,
   );
 
-  const live = getContext();
-  if (!live?.saveChat || live.getCurrentChatId() !== chatId || live.chat[messageId] !== message) {
-    throw new Error('图片已归档到图库，出图所在的聊天或楼层已切换');
-  }
-  if (trackSlot && (message.swipe_id ?? 0) === swipeId) {
-    const tags = parseImageTags(message.mes ?? '');
-    if (tags[seq] !== tag) {
-      const moved = tags.indexOf(tag);
-      if (moved < 0 || moved !== tags.lastIndexOf(tag)) {
-        throw new Error('图片已归档到图库，出图位置已修改');
-      }
-      seq = moved;
+  try {
+    const live = getContext();
+    if (!live?.saveChat || live.getCurrentChatId() !== chatId || live.chat[messageId] !== message) {
+      throw new Error('图片已归档到图库，出图所在的聊天或楼层已切换');
     }
-  }
-  const entry: BbiImageEntry = {
-    generationId: genId,
-    path,
-    prompt: tag,
-    // 本次生成实际使用的种子（调用方生成后传入；-1 不在支持范围）
-    seed,
-    status: 'ready',
-    createdAt,
-    slotSeq: seq,
-    ...(meta ? { meta } : {}),
-  };
+    if (trackSlot && (message.swipe_id ?? 0) === swipeId) {
+      const tags = parseImageTags(message.mes ?? '');
+      if (tags[seq] !== tag) {
+        const moved = tags.indexOf(tag);
+        if (moved < 0 || moved !== tags.lastIndexOf(tag)) {
+          throw new Error('图片已归档到图库，出图位置已修改');
+        }
+        seq = moved;
+      }
+    }
+    const entry: BbiImageEntry = {
+      generationId: genId,
+      path,
+      prompt: tag,
+      // 本次生成实际使用的种子（调用方生成后传入；-1 不在支持范围）
+      seed,
+      status: 'ready',
+      createdAt,
+      slotSeq: seq,
+      ...(meta ? { meta } : {}),
+    };
 
-  const saved = await mutateStore(live, messageId, store => appendEntry(store, swipeId, hash, entry));
-  if (!saved) {
-    console.warn('[柏宝绘] 图片已上传但 extra 写入失败，文件留作孤儿', path);
-    throw new Error('图片已上传，但聊天记录保存失败');
+    const saved = await mutateStore(live, messageId, store => appendEntry(store, swipeId, hash, entry));
+    if (!saved) {
+      console.warn('[柏宝绘] 图片已上传但 extra 写入失败，文件留作孤儿', path);
+      throw new Error('图片已上传，但聊天记录保存失败');
+    }
+    return entry;
+  } finally {
+    galleryFileRevision.value++;
   }
-  return entry;
 }
 
 /**
@@ -700,6 +706,7 @@ export async function deleteImageResult(
     removeFavoriteImages([pathToDelete]);
     try {
       await deleteUserImage(pathToDelete);
+      galleryFileRevision.value++;
     } catch (error) {
       console.warn('[柏宝绘] 删除图片文件失败（留作孤儿）', error);
     }

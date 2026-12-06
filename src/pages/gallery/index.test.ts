@@ -9,6 +9,7 @@ import { readLegacyIndex } from './legacyImages';
 import { listUserImageFolders, listUserImages, probeUserImage } from '@/st/images';
 import { deleteImageFileOnly, promptHash, sidecarPathFor } from '@/floor/storage';
 import { isImageMissing, resetMissingImages } from '@/floor/missingImages';
+import { galleryFileRevision } from '@/floor/galleryRevision';
 import { openLightbox } from '@/floor/lightbox';
 import { confirmDialog } from '@/components/confirm';
 import { settings, toggleFavoriteImage } from '@/state/settings';
@@ -182,7 +183,7 @@ async function mount(): Promise<TestNode> {
 
 beforeEach(() => {
   settings.favoriteImages = [];
-  ctx = { chat: [], name2: 'Alpha', getRequestHeaders: () => ({}) } as unknown as STContext;
+  ctx = { chat: [], name2: 'Alpha', extensionSettings: {}, getCurrentChatId: () => 'Alpha chat', getRequestHeaders: () => ({}) } as unknown as STContext;
   vi.mocked(getContext).mockReturnValue(ctx);
   stored = new Map();
   resetMissingImages();
@@ -321,7 +322,7 @@ describe('continuous gallery albums', () => {
     expect(listUserImages).toHaveBeenCalledOnce();
   });
 
-  it('sorts groups by their first image, keeps rerolls after the original and reads sources once per mount', async () => {
+  it('sorts groups by their first image, keeps rerolls after the original and reuses the sources of an unchanged chat', async () => {
     const readCurrent = vi.spyOn(await import('./imageSources'), 'collectImageSources');
     const readArchived = vi.spyOn(await import('./legacyImages'), 'readGallerySources');
     const initialPrompt = '<bbi_image><tag>blue lantern</tag></bbi_image>';
@@ -374,9 +375,13 @@ describe('continuous gallery albums', () => {
     expect(listUserImages).toHaveBeenCalledOnce();
     expect(fetch).not.toHaveBeenCalled();
     expect(sidecarPathFor).not.toHaveBeenCalled();
-    await mount();
-    expect(readCurrent).toHaveBeenCalledTimes(2);
-    expect(readArchived).toHaveBeenCalledTimes(2);
+    const reopened = await mount();
+    expect(find(reopened, '.gal-thumb').map(button => button.props['data-image-key']))
+      .toEqual([b.path, undated.path, a.path, c.path, unknown]);
+    expect(readCurrent).toHaveBeenCalledOnce();
+    expect(readArchived).toHaveBeenCalledOnce();
+    expect(listUserImageFolders).toHaveBeenCalledOnce();
+    expect(listUserImages).toHaveBeenCalledOnce();
   });
 
   it('opens an image immediately and only reads a sidecar when the displayed image asks for its prompt', async () => {
@@ -395,6 +400,66 @@ describe('continuous gallery albums', () => {
     expect(await image.loadPrompt!(new AbortController().signal)).toMatch(/paper lantern[\s\S]*Seed: 38/);
     expect(fetch).toHaveBeenCalledOnce();
     expect(probeUserImage).not.toHaveBeenCalled();
+  });
+});
+
+describe('session gallery cache', () => {
+  it('shares an unfinished directory read between consecutive opens', async () => {
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    let resolveFiles!: (files: string[]) => void;
+    vi.mocked(listUserImages).mockReturnValue(new Promise(resolve => { resolveFiles = resolve; }));
+    await mount();
+    const reopened = await mount();
+    resolveFiles(['shared.png']);
+    await flush();
+    expect(find(reopened, '.gal-thumb').map(button => button.props['data-image-key'])).toEqual([keyOf(alpha, 'shared.png')]);
+    expect(listUserImageFolders).toHaveBeenCalledOnce();
+    expect(listUserImages).toHaveBeenCalledOnce();
+  });
+
+  it('shows the previous directory while refreshing an expired listing', async () => {
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(['previous.png']);
+    await mount();
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 10 * 60_000);
+    let resolveFiles!: (files: string[]) => void;
+    vi.mocked(listUserImages).mockReturnValue(new Promise(resolve => { resolveFiles = resolve; }));
+    const reopened = await mount();
+    const keys = () => find(reopened, '.gal-thumb').map(button => button.props['data-image-key']);
+    expect(keys()).toEqual([keyOf(alpha, 'previous.png')]);
+    await click(find(reopened, '.gal-thumb')[0]);
+    expect(vi.mocked(openLightbox).mock.calls[0][0].sequence!.getImage(0).key).toBe(keyOf(alpha, 'previous.png'));
+    resolveFiles(['current.png']);
+    await flush();
+    expect(keys()).toEqual([keyOf(alpha, 'current.png')]);
+    expect(listUserImages).toHaveBeenCalledTimes(2);
+  });
+
+  it('refreshes a modified directory on the next visit and reuses the new listing afterwards', async () => {
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(['one.png']);
+    await mount();
+    app!.unmount();
+    app = undefined;
+    vi.mocked(listUserImages).mockResolvedValue(['one.png', 'two.png']);
+    galleryFileRevision.value++;
+    const updated = await mount();
+    expect(find(updated, '.gal-thumb')).toHaveLength(2);
+    const reopened = await mount();
+    expect(find(reopened, '.gal-thumb')).toHaveLength(2);
+    expect(listUserImages).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the directory listing separate when the account changes', async () => {
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(['first-account.png']);
+    await mount();
+    ctx = { ...ctx, extensionSettings: {}, chat: [] };
+    vi.mocked(getContext).mockReturnValue(ctx);
+    vi.mocked(listUserImages).mockResolvedValue(['other-account.png']);
+    const other = await mount();
+    expect(find(other, '.gal-thumb').map(button => button.props['data-image-key'])).toEqual([keyOf(alpha, 'other-account.png')]);
+    expect(listUserImages).toHaveBeenCalledTimes(2);
   });
 });
 
@@ -433,6 +498,9 @@ describe('gallery multi-select delete', () => {
     expect(isImageMissing(keyOf(alpha, 'image-0.png'))).toBe(true);
     expect(isImageMissing(keyOf(alpha, 'image-1.png'))).toBe(false);
     expect(find(root, '.gal-actionbar')).toHaveLength(0);
+    const reopened = await mount();
+    expect(roleCounts(reopened)).toEqual([51, 5]);
+    expect(listUserImages).toHaveBeenCalledTimes(2);
   });
 
   it('selects all images from the current album and returns to all images after deleting an entire role', async () => {
@@ -743,7 +811,24 @@ describe('legacy gallery from the user controls', () => {
     fetch.mockClear();
     const reopened = await mount();
     expect(roleCounts(reopened)).toEqual([1]);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(listUserImageFolders).toHaveBeenCalledTimes(2); // Opening once, then an explicit scan.
+  });
+
+  it('checks legacy files discovered in a new chat without requesting the account’s directories again', async () => {
+    const fetch = host();
+    vi.mocked(listUserImageFolders).mockResolvedValue([alpha]);
+    vi.mocked(listUserImages).mockResolvedValue(['modern.png']);
+    await mount();
+    ctx = { ...ctx, chat: [message('New')], name2: 'New', getCurrentChatId: () => 'new story' };
+    vi.mocked(getContext).mockReturnValue(ctx);
+    const changed = await mount();
+    expect(find(changed, '.gal-thumb').map(button => button.props['data-image-key'])).toContain(key);
     expect(fetch.mock.calls.map(call => call[0])).toEqual(['/api/files/verify']);
+    await mount();
+    expect(fetch).toHaveBeenCalledOnce();
+    expect(listUserImageFolders).toHaveBeenCalledOnce();
+    expect(listUserImages).toHaveBeenCalledOnce();
   });
 
   it('recovers an existing original file without any surviving chat and finds it on the next visit', async () => {
@@ -765,9 +850,11 @@ describe('legacy gallery from the user controls', () => {
     expect(fetch.mock.calls.length).toBeGreaterThan(0);
     expect(fetch.mock.calls.every(call => call[0] === '/api/files/verify')).toBe(true);
     expect((await readLegacyIndex(ctx)).map(row => row.key)).toEqual([key]);
+    fetch.mockClear();
     const reopened = await mount();
-
     expect(find(reopened, 'img').map(img => img.props.src)).toEqual(['/' + key]);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(listUserImageFolders).toHaveBeenCalledTimes(2);
   });
 
   it('prunes a file confirmed missing after it was previously indexed, preserving the modern gallery', async () => {
@@ -780,6 +867,7 @@ describe('legacy gallery from the user controls', () => {
     expect(roleCounts(root)).toEqual([2]);
     expect((await readLegacyIndex(ctx)).map(row => row.key)).toEqual([key]);
     files.delete(key);
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 10 * 60_000);
     const reloaded = await mount();
     expect(roleCounts(reloaded)).toEqual([1]);
     expect(await readLegacyIndex(ctx)).toEqual([]);
@@ -807,6 +895,11 @@ describe('legacy gallery from the user controls', () => {
     expect(isImageMissing(key)).toBe(true);
     expect(roleCounts(root)).toEqual([1]);
     expect(find(root, 'img')[0].props.src).toContain('/user/images/');
+    fetch.mockClear();
+    const reopened = await mount();
+    expect(roleCounts(reopened)).toEqual([1]);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(listUserImages).toHaveBeenCalledOnce();
   });
 
   it('removes a previewed legacy file from its index without deleting the modern file of the same name', async () => {

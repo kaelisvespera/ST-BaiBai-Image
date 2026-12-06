@@ -1,16 +1,75 @@
+<script lang="ts">
+import type { STContext } from '@/st/context';
+import type { GenerationMeta } from '@/generationMeta';
+import type { LegacyImage } from './legacyImages';
+
+interface GalleryImage {
+  file: string;
+  key: string;
+  src: string;
+  download: string;
+  characterName: string;
+  folder: string;
+  createdAt: number;
+  legacy?: LegacyImage;
+}
+
+interface GalleryGroup {
+  folder: string;
+  name: string;
+  images: GalleryImage[];
+}
+
+interface GalleryRead<T> {
+  expiresAt: number;
+  result: Promise<T>;
+}
+
+interface ModernListing {
+  groups: GalleryGroup[];
+  failed: number;
+}
+
+type PromptRecord = { prompt: string; seed?: number | null; meta?: GenerationMeta };
+
+interface GallerySession {
+  modern?: GalleryRead<ModernListing> & { revision: number };
+  legacy?: GalleryRead<LegacyImage[]>;
+  archivedSources?: Promise<Map<string, string> | null>;
+  currentChat?: {
+    messages: STContext['chat'];
+    length: number;
+    id: string | undefined;
+    owner: string;
+    revision: number;
+    expiresAt: number;
+    sources: Map<string, string>;
+    prompts: Map<string, PromptRecord>;
+  };
+  groups?: GalleryGroup[];
+  displayedModern?: GallerySession['modern'];
+  displayedLegacy?: GallerySession['legacy'];
+}
+
+const gallerySessions = new WeakMap<object, GallerySession>();
+// 久未打开时核对磁盘上由其它设备改动的文件。期间仍可用上次的列表浏览。
+const GALLERY_CACHE_MS = 2 * 60 * 1000;
+</script>
+
 <script setup lang="ts">
 import Icon from '@/components/Icon.vue';
 import { confirmDialog } from '@/components/confirm';
 import { vTtBack } from '@/components/tauriBack';
 import { imageDownloadFileName } from '@/floor/download';
+import { galleryFileRevision } from '@/floor/galleryRevision';
 import { openLightbox } from '@/floor/lightbox';
 import { deleteUploadedFile } from '@/floor/upload';
 import { markImagesMissing, normalizeImagePath } from '@/floor/missingImages';
 import { deleteImageFileOnly, readStore, sidecarPathFor, type BbiImageSidecar } from '@/floor/storage';
-import { formatGenerationMeta, type GenerationMeta } from '@/generationMeta';
+import { formatGenerationMeta } from '@/generationMeta';
 import { mapLimit } from '@/pool';
 import { randomUuid } from '@/randomUuid';
-import { getContext, type STContext } from '@/st/context';
+import { getContext } from '@/st/context';
 import { removeFavoriteImages, settings } from '@/state/settings';
 import { formatPromptText, parseImageTagContent } from '@/st/imageTagRegex';
 import { ARTIST_PREVIEW_FOLDER, listUserImageFolders, listUserImages } from '@/st/images';
@@ -20,7 +79,7 @@ import { collectImageSources } from './imageSources';
 import { importLegacyFiles } from './legacyFileImport';
 import { scanLegacyChats } from './legacyChatScan';
 import { findMissingLegacyFiles } from './legacyFiles';
-import { collectLegacyImages, isLegacyImagePath, legacyIndexIsPersistent, readGallerySources, readLegacyIndex, removeLegacyImages, saveGallerySources, saveLegacyImages, type LegacyImage } from './legacyImages';
+import { collectLegacyImages, galleryAccountIdentity, isLegacyImagePath, legacyIndexIsPersistent, readGallerySources, readLegacyIndex, removeLegacyImages, saveGallerySources, saveLegacyImages } from './legacyImages';
 
 const FOLDER_PREFIX = '柏宝绘_';
 const FAVORITES = 'favorites';
@@ -33,30 +92,9 @@ const SIDECAR_TIMEOUT_MS = 4000;
  */
 const REQUEST_CONCURRENCY = 6;
 
-interface GalleryImage {
-  /** 目录内的文件名(组内唯一,作 key) */
-  file: string;
-  /** 归一化的完整路径,提示词缓存的键(跨目录唯一) */
-  key: string;
-  /** <img src>,已按段编码 */
-  src: string;
-  /** 另存文件名 */
-  download: string;
-  characterName: string;
-  folder: string;
-  createdAt: number;
-  legacy?: LegacyImage;
-}
-
-interface GalleryGroup {
-  /** 完整目录名(含前缀) */
-  folder: string;
-  /** 展示用角色名(去前缀) */
-  name: string;
-  images: GalleryImage[];
-}
-
 const groups = shallowRef<GalleryGroup[]>([]);
+let activeSession: GallerySession | undefined;
+let observedRevision = galleryFileRevision.value;
 const loading = ref(false);
 const error = ref('');
 /** 部分目录读取失败的条数:整页不失败,但要如实说明少了几组。 */
@@ -93,7 +131,7 @@ function downloadName(characterName: string, file: string): string {
 
 /** 当前聊天留存原始元数据，侧写按预览需要读取。不存在的侧写记为 null。 */
 const promptCache = new Map<string, string | null>();
-let currentPrompts = new Map<string, { prompt: string; seed?: number | null; meta?: GenerationMeta }>();
+let currentPrompts = new Map<string, PromptRecord>();
 
 /** 侧写/extra 里存的都是 tag 原文,统一在这里解析成人读的全文(与卡片同一口径)。
  *  meta(画师串/vibe/采样参数)是只读溯源信息,追加在后面;它不在可编辑的 tag 文本里。 */
@@ -168,17 +206,18 @@ function generationTime(file: string): number {
   return time >= 1577836800000 ? time : 0;
 }
 
-async function listModernGroups(): Promise<GalleryGroup[]> {
+async function listModernGroups(): Promise<ModernListing> {
   // 只列 /folders 报上来的目录:/api/images/list 对不存在的目录会 mkdir,
   // 凭空猜名字会在 user/images 下攒出空文件夹。
   const folders = (await listUserImageFolders()).filter(
     folder => folder.startsWith(FOLDER_PREFIX) && folder !== ARTIST_PREVIEW_FOLDER,
   );
+  let failed = 0;
   const listings = await mapLimit(folders, REQUEST_CONCURRENCY, async folder => {
     try {
       return { folder, files: await listUserImages(folder) };
     } catch (error) {
-      partialFailed.value++;
+      failed++;
       console.warn('[柏宝绘] 读取图库目录失败', folder, error);
       return null;
     }
@@ -201,7 +240,7 @@ async function listModernGroups(): Promise<GalleryGroup[]> {
     });
   }
 
-  return next;
+  return { groups: next, failed };
 }
 
 async function loadLegacy(ctx: STContext, scanned: LegacyImage[]): Promise<LegacyImage[]> {
@@ -230,7 +269,6 @@ async function loadLegacy(ctx: STContext, scanned: LegacyImage[]): Promise<Legac
   }
   if (expired.length) await removeLegacyImages(ctx, expired);
   if (changed.length) await saveLegacyImages(ctx, changed);
-  temporaryIndex.value = keep.length > 0 && !legacyIndexIsPersistent(ctx);
   return keep;
 }
 
@@ -266,26 +304,98 @@ function mergeGroups(modern: GalleryGroup[], legacy: LegacyImage[], current: str
   return sortedGroups([...byFolder.values()], current);
 }
 
-async function load(scanned: LegacyImage[] = [], ctx = getContext(), refreshed?: Promise<GalleryGroup[]>): Promise<void> {
+function sessionFor(ctx: STContext | null): GallerySession {
+  if (!ctx) return {};
+  const account = galleryAccountIdentity(ctx);
+  let session = gallerySessions.get(account);
+  if (!session) gallerySessions.set(account, session = {});
+  return session;
+}
+
+function refreshModern(session: GallerySession) {
+  const read = {
+    revision: galleryFileRevision.value,
+    expiresAt: Date.now() + GALLERY_CACHE_MS,
+    result: listModernGroups(),
+  };
+  session.modern = read;
+  const forget = () => { if (session.modern === read) session.modern = undefined; };
+  void read.result.then(listing => { if (listing.failed) forget(); }, forget);
+  return read;
+}
+
+async function load(scanned: LegacyImage[] = [], ctx = getContext(), refreshed?: GallerySession['modern']): Promise<void> {
   if (loading.value) return;
+  const session = sessionFor(ctx);
+  if (activeSession !== session) {
+    groups.value = session.groups ?? [];
+    archivedSources.value = null;
+  }
+  activeSession = session;
   loading.value = true;
   error.value = '';
-  if (!refreshed) partialFailed.value = 0;
+  partialFailed.value = 0;
+  const now = Date.now();
+  const revision = refreshed?.revision ?? galleryFileRevision.value;
+  observedRevision = revision;
   try {
-    seedPromptsFromChat(ctx);
-    refreshGallerySources(ctx);
     const current = currentOwner(ctx);
-    const modernGroups = (refreshed ?? listModernGroups()).then(next => {
+    const chat = session.currentChat;
+    const chatId = ctx?.getCurrentChatId?.();
+    const sameChat = !!chat && chat.messages === ctx?.chat && chat.id === chatId &&
+      chat.length === ctx?.chat.length && chat.owner === current && chat.expiresAt > now;
+    if (!sameChat || chat.revision !== revision || refreshed) {
+      seedPromptsFromChat(ctx);
+      const sources = collectImageSources(ctx?.chat ?? [], 'active');
+      currentSources.value = sources;
+      if (ctx) session.currentChat = {
+        messages: ctx.chat, length: ctx.chat.length, id: chatId, owner: current,
+        revision, expiresAt: now + GALLERY_CACHE_MS, sources, prompts: currentPrompts,
+      };
+    } else {
+      currentPrompts = chat.prompts;
+      currentSources.value = chat.sources;
+    }
+    const chatData = session.currentChat;
+    refreshGallerySources(ctx, session);
+    const cached = session.modern;
+    const modernRead = refreshed ?? (cached && cached.expiresAt > now && cached.revision === revision
+      ? cached : refreshModern(session));
+    if (ctx && (!sameChat || !session.legacy || session.legacy.expiresAt <= now || refreshed)) {
+      const read = { expiresAt: now + GALLERY_CACHE_MS, result: loadLegacy(ctx, scanned) };
+      session.legacy = read;
+      void read.result.catch(() => { if (session.legacy === read) session.legacy = undefined; });
+    }
+    const legacyRead = session.legacy;
+    if (sameChat && session.displayedModern === modernRead && session.displayedLegacy === legacyRead) {
+      groups.value = session.groups ?? [];
+      temporaryIndex.value = !!ctx && groups.value.some(group => group.images.some(image => image.legacy)) && !legacyIndexIsPersistent(ctx);
+      return;
+    }
+    const modernGroups = modernRead.result.then(listing => {
       // 旧图库可能包含数千张图片，已列出的新图可先浏览。
-      if (!groups.value.length && next.length) groups.value = sortedGroups([...next], current);
-      return next;
+      if (!groups.value.length && listing.groups.length) groups.value = sortedGroups([...listing.groups], current);
+      return listing;
     });
-    const [modern, legacy] = await Promise.allSettled([modernGroups, ctx ? loadLegacy(ctx, scanned) : Promise.resolve([])]);
+    const [modern, legacy] = await Promise.allSettled([modernGroups, legacyRead?.result ?? Promise.resolve([])]);
     const errors: string[] = [];
     if (modern.status === 'rejected') errors.push('角色目录读取失败，可重新读取图库。');
     if (legacy.status === 'rejected') errors.push('旧图读取失败，可稍后重试。');
     error.value = errors.join(' ');
-    groups.value = mergeGroups(modern.status === 'fulfilled' ? modern.value : [], legacy.status === 'fulfilled' ? legacy.value : [], current);
+    partialFailed.value = modern.status === 'fulfilled' ? modern.value.failed : 0;
+    const visible = groups.value;
+    const modernList = modern.status === 'fulfilled' ? modern.value.groups
+      : visible.map(group => ({ ...group, images: group.images.filter(image => !image.legacy) })).filter(group => group.images.length);
+    const legacyList = legacy.status === 'fulfilled' ? legacy.value
+      : visible.flatMap(group => group.images.flatMap(image => image.legacy ? [image.legacy] : []));
+    groups.value = mergeGroups(modernList, legacyList, current);
+    // 快速离开又重开时，过时的请求不得覆盖另一页已经写入的缓存。
+    if (session.currentChat === chatData && session.modern === modernRead && session.legacy === legacyRead) {
+      session.groups = groups.value;
+      session.displayedModern = modernRead;
+      session.displayedLegacy = legacyRead;
+    }
+    temporaryIndex.value = !!ctx && legacyList.length > 0 && !legacyIndexIsPersistent(ctx);
   } catch (e) {
     console.warn('[柏宝绘] 读取图库失败', e);
     error.value = '暂时无法读取图库，请稍后重试。';
@@ -310,9 +420,8 @@ async function findOldImages(): Promise<void> {
   scanStatus.value = '正在读取聊天列表…';
   showFileRecovery.value = false;
   partialFailed.value = 0;
-  const refreshed = listModernGroups();
-  // 若用户中途取消，目录请求仍可独立结束。
-  void refreshed.catch(() => {});
+  const session = sessionFor(ctx);
+  const refreshed = refreshModern(session);
   const found = new Map<string, LegacyImage>();
   // 楼层序号会随聊天编辑变化。不同次查找的序号不能用来连接归属。
   const scanScope = randomUuid();
@@ -334,6 +443,7 @@ async function findOldImages(): Promise<void> {
       for (const [key, source] of matchedSources) sources.set(key, source);
       if (controller.signal.aborted) return;
       await saveGallerySources(ctx, sources);
+      session.archivedSources = Promise.resolve(sources);
       archivedSources.value = sources;
       updatedSources = true;
     } catch (error) {
@@ -389,6 +499,10 @@ async function recoverFromFiles(event: Event): Promise<void> {
       for (const row of result.rows) existing.set(row.key, row);
       const legacy = [...existing.values()];
       groups.value = mergeGroups(modern, legacy, currentOwner(ctx));
+      const session = sessionFor(ctx);
+      session.groups = groups.value;
+      // 恢复操作已经核验原图，沿用本次访问的缓存期限。
+      if (session.legacy) session.legacy.result = Promise.resolve(legacy);
       temporaryIndex.value = !legacyIndexIsPersistent(ctx);
     }
     const detail = [controller.signal.aborted ? '已停止。' : '', `已收录 ${result.rows.length} 张旧图。`];
@@ -430,7 +544,6 @@ const savedSort = readGalleryPreference(sortKey);
 const sortOrder = ref<SortOrder>(savedSort === 'old' || savedSort === 'source' ? 'old' : 'new');
 const currentSources = shallowRef(new Map<string, string>());
 const archivedSources = shallowRef<Map<string, string> | null>(null);
-let readingSources = false;
 const activeFolder = ref('');
 const favoritesOpen = ref(false);
 const albumKey = computed(() => favoritesOpen.value ? FAVORITES + activeFolder.value : activeFolder.value);
@@ -463,15 +576,20 @@ const albumName = computed(() => {
   return role || '全部图片';
 });
 
-function refreshGallerySources(ctx = getContext()): void {
-  currentSources.value = collectImageSources(ctx?.chat ?? [], 'active');
-  if (!ctx || archivedSources.value || readingSources) return;
-  readingSources = true;
-  void readGallerySources(ctx).then(sources => {
-    archivedSources.value ??= sources;
-  }).catch(error => {
+function refreshGallerySources(ctx: STContext | null, session: GallerySession): void {
+  if (!ctx) {
+    archivedSources.value = null;
+    return;
+  }
+  const request = session.archivedSources ??= readGallerySources(ctx).catch(error => {
     console.warn('[柏宝绘] 无法读取图库归属索引', error);
-  }).finally(() => { readingSources = false; });
+    return null;
+  });
+  void request.then(sources => {
+    if (session.archivedSources !== request || activeSession !== session) return;
+    if (!sources) session.archivedSources = undefined;
+    archivedSources.value = sources;
+  });
 }
 
 function sourceOf(image: GalleryImage): string | undefined {
@@ -626,6 +744,10 @@ watch([displayImages, deleting, loading], ([images, busy, reading]) => {
   }
 });
 
+watch([galleryFileRevision, loading, deleting, scanning, importing], ([revision, reading, removing, finding, restoring]) => {
+  if (revision !== observedRevision && !reading && !removing && !finding && !restoring) void load();
+});
+
 const selectedCount = computed(() => selected.value.size);
 
 function toggleSelecting(): void {
@@ -698,11 +820,22 @@ async function deleteGalleryImages(targets: GalleryImage[], abovePreview = false
       markImagesMissing(done);
       removeFavoriteImages(done);
       for (const key of done) promptCache.delete(key);
-      groups.value = groups.value
+      const removeDeleted = (list: GalleryGroup[]) => list
         .map(group => ({ ...group, images: group.images.filter(image => !done.has(image.key)) }))
         .filter(group => group.images.length > 0);
+      groups.value = removeDeleted(groups.value);
       const legacyKeys = [...done].filter(isLegacyImagePath);
       const ctx = getContext();
+      const session = sessionFor(ctx);
+      session.groups = groups.value;
+      if (session.modern) {
+        const read = session.modern;
+        read.result = read.result.then(listing => ({ ...listing, groups: removeDeleted(listing.groups) }));
+      }
+      if (session.legacy && legacyKeys.length) {
+        const read = session.legacy;
+        read.result = read.result.then(rows => rows.filter(row => !done.has(row.key)));
+      }
       if (ctx && legacyKeys.length) {
         try {
           await removeLegacyImages(ctx, legacyKeys);

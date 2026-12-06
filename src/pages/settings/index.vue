@@ -1005,12 +1005,12 @@ async function confirmUpdate() {
 
         <Collapsible title="版本更新说明" :open="false" lazy>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.13</h3>
-            <p class="bbi-field-hint">同一提示词下补的图会自动跟在原图后面。图库和「已收藏」都可以选「最新优先」或「最早优先」，按每组第一张图的时间排列，并记住你的选择。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.14</h3>
+            <p class="bbi-field-hint">反复打开图库会复用已读取的角色目录和旧图记录。生成、找回或删除图片后，图库会更新。间隔较久再打开时，先显示已有图片，再核对文件是否有变化。</p>
           </div>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.12</h3>
-            <p class="bbi-field-hint">图库「按所属」按每组第一张图的生成时间，从早到晚排列。后来补的图接在同组末尾。依次生成 A、B、C，若 C 属于 A 的提示词，就显示 A、C、B。「已收藏」也沿用这个顺序。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.13</h3>
+            <p class="bbi-field-hint">同一提示词下补的图会自动跟在原图后面。图库和「已收藏」都可以选「最新优先」或「最早优先」，按每组第一张图的时间排列，并记住你的选择。</p>
           </div>
         </Collapsible>
       </div>
