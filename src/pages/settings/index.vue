@@ -1261,12 +1261,12 @@ async function confirmUpdate() {
 
         <Collapsible title="版本更新说明" :open="false" lazy>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.16</h3>
-            <p class="bbi-field-hint">合入冬雪版 0.0.8 的特典分类管理和开盒阵容记忆。14 份特典去重后新增 218 套，沿用附件原文。同名词条在词库和开盒界面用序号区分。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.17</h3>
+            <p class="bbi-field-hint">调整盲盒词库管理的备份按钮。「导入」和「导出」并排显示，手机窄屏也会在同一行。</p>
           </div>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.15</h3>
-            <p class="bbi-field-hint">合入冬雪版 0.0.7.2 的词库备份。画师串、导演模式与思维链、画集特典可勾选条目导入或导出，兼容旧备份。新增 15 套日常自拍与生活照、159 套旅行照片，打开特典时载入。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.16</h3>
+            <p class="bbi-field-hint">合入冬雪版 0.0.8 的特典分类管理和开盒阵容记忆。14 份特典去重后新增 218 套，沿用附件原文。同名词条在词库和开盒界面用序号区分。</p>
           </div>
         </Collapsible>
       </div>

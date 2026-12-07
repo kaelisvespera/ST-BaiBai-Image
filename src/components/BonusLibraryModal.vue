@@ -520,13 +520,14 @@ const mergingCatTotalCount = computed(() =>
         >
           {{ allExpanded ? '全部收起' : '全部展开' }}
         </button>
-        <span class="blm-actions-spacer"></span>
-        <button class="bbi-btn bbi-btn-sm" type="button" @click="emit('trigger-import')">
-          <Icon name="upload" :size="12" /> 导入
-        </button>
-        <button class="bbi-btn bbi-btn-sm" type="button" @click="emit('trigger-export')">
-          <Icon name="download" :size="12" /> 导出
-        </button>
+        <div class="blm-backup-actions" role="group" aria-label="词库备份">
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="emit('trigger-import')">
+            <Icon name="upload" :size="12" /> 导入
+          </button>
+          <button class="bbi-btn bbi-btn-sm" type="button" @click="emit('trigger-export')">
+            <Icon name="download" :size="12" /> 导出
+          </button>
+        </div>
       </div>
 
       <!-- 内联分类管理抽屉（新建 / 编辑 / 合并 / 删除） -->
@@ -897,8 +898,12 @@ const mergingCatTotalCount = computed(() =>
   flex-wrap: wrap;
 }
 
-.blm-actions-spacer {
-  flex: 1 1 auto;
+.blm-backup-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-start: auto;
+  white-space: nowrap;
 }
 
 .blm-cat-drawer {
@@ -1320,6 +1325,10 @@ const mergingCatTotalCount = computed(() =>
 }
 
 @media (max-width: 560px) {
+  .blm-backup-actions {
+    flex: 0 0 100%;
+    margin-inline-start: 0;
+  }
   .blm-cat-add,
   .blm-cat-lock {
     display: none;
