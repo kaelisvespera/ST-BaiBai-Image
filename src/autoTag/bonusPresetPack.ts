@@ -3919,5 +3919,2070 @@ export default [
     "orientation": "auto",
     "enabled": true,
     "prompt": "【日常紀念照 · 通勤車窗倒影】成片本身是一張利用通勤列車車窗倒影拍下的鏡面自拍：角色坐在車窗旁，舉起手機對著玻璃拍自己與同行者；倒影中清楚看見手機、持手機的手、兩人的臉，以及窗外掠過的城市燈影。車廂內部保持昏暗，玻璃反射與窗外夜景自然重疊，構圖像真實手機鏡面自拍，手機必須出現在倒影裡。參考詞感：finished train-window reflection selfie, two people seated by the window, smartphone and the hand holding it clearly visible in the reflection, faces reflected in the glass, blurred city lights outside, dim realistic commuter carriage, believable mirror-selfie composition."
+  },
+  {
+    "id": "bn_s_bathroom_night",
+    "name": "深夜浴室 · 花洒",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 深夜浴室的花洒】热水开着，蒸汽把镜子糊成一片。一只手撑在瓷砖上，另一只手顺着水流往下，热水冲在身上本来就敏感，指腹一碰就整个人抖了一下。先是慢慢地揉，揉到腿开始软，再伸进去，一根、两根，水从指缝里被挤出来，混着热水一起顺着腿流下去。眼睛闭着，额头抵在手臂上，呼吸被水声盖住，只有肩膀一起一伏。参考词感：((steamy bathroom at night, mirror fogged over, shower running)), solo, nsfw, explicit, one hand braced on the tiles, the other moving down, hot water making the skin sensitive, flinching at the first touch, rubbing slowly until the knees weaken, fingers sliding in, water squeezed out between them, running down the legs, eyes closed, forehead against the arm, breathing hidden by the water, shoulders rising and falling."
+  },
+  {
+    "id": "bn_s_mirror_solo",
+    "name": "镜前 · 自己的手",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 镜前自己的手】灯全开着，镜子里什么都藏不住。站着，一只手扶着洗手台，另一只手从睡衣下摆探进去，先揉胸口，再一路往下。抬头看了一眼镜子，就没再移开，看着自己的手在里面动，看着腿一点点分开，看着脸上那种神情越来越绷不住。看到最后反而更受不了，动作越来越急，撑在台面上的那只手臂都在抖。参考词感：((bathroom mirror with all the lights on, nothing hidden)), solo, nsfw, explicit, one hand on the sink for balance, the other slipping under the hem of the sleepwear, chest first, then lower, a glance up at the reflection and staying there, watching the own hand move, watching the legs part, watching the expression come apart, more aroused for watching, frantic by the end, the braced arm trembling."
+  },
+  {
+    "id": "bn_s_bed_sheets",
+    "name": "床上 · 攥住床单",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 床上攥住的床单】被子被踢到一边，只剩下一层床单。趴着，脸埋在枕头里，腰塌下去，一只手从下面绕过去。这个姿势进得深，也退不出去，只能任手指一下一下往里；另一只手抓着床单，抓得整片都皱了。到了边缘的时候整个人绷住，脚背抵着床垫，喉咙里的声音全被枕头吃掉。参考词感：((bedsheet kicked aside, face buried in the pillow)), solo, nsfw, explicit, lying face down, hips sinking, one hand reaching underneath, deep at that angle with nowhere to retreat, fingers moving again and again, the other hand gripping the sheet, the whole sheet crumpled, locking up at the edge, toes pressed into the mattress, every sound swallowed by the pillow."
+  },
+  {
+    "id": "bn_s_hotel_trip",
+    "name": "出差酒店 · 隔音不好",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 出差酒店的隔音】房间的隔音很差，隔壁的电视声都能听见，所以一点声音都不敢出。躺在床上把被子拉到下巴，手在被子里动，动得很小心，可越是小心，那点声音在安静的房间里越清楚。咬着自己的手背，咬到后来实在忍不住，就去摸手机放点音乐盖住，结果音乐放到一半自己先没撑住。参考词感：((hotel room with thin walls, a television audible next door)), solo, nsfw, explicit, sheets pulled up to the chin, one hand working underneath, careful to stay quiet, which makes every sound clearer in the quiet room, biting the back of the own hand, reaching for the phone to put on music, and not lasting until the middle of the first song."
+  },
+  {
+    "id": "bn_s_office_cubicle",
+    "name": "办公室隔间 · 下班后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 办公室隔间的下班后】整层楼只剩这一格还亮着，走廊的灯已经关了大半。椅子往后推开，人坐回椅背上，一条腿搭在扶手上，职业装只解开了必要的那几处。手指隔着丝袜先按了一会儿，按到丝料上洇出一小块深色，才把它往下拉。这个时间点没人会回来，可耳朵还是一直听着走廊的动静。参考词感：((only one cubicle light left on, corridor lights mostly off)), solo, nsfw, explicit, chair pushed back, leaning into the backrest, one leg over the armrest, office wear opened only where necessary, fingers pressing through the nylon first, a dark patch spreading in the fabric, only then pulling it aside, nobody will come back at this hour, still listening for the corridor, and not lasting long anyway."
+  },
+  {
+    "id": "bn_s_rain_window",
+    "name": "雨天窗边 · 听雨",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 雨天窗边的听雨】雨下得很大，玻璃上全是水痕，外面什么都看不清。坐在窗台上，后背贴着冰凉的玻璃，膝盖曲起来分开。雨声把一切都盖住了，所以这次没有忍耐，也没有藏——想到什么声音就出什么声音，反正外面听不见。玻璃被体温焐热了一小块，又被呼出的气蒙白。参考词感：((heavy rain, water running down the window, nothing visible outside)), solo, nsfw, explicit, sitting on the windowsill, back against the cold glass, knees drawn up and parted, the rain covering everything, no need to hold back this time, letting out whatever sound comes, the glass warmed by the body, fogged by breath."
+  },
+  {
+    "id": "bn_s_bathtub",
+    "name": "浴缸 · 水下的手",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 浴缸水下的手】水只放到一半，热得让皮肤发红。头靠在缸沿上，一整条手臂沉在水下，动作带起的水波一圈圈撞到缸壁。水下的感觉和平时不一样，滑，浮，使不上力，反而更清楚；腿在水里分开，膝盖抵着缸沿，脚趾时不时蜷一下。到的时候水面猛地一拍，溅出来一大片。参考词感：((half-filled bathtub, water hot enough to redden the skin)), solo, nsfw, explicit, head against the rim, one arm submerged, ripples hitting the sides of the tub, underwater sensation different from usual, slick, buoyant, no leverage, clearer for it, legs parted under the water, knees against the rim, toes curling now and then, the surface slapping hard at the end, water splashing over."
+  },
+  {
+    "id": "bn_s_sofa_lazy",
+    "name": "沙发 · 一部电影",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 沙发上的一部电影】电影还在放，已经没人看了。毯子盖到腰，腿搭在茶几上分开，一只手在毯子下面，节奏跟着片子里无关紧要的对白走。本来只是想随便弄弄，弄到一半剧情忽然变得很吵，也没舍得关。后来屏幕的光在墙上晃了很久，片尾曲响起来的时候人才终于算是看完了。参考词感：((a film still playing, nobody watching), blanket over the waist, legs propped on the coffee table and parted)), solo, nsfw, explicit, one hand under the blanket, keeping time with the dialogue, meaning to keep it casual, not stopping when the plot got loud, the screen light flickering on the wall for a long time, finishing around the end credits."
+  },
+  {
+    "id": "bn_s_morning_light",
+    "name": "晨光 · 还没醒透",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 晨光里还没醒透】还没完全醒，身体先醒了。窗帘没拉严，一条光落在被子上,晃在眼睛上。半梦半醒之间手已经自己动了，动作又慢又懒，也不急，就那样磨着。磨到彻底清醒的时候反而停不下来，把被子推开，让那条光落在身上。早上房间很静，只有布料摩擦和被压低的呼吸。参考词感：((early morning light through a gap in the curtains)), solo, nsfw, explicit, half awake, the body waking first, one stripe of light on the blanket and across the eyes, the hand already moving on its own, slow and lazy, unhurried, unable to stop once fully awake, pushing the blanket aside, letting the light fall on the skin, a very quiet room, fabric rustling, breath kept low."
+  },
+  {
+    "id": "bn_s_phone_voice",
+    "name": "电话 · 只听声音",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 电话里只听声音】电话接通了一直没人挂断，那头在很远的地方，说的每句话都直接贴着耳朵。被要求照着做，做什么都要说一声；说到一半就说不下去了，那头也不催，只是低声说继续。手机放在枕边，通话时间一直在跳，屏幕的光映在脸上。最后那头问到了没有，回答的时候声音都变了。参考词感：((a phone call that neither side hangs up, the screen light on the face)), solo, nsfw, explicit, a voice very close to the ear, told to follow instructions and describe each one, unable to keep describing halfway through, no pressure from the other end, only a low word to continue, call duration ticking up, answering the final question with a changed voice."
+  },
+  {
+    "id": "bn_s_under_blanket",
+    "name": "被子里 · 有人在同一间",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 被子里有人在同一间】同一间房里还有别人，灯已经关了，谁也没说话。被子拉到头顶，缩成一团，手在里面动，动得极轻，连床垫都不敢压出声。那种不能被发现的感觉让每一秒都拉得很长；忍到最后实在忍不住，只好把脸整个埋进枕头里，让所有声音都闷死在布料里。参考词感：((someone else asleep in the same room, lights off)), solo, nsfw, explicit, hidden under the blanket, curled up small, one hand working underneath, moving as little as possible, not even letting the mattress creak, every second stretched by the risk, losing control at last, face pressed into the pillow, every sound smothered in fabric."
+  },
+  {
+    "id": "bn_s_lingerie",
+    "name": "新买的 · 只穿这一件",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 只穿新买的那一件】只穿了新买的那一件，其余什么都没穿。站在镜子前看了很久，看蕾丝怎么贴在皮肤上，看得手有点发凉。后来坐到床边，隔着那层薄薄的东西按下去，布料很快就洇湿了一小块，变得透明。就是这一点湿让它更受不了，索性不脱，就隔着继续，直到那层东西完全贴在身上。参考词感：((only the new lingerie on, nothing else)), solo, nsfw, explicit, standing before the mirror for a long time, watching how the lace sits on the skin, hands going cold, sitting on the edge of the bed, pressing through the thin fabric, a wet patch spreading, turning transparent, that patch making it worse, not taking it off, continuing through the fabric, until it clings completely."
+  },
+  {
+    "id": "bn_s_new_toy",
+    "name": "新玩具 · 第一次试",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 新玩具的第一次试】拆开之后先拿在手里看了一会儿，比想象中沉。开着最低档贴在手臂上试，试到腿侧，试到最后该去的地方；贴上去的一瞬间整个人往前弓了一下，赶紧扶住床沿。想着先适应一下，可档位不知不觉就往上推了，推到后来才发现早就换过两档。参考词感：((a new toy unwrapped, heavier than expected)), solo, nsfw, explicit, tested against the arm first, then the thigh, then where it belongs, the whole body curling forward at first contact, grabbing the edge of the bed, meaning to get used to it slowly, intensity creeping upward without noticing, already two levels higher."
+  },
+  {
+    "id": "bn_s_pool_locker",
+    "name": "泳池更衣室 · 空无一人",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 泳池更衣室的空无一人】游完泳人都走光了，更衣室只剩滴水声和排风扇。泳衣还没换下来，湿的，紧贴着。坐在长凳上，把泳衣往旁边拉开一点，就着那股潮意把手探进去；手指还是凉的，里面却是热的，一冷一热撞在一起，整个人抖了一下。外面偶尔传来脚步声，一响就停，走远了才继续。参考词感：((empty changing room after swimming, dripping water and an extractor fan)), solo, nsfw, explicit, swimsuit still on, wet and clinging, sitting on the bench, pulling it aside, hand slipping in, fingers still cool from the pool, hot inside, the contrast making the whole body shudder, footsteps outside now and then, freezing until they fade, then continuing."
+  },
+  {
+    "id": "bn_s_midnight_wake",
+    "name": "半夜醒来 · 睡不着了",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 半夜醒来睡不着】半夜醒了一次，翻来覆去怎么都睡不着，身体里那股没散干净的东西一直在。房间一片黑，只知道时间还早。侧躺着，膝盖稍微曲起来，一只手绕到前面；本来只想试一下能不能睡着，结果越来越清醒，越清醒越停不下来。最后枕头被抱在怀里压着，脸埋进去，腿在被子里绷直。参考词感：((waking in the middle of the night, the room completely dark)), solo, nsfw, explicit, unable to fall back asleep, something unresolved still in the body, lying on the side, knees drawn up, one hand reaching around, meaning only to try and get sleepy, more awake instead, unable to stop, pillow hugged and pressed to the chest, face buried, legs going rigid under the blanket."
+  },
+  {
+    "id": "bn_s_stairs_landing",
+    "name": "楼梯间 · 十分钟",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 楼梯间的十分钟】只有十分钟，随时可能有人推门进来。靠着楼梯间的墙站着，一条腿抬起踩在台阶上，手从上往下探进去，动作又快又急，一点余裕都没有。门外的脚步声一近就整个停住，心跳的声音比什么都大；人走远了才敢继续，继续的时候已经离边缘很近了。参考词感：((stairwell, ten minutes at most, someone could push the door open)), solo, nsfw, explicit, standing against the wall, one foot up on a step, hand reaching down, fast and urgent, no spare time at all, freezing whenever footsteps approach, heartbeat louder than anything, continuing once they pass, already very close to the edge."
+  },
+  {
+    "id": "bn_s_desk_toy",
+    "name": "书桌前 · 抽屉里的",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 抽屉里的那一个】台灯亮着，屏幕上的东西早就不重要了。抽屉拉开一半，东西拿出来放在椅子上，人坐上去；一开始还想着先把文档写完，写到第三行就没再往下写了。后来整个人趴在桌面上，键盘被推到一边，脸颊贴着冰凉的桌面，手在下面，屏幕的光照在背上。参考词感：((desk lamp on, the screen long forgotten), the drawer half open)), solo, nsfw, explicit, sitting on the chair, meaning to finish the document first, giving up three lines in, lying across the desk, keyboard pushed aside, cheek against the cold surface, one hand below, screen light on the back."
+  },
+  {
+    "id": "bn_s_bed_toy_sheets",
+    "name": "床上 · 换了三档",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 床上换过的三档】躺着，膝盖分开，东西贴着不动。第一档的时候还能想别的事，第二档就只想着一件事，第三档的时候整个人已经离了谱，腰一直往上抬，抬到后来只能拿一只手按着自己的小腹，想让它慢一点，可手压下去反而更清楚。到最后腿乱蹬，把被子踹到了地上。参考词感：((lying on the bed, knees parted, the toy held in place)), solo, nsfw, explicit, the first level still allowing other thoughts, the second allowing only one, losing all composure at the third, hips lifting again and again, one hand pressing the lower belly to slow it down, which only makes it sharper, legs kicking out, the blanket kicked to the floor."
+  },
+  {
+    "id": "bn_s_morning_after",
+    "name": "事后 · 还躺着不动",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 事后还躺着不动】结束了，可谁也没动。手臂还搭在原处，指尖还湿着，胸口的起伏慢慢平下去。窗帘外天已经亮了，房间里的东西一件件显出轮廓。过了一会儿才慢慢把腿放平，拉过被子盖上，可身体里那点余韵还没退，稍微动一下就又一阵。参考词感：((afterwards, lying completely still, dawn outside the curtains)), solo, nsfw, explicit, arm still in place, fingertips still wet, the chest slowly settling, the room's shapes emerging in the daylight, legs slowly straightened afterwards, blanket pulled over, the aftershock still there, one small movement setting it off again."
+  },
+  {
+    "id": "bn_s_guided_screen",
+    "name": "屏幕 · 被一步步教",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 屏幕上被一步步教】视频开着，镜头那边什么都看得见，人这边也什么都藏不住。被要求按顺序来，先隔着衣服，再伸进去，然后停在最难受的地方不许动；动了就会被说，说了之后又让继续。整个过程都是被看着的，光是这一点就已经让人绷不住；到后来连自己动手都不需要指挥了，那边就只是安静地看着。参考词感：((a video call where nothing can be hidden)), solo, nsfw, explicit, told to go in order, through the clothes first, then under them, then stop and hold still at the worst point, spoken to when moving, told to continue afterwards, being watched the whole time, undone by that alone, by the end not needing instructions, only quiet attention from the other end."
+  },
+  {
+    "id": "bn_cp_doctor",
+    "name": "诊室 · 白袍与听诊器",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 诊室的白袍与听诊器】诊疗床的纸一躺上去就响。听诊器的金属面冰凉，从心口一路往下滑，滑到小腹停住，说要再听仔细一点。白袍下摆被撩起来，指尖先在外面磨，磨到湿得能听见声音才探进去，一根、两根，慢慢地开；一边问这里有没有感觉，一边真的停下来等回答。答不出来就再问一遍，问到最后只剩喘。检查台上的纸被攥得皱成一团，笔掉在地上。参考词感：((examination room, thin paper on the exam table, white coat)), nsfw, explicit, consensual, cold stethoscope sliding down the chest, hem lifted, fingertips circling outside until audibly wet, one finger then two, opening slowly, asking if there is sensation here and waiting for an answer, no answer, asking again, only breathing left, paper crumpled in a fist, pen on the floor."
+  },
+  {
+    "id": "bn_cp_teacher",
+    "name": "教师 · 课后留堂",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 教师的课后留堂】教室里只剩一盏灯，课桌边沿硌着后腰。批改笔搁下，人从背后贴上来，说是要补课；手指顺着颈侧点到锁骨，再从衣摆下钻进去，一边点一边讲，讲到关键的地方就停下来反复，问懂了吗。答不上来就说再讲一遍，慢讲，讲到手指全进去、里面的声音都藏不住。桌沿被攥出指痕，作业本掉在地上摊开着，风从窗缝里进来。参考词感：((empty classroom at night, one light on, desk edge against the lower back)), nsfw, explicit, consensual, pen set down, leaning in from behind, fingers marking each point from the neck to the collarbone then lower, pausing to repeat at the crux, asking if it is understood, no answer, going over it again slowly, fingers fully inside, sounds impossible to hide, fingertips denting the desk, exercise book fallen open, draft through the window."
+  },
+  {
+    "id": "bn_cp_boss_secretary",
+    "name": "上司与秘书 · 锁上的门",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 上司与秘书锁上的门】百叶窗拉了一半，走廊上还有人走动。人被抱上办公桌坐在文件中间，一条腿搭在扶手上；对面站着，一手按桌面一手扶腰，慢慢进到最里面，然后不动，先把字签完。签完才低头看，看得连呼吸都不敢大声。桌上的文件被扫到地上散了一地，没人去捡。后来整个人被抱起来抵在落地窗上，玻璃慢慢起了一层雾，雾里透出走廊的灯。参考词感：((executive office, blinds half closed, people walking in the corridor)), nsfw, explicit, consensual, seated on the desk among documents, one leg over the armrest, held by the waist, entering fully then staying still, finishing the signature first, looking down only after, afraid to breathe loudly, papers swept to the floor and left there, lifted and pressed against the window, fog spreading on the glass, corridor light behind it."
+  },
+  {
+    "id": "bn_cp_flight_attendant",
+    "name": "空乘 · 夜航洗手间",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 空乘的夜航洗手间】客舱灯调暗了，大部分人都睡了。洗手间窄得只能贴着站，一动就撞到墙，撞出的声音在安静的机舱里格外响。一只手撑在镜子上，另一只从背后绕到前面，从衣料下面探进去，摸到湿了就抵上来慢慢往里；空间太小退不出去，只能一下一下往里压。外面有脚步声经过，两个人同时停住，等人走远才敢继续，继续得又急又轻。参考词感：((darkened cabin on a night flight, tiny lavatory, locked door)), nsfw, explicit, consensual, cramped space, pressed flush together, bumping the wall, a hand braced on the mirror, the other reaching around the front and slipping under the clothes, pushing in slowly once wet, no room to withdraw, pressed deeper again and again, footsteps passing outside, both freezing, continuing fast and quiet once they fade."
+  },
+  {
+    "id": "bn_cp_interrogation",
+    "name": "审讯 · 桌边的位置",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 审讯的桌边位置】单面镜后面没有别人。笔录本合上，说证据不足，得换个方式问；然后绕到桌子这边，一条腿跨上去坐住，手撑在椅背上。问一句就动一下，问一句就动一下，节奏完全握在那个人手里；一沉默就停下来等，等憋不住开口了再继续，而且比刚才更重。记录笔滚到地上没人捡，镜子里映着两个人的影子。参考词感：((interrogation room, one-way mirror, nobody behind it)), nsfw, explicit, consensual, notebook closed, claiming the evidence is insufficient, circling to the other side of the desk, straddling the chair, hands braced on the backrest, one question and one movement, the pace entirely in one pair of hands, stopping when there is silence, waiting until words come out, then harder than before, pen rolling on the floor, two shadows in the mirror."
+  },
+  {
+    "id": "bn_cp_confessional",
+    "name": "告解室 · 木格之后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 告解室的木格之后】隔着一层木格，声音先到了。坦白说得又慢又清楚，说到一半手已经从格子缝里伸过去，隔着木头摸索。后来干脆绕到这一边，在窄小的空间里跪坐下来，抬眼问要不要原谅，没等回答就低下头去；念过祷词的嘴唇做别的事，做得人抓紧了木板。中途停下来，说这里不许出声，说完又继续，木格另一侧还有人在等。参考词感：((confessional booth, wooden lattice between the two sides)), nsfw, explicit, consensual, confessing slowly and clearly, hands reaching through the lattice, coming around to this side, kneeling in the narrow space, asking forgiveness with eyes raised, not waiting for an answer, lowering the head, a mouth that had been praying doing something else, gripping the wooden panel, stopping to forbid any sound, continuing, someone still waiting on the other side."
+  },
+  {
+    "id": "bn_cp_swim_coach",
+    "name": "泳队教练 · 闭馆之后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 泳队教练的闭馆之后】泳池只留了水下那几盏灯，整个馆里全是回声。人扶着池边被从后面抵住，水的浮力把重量全托走，只剩贴着的那部分最清楚；动作一大，水就荡开，一圈圈波撞到池壁又弹回来。数着拍子，数到十才换一次节奏，数到中途故意停住不动，等催了才继续，继续的时候连数都数乱了。池边的水渍一路拖到更衣室门口。参考词感：((indoor pool closed for the night, only underwater lights left, echoing hall)), nsfw, explicit, consensual, holding the pool edge, taken from behind, buoyancy carrying all the weight, only the point of contact clear, water rippling out to the wall and back, counting tempo, changing pace only at ten, stopping deliberately mid-count, continuing only when urged, the counting falling apart, wet footprints trailing toward the changing room."
+  },
+  {
+    "id": "bn_cp_darkroom",
+    "name": "摄影师与被摄者 · 暗房",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 摄影师与被摄者的暗房】红灯亮着，一切都只有一种颜色。相机早就放下了，显影盘里的药水还在轻轻晃。姿势被一遍遍调整，调到手直接落上去，说这样构图更好；指尖沾着药水，凉，进去的时候格外清楚，每一寸都被顶得发麻。人被告知保持那个姿势不许动，动一次就重来，重来三次之后连站都站不稳，只能靠在晾照片的绳子旁边，照片还没干。参考词感：((darkroom lit only by a red safelight)), nsfw, explicit, consensual, camera long since set down, developer tray still gently rocking, pose adjusted again and again, hands landing on the body, saying the composition is better this way, fingertips cool with chemicals, every inch going numb, told to hold the position and not move, restarting each time, barely able to stand after the third, leaning against the drying line, prints still wet."
+  },
+  {
+    "id": "bn_cp_bartender",
+    "name": "调酒师 · 打烊之后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 调酒师的打烊之后】最后一位客人走了，门锁上，吧台只剩一盏灯。最后一杯不算钱，喝完人就被抱上高脚凳，膝盖被分开放好。冰块在杯子里化得很慢，动作也很慢，慢到开始催；一催反而更慢，说急什么，店都关了。后来被整个拉到吧台上，酒洒了半边，混着汗一起黏在皮肤上，杯子和摇酒壶全被推到一边。参考词感：((bar after closing, door locked, one light above the counter)), nsfw, explicit, consensual, one last drink on the house, lifted onto a barstool, knees parted and set in place, ice melting slowly in the glass, equally slow pace, urged to hurry, slowing down instead and asking what the rush is, pulled up onto the counter, half the glass spilled, wine and sweat sticky on the skin, shaker and glasses shoved aside."
+  },
+  {
+    "id": "bn_cp_trainer",
+    "name": "健身私教 · 最后一组",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 健身私教的最后一组】瑜伽垫铺在器械区中间，镜子占满一整面墙。说做完最后一组就收工，于是压着腿数数，数到一半手就开始不老实，数错了也不重来，只说保持姿势。镜子里什么都看得见，越看越受不了；说不许闭眼，闭一次就重来一组。到最后腿抖得撑不住，才终于说够了，可手还没停，垫子被蹭得移了位。参考词感：((gym after hours, yoga mat in the middle of the equipment area, mirrored wall)), nsfw, explicit, consensual, last set of the day, leg held down while counting, hands wandering halfway through, not starting over when the count slips, told to hold the position, everything visible in the mirror, told not to close the eyes, one extra set for each time, legs shaking, told it is enough while the hands keep going, the mat pushed out of place."
+  },
+  {
+    "id": "bn_cp_landlord",
+    "name": "房东与租客 · 修水管",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 房东与租客的修水管】厨房地上还湿着，水管其实早就修好了。工具散了一地，水龙头还在滴，滴一下，动作就跟着一下。手是湿的，进去的时候连声音都听得见；被要求跟着水滴的节奏，跟不上就从头来。后来两个人都上了台面，水顺着台沿往下淌，没人去关，扳手还泡在水里，衣服早就湿透贴着。参考词感：((kitchen floor still wet, tools scattered, faucet still dripping)), nsfw, explicit, consensual, hands wet, the sound audible, made to follow the rhythm of the drip, starting over whenever it slips, both ending up on the counter, water running off the edge, nobody turning it off, a wrench soaking in the puddle, clothes soaked through and clinging."
+  },
+  {
+    "id": "bn_cp_director",
+    "name": "导演与演员 · 试镜",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 导演与演员的试镜】摄影棚只剩一盏工作灯，监视器还亮着。说这场戏要真实反应，于是亲自上来对；一边对一边喊不许演，要真的。被要求看着镜头，看到一半实在看不住，就说这才对，就是这个，别停。灯很热，汗顺着背往下流；到最后几乎是被按在监视器前面完成的，画面里全是空椅子和一盏没关的灯。参考词感：((studio at night, one work light left on, monitor still glowing)), nsfw, explicit, consensual, demanding a genuine reaction, doing the scene in person, told not to act, told to look into the lens, unable to keep looking, saying that is it, do not stop, the lamp hot, sweat running down the back, finished almost against the monitor, empty chairs and a light left on in the frame."
+  },
+  {
+    "id": "bn_cp_sleeper_train",
+    "name": "列车乘务 · 卧铺包厢",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 列车乘务的卧铺包厢】包厢门关着，走廊的灯从门缝漏进来一条。换衣服换到一半被拉住；铺太窄，只能叠在一起，车一过道岔就轻轻晃，晃得两个人一起停一下。手指压在唇上示意小声，可谁也没忍住，声音被车轮压过去又浮起来。最后被整个搂紧，说算了，反正没人听得见，窗帘没拉严，外面的夜色一片一片掠过去。参考词感：((night sleeper train, private compartment, corridor light through the door gap)), nsfw, explicit, consensual, changing out of uniform, pulled in halfway, narrow bunk forcing them together, the carriage swaying over points, both pausing at once, a finger pressed to the lips for quiet, failing to stay quiet, voices swallowed by the wheels and surfacing again, pulled close and told it hardly matters, curtain not fully drawn, night sliding past."
+  },
+  {
+    "id": "bn_cp_lifeguard",
+    "name": "救生员 · 闭馆泳池",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 救生员的闭馆泳池】闭馆了，可是没让走。救生浮标随手扔在池边，红色的浮带还挂在栏杆上。人被抵在池壁上，水只到腰，站得稳，进得也稳；每一下都带起水声，水声在空馆里撞得很远。后来被抱起来，背贴着水面，只剩肩膀还靠在池沿上，全靠一只手托着，动一下水就没过下巴。参考词感：((empty indoor pool after closing, rescue buoy by the edge, red strap on the railing)), nsfw, explicit, consensual, told it is closed but not let go, pressed against the pool wall, water at the waist, steady footing, steady pace, water sound carrying far in the empty hall, lifted so the back rests on the surface, only the shoulders still on the edge, held up by one arm, water rising to the chin with each movement."
+  },
+  {
+    "id": "bn_cp_barber",
+    "name": "理发师 · 打烊后的转椅",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 理发师的打烊后】转椅还在慢慢旋，两面镜子把这个角度照得清清楚楚。先是剪发的手势，后来手落下来，从颈侧一路摸到锁骨，说头发剪完了，还有别的可以做。椅子被调低、向后放倒，俯身下来的时候镜子里的角度刚好什么都看得见；被要求睁着眼看，看了就躲不开，躲一次就慢一次。围布还系在脖子上，碎发落了一身。参考词感：((barbershop after closing, chair still slowly turning, mirrors on both walls)), nsfw, explicit, consensual, hands moving from the nape down to the collarbone, saying the haircut is done and something else can happen, chair lowered and reclined, leaning over, everything visible in the mirror at that angle, told to keep the eyes open, slowing down for each time she looks away, cape still tied at the neck, cut hair scattered over everything."
+  },
+  {
+    "id": "bn_cp_florist",
+    "name": "花店老板 · 湿手",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 花店老板的湿手】刚给花换完水，手还是湿的，指缝里带着一点凉。风铃偶尔响一下。人被压在操作台边，湿手从衣摆下钻进去，一摸就让人打颤，说正好，花也是湿的。台面上散着剪下来的枝叶，被压得沙沙响。后来被翻过来坐上台面，腿分开，湿冷的指节一根根进去，进的时候连花桶都碰倒了，水流了一地。参考词感：((flower shop, hands still wet from changing the water, wind chime by the door)), nsfw, explicit, consensual, wet fingers slipping under the hem, cool against the skin, making her shiver, saying the flowers are wet too, pressed against the workbench, cut stems rustling underneath, turned over and seated on the counter, legs apart, cool wet knuckles entering one by one, a bucket knocked over, water across the floor."
+  },
+  {
+    "id": "bn_cp_cellar",
+    "name": "酒窖 · 橡木与酒",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 酒窖的橡木与酒】地下酒窖全是橡木桶的味道，灯很暗。人坐上桶盖，酒被一口口喂过来，顺着嘴角往下流，流到颈侧、流到胸口，就被低头舔掉。木头被压得咯吱响，酒香越来越重。后来被按在桶壁上，橡木粗糙，擦得后背发热；喂过来的酒没咽下去，全洒在两个人之间，顺着皮肤往下淌。参考词感：((underground wine cellar, oak barrels, very dim light)), nsfw, explicit, consensual, seated on a barrel lid, wine fed mouth to mouth, trickling down the corner of the mouth, licked away at the neck and chest, the barrel creaking under them, the smell of oak and wine thickening, pressed against the barrel wall, rough wood heating the back, wine spilling between the two bodies, running down the skin."
+  },
+  {
+    "id": "bn_cp_ryokan",
+    "name": "温泉旅馆 · 最后一间房",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 温泉旅馆的最后一间房】最后一间房的客人也回去了，走廊上只剩木屐声。宵夜放下，人却没有走；拉门还半开着，庭院的灯笼照进来。浴衣的带子先被解开自己的，说今晚由这边来伺候，然后就真的伺候到底——从榻榻米上一直到了廊边，木廊被压得直响。中途有风穿过庭院，谁也没去关门，灯笼晃了一整晚。参考词感：((ryokan at night, wooden clogs in the corridor, sliding door half open, garden lantern light)), nsfw, explicit, consensual, tray set down but not leaving, untying the own yukata cord first, saying tonight everything will be taken care of, doing so thoroughly, from the tatami to the edge of the veranda, the wooden floor creaking, a breeze crossing the garden, nobody closing the door, the lantern swaying all night."
+  },
+  {
+    "id": "bn_cp_masseuse",
+    "name": "按摩师 · 推油",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 按摩师的推油】房间只有一盏暖灯和一张躺椅，音乐在放。油在掌心搓热才落到背上，从肩胛一路往下推，推到腰就多停一会儿，说这里太硬了。推到大腿内侧时已经说不出话，就问要不要继续，一边问一边手上没停。后来整个翻到正面，说前面也得松开；油太多，什么都滑，按不住也躲不开，只能任手指一点点往里，滑得连声音都变了。参考词感：((massage room, one warm lamp, a reclining chair, soft music)), nsfw, explicit, consensual, oil warmed between the palms, spread from the shoulder blades down, lingering at the lower back, saying it is too tense here, inner thighs, unable to speak, asking whether to continue while not stopping, turned over, saying the front needs loosening too, too much oil, everything slippery, nothing to hold on to, fingers working in slowly, the sounds changing."
+  },
+  {
+    "id": "bn_cp_librarian",
+    "name": "图书管理员 · 闭馆之后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 图书管理员的闭馆之后】书架之间的过道很窄，灯是感应式的，一有动静就亮。人被抵在书架侧面，后背顶着书脊；动作一大，感应灯就亮一次，两个人同时停住，等灯灭了才敢继续。后来干脆不管了，灯一直亮着，照出满架的书和交叠的影子。有本书被撞下来摊在地上，谁也没捡，书页被踩得卷了边。参考词感：((narrow aisle between library shelves, motion-sensor lights)), nsfw, explicit, consensual, pressed against the side of a shelf, spines of books against the back, the sensor light snapping on with each movement, both freezing, continuing once it goes dark, giving up and letting it stay lit, rows of books and overlapping shadows, a book knocked to the floor and left open, pages curling underfoot."
+  },
+  {
+    "id": "bn_r_guomen",
+    "name": "过门",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 过门】喜堂里红烛烧得很旺，红毡从门外一直铺到堂前，门槛高，漆掉了一块。角色站在门槛外，一只脚抬起来正要跨，一手扶着门框，另一手提着衣摆；肩上搭着一方红绸，垂到胸前。脚停住了——门槛上摆着一双绣鞋，鞋尖朝里，摆得很正，好像已经有人先跨进去了；门内垂出来的流苏还在轻轻晃。参考词感：((a red wedding hall, candles burning high, red felt runners from the door to the hall)), medium shot, a figure standing outside a high wooden threshold, one foot lifted to step over, one hand on the doorframe, the other gathering the clothes, red silk draped over the shoulders, a pair of embroidered shoes set on the threshold, toes pointed inward, neatly placed, tassels swaying inside the doorway, the lifted foot not coming down, folk horror, warm red light, drifting incense."
+  },
+  {
+    "id": "bn_r_daxiao",
+    "name": "分大孝",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 分大孝】灵堂外的院子，长条桌上摞着白布，按辈分一段段剪开分下去。天阴着，棚布被风吹得哗啦响。角色站在桌后，一手按着布卷，一手拿剪刀，正往下剪；袖子挽到小臂，手臂上已经缠了一段孝。分到最后多出一段，尺寸正好是自己的，名单上也多了一行，写的名字是自己。剪刀停在布上，没有剪下去。参考词感：((a courtyard outside a mourning hall, bolts of white cloth stacked on a long table)), medium shot, a figure standing behind the table, one hand pressing the cloth roll, scissors in the other, sleeves to the forearm, white mourning cloth already wound around the arm, one extra strip left over, cut exactly to size, one extra line on the list bearing the same name, the scissors paused on the cloth, not cutting, folk horror, overcast light, flapping tarpaulin."
+  },
+  {
+    "id": "bn_r_luji",
+    "name": "路祭",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 路祭】十字路口，天还没亮，路边摆着一张矮供桌，桌上一碗饭一壶酒，香插在半截萝卜上，香灰落在桌面上。角色蹲在桌边点香，火柴划了两次才着；膝下的土是湿的，鞋边沾了泥。桌子的另一边摆着另一副碗筷，还放着一只小凳，像留给谁坐的；凳面上有一块压下去的印子，手按上去，还是温的。角色拿着香，没有起身。参考词感：((a crossroads before dawn, a low offering table at the roadside)), medium shot, a figure crouching to light incense, burnt matches, wet soil underfoot, mud on the shoes, a bowl of rice and a wine pot on the table, a second set of bowls and chopsticks across from it, a small stool set out as if for someone, a depression on the seat, still warm under the palm, the incense held without standing up, folk horror, grey half-light, cold dew."
+  },
+  {
+    "id": "bn_r_maulqian",
+    "name": "撒买路钱",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 撒买路钱】出殡的路上，土路窄，两边是麦地，天刚亮，露水把裤脚打湿了。角色走在队伍最前面，一只手提竹篮，另一只手抓一把纸钱往天上扬；纸钱被风一卷，全往同一个方向飘。落下去之后排成了一条直线，像有人在地上踩出一条路。路的尽头，麦地里站着一个人，背对着，也在撒纸钱。角色手里那把纸钱停在半空。参考词感：((a narrow dirt road between wheat fields at dawn, wet grass)), full body, a figure walking at the head of a funeral procession, a bamboo basket in one hand, paper money scattered into the air with the other, the wind carrying all of it one way, the paper landing in a straight line across the ground, a figure far off in the wheat facing away, scattering money too, the handful frozen mid-throw, folk horror, pale morning light, mist."
+  },
+  {
+    "id": "bn_r_yinludeng",
+    "name": "引路灯",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 引路灯】夜里的长巷，两侧的门都关着，只有一盏白纸灯笼的光，把脚下的青石板照出一小圈亮。角色提着灯往前走，另一只手护在灯罩侧边挡风，肩膀微微缩着。停下来的时候，地上有两个影子：一个是自己的，另一个在灯后面，比灯还高。转身看，灯笼的纸面被从里面顶了一下，鼓出来一块。角色把灯举高，光扫过去，什么也没有。参考词感：((a long alley at night, doors all shut, one white paper lantern)), medium shot, a figure walking with the lantern, the other hand cupped beside it against the wind, shoulders drawn in, a circle of light on the stone slabs, two shadows on the ground, one behind the lantern and taller than it, the paper bulging from the inside, the lantern raised, the light sweeping past nothing, folk horror, cold night, faint mist."
+  },
+  {
+    "id": "bn_r_shoucai",
+    "name": "寿材",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 寿材】老屋的偏房，寿材架在两条长凳上，漆得发亮，屋里有漆味和樟木味，窗纸发黄。角色弯着腰，一手扶着棺沿，一手拿布擦灰；袖口挽起，指甲缝里嵌着一点黑。擦到棺盖中间，摸到一道缝，掀开一角——里面被褥铺好了，还有一个枕头，枕头上有一处凹陷。角色把盖子轻轻放回去，手在上面停了很久。参考词感：((a side room in an old house, a lacquered coffin on two benches)), medium shot, a figure bent at the coffin, one hand on the rim, a cloth in the other wiping dust, sleeves rolled up, dark soil under the nails, a seam found along the middle of the lid, lifted at one corner, bedding laid out inside, a pillow with an indentation, the lid set back gently, the hand resting on it a long time, folk horror, dim yellowish light, camphor smell."
+  },
+  {
+    "id": "bn_r_yachuang",
+    "name": "压床",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 压床】新房里红帐子垂着，床面铺着新被，被上撒着枣、花生和桂圆，灯泡缠了红纸，光散得很软。角色跪坐在床上，一手撑着床沿，一手正把散开的枣往里收。收着收着发现，被褥中间凹下去一块，形状像有人躺过，凹得比跪着的膝盖还深。把枣往那边推，枣滚到凹陷边上就停住，进不去中间。角色伸手按了按那个位置，是凉的。参考词感：((a bridal room with red curtains, new bedding scattered with dates and peanuts)), medium shot, a figure kneeling on the bed, one hand on the edge, the other gathering the fruit, a hollow in the bedding shaped like a lying body, deeper than the knees, the dates stopping at its edge and rolling back, a palm pressed into the hollow, cold to the touch, folk horror, soft red light, festive and wrong."
+  },
+  {
+    "id": "bn_r_ciling",
+    "name": "辞灵",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 辞灵】灵堂最后一夜，白布白花，蜡烛烧到一半，纸钱盆里还有余烬，屋里冷得呼气发白。角色跪在蒲团上，两手撑着膝盖，头低着，肩上搭着孝布。起身的时候看见，蒲团旁边的地上有两组膝印和两个脚尖印，方向朝里，看得出是跪着的形状。自己的鞋还穿在脚上。角色把自己那双鞋挪过去比对了一下，尺寸一样。参考词感：((the last night of a wake, white cloth and white flowers, candles half burnt)), medium shot, a figure kneeling on a cushion, hands braced on the knees, head bowed, mourning cloth over the shoulders, two knee prints and two toe prints on the floor beside the cushion, facing inward, in a kneeling stance, the shoes still on the feet, one shoe moved over to compare, exactly the same size, folk horror, cold dim light, ash in the brazier."
+  },
+  {
+    "id": "bn_r_sangxi",
+    "name": "丧席",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 丧席】院里搭着棚，八仙桌一排排摆开，桌上白瓷碗和素菜，天阴着，棚布被风吹得响。角色坐在桌边，一手拿筷子，一手端碗，碗里的饭没动几口。这一桌本来坐八个人，今天多摆了一副碗筷。那一副的筷子已经动过，斜搁在碗沿上，碗底有一圈水汽。抬头数人头，还是八个。角色把筷子放下，看向对面那个空位。参考词感：((a funeral feast under a tarpaulin in a courtyard, rows of square tables)), medium shot, a figure seated at a table, chopsticks in one hand, a bowl in the other, barely touched rice, one extra place setting at the table of eight, the extra chopsticks already used, laid across the rim, a ring of condensation under the bowl, still eight people counted, the chopsticks set down, eyes on the empty seat across, folk horror, overcast light, plain white bowls."
+  },
+  {
+    "id": "bn_r_jingmian",
+    "name": "净面",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 净面】停灵的房间，光从窗纸透进来，很淡，屋里有香和药的味道。床边放着一盆水，水面浮着一层热气。角色坐在床边的小凳上，一手拧着白布，一手轻轻扶着枕边；布拧得很干，水一滴一滴落回盆里。布擦过去，那一层灰白擦不掉，还是原来的样子。擦到第二遍，布上什么都没沾，可盆里的水温降得很快，快得不像放着的水。角色把布放回水里，水面一晃，倒影里那张床是空的。参考词感：((a room where the body lies in state, faint light through paper windows)), medium shot, a figure seated on a low stool beside the bed, wringing a white cloth, the other hand at the edge of the pillow, water dripping back into the basin, the grey pallor not coming off, nothing on the cloth the second time, the water cooling far too fast, the cloth set back in the basin, the surface rippling, the bed in the reflection empty, folk horror, incense, dim light."
+  },
+  {
+    "id": "bn_r_shanmen",
+    "name": "山门",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 山门】废寺的山门，门板少了一扇，门槛石裂开，台阶缝里长草，泥塑金刚塌了半边，只剩半张脸朝着外面。角色坐在门槛上歇脚，包放在脚边，一条腿曲着，一条腿伸进门洞里的暗处，手里拿着水壶。忽然有东西碰了一下脚踝，很轻，从暗里伸出来的。低头看，是另一只脚，光着，脚趾蜷了一下又松开，像在示意往里挪一挪。再往里看，门洞深处有东西坐成一排，一个挨着一个，肩挨着肩，看不清脸，也一点声音都没有。最靠外的那个往旁边挪了挪，空出一个位置来。角色把伸进去的那条腿慢慢收回，一直收过门槛才敢站起来。参考词感：((a ruined temple gate, one door leaf missing, cracked threshold stone, grass in the steps, a broken clay guardian)), full body, a figure sitting on the threshold resting, a bag at the feet, one leg bent, one stretched into the darkness of the gateway, a water bottle in hand, something brushing the ankle, another foot reaching out from the dark, bare, toes curling once then relaxing, as if to make room, figures seated in a row deeper inside, shoulder to shoulder, faces indistinct, utterly silent, the nearest one shifting aside and leaving a space, the outstretched leg drawn back slowly, standing only past the threshold, folk horror, grey daylight."
+  },
+  {
+    "id": "bn_r_zhonglou",
+    "name": "钟楼",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 钟楼】废钟楼，木梯只剩半截，梁上悬着一口钟，钟身铜绿，钟口离地一人多高，地上有鸟粪和碎瓦。角色站在钟底下，仰着头，一手扶着钟沿，一手拿手电往上照；光柱里全是浮尘。钟身上有一圈手印，是从里面按出来的，密密麻麻。手电照过去，钟很轻地响了一下，嗡的一声，余音拖得很长，可钟一动没动。角色松开手，把手电关了。参考词感：((an abandoned bell tower, a broken wooden ladder, a bronze bell hanging from the beam, green with patina)), full body, a figure standing under the bell, head tilted back, one hand on the rim, a flashlight raised in the other, dust hanging in the beam of light, a ring of handprints on the bell, pressed from the inside, dense and overlapping, one soft hum from the bell, the note dragging on, the bell perfectly still, hand released, flashlight switched off, folk horror, cold air, bird droppings and broken tiles."
+  },
+  {
+    "id": "bn_r_cangjing",
+    "name": "藏经阁",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 藏经阁】书架塌了几排，经卷散在地上，纸被虫蛀出小孔，空气里有霉味和木头干裂的味道，光从破窗斜进来，只照亮中间一小块地板。角色跪在最上面一级木凳上，一手撑着格板，另一只手伸进书堆深处去找那一卷；袖口刮在木刺上，肩膀抵着架子，脸侧贴着书脊。手在里面摸到了另一只手，冰的，指节分明——被摸到的一瞬间，那只手反握了回来，握得很轻，还试了试力气，像在确认什么。角色往回抽，那只手跟着出来了一点，卡在格板和书之间，露出半截手腕，手指还勾着不放。角色从凳子上下来，动作很慢，眼睛一直没离开那个格子。参考词感：((a scripture library, collapsed shelves, scrolls scattered on the floor, worm holes in the paper)), close-up, a figure kneeling on the top step of a wooden stool, one hand braced on the shelf board, the other reaching deep into the stack, sleeve scraping a splinter, shoulder against the shelf, a hand found inside, cold, knuckles distinct, closing back around the wrist at once, testing the grip, drawn out partway, caught between board and books, half a wrist showing, fingers still hooked in, climbing down slowly, eyes not leaving the shelf, folk horror, dim light through a broken window, mildew."
+  },
+  {
+    "id": "bn_r_chuanwu",
+    "name": "船坞",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 船坞】废弃船坞，水泥斜坡一直伸到水里，坞里搁着一条旧船，船底朝天，龙骨上全是藤壶和白霜，水在坞口一拍一拍。角色蹲在船边看船底的裂缝，一手撑在船帮上，一手拿手电往里照；裤脚卷起，脚边积着水。光柱照进去，有一块地方是干的，形状像有人躺过，四周全是湿的。再照一次，那块干的地方在冒热气。角色把手电移开，站起身来往后退。参考词感：((an abandoned shipyard, a concrete slipway into the water, an old boat upturned in the dock)), full body, a figure crouching by the hull, one hand on the gunwale, a flashlight aimed into the gap, trousers rolled up, water at the feet, a dry patch inside shaped like a lying body, everything around it wet, steam rising from that patch, the light pulled away, standing and stepping back, folk horror, cold grey water, barnacles."
+  },
+  {
+    "id": "bn_r_yixue",
+    "name": "义学",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 义学】废弃的义学，几张长条桌还摆着，桌面刻满字，墙上挂着褪色的匾，黑板上的字擦了一半，光从破窗斜进来，把桌子照成一格一格。角色坐在其中一张桌子后面，像当年上课那样，一手撑着桌沿，一手拿着粉笔头在桌面上划。粉笔头掉了，弯腰去捡——桌子底下很暗。对面那张桌子下面也有一双脚，悬着，脚尖不落地，正轻轻地晃。抬头看，那张桌子后面没有人，椅子也是空的。再低头，那双脚已经转过来了，朝着这一边，晃也停了，脚尖并齐，像是在等。角色撑着桌沿，没有动。参考词感：((an abandoned village school, long desks still in place, names carved into the wood)), full body, a figure seated behind a long desk, one hand on the edge, a chalk stub in the other, bending down to pick it up, the space under the desk dark, a pair of feet under the opposite desk, hanging, toes off the floor, swinging gently, looking up to an empty desk and an empty chair, looking down again, the feet turned toward this side, the swinging stopped, toes drawn together as if waiting, hands braced on the desk edge, not moving, folk horror, dim light through dusty windows."
+  },
+  {
+    "id": "bn_r_xunxue",
+    "name": "寻穴",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 寻穴】山坡上草很密，风一过就一片一片倒下去。角色站在坡上，双手端着罗盘，眼睛盯着指针，脚下踩着一处凹地，衣摆被草叶挂住。指针不指北，一直朝坡下一个小土包转。角色走下去看，土包上已经插了一根木桩，桩上系着红绳，绳子另一头埋进土里。蹲下去把红绳拽出来，拽出来的那一端是湿的，还带着泥。参考词感：((a grassy hillside, wind pressing the grass down in waves, a geomancer's compass)), full body, a figure standing on the slope holding a compass in both hands, watching the needle, standing in a hollow, hem caught on the grass, the needle pointing not north but downslope at a small mound, a wooden stake already driven into the mound, red string tied to it, the other end buried, crouching to pull it out, the end wet and muddy, folk horror, overcast sky, wind."
+  },
+  {
+    "id": "bn_r_yangbang",
+    "name": "殃榜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 殃榜】天还没亮，屋里点着油灯，桌上一张黄纸、一支笔、一方砚台。角色坐在桌前，一手压着纸，一手执笔，写了一半的殃榜，上头是生辰和日子，字很端正。写到落款，笔尖自己往下走，多写了一行，写的是下一个要上榜的人的名字，是自己的。换一张纸重写，那一行又出现了，位置一模一样。角色把笔搁下，看着那一行字，很久没有动。参考词感：((before dawn, an oil lamp on a table, yellow paper and an inkstone)), close-up, a figure seated at the desk, one hand holding the paper down, a brush in the other, a half-finished death notice, birth date and day written neatly, the brush tip traveling on its own at the signature, one extra line added, a name, the same one as the writer's, a fresh sheet tried, the same line reappearing in the same place, brush set down, looking at it a long time, folk horror, warm lamplight, cold room."
+  },
+  {
+    "id": "bn_r_caiguan",
+    "name": "彩棺",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 彩棺】作坊里立着一口画好的棺，红底金线，画的是二十四孝，地上摆着一排颜料罐，松节油的味道很重。角色半跪在棺侧，一手托着颜料碟，一手拿细笔，正补一朵花；围裙上全是颜料点，指关节上也有。补完抬头，图案里多了一个人，站在原来那几个人中间，衣服的颜色和自己身上这件一样。回头看颜料碟，碟里的颜色少了一半。角色用笔尖点了点那个人的脸，笔尖碰到漆面，漆还是湿的。参考词感：((a coffin workshop, a painted coffin standing upright, red ground with gold lines)), medium shot, a figure kneeling beside the coffin, a paint dish in one hand, a fine brush in the other, touching up a flower, paint spots on the apron and knuckles, an extra figure in the painted scene after looking up, standing among the others, wearing the same color as the painter, half the paint gone from the dish, the brush tip touching that painted face, the lacquer still wet, folk horror, sharp solvent smell, dim workshop."
+  },
+  {
+    "id": "bn_r_chuigu",
+    "name": "吹鼓",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 吹鼓】村口，唢呐班子坐在条凳上，乐器搁在膝上，天刚亮，地上有露水和鞭炮屑。角色坐在条凳一头，唢呐抵在嘴上，腮帮子鼓着，眼睛盯着前面的路，脚在地上打拍子。吹到一段收尾，旁边空着的凳子上有一个凹陷，形状像有人坐着，还在跟着节奏轻轻动。收声之后，那处凹陷慢慢平了。角色把唢呐从嘴上拿下来，转头看旁边。参考词感：((the entrance of a village at dawn, a suona band seated on a long bench)), full body, a figure at the end of the bench, the suona pressed to the mouth, cheeks filled, eyes fixed down the road, one foot keeping time, a depression on the empty part of the bench shaped like a seated body, moving faintly with the rhythm, flattening out once the music stops, the instrument lowered, turning to look, folk horror, wet ground, firecracker paper, cold morning."
+  },
+  {
+    "id": "bn_r_kanfen",
+    "name": "看坟",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 看坟】坟地里草到膝盖，坟包一个接一个，最前面那座上还是新土，供着一碗酒。角色提着一盏马灯巡夜，一手扶灯，一手拿木棍拨草，鞋和裤脚都湿了。走到新坟前，碗是空的，碗底有一圈湿印。重新倒满，再走一圈回来，碗又空了，新土上多了一行脚印，从坟头往下走。角色举着灯照那行脚印，一直照到自己脚边，就没有了。参考词感：((a graveyard at night, grass to the knees, rows of mounds, the nearest one freshly turned)), full body, a figure on night rounds with a hurricane lantern, one hand on the lamp, a stick in the other parting the grass, wet shoes and cuffs, an empty wine bowl with a damp ring, refilled, empty again on the way back, a line of footprints on the fresh soil walking away from the mound, the lantern following them down to the own feet and stopping, folk horror, cold pale light, mist."
+  },
+  {
+    "id": "bn_r_zhashen",
+    "name": "宅神",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 宅神】老宅的正屋墙角有一块地方永远扫不干净，灰扫过去又回来。角色蹲在墙角，一手扶墙，一手把一只白瓷碗放下去，碗底垫着一张红纸，碗里是清水，水面晃了一下才平。半夜起来喝水，那碗水还在原地，可水在动，一圈一圈从中间往外扩，像有人在碗底轻轻吹气。凑近看，水面上映出墙角，墙角那边蹲着一个人，姿势和自己现在一模一样。角色没有动，水面上的那个也没有动。参考词感：((an old house, a corner of the main room where the dust always comes back, a white porcelain bowl on red paper full of clear water, placed down with both hands)), medium shot, a figure crouching at the corner, one hand on the wall, water rippling outward from the center, as if someone were breathing under it, the reflection on the surface showing the corner, a figure crouching there in exactly the same posture, neither moving, folk horror, dim lamplight, cold stillness."
+  },
+  {
+    "id": "bn_r_shuigui",
+    "name": "水鬼递东西",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 水鬼递东西】河湾的水是黑的，流得很慢，岸边的石阶泡得发绿，上面长着一层滑腻的苔。夜里有人在石阶最下面一级洗手，手上的东西一滑，掉进了水里。角色跪在石阶上，一条腿还搭在上一级，袖子挽到肘上，一只手伸进水里摸，肩膀贴着膝盖，脸几乎碰到水面。摸到的不是自己的东西——是另一只手，从下面把东西递上来，递得很轻，托在掌心，等你接。接过来的时候，那只手没有松，还搭在手腕上，凉的。参考词感：((a slow black river bend, green stone steps in the water coated with slick moss)), full body, a figure kneeling on the steps, one leg braced on the step above, sleeves rolled to the elbow, one arm in the water, face close to the surface, something handed up from below, a hand under it, steady and gentle, not letting go afterwards, resting on the wrist, cold, folk horror, night river, faint moonlight on the water."
+  },
+  {
+    "id": "bn_r_shanxiao",
+    "name": "山魈学话",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 山魈学话】山里的天暗得比外面早，树冠合在一起，光只剩几条，地上全是落叶，踩上去软。角色背靠着一棵大树坐在树根上歇脚，一条腿曲着，一条腿伸直，手里剥着一个橘子，橘皮搭在膝上，柴刀插在腰后。听见有人在学自己说话，学的是刚才那句自言自语，学得很像，只是慢半拍，尾音拖得长。回头看，树后面露出来半张脸，还有一条腿——只有一条，站在落叶上，一点声音也没有。参考词感：((deep woods at dusk, canopy closing overhead, a few thin shafts of light, soft leaf litter)), full body, a figure sitting against a tree on the roots, one knee up, one leg out, peeling an orange, peel resting on the knee, a billhook tucked at the back of the waist, a voice imitating the words just spoken, half a beat late, the last syllable dragged out, half a face showing from behind the trunk, and one leg, only one, standing in the leaves without a sound, folk horror, cold green gloom."
+  },
+  {
+    "id": "bn_r_yinchai",
+    "name": "夜半借火",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 夜半借火】半夜有人敲门，敲得很轻，三下，停一下，再三下。门外的巷子没有灯。角色披着外衣起来开门，一手扶着门框，一手还攥着衣襟，头发压在领子里，光着脚跟。门外站着一个穿旧官服的人，一手提着一盏没有点着的灯笼，一手夹着一本名册，纸边都毛了。借着火光点上灯，那人低头翻名册，翻得很慢，手指一行一行往下走，翻到某一页停住，抬头看了过来。角色低头看那一页，最上面那一行，是自己的名字。参考词感：((a narrow alley at midnight, no lamps, a soft knock three times, a pause, three more)), medium shot, a figure standing in the doorway, one hand on the frame, the other clutching the coat, hair caught in the collar, barefoot, someone outside in an old official's robe, an unlit lantern in one hand, a worn register under the arm, lighting the lantern with the offered flame, turning the pages slowly, one finger moving down the lines, stopping on a page, looking up, the top line bearing the same name, folk horror, cold night air, dim firelight."
+  },
+  {
+    "id": "bn_r_tuomeng",
+    "name": "托梦",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【民俗志异 · 托梦】灵前的长明灯很小，光只照到供桌的一半，香烧到一半，屋里没有别的声。角色趴在供桌旁边睡着了，脸枕在手臂上，另一只手垂在身侧，肩上的衣服滑下来一半。梦里有人在旁边坐下，把事情一件一件交代下来，交代得很细，连东西放在哪一层都说清楚了，说完把一只手放在额头上，压了压，凉的。醒来的时候天还没亮，手是攥着的，攥得指节发白；摊开看，掌心有一小块布角，是梦里被塞进手里的那件。参考词感：((a small eternal lamp before a funeral altar, light reaching only half of the table, incense half burnt)), medium shot, a figure asleep beside the altar, cheek on the arm, one hand hanging at the side, the shoulder of the garment slipped down, someone sitting down beside them in the dream, explaining everything in detail, down to which shelf the thing is on, a hand laid on the forehead at the end, cool, waking before dawn, the fist clenched white, a small corner of cloth in the palm, folk horror, warm dim light, drifting smoke."
+  },
+  {
+    "id": "bn_p_blindfold",
+    "name": "眼罩 · 看不见的手",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 眼罩与看不见的手】眼罩一戴上，剩下的全变成猜测。先是手指在手臂上慢慢地走，走到哪里都不说，只让皮肤自己去数；然后是布料碰到胸口，凉的，很轻，轻得让人忍不住往前迎。真正的触碰来得很晚，晚到已经不确定下一刻会落在哪里。指腹从腿间滑进去的时候，因为看不见，那一下比平时清楚十倍；被要求猜是在用几根，猜错了就退出来重来。参考词感：((blindfold over the eyes, everything reduced to guesswork)), nsfw, explicit, consensual, fingertips tracing the arm without warning, fabric brushing the chest, cool and light, leaning into it, the real touch arriving very late, nowhere to anticipate it, fingers sliding between the legs, ten times clearer for being unseen, made to guess how many, withdrawing and starting over when the guess is wrong, aching, wet."
+  },
+  {
+    "id": "bn_p_silk_rope",
+    "name": "丝绒绳 · 缚",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 丝绒绳的缚】丝绒绳是软的，压下去才有一点紧。一圈圈绕在手腕、绕在胸口，绕过腿根的时候会故意停一下，问松不松，得到回答才继续打结。绑完人动不了，只能任人看；指尖从结与结之间的皮肤上摸过去，摸到哪儿都隔着一层绳。后来整个人被吊起一点，脚尖刚够到地，每被顶一下就轻轻晃回去，绳在皮肤上留下浅浅的痕。参考词感：((soft velvet rope, bondage, intricate ties)), nsfw, explicit, consensual, coils around the wrists and across the chest, pausing at the thighs to ask if it is too tight, waiting for the answer before knotting, unable to move, only able to be looked at, fingertips moving between the knots, skin separated by the rope, lifted slightly, toes barely touching the floor, swaying back with each thrust, faint marks left on the skin."
+  },
+  {
+    "id": "bn_p_tie_wrists",
+    "name": "领带 · 绑住手腕",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 领带绑住的手腕】领带还没解，就被抽下来绕在两只手腕上，绕两圈，拉紧，另一端压在头顶。衬衫的扣子还开着，谁的衣服都没脱完。人被这样按着，手抬不上去也推不开，只能任那只空出来的手从衣摆下面探进去；探到湿了才慢慢往里，一边进一边低头看脸，看到眼睛湿了才满意地加深。领带被拽得很紧，手腕上勒出一道红。参考词感：((necktie still warm, wound twice around both wrists, pinned overhead)), nsfw, explicit, consensual, shirts still open, nothing fully undressed, hands unable to push anything away, one free hand slipping under the hem, entering only once wet, watching the face while doing it, deepening only after the eyes go wet, the tie pulled taut, a red line across the wrists."
+  },
+  {
+    "id": "bn_p_ice",
+    "name": "冰块 · 化的过程",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 冰块化的过程】冰块先在锁骨上停了一会儿，化出来的水顺着胸口往下流，流到腰，流到更下面。第二块直接沿着小腹滑下去，滑到腿间就停在那里，冷得整个人一抖，又被按住不许躲。冰化得慢，水越积越多，湿得和别的湿混在一起分不清。等冰块完全化完了，手指才进来，里面还留着那股凉，一进去就是一阵抽紧。参考词感：((ice cubes, water running down the skin)), nsfw, explicit, consensual, one held at the collarbone until it melts, the meltwater running down the chest and waist, a second one sliding down the belly, stopping between the legs, cold enough to make the whole body jerk, held down and not allowed to pull away, melting slowly, water pooling and mixing with everything else, only after it is gone do the fingers enter, still cool inside, clenching hard."
+  },
+  {
+    "id": "bn_p_wax",
+    "name": "温蜡 · 与蜂蜜",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 温蜡与蜂蜜】蜡先在手腕内侧试过温度，确认不烫才往下滴。一滴落在胸口，热一下就散开，皮肤上留下一个小小的圆；滴到小腹时人已经绷紧了，滴到大腿内侧时几乎要抬头去看。蜡还没剥，蜂蜜先涂上来，黏，甜，被慢慢地舔掉，舔到蜡的边缘就停下来，说这里不能弄掉得太快。两种感觉一起熬着，熬到最后什么都顾不上，只想着快点。参考词感：((warm wax tested on the inner wrist first)), nsfw, explicit, consensual, drops falling on the chest, heat spreading then fading, small round marks left behind, the body tensing at the belly, nearly lifting the head at the thighs, wax still on the skin, honey spread over it, sticky and sweet, licked off slowly, stopping at the edge and saying it should not come off too fast, both sensations endured until nothing else matters."
+  },
+  {
+    "id": "bn_p_feather",
+    "name": "羽毛 · 慢慢磨",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 羽毛的慢慢磨】一根羽毛能做很多事。从耳后开始，沿着颈侧扫下去，扫到腋下、扫到腰侧，每一处都只停一停就走，走得人开始追着它动。扫到腿间时只是轻轻地来回，轻到几乎不算碰到，可就是这种不算碰到最熬人；被要求不许并腿，也不许自己动手。熬到开始求，羽毛才换成手指，一进去就发现里面早就湿透了。参考词感：((a single feather, light teasing)), nsfw, explicit, consensual, starting behind the ear, trailing down the neck, the sides, the waist, pausing only briefly before moving on, chasing after it, brushing lightly between the legs, so light it hardly counts, which is the hardest part, told not to close the legs and not to touch, begging before the feather is replaced by fingers, already soaking wet inside."
+  },
+  {
+    "id": "bn_p_remote",
+    "name": "遥控 · 电梯里",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 遥控与电梯】东西放进去之后，衣服整理好，看不出任何异样。电梯里还有别人，站在角落里，遥控在另一只口袋里，一档一档往上推。推到第三档时腿已经开始发软，只能扶着扶手；推到第四档时电梯停了，门开，有人进来，两个人一起屏住呼吸，那东西却还在动。等到只剩两个人的时候，才被抵在电梯壁上，隔着衣服按住，说刚才忍得很好。参考词感：((crowded elevator, a remote hidden in a pocket)), nsfw, explicit, consensual, toy inserted and clothes set right, no visible sign, standing in the corner, intensity raised one level at a time, legs going weak by the third, holding the handrail, doors opening on the fourth, someone stepping in, both holding their breath while it keeps going, pressed against the elevator wall once alone, a hand over the clothes, told it was held very well."
+  },
+  {
+    "id": "bn_p_wand",
+    "name": "按摩棒 · 浴缸边",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 按摩棒与浴缸边】浴缸的水还在放，人坐在缸沿上，一条腿搭在边上。按摩棒开着最低档，先在腿侧试，再慢慢移过去，移到位的时候整个人往后一仰，只能扶着墙。被要求不许合腿，也不许把手拿走；档位一点点往上加，加到最高时说话都带了哭腔。水满了溢出来，流了一地，谁也没去关。参考词感：((bathtub still filling, sitting on the rim, one leg propped up)), nsfw, explicit, consensual, vibrator on the lowest setting, tested against the thigh first, moved into place, arching back and bracing against the wall, told not to close the legs and not to move the hand away, intensity raised step by step, voice breaking at the highest, water overflowing onto the floor, nobody turning it off."
+  },
+  {
+    "id": "bn_p_suction",
+    "name": "吸吮 · 沙发上",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 吸吮与沙发】沙发上垫了条毛巾，人被按着躺下，膝盖被分开。吸吮的东西贴上去，一开始只是含着，后来越来越紧，紧到腰整个抬离沙发；被一只手按着肚子压回去，压回去又抬起来。中途关掉，停在那里不动，等喘匀了再开，开一次比一次久。最后连毛巾都湿透了，人已经说不出完整的话。参考词感：((on the sofa with a towel underneath, knees parted)), nsfw, explicit, consensual, suction toy pressed into place, only holding at first, then tightening, hips lifting off the sofa, a hand on the belly pushing them back down, lifting again, switched off and left still, waiting for the breathing to settle before starting again, longer each time, the towel soaked through, unable to finish a sentence."
+  },
+  {
+    "id": "bn_p_mirror",
+    "name": "镜前 · 只能看",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 镜前的只能看】落地镜前站定，被要求看着里面，不许低头，不许闭眼。一只手从背后绕到前面，另一只手从下面探进去，动作放得很慢，慢到镜子里每一寸变化都看得清清楚楚。看不住要低头，就被停下来说还没到；停了三次之后才终于被允许，允许的时候人是撑在镜面上的，玻璃被呼出的气蒙了一小块。参考词感：((standing before a full-length mirror, told to watch)), nsfw, explicit, consensual, not allowed to look down or close the eyes, one hand reaching around the front, the other slipping lower, extremely slow, every change visible in the glass, stopped and told it is not time yet whenever the eyes drop, stopped three times, finally allowed, braced against the mirror, a patch of glass fogged by breath."
+  },
+  {
+    "id": "bn_p_cuffs",
+    "name": "床架 · 拘束带",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 床架的拘束带】拘束带扣在床架上，两只手腕、两只脚踝，扣得很轻，问过三遍才继续。人被摊开在床正中间，一点力气都用不上，只能任手指进来，进来得很浅，只在最外面打转，转得人开始扭。扭得厉害就停下来，说等一下，等到不动了才继续。后来换成更粗的东西，一点点往里，进到一半停住不动，等自己往下迎。参考词感：((restraint straps fastened to the bed frame, wrists and ankles)), nsfw, explicit, consensual, buckled gently after asking three times, spread out in the middle of the bed, no strength to use, fingers entering shallowly, circling only at the entrance, twisting in place, stopped and told to wait whenever it gets bad, continuing once still, something thicker after, sliding in slowly, holding still halfway and waiting for the body to push down onto it."
+  },
+  {
+    "id": "bn_p_chair",
+    "name": "椅子 · 绑腿",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 椅子与绑腿】椅子是普通的那种，但腿被分开绑在扶手上，坐得很稳，也躲不开。人被固定在椅子上，对面跪下来，从膝盖开始往上吻，吻到腿间就停在那里，用嘴。手被绑着抬不起来，只能抓着扶手，抓到指节发白。中途抬眼看了一下，说别急，然后继续，慢得像在耗时间；耗到最后整个人都在椅子上往下滑。参考词感：((ordinary chair, legs tied apart to the armrests)), nsfw, explicit, consensual, seated and unable to pull away, the other kneeling, kissed upward from the knees, mouth between the legs, hands bound and unable to reach down, gripping the armrests until the knuckles pale, a glance up and a murmur not to hurry, going on slowly as if to draw it out, sliding down in the chair."
+  },
+  {
+    "id": "bn_p_temp",
+    "name": "冷热 · 交替",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 冷热的交替】一杯冰水，一杯热水，两条毛巾。先用热的敷在小腹，敷到整个人暖起来、开始发懒；然后换成冰的，一下贴上去，冷得整个人缩起来，又被按住。热的时候手指进来，冰的时候抽出去；反反复复，身体被两种温度来回推，推到分不清是冷还是热，只剩下想被填满。毛巾最后全湿了，水在床单上洇开一片。参考词感：((a glass of ice water, a glass of hot water, two towels)), nsfw, explicit, consensual, the warm one pressed to the belly first, going soft and languid, then the cold one against the skin, curling up and held down, fingers entering in the heat, withdrawing in the cold, over and over, pushed back and forth until cold and heat blur together, only wanting to be filled, towels soaked, water spreading across the sheet."
+  },
+  {
+    "id": "bn_p_sensory",
+    "name": "耳塞 · 感官剥夺",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 耳塞与感官剥夺】眼罩加耳塞，什么都听不见，也什么都看不见。剩下的只有触感，可触感来得毫无预兆：一会儿是呼吸落在颈侧，一会儿是手指压在小腹，一会儿是湿的东西贴上大腿，每一次都让人跳一下。被要求猜接下来会碰哪里，猜错就被轻轻地打一下，不重，却让里面一阵阵收紧。等到真的被进入的时候，整个人像是被从很远的地方拽回来。参考词感：((blindfold and earplugs, sensory deprivation)), nsfw, explicit, consensual, nothing seen and nothing heard, only touch left, arriving without warning, breath on the neck, fingers pressing the belly, something wet against the thigh, flinching each time, made to guess where the next touch will land, a light smack for each wrong guess, not hard, clenching anyway, and when it finally enters, dragged back from very far away."
+  },
+  {
+    "id": "bn_p_gag",
+    "name": "口塞 · 说不出话",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 口塞与说不出话】口塞扣上之后，声音全变成闷的，只能听见呼吸。被要求用别的方式表示，受不了就点头，还想继续就摇头；偏要在最难受的时候提问，问喜不喜欢，问要不要停，问得人只能一边发抖一边点头。口水顺着嘴角往下流，没人擦。到最后连点头都乱了，干脆什么信号都不做，只发出那种闷闷的声音。参考词感：((a gag fastened, every sound muffled to breathing)), nsfw, explicit, consensual, made to signal another way, nod to stop, shake the head to go on, questions asked at the worst moments, whether it is liked, whether to stop, trembling and nodding, drool running from the corner of the mouth and nobody wiping it, the nodding going erratic, then no signals at all, only muffled sound."
+  },
+  {
+    "id": "bn_p_edging",
+    "name": "计时 · 不许",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 计时的与不许】计时器放在旁边，数字还亮着。每推到边缘就停，说还没到，然后抽出手等，等到那股劲退下去再重新开始；一次比一次接近，一次比一次停得久。有人一直在旁边报时间，报到后来声音都听不清了，只剩数字在跳。最后一分钟被要求自己数，数到一半就断掉了，计时器响的时候几乎同时。参考词感：((a timer set beside them, numbers still lit)), nsfw, explicit, consensual, stopped at the edge every time, told it is not time yet, withdrawing and waiting for the feeling to fade before starting over, closer each round, held longer each round, someone calling out the time, the voice blurring into the numbers, made to count the last minute alone, the counting breaking apart, and the timer going off almost at the same moment."
+  },
+  {
+    "id": "bn_p_double",
+    "name": "前后 · 两个一起",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 前后的两个一起】前面是一个，后面是另一个，都很慢，慢到能感觉出它们在里面互相推挤。一开始只敢用最细的那种，一点点试；试开了之后换粗的，换的时候人整个绷住，好一会儿才松开。两边一起往里的时候连呼吸都找不到节奏，被抓着腰固定住，只能随着那个频率被推。最后想喊的时候被捂住了嘴，说要听清是什么声音。参考词感：((two toys, one in front and one behind)), nsfw, explicit, consensual, both slow, slow enough to feel them pressing against each other inside, starting with the thinnest, opening up gradually, switching to a thicker one, the whole body locking up until it eases, both pushed in together, unable to find a rhythm for breathing, hips held in place, moved at that frequency, a hand over the mouth at the end to hear exactly what sound comes out."
+  },
+  {
+    "id": "bn_p_sling",
+    "name": "吊带 · 悬空",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 吊带的悬空】吊带把人托在半空，脚跟够不到地，手抓着两边的带子，一动就轻轻晃。这个姿势什么都用不上力，只能全靠被托着；每一次顶上来人就被晃出去一点，又被拉回来。带子勒在大腿下面，勒出浅浅的印。被要求松开一只手，只剩一只手抓的时候晃得更厉害，到最后完全靠腰上那一圈撑着。参考词感：((a sling supporting the body in midair, heels off the ground)), nsfw, explicit, consensual, holding the straps on both sides, swaying with any movement, no leverage anywhere, only being held up, drifting out with each thrust and pulled back, straps pressing under the thighs, faint marks left behind, told to let go of one hand, swaying worse on one hand, held up entirely by the hips at last."
+  },
+  {
+    "id": "bn_p_gloves",
+    "name": "丝手套 · 隔一层",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 丝手套隔的一层】手套是薄的那种，隔着它摸上来，感觉完全不同——不直接，却更磨人，像隔着一层水。手指套着丝从颈侧一路按下去，按到小腹就不动了，只在原地打圈；圈越打越小，越打越靠下，靠到该去的地方时反而又移开了。把人熬到受不了，才终于把手套咬下来，说这样才不算数，然后直接用上手。参考词感：((thin silk gloves, everything felt through a layer)), nsfw, explicit, consensual, not direct, which makes it worse, like touching through water, fingers pressing down the neck, stopping at the belly, circling in place, the circles smaller and closer, moving away just as they arrive, driven to the limit, the glove bitten off, saying that does not count, then using bare hands."
+  },
+  {
+    "id": "bn_p_plug",
+    "name": "体内 · 一整天",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 一整天都在】早上放进去，一整天都没取出来。走路的时候会顶到，坐下的时候会压到，每一次都要装作没事，装到晚上已经有点撑不住。回到家才被允许取出来，取的时候人被按着，说再等一下，等到真的受不了才慢慢抽出来，抽出来之后那里还在一张一合。接着换更大的那个，说既然等了一天，就该有补偿。参考词感：((kept in all day since morning)), nsfw, explicit, consensual, pressing with every step, compressing when sitting, pretending nothing is wrong each time, barely holding on by evening, allowed out only at home, held down and told to wait a little longer, pulled out slowly once it is unbearable, still opening and closing afterwards, something bigger brought out, saying a whole day of waiting deserves compensation."
+  },
+  {
+    "id": "bn_x_dragon_heat",
+    "name": "龙裔 · 鳞下的高热",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 龙裔鳞下的高热】龙裔的体温高得不正常，掌心贴上来时角色先被烫得缩了一下。他停下来，等角色点头才继续：手指先伸进去，两根，慢慢地往两边开，指节碾过里面最受不了的那一点，碾到角色腰都抬起来、湿得顺着指缝往下淌。他抽出手，抵上去，一寸一寸往里送，烫得人发抖；进到最深处时两个人都停了一瞬，然后他开始动，一下比一下深，鳞片刮过小腹留下浅浅的红。他低头问烫不烫，问完却没等回答，只是把角色的腿又抬高了些。参考词感：((dragon in half-human form, scalding skin, lair of piled fabric)), nsfw, explicit, consensual, hot palm on the belly, two fingers opening her slowly, knuckles rubbing the spot until her hips lift, wetness running down his fingers, withdrawing and pressing against her, entering inch by inch, scorching heat, both pausing when he bottoms out, deep thrusts, scales scraping her belly, asking if it burns without waiting for the answer, lifting her leg higher, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_vampire_neck",
+    "name": "血族领主 · 颈侧",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 血族领主的颈侧】他先把角色的手腕含进嘴里，牙尖破开一点，血一入口，眼睛就红了。人抵在书架侧面，一只手腕被按在头顶，另一只手抬着腿，就这样从正面进来。失血让人发晕，也让人每一寸都更清楚——他退出去时能感觉到里面在挽留，顶回来时又酸又涨。他在耳边说停下来就说，声音低哑；说完低头咬住颈侧，下面却一点没慢，反而更深，深到角色只能仰起头抓住他的衣领。参考词感：((vampire lord against a bookshelf, fangs barely breaking the inner wrist)), nsfw, explicit, consensual, blood making his eyes red, wrist pinned overhead, her leg lifted, penetration from the front, lightheaded, feeling every inch, her body clinging when he withdraws, aching fullness on the way back, whispering that she only has to say stop, biting the side of her neck, going deeper not slower, gripping his collar, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_werewolf_moon",
+    "name": "狼人 · 满月之后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 狼人满月之后】清晨的木屋里还留着兽类的气味。他从背后贴着，鼻尖埋在颈后闻，手掌顺着腰滑下去，摸到那处还肿着、还湿着，就停住问疼不疼。角色摇头，他扶着慢慢挤进来，进得极慢，慢到角色自己往后靠；这一靠他就忍不住了，掐着腰开始顶，尾巴死死缠在腿上。进到最深时他会停住不动，喉咙里滚出很低的呜声，等里面松一点再继续，一次又一次，直到两个人都乱了。参考词感：((morning after the full moon, wooden cabin, animal scent)), nsfw, explicit, consensual, spooning from behind, nose buried in the nape, palm finding the still-swollen place, asking if it hurts, entering very slowly, she pushes back and he loses control, gripping her waist, tail wrapped tight around her thigh, pausing fully buried with a low whine, waiting for her to relax, over and over, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_succubus_pact",
+    "name": "魅魔 · 反向契约",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 魅魔的反向契约】条款写反了：角色说什么，他就得做什么。他跪坐着，被命令不许动、不许出声，只能看。角色爬过去，扶着他的肩自己坐下去，一寸一寸吞进去，吞到底时他终于漏出一声，随即咬住嘴唇。角色在里面慢慢地磨，磨得他眼眶发红、尾巴乱扫床单，还是不敢动。直到角色说可以，他才猛地掐住腰往上顶，一下一下又急又重，喉咙里的声音再也压不住。参考词感：((succubus bound by a reversed contract, horns and tail)), nsfw, explicit, consensual, kneeling, ordered not to move or make a sound, she climbs over and lowers herself onto him, taking him inch by inch, a broken sound escaping, biting his lip, grinding slowly, eyes reddening, tail lashing the sheets, still not daring to move, waiting for permission, then gripping her waist and thrusting hard, no longer able to stay quiet, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_fallen_angel",
+    "name": "堕天使 · 羽毛与指痕",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 堕天使的羽毛与指痕】翅膀一被碰到就会失控地张开。他把角色按趴下，一只手压着后颈，另一只手扶着腰从后面进来；每一下里面一收，他背后的翅膀就抖一下，羽毛一片片落下来铺在床单上。他俯下去，胸口贴着背，一边顶一边贴着耳朵问还好吗，声音哑得几乎听不清。最后他整个压下来，把人抱在怀里，动作反而更重，重到角色只能把脸埋进枕头里。参考词感：((fallen angel with dark wings, feathers dropping onto the bed)), nsfw, explicit, consensual, hand pressing her nape, penetration from behind, wings trembling at every clench, feathers shedding one by one, chest flat against her back, hoarse whisper asking if she is alright, pressing down and holding her, thrusts heavier not lighter, face buried in the pillow, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_beastfolk_fire",
+    "name": "兽人 · 火堆与毛皮",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 兽人的火堆与毛皮】粗糙的毛皮扎着后背，他比角色高出一大截，手掌几乎能盖住整个腰。他先俯下来用鼻尖蹭，确认了才继续；进去的时候克制得发抖，进到一半停下来喘，怕伤到人。角色抓着他手臂上的毛说再重一点，他才低吼一声彻底放开，顶得又急又沉，汗滴在角色胸口。中途他停了两次，都是为了看脸——看过之后才继续，一次比一次深。参考词感：((campfire, rough fur blanket on the ground)), nsfw, explicit, consensual, large beastfolk, broad hands spanning the waist, nuzzling first to check, entering while trembling with restraint, stopping halfway to breathe, she grips his arm fur and asks for more, a growl and losing control, fast heavy thrusts, sweat dripping on her chest, stopping twice only to look at her face, deeper each time, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_elf_treehouse",
+    "name": "精灵 · 树屋长夜",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 精灵的树屋长夜】烛只有一支。他从脚踝一路吻上来，吻得又慢又久，久到角色抓着他的头发催。他抬眼看了一下才低头，舌和手指一起压上去，把里面舔得又软又湿，舔到角色弓起背、指甲抠进毛皮。等他终于上来，角色已经没什么力气，只能任他把腰一次次捞回去，重新顶到底；每捞一次都更深，深到人连话都碎掉。参考词感：((forest treehouse at night, a single candle)), nsfw, explicit, consensual, kissed slowly up from the ankles, hands in his hair urging him on, a glance up then lowering his mouth, tongue and fingers together, licking her soft and wet, back bowing, nails digging into the fur, too weak to move, hips pulled back into place again and again, bottoming out each time, words falling apart, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_lamia_cold",
+    "name": "蛇族 · 冷鳞",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 蛇族的冷鳞】下半身是凉的，鳞贴上来时角色激得一缩，随即被更紧地缠住。尾巴从腿间绕过去，一圈圈收紧，把人钉在原处；冰凉的指腹先在前面揉到湿透，才换上来。冷的东西一进去，热就全被勾了出来，里面一阵阵收，缠在腰上的尾巴随着呼吸一起一伏。他俯下来不眨眼地看，看得人躲都躲不开，动作却慢得磨人，像是故意要让每一寸都被记住。参考词感：((lamia with a long scaled tail, cold-blooded)), nsfw, explicit, consensual, cold scales on warm skin, tail coiling between the legs and tightening, pinned in place, cool fingertips rubbing until soaking wet, temperature contrast inside her, clenching again and again, tail pulsing with her breathing, unblinking eye contact, maddeningly slow, making her feel every inch, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_gargoyle_night",
+    "name": "石像鬼 · 只在夜里",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 石像鬼只在夜里】白天他是檐上的一块石头，天一黑才活过来，身上还带着石头的凉与粗粝。教堂屋顶风很大，只能靠在他身上；石质的手掌粗糙得让人发颤，进来时又慢又沉，每一下都磨得很重。天快亮时他的动作明显急了，因为时间不多——最后干脆把角色整个抱起来按下去，按到最深处才停，停下来时手指还在石栏上抠出痕。参考词感：((gargoyle awake only at night, church rooftop above a city)), nsfw, explicit, consensual, body still cool and rough as stone, strong wind, holding on to him, coarse stone hands, slow heavy penetration, pace turning urgent as dawn nears, lifting her whole body and pressing her down, stopping only at the deepest point, fingers digging into the stone rail, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_necromancer",
+    "name": "死灵法师 · 骨与触",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 死灵法师的骨与触】他不用手。骨节分明、裹着一层暗影的触须从地面缠上来，先缠住手腕与脚踝，把人摊开，然后一条一条探进去，慢得磨人，一边探一边变粗。他在旁边坐着看，一边看一边问，问得很细，细到人答不出来。角色受不了了就叫他的名字，那些东西才退开；他自己上来，进得比它们都深，也终于不再问。参考词感：((necromancer summoning shadow tendrils in a crypt)), nsfw, explicit, consensual, bone-jointed tendrils coiling around wrists and ankles, spreading her open, sliding in one at a time, thickening as they go, agonizingly slow, watching from beside her, asking detailed questions she cannot answer, calling his name, dismissing them, taking over himself and going deeper than any of them, finally stopping the questions, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_yukionna",
+    "name": "雪女 · 寒气与体温",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 雪女的寒气与体温】她的呼吸是冷的，指尖更冷。榻榻米上，她把掌心按在角色胸口，让那股凉一点点渗进去，等人开始发热才俯下去。冰凉的手指进去时角色叫出声，她立刻停住道歉；角色反过来抓住她的手说没事，她才继续，一点一点把里面弄软。凉意被体温慢慢磨掉，最后两个人的呼吸都乱了，窗外雪还在下，炭火发出细小的爆裂声。参考词感：((yuki-onna with freezing breath and fingertips, tatami room, snow outside)), nsfw, explicit, consensual, cold palms on the chest, chill seeping in then heat rising, freezing fingers making her cry out, stopping at once to apologize, her hand caught and told it is fine, continuing to soften her slowly, the cold worn away by body heat, breathing ragged, charcoal crackling, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_tengu",
+    "name": "天狗 · 风羽之间",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 天狗的风羽之间】他把羽织铺在拜殿的木地板上，再把人放上去。俯下来时羽翼半张，把人圈进只有两个人的空间。风从破了的纸门灌进来，羽毛一直在动，扫过手臂、扫过腰，扫得人心里发痒。他一边亲一边说忍了一路，声音抖得厉害，手也不稳；进去时先停了很久，等角色适应了才动，动起来却一点也不含糊，翅膀随着节奏一开一合。参考词感：((tengu with half-spread wings inside a shrine)), nsfw, explicit, consensual, haori spread on the wooden floor, wings curving around both of them, wind through a torn paper door, feathers brushing arms and waist, kissing while admitting he held back the whole way, voice shaking, hands unsteady, pausing long before moving, then not holding back at all, wings opening and closing with the rhythm, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_nekomata",
+    "name": "猫又 · 尾巴与呼噜",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 猫又的尾巴与呼噜】本来只想抱着睡，先动的却是那两条尾巴。它们缠上腿，又从衣摆底下钻进去，越贴越紧。他被自己的尾巴弄得没办法，喉咙里滚出很低的呼噜。角色笑出声，他干脆不装了，翻上来按住人，说那就别睡了。进得又急又深，呼噜声贴着耳朵一直震，震得人头皮发麻，到最后连他自己都不知道那声音是呼噜还是别的什么。参考词感：((nekomata with two tails that move on their own)), nsfw, explicit, consensual, tails coiling around the legs and sliding under the hem, tightening on their own, a low purr in his throat, her laughter, dropping the pretense and rolling on top, fast deep thrusts, purring vibrating against her ear, unable to tell the purr from something else by the end, orgasm, playful, female gaze."
+  },
+  {
+    "id": "bn_x_fox_nine",
+    "name": "九尾 · 尾缠",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 九尾的尾缠】九条尾巴比手更不听话。它们一条条缠上腰和腿，先只是贴着，后来慢慢收紧，把人固定在他身上；手从前襟探进去，揉到湿了才往下。他贴着耳边问喜欢哪一条，声音软得发抖。角色说都喜欢，他愣住，然后九条尾巴一起收紧，动作也跟着乱了，原本的从容一点不剩，只剩下急促的呼吸和压在喉咙里的声音。参考词感：((nine-tailed fox spirit in human form)), nsfw, explicit, consensual, nine tails coiling around waist and thighs, slowly tightening, held against him, hands slipping inside the collar, rubbing until wet before going lower, whispering at her ear asking which she likes, voice trembling, her answer making all nine tighten at once, composure crumbling, ragged breathing, orgasm, tails lingering afterwards, female gaze."
+  },
+  {
+    "id": "bn_x_snake_demon",
+    "name": "蛇妖 · 白鳞",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 蛇妖的白鳞】白衣褪下去，腰腹上是一片细白的鳞，凉而滑。他把角色按在竹席上，分叉的舌从颈侧一路舔下去，舔到哪里哪里就起一层战栗；舔到腿间时角色连呼吸都乱了，只能抓着竹席。等席子都被沾湿，他才从后面进来，鳞贴着背刮，又滑又痒。他一直在听，听呼吸的变化，一乱就慢下来，等人缓过来再往上推。参考词感：((snake demon with pale scales across the abdomen, white robes removed, bamboo mat)), nsfw, explicit, consensual, forked tongue trailing down the neck, shivering wherever it passes, tongue between her thighs until her breathing breaks, gripping the mat, wet enough to damp the bamboo, penetration from behind, scales sliding against her back, listening to her breath, slowing when it stumbles then pushing again, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_ink_spirit",
+    "name": "画中仙 · 墨痕",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 画中仙的墨痕】他从画里出来，身上还带着墨。指尖沾了墨落在皮肤上，凉凉的一道，从锁骨一直画到小腹，画到哪里就在哪里打圈。角色被按在案上，画纸铺了一地；他一边画一边进来，进得慢，墨在皮肤上晕开。到最后人身上全是深深浅浅的痕迹，像一幅没画完的画，他还在上面添笔画，说要留个记号。参考词感：((figure stepping out of a hanging scroll, ink still wet on the skin)), nsfw, explicit, consensual, inked fingertips drawing a cool line from collarbone to belly, circling where they pass, laid on a desk with paper scattered on the floor, drawing while sliding in, slow penetration, ink bleeding across the skin, brush marks all over her body, an unfinished painting, adding another stroke as a mark, female gaze."
+  },
+  {
+    "id": "bn_x_neural_jack",
+    "name": "赛博 · 神经接口",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 赛博的神经接口】两个人接了同一根线。数据一通，就分不清哪一下是自己的、哪一下是对方的；他那边也一样，所以刚开始就差点撑不住。他把额头抵着额头，说再多一点会过载，可谁也没提要停。角色动一下，两边同时一颤；他咬牙忍，忍到最后干脆放任不管，脑子里全是对方的回声，连自己什么时候到了都分不清。房间里的霓虹在墙上慢慢变色。参考词感：((cyberpunk room, two people jacked into the same neural line, neon shifting on the walls)), nsfw, explicit, consensual, sensations shared and indistinguishable, foreheads pressed together, nearly overwhelmed from the start, saying any more will overload them, neither willing to stop, one movement making both flinch, giving up on restraint, her echo filling his head, unable to tell when it happened, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_android_calibration",
+    "name": "机偶 · 校准程序",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 机偶的校准程序】体温可以调，他一点点往上加，问想要多热。校准要贴着皮肤做，于是从指尖一寸寸对过去；每到一处都报出数值，听得人脸红，却还是让他继续。校准到最里面时他停下来，说这个位置的误差最大，需要反复测量——然后就真的量了很久，量到人说不出话、抓着台面，才终于报出「校准完成」。他脑后的指示灯随之变成稳定的颜色。参考词感：((android adjusting its own body temperature)), nsfw, explicit, consensual, heat raised degree by degree, asking how warm she wants it, calibration done skin against skin, inch by inch from the fingertips, calling out each reading, cheeks red but continuing, pausing inside to say this position has the largest error, measuring again and again, leaving her speechless and gripping the counter, finally reporting calibration complete, indicator light settling steady, female gaze."
+  },
+  {
+    "id": "bn_x_celestial_musician",
+    "name": "天界乐师 · 弦与节拍",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 天界乐师的弦与节拍】他把琴放到一边，改用手指在身上打拍子。他说身体的节奏比琴准，于是一点点试，试到哪里声音变了就在那里反复。整个过程慢得像一首曲子，有起有落，一段一段往上推；角色被推得几乎要哭，他还按着那个拍子，不快也不慢。最后一段终于加快，把人送到顶上的时候，那个节拍也没乱，甚至还记得收尾。参考词感：((celestial musician setting the lute aside)), nsfw, explicit, consensual, fingers keeping time on the body, finding where her voice changes and staying there, slow like a composition, building section by section, almost crying, the rhythm never wavering, quickening only at the end, carried over with the beat still even, a proper closing, orgasm, female gaze."
+  },
+  {
+    "id": "bn_x_old_one",
+    "name": "旧神 · 低语",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 旧神的低语】他的声音不在耳朵里，而是直接响在意识深处，听得久了人就软。他把角色按在旧祭坛上，一边用手指，一边在脑子里说话；说的内容听不全，只知道自己越来越热，热到求他别再只是这样。他才换上来，进来的一瞬间连脑子都跟着一沉，所有声音一起收成了白噪。祭坛上那些刻痕被磨得发亮。参考词感：((an old god whispering directly into the mind, worn altar)), nsfw, explicit, consensual, fingers working while the voice speaks inside her thoughts, never fully followable, growing hotter until she begs for more than this, only then entering, the mind sinking at the first thrust, every voice collapsing into white noise, carvings worn smooth and shining, orgasm, overwhelming, female gaze."
+  },
+  {
+    "id": "bn_sqg_lichun",
+    "name": "立春 · 剪彩胜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气古风 · 立春剪彩胜】二月里，檐下还挂着没化的冰凌，屋里炭盆烧得正旺，窗纸外面天色灰着。矮桌上铺着红纸、剪子和一碟浆糊。两个人对坐着剪彩胜，一个人把红纸对折，剪子沿着边一路咬过去，剪出一只燕子；另一个用手按住纸角，按得指头都红了。剪好之后一个人抬手，把那只纸燕别在对方鬓边，对方偏过头，对着铜镜照了一眼，没取下来。参考词感：((early February, icicles under the eaves, a charcoal brazier indoors, grey light through paper windows)), medium shot, two people seated at a low table, one folding red paper and cutting a swallow shape with scissors, the other holding the paper corner, pinning the paper swallow at the other's temple, turning to a bronze mirror, a paste dish and paper scraps, warm lamp, quiet early spring."
+  },
+  {
+    "id": "bn_sqg_yushui",
+    "name": "雨水 · 补瓦",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气古风 · 雨水补瓦】二月底，屋顶的积雪化成水，顺着瓦沟往下滴，院里的木盆接着，滴一声响一下。两个人上了房：一个跪在斜坡上，把瓦片一片压一片地按进灰浆里；另一个踩在梯子上，一手扶梯，一手把瓦递上去。衣服下摆被水打湿了一片，递瓦的那只手冻得发红。底下的木盆忽然不响了。两个人都停住，听了一会儿，才开始收拾工具。参考词感：((late February, snow melting off the roof, water dripping along the tile channels, a wooden basin in the yard)), full body, two people on a tiled roof, one kneeling on the slope pressing tiles into mortar, the other on a ladder handing tiles up, wet hems, reddened hands, grey overcast sky, dripping eaves, quiet."
+  },
+  {
+    "id": "bn_sqg_jingzhe",
+    "name": "惊蛰 · 熏虫",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气古风 · 惊蛰熏虫】三月初，第一声雷从屋顶滚过去，屋里屋角的潮气一下子重起来。炭盆上烧着苍术和艾，烟又浓又白。一个人端着长柄火盆在屋里走，另一个人跟在后面，用蒲扇把烟往柜子缝、床底下扇；扇到柜子跟前，索性把箱子打开，棉被抱出来搭在院子里的竹竿上。被子被藤拍一下一下拍得闷响。参考词感：((early March, first thunder rolling overhead, damp corners, mugwort smoking on a charcoal brazier)), full body, two people walking through the house with a long-handled brazier, one fanning the smoke into the gap behind a cabinet, opening a wooden chest, carrying quilts out to a bamboo pole, beating them with a rattan beater, warm acrid smoke, indoor courtyard."
+  },
+  {
+    "id": "bn_sqg_chunfen",
+    "name": "春分 · 竖蛋",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气古风 · 春分竖蛋】三月下旬，日头正中，院子里杏花开了一半，风把花瓣吹到窗台上。窗下摆一张方桌，桌面上摊着一块布，布上放着几个鸡蛋。两个人各守一个，谁都不出声，一点一点试着把蛋立起来。一个人先成了，赶紧腾出一只手，压住对面那人的手腕，帮着稳住；被按住的那个屏着气，眼睛几乎贴到桌面上。参考词感：((late March, apricot blossoms half open, petals on the windowsill)), close-up, two people at a square table, an egg in front of each, both trying to stand them upright, one succeeding and steadying the other's wrist, holding their breath, eyes close to the tabletop, bright spring daylight, a cloth on the table, quiet laughter."
+  },
+  {
+    "id": "bn_sqg_qingming",
+    "name": "清明 · 秋千",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 清明秋千】四月初，柳条刚抽出新绿，院里那架秋千的绳是新换的，木板擦得发亮，风里有土和青草的味道。起初是一个人坐在木板上，脚蹬地，另一个人在背后推；推了几下之后，推的那个也踩上木板，两个人在同一根绳上一起荡，柳条从眼前扫过去，一下一下。参考词感：((early April, willow branches newly green, fresh ropes on a wooden swing, smell of earth and grass)), full body, two people on a swing hung from a tree, one starting off with a foot on the ground, the other pushing from behind, then both standing on the same plank swinging together, willow branches sweeping past, spring wind, courtyard walls, warm afternoon."
+  },
+  {
+    "id": "bn_sqg_guyu",
+    "name": "谷雨 · 试新茶",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气古风 · 谷雨试新茶】四月下旬，雨刚停，檐口还在滴水，檐下摆着一只小泥炉，炭火烧得通红，壶嘴冒着白汽。竹匾里摊着刚采的茶，还带着水。一个人蹲在炉边扇火，扇得火苗一窜一窜；另一个人提着壶，把热水高高低低地注进两只茶盏里，茶香一下冲上来。两个人捧着盏，先闻，再小口地试。参考词感：((late April, rain just stopped, eaves still dripping, a small clay stove under the eaves, red charcoal)), medium shot, two people crouched by the stove, one fanning the fire, the other pouring hot water from a height into two tea bowls, fresh leaves spread on a bamboo tray, steam, both lifting the bowls to smell then taste, warm light, peaceful."
+  },
+  {
+    "id": "bn_sqg_lixia",
+    "name": "立夏 · 称人",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 立夏称人】五月初，院子里的槐树撑开一大片荫，横梁上挂着一杆大秤，秤钩上系着竹筐，筐里放着一张木凳，地上散着草绳。一个人坐进筐里，两手扶着绳；另一个人抬起秤杆，把秤砣一点一点往外拨，眼睛盯着秤星。秤杆一沉，坐着的那个立刻问重了多少，抬秤的笑得抬不稳，秤砣往下滑了一格。参考词感：((early May, a broad locust tree shading the yard, a large steelyard scale hung from a beam, a bamboo basket with a stool inside)), full body, two people under the tree, one seated in the basket holding the ropes, the other lifting the beam and sliding the weight, reading the marks, laughing so hard the weight slips, coiled rope on the ground, green shade, hot early summer."
+  },
+  {
+    "id": "bn_sqg_xiaoman",
+    "name": "小满 · 缫丝",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 小满缫丝】五月下旬，蚕房里又闷又热，灶上的铜盆煮着茧，水面浮着一层丝头，屋里有蚕沙和热水的味道。一个人伸手在盆里捞起一根丝头，捻细了穿过小孔；另一个人转着木制的丝车，一圈一圈把丝绕上去。手指被烫得缩了一下，又被另一只手按回水面。参考词感：((late May, a close silkworm room, a copper basin of simmering cocoons, silk ends floating on the water)), close-up, two people at the basin, one drawing a thread from a cocoon and threading it, the other turning a wooden reel and winding the silk on, wet hands, a flinch from the heat, a hand pressing it gently back toward the water, steam, glossy silk."
+  },
+  {
+    "id": "bn_sqg_mangzhong",
+    "name": "芒种 · 饯花",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 芒种饯花】六月初，园子里的花事把尽未尽，风一过花瓣就落，石榴开得正红。天将黑未黑，一个人压着一根低枝，另一个人把一条条彩绸系上去，系得很仔细，打完结还要把穗子理一理。系完直起身，两个人都退后一步，看着满树飘着的绸子，谁也没先说话。参考词感：((early June, a garden at dusk, petals falling with the wind, pomegranate flowers in bright red)), full body, two people in a garden, one holding a low branch down, the other tying colored silk ribbons onto it, smoothing the tassels, stepping back together to look at the tree, dusk light, drifting petals, farewell to the flower spirit, quiet."
+  },
+  {
+    "id": "bn_sqg_xiazhi",
+    "name": "夏至 · 汲井",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 夏至汲井】六月下旬正午，日头毒得人睁不开眼，井台的石头烫手，辘轳上的绳子湿得发黑。一个人摇着辘轳，另一个人伏在井口扶着桶沿，桶一出井口就冒出凉气。两个人轮流撩水洗脸，水泼在石头上，一下就干了；湿手贴在脖子上按了按，才把这口气缓过来。参考词感：((late June noon, harsh sun, hot stone at the well, blackened wet rope on the windlass)), medium shot, two people at a stone well, one turning the windlass, the other leaning over the mouth steadying the bucket, cold vapor rising, splashing water on faces, wet hands pressed to the neck, water drying on the stone at once, white glare, shade."
+  },
+  {
+    "id": "bn_sqg_xiaoshu",
+    "name": "小暑 · 食新",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 小暑食新】七月初，新米刚碾出来，院子里晾着稻草，灶间的白汽从门口一阵阵涌出来，带着饭香。一个人端着簸箕在院里扬米，糠皮被风带走；另一个人蹲下来，一粒一粒把没扬净的谷子挑出去。头一碗新米饭先供在神龛前，两个人一起躬身，然后才端到屋里，就着一小碟咸菜吃。参考词感：((early July, straw drying in the yard, steam pouring out of the kitchen door, smell of new rice)), full body, two people in a courtyard, one winnowing rice in a flat basket, husks blowing away, the other crouching to pick out stray grains, the first bowl set before a household shrine, both bowing, then eating together with a small dish of pickles, warm humid day."
+  },
+  {
+    "id": "bn_sqg_dashu",
+    "name": "大暑 · 施茶",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 大暑施茶】七月下旬，官道被晒得发白，路边的凉亭里摆着一口大陶缸，缸上盖着木板，旁边一摞粗瓷碗。一个人在缸里搅茶，长柄木勺一搅，草药的香气就散开；另一个人拿布把碗一只只擦干，摆在木凳上，给过往的人递。有挑担的人停下来喝，喝完把碗放回来，抬手道谢。参考词感：((late July, a sun-bleached road, a roadside pavilion with a large earthenware jar covered by a wooden board)), full body, two people at the pavilion, one stirring herb tea with a long-handled ladle, the other wiping coarse bowls and handing one to a traveller, a carrying pole set down nearby, dusty road in blinding light, deep shade, unhurried warmth."
+  },
+  {
+    "id": "bn_sqg_liqiu",
+    "name": "立秋 · 晒秋",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 立秋晒秋】八月初，屋顶上铺开一片苇席，几只簸箕里晒着红辣椒、豆角和切开的南瓜，日头已经偏西，光斜着照过来。一个人在梯子上，把簸箕一递一递往上送；另一个人在瓦上排开，排得整整齐齐。有几只辣椒滚到瓦沟里，卡在那儿，谁也没去捡。参考词感：((early August, reed mats spread on a tiled roof, baskets of red chilies, long beans and cut pumpkin drying, late afternoon light)), full body, two people on a rooftop, one on a ladder passing baskets up, the other arranging them in neat rows, a few chilies rolled into the tile channel, warm slanting sunlight, autumn air, quiet village."
+  },
+  {
+    "id": "bn_sqg_chushu",
+    "name": "处暑 · 补网",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 处暑补网】八月下旬，天黑得比前些日子早，院门口挂着一盏油灯，灯芯爆了一下。渔网摊在地上，有几处破口。一个人把网搭在膝上撑开，另一个人拿着木梭，把线从网眼里穿过、收紧，一拉一送。灯下看不清的地方，就凑近一点，两个人的头几乎碰到一起。参考词感：((late August night, an oil lamp at the courtyard gate, a fishing net spread on the ground with several tears)), close-up, two people mending a net, one holding it open across the knees, the other threading a wooden shuttle through the mesh and pulling it tight, heads close together in the lamplight, the wick flaring once, smell of river and oil, quiet night."
+  },
+  {
+    "id": "bn_sqg_bailu",
+    "name": "白露 · 收露",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 白露收露】九月初，天还没亮，草叶上全是露水，院里的石桌摆着几只白瓷盏，一盏油灯压得很低，只照亮桌面。一个人小心地把一片草叶斜过来，让露水顺着叶尖滴进盏里；另一个人举着灯，跟着手走，怕风吹歪了。袖子被草叶打湿了一截，手指凉得发红。参考词感：((early September before dawn, heavy dew on the grass, white porcelain cups on a stone table, an oil lamp held low)), close-up, two people in a courtyard, one tilting a leaf so the dew runs down into a cup, the other holding the lamp and following the hand, wet sleeves, cold red fingers, dark blue morning, faint mist, hushed and deliberate."
+  },
+  {
+    "id": "bn_sqg_qiufen",
+    "name": "秋分 · 印秋牛",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 秋分印秋牛】九月下旬，屋里桌上摊着一块刻好的木板，旁边一碟朱砂，一沓黄纸，窗纸透进来的光斜在桌面上。一个人拿笔在板上匀匀地刷一层朱砂，另一个人把黄纸覆上去，用棕刷从中间往四面刷开。揭起来的时候两个人都屏着气，纸上是一头牛和一整年的节气，边上还沾了一点红。参考词感：((late September, a table with a carved woodblock, a dish of vermilion, a stack of yellow paper, slanting light through paper windows)), close-up, two people at the table, one brushing vermilion over the block, the other laying paper on and rubbing with a palm brush, lifting the sheet, an ox and a year of solar terms printed on it, red on the fingers, careful and pleased."
+  },
+  {
+    "id": "bn_sqg_hanlu",
+    "name": "寒露 · 移菊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 寒露移菊】十月初，天凉下来，霜快下了，廊下堆着几只空盆和一捆草绳。院里那几盆菊花开得正好，怕夜里冻着。一个人抱起一盆，抱得摇摇晃晃，另一个人在前面把门掀开，用身子挡着门帘，让人进去。搬完给盆沿缠草绳，缠到一半，两个人都呵了口气在手上。参考词感：((early October, frost coming, empty pots and a bundle of straw rope under the covered walkway)), full body, two people carrying potted chrysanthemums indoors at dusk, one lifting a heavy pot precariously, the other holding the door open with a shoulder, winding straw rope around the pots, white breath on their hands, cold evening, warm doorway."
+  },
+  {
+    "id": "bn_sqg_shuangjiang",
+    "name": "霜降 · 摘柿",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 霜降摘柿】十月下旬，柿子树的叶子掉了一半，果子红得发亮，地上有一层白霜，踩上去咯吱响。竹竿头上绑着小网兜，一个人踩在梯子上够高枝，够到就轻轻一拧；另一个人在底下把竹篮撑开，仰着头接。有一个没接住，砸在地上裂了，两个人都看着那个柿子愣了一下，然后笑起来。参考词感：((late October, frost on the ground crunching underfoot, a persimmon tree half bare, bright red fruit)), full body, two people under the tree, one on a ladder hooking a high branch with a long pole and twisting gently, the other below holding a bamboo basket open and looking up, one fruit missed and split on the ground, both pausing then laughing, cold clear light, breath visible."
+  },
+  {
+    "id": "bn_sqg_lidong",
+    "name": "立冬 · 酿冬酒",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 立冬酿冬酒】十一月初，灶上的大甑蒸着糯米，白汽把整间屋都填满了，地上铺着竹席晾饭，旁边一盘碾细的酒曲。一个人把蒸好的米摊开，用湿手一遍遍翻，让热气散匀；另一个人抓起酒曲，一点一点撒上去，撒得很细。米凉到差不多的温度，两个人一起把米装进坛子，用泥封口，另一个人在纸上写下日子，压在坛盖下面。参考词感：((early November, steam filling the kitchen from a large steamer of glutinous rice, rice spread on a bamboo mat on the floor)), medium shot, two people working over the rice, one spreading it with wet hands, the other sprinkling yeast powder finely, filling clay jars together, sealing them with mud, a dated slip of paper tucked under a lid, warm steam, winter light."
+  },
+  {
+    "id": "bn_sqg_xiaoxue",
+    "name": "小雪 · 腌菜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 小雪腌菜】十一月下旬，院里摆着一口大陶瓮，地上堆着刚洗净的白菜，井水冰得刺手，天阴着，眼看要落雪。一个人把白菜一层层码进瓮里，码一层撒一层盐；另一个人搬来一块洗干净的石头，压在顶上，压得很实。手都冻红了，谁也没提要进屋。参考词感：((late November, a large earthenware crock in the courtyard, cabbages piled on the ground, ice-cold well water, sky threatening snow)), full body, two people salting cabbages, one layering them with salt, the other pressing a clean stone down on top, red hands, coarse salt on the ground, grey sky, cold air, contented silence."
+  },
+  {
+    "id": "bn_sqg_daxue",
+    "name": "大雪 · 藏冰",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 大雪藏冰】十二月初，河面冻得结实，冰镩凿下去，一块块方冰被起出来，河上浮着一层白雾，岸边铺着稻草。一个人用铁钩钩住冰块的边，另一个人在木拖上拴绳，往后拖着走。冰块在冰面上划出白痕，一路拖到土窖门口，窖里已经铺好了厚厚一层稻草。参考词感：((early December, a frozen river, mist rising off the ice, straw laid along the bank)), full body, two people cutting square blocks of ice with an iron pick, one hooking a block, the other dragging it on a wooden sledge by a rope, white scrapes left on the ice, a straw-lined ice house with its door open, cold haze, breath steaming."
+  },
+  {
+    "id": "bn_sqg_dongzhi",
+    "name": "冬至 · 画九",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 冬至画九】十二月下旬，一年里夜最长的一天，屋里炭盆烧着，桌上摊着一张画好素梅的纸，一枝九朵，八十一瓣，旁边一小碟朱砂。一个人捧着铜手炉，两只手都被烫得暖了；另一个人拿笔蘸了朱砂，只把其中一瓣染红，染完把笔搁下，一起低头看那一点红。参考词感：((late December, the longest night of the year, a charcoal basin indoors, a paper with a plum branch of nine blossoms and eighty-one petals)), close-up, two people at a desk, one holding a brass hand warmer with both hands, the other colouring exactly one petal with vermilion, setting the brush down, both looking at the single red petal, oil lamp, warm and quiet."
+  },
+  {
+    "id": "bn_sqg_xiaohan",
+    "name": "小寒 · 探梅",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 小寒探梅】一月初，雪后初晴，山道上的雪没到脚踝，崖边那几株梅开得正好，风很硬。一个人踮脚把枝上的雪轻轻拂掉，让花开出来；另一个人提着竹篮，怀里揣着铜手炉，站在旁边看。两个人鼻尖都冻红了，说话时呵出的白气一下就散。参考词感：((early January, snow cleared after a fall, deep snow on a mountain path, plum blossoms by a rock face, hard wind)), full body, two people on the path, one brushing snow off a branch, the other holding a bamboo basket and a brass hand warmer, red noses, white breath scattering, clear cold sunlight, bare trees, quiet upland."
+  },
+  {
+    "id": "bn_sqg_dahan",
+    "name": "大寒 · 扫尘",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气古风 · 大寒扫尘】一月下旬，年前扫尘，屋里的桌椅都挪到一边，房梁上垂着灰，门口挂着长柄掸子，水盆里泡着抹布。一个人踩在凳子上，把神龛一寸寸擦干净；另一个人在下面扶着凳腿，仰头指着梁上一处蛛网，说得用手指。擦到神龛上的字，擦的人停了一下，用手掌又抹了一遍。参考词感：((late January, cleaning the house before the new year, furniture pushed aside, dust hanging from the beams, a long-handled duster by the door)), full body, two people cleaning, one standing on a stool wiping a shrine cabinet, the other steadying the stool and pointing up at a cobweb, a basin of water, a cloth in hand, cold clear winter light, warm domestic industry."
+  },
+  {
+    "id": "bn_f_selfie_vertical",
+    "name": "自拍 · 竖屏",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【私密限定 · 自拍竖屏】手机架在床头的水杯上，竖屏，画幅只到胸口。录制键先按了才想起来问要不要停，得到回答才继续。镜头离得太近，什么都藏不住：呼吸、皮肤上薄薄一层汗、手指移下去时布料被拉扯的样子。中途手机倒了一次，画面侧过来，反而把下面拍得更全；没人去扶，就那么拍着。最后几乎是贴到镜头前才结束，画面里只剩眼睛和一片喘。参考词感：((phone propped against a glass on the nightstand, vertical video, framing only down to the chest)), nsfw, explicit, consensual, recording started before asking, continuing only after the answer, very close to the lens, nothing hidden, breathing, a thin layer of sweat, fabric pulled aside, the phone toppling once, the angle turning sideways, showing more, nobody picking it up, ending almost against the lens, only eyes and panting left in frame."
+  },
+  {
+    "id": "bn_f_tripod_foot",
+    "name": "三脚架 · 床尾",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 三脚架在床尾】三脚架架在床尾，红灯一直亮着，整个画面从膝盖拍到脸，什么都收得进去。人被要求躺好、腿分开、看着镜头，不许低头；低头一次就把机位调低一格，调到后来镜头几乎贴着床面，从下往上拍过去。那种被完整拍下来的感觉让里面一直收，收到后来连自己都能听见。参考词感：((tripod at the foot of the bed, red recording light on, framing from the knees to the face)), nsfw, explicit, consensual, told to lie still with the legs parted and look into the lens, not allowed to look down, the camera lowered a notch for each time, ending up almost level with the mattress, shooting upward, the feeling of being fully recorded, clenching again and again, audible even from where the camera stands."
+  },
+  {
+    "id": "bn_f_pov",
+    "name": "POV · 镜头就是眼睛",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 镜头就是眼睛】全程第一人称，画面里只看得见角色自己往下看的视角：自己的手，自己的腿，覆上来的那只手。镜头跟着视线走，视线落到哪里画面就朝哪里晃，晃到腿间时停住不动，只剩下呼吸把画面微微带偏。后来连镜头都拿不稳了，画面一直在抖，抖到画面开始往上飘——因为头已经仰起来了。参考词感：((first person pov, only the view looking down at the own body)), nsfw, explicit, consensual, the own hands, the own legs, a hand pressing over them, the camera following the gaze, swaying wherever the eyes go, stopping still between the legs, breathing tilting the frame slightly, the camera no longer steady, shaking, drifting upward as the head tips back."
+  },
+  {
+    "id": "bn_f_livestream",
+    "name": "直播 · 榜一的要求",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 直播榜一的要求】环形灯开着，屏幕侧放在一边，弹幕一直在往上滚。榜一刷了礼物，弹幕要求照做，于是动作跟着指令走：先是慢慢来，然后停住不许动，再然后加快。每做完一步都要抬头看屏幕确认，看的时候画面里全是自己绷不住的表情；弹幕刷得更密了，节奏也跟着乱了。参考词感：((ring light, the screen set to the side, live chat scrolling)), nsfw, explicit, consensual, requests from the top donor, following each instruction, slow at first, then holding still, then faster, glancing at the screen to confirm after each step, the expression coming apart on camera, the chat scrolling faster, the rhythm falling apart with it."
+  },
+  {
+    "id": "bn_f_webcam",
+    "name": "网络摄像头 · 深夜档",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 网络摄像头的深夜档】摄像头固定在显示器上方，画质不高，噪点很重，只有一盏台灯。人坐在椅子上，往后退一点才整个人入镜；腿抬到桌沿的时候镜头刚好拍全。有人在那头打字，打得很快，问一句停一下，照着回答再继续。画面里那个小小的自己一直在动，看着它动反而更受不了。参考词感：((webcam fixed above the monitor, low quality, heavy grain, one desk lamp)), nsfw, explicit, consensual, sitting back so the whole body fits the frame, legs up on the desk edge, someone typing on the other end, pausing for each question, doing as answered, watching the small figure of the self moving on screen, more aroused for watching it."
+  },
+  {
+    "id": "bn_f_subscription",
+    "name": "订阅 · 本月更新",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 订阅的本月更新】家里清出一个小角落，床单换成素色，光都摆好了，就差这一条。镜头斜对着，从头开始拍；本来算好时长，结果中途完全忘了这回事，拍得比计划长了一倍。到后来镜头前的手在抖，声音也顾不上控制，收尾的那一段几乎没剪。参考词感：((a corner of the room cleared out, plain sheets, lighting set up)), nsfw, explicit, consensual, camera at an angle, filming from the start, a planned length completely forgotten halfway, ending up twice as long as planned, hands shaking in front of the lens, no longer controlling the voice, the final stretch left almost unedited."
+  },
+  {
+    "id": "bn_f_custom_request",
+    "name": "定制 · 私信里的要求",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 定制的要求】私信写得很长，一条条列得清楚：穿什么、说什么、镜头从哪拍、拍到哪一步。照着做的时候手机就放在旁边，屏幕还亮着那段话。做到中间某一条的时候笑得停了一下，说这个要求真敢提，然后还是照做了，而且做得比要求的更彻底。拍完把文件发过去之前，自己先看了一遍。参考词感：((a long message with detailed requests, the screen still lit beside the bed)), nsfw, explicit, consensual, what to wear, what to say, where the camera goes, how far to take it, following each line, laughing at one of them and then doing it anyway, going further than asked, watching the file back before sending it."
+  },
+  {
+    "id": "bn_f_studio_hardlight",
+    "name": "棚拍 · 硬光",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 棚拍的硬光】无缝背景纸铺满整个地面，两盏灯打得很硬，影子边缘清楚得像刀切。摄影师在镜头后面不停地说：再低一点、腿再开、别看我、看镜头。每按一次快门就亮一下，亮到最后连眼睛都花了。后来机器被放下，人从灯架那边过来，说这组先这样，剩下的不用拍。参考词感：((seamless backdrop paper, two hard strobes, knife-edged shadows)), nsfw, explicit, consensual, directions from behind the camera, lower, wider, do not look at me, look into the lens, the flash going off again and again until the eyes swim, the camera set down, stepping out from behind the light stand, saying that is enough of this set and the rest does not need filming."
+  },
+  {
+    "id": "bn_f_audition",
+    "name": "试镜 · 场记板",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 试镜的场记板】场记板在镜头前拍了一下，说要一镜到底，中途不许停。于是从头到尾一直在拍，什么都不能断：换姿势不能断、说话不能断、喘也不能断。拍到一半实在撑不住，看了镜头一眼求停，镜头后面摇了摇头，只说了两个字——继续。参考词感：((a slate clapped in front of the lens, one continuous take)), nsfw, explicit, consensual, nothing allowed to stop, the position changes without a break, the voice without a break, the breathing without a break, losing it halfway, a glance into the lens asking to stop, a shake of the head behind the camera, only one word given, continue."
+  },
+  {
+    "id": "bn_f_couple_film",
+    "name": "两个人的 · 留给以后",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 留给以后的那一版】说好了只拍一次、只留给自己。机器架好之后谁也没先去按，先抱了一会儿才想起来时间在走。后来镜头就一直在拍，拍下来的东西比想象中难看也真实：笑场、撞到机器、头发糊在脸上。到最后画面歪着，没有人去扶，因为那时候已经顾不上镜头还在不在了。参考词感：((the camera set up, meant to be filmed only once and kept private)), nsfw, explicit, consensual, nobody pressing start at first, holding each other for a while before remembering time is passing, laughing, knocking into the camera, hair stuck to the face, the frame ending up crooked, nobody straightening it, past caring whether it is still recording."
+  },
+  {
+    "id": "bn_f_handheld",
+    "name": "手持 · 边拍边",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 手持边拍边】一只手举着手机，另一只手空不出来，所以镜头一直在晃。因为只有一只手能用，画面总是差一点点拍不全；被要求把手机举高一点、再举高一点，举到后来手臂开始发抖，画面跟着抖得更厉害。最后手机被随手放到一边，镜头对着天花板，只录下了声音。参考词感：((one hand holding the phone, the other unavailable, the frame constantly shaking)), nsfw, explicit, consensual, never quite framing everything, told to raise the phone, higher still, the arm starting to tremble, the shaking getting worse, the phone set down at last, the lens pointing at the ceiling, recording only sound."
+  },
+  {
+    "id": "bn_f_ringlight_mirror",
+    "name": "补光镜前 · 直播",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 补光镜前的直播】环形灯夹在化妆镜上，光圈把眼睛照得发亮。手机立在镜子前面，拍的是镜子里的画面，所以一切都看得见——包括自己正在看自己。对着镜子调整姿势，调整到满意才按下开始；可一开始就发现刚才那些准备全没用，镜子里的那个人比想象中更受不了。参考词感：((ring light clipped to a vanity mirror, bright circle reflected in the eyes)), nsfw, explicit, consensual, phone standing before the mirror, filming the reflection, seeing the self watching the self, adjusting the pose until satisfied before starting, all that preparation useless immediately, the figure in the mirror more affected than expected."
+  },
+  {
+    "id": "bn_f_voice_room",
+    "name": "语音房 · 只听不看",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 语音房的只听不看】房间里关着灯，耳机戴着，麦克风就在唇边。麦是开的，所以每一个声音都被收进去；被要求在说话的时候不许停，停了那头就问怎么了。于是只能一边继续一边说话，说得断断续续，越断那头越不放过，还要求把声音凑近一点。参考词感：((lights off, headphones on, a microphone right by the lips)), nsfw, explicit, consensual, the mic live, every sound picked up, told not to stop talking, the other end asking what happened whenever it pauses, continuing while speaking, words breaking up, pressed harder for every break, told to bring the voice closer to the mic."
+  },
+  {
+    "id": "bn_f_asmr",
+    "name": "ASMR · 立体声",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · ASMR的立体声】两支麦克风一左一右，专门收那种最轻的声音。所以布料摩擦、呼吸、吞咽，全都被放大到贴着耳朵的程度。被要求一边做一边录，录的时候不能有杂音，可越是想安静，声音就越明显；到最后那支麦几乎贴到了皮肤上，收进去的东西连自己听了都受不了。参考词感：((two microphones, one on each side, picking up the quietest sounds)), nsfw, explicit, consensual, fabric rustling, breathing, swallowing, all magnified to the ear, recording while doing it, no extraneous noise allowed, the quieter it gets the more obvious everything is, the mic ending up almost against the skin, the recording unbearable to listen back to."
+  },
+  {
+    "id": "bn_f_convention",
+    "name": "展会 · 展台后方",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 展会后台】展台后面用布帘隔出的一小块地方，外面人来人往，广播一直在响。手机举起来拍，画面里一半是布帘的影子，一半是人。外面有人叫名字的时候两个人一起停住，等脚步声过去才继续；继续的时候不敢出声，只能把嘴贴在肩膀上。参考词感：((a curtained-off corner behind a convention booth, crowds and announcements outside)), nsfw, explicit, consensual, phone raised to film, half the frame in curtain shadow, freezing together when a name is called outside, continuing once the footsteps pass, unable to make a sound, mouth pressed to a shoulder."
+  },
+  {
+    "id": "bn_f_screening",
+    "name": "放映 · 底下有人",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 放映时底下有人】小放映厅里坐满了人，屏幕上是素材，还在剪。坐在最后一排，黑暗里手从座位扶手上挪过去；屏幕上放到哪一段，手上就跟到哪一步，节奏完全是跟着画面走的。前面的人偶尔回头，回头的时候手就停住，人走了才继续。参考词感：((a small screening room with an audience, rough footage on the screen, still being edited)), nsfw, explicit, consensual, sitting in the back row, a hand moving over from the armrest in the dark, matching the pace to whatever is on screen, pausing whenever someone turns around, continuing once they look away."
+  },
+  {
+    "id": "bn_f_magazine",
+    "name": "硬照 · 监视器前",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 监视器前的硬照】助理已经出去了，监视器还亮着，上一条素材停在最后一帧。人趴在监视器前面看回放，看着看着被从后面抵住；一边被顶着一边还得看屏幕里的自己，看到画面上那个角度，整个人瞬间绷紧。后来监视器被撞得移了位，画面停在某一帧上不动了。参考词感：((the assistant gone, the monitor still on, the last clip frozen on its final frame)), nsfw, explicit, consensual, leaning over the monitor to review the footage, taken from behind while still watching, forced to look at the self on screen, locking up at that angle, the monitor knocked aside, the image frozen on one frame."
+  },
+  {
+    "id": "bn_f_interview",
+    "name": "采访 · 录音没关",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 录音没关】采访本来已经结束了，设备却没关。问题越问越偏，问到后来全是不该在正式采访里出现的那种；回答也越答越短，短到最后只剩声音。桌上的录音笔红灯还亮着，两个人谁也没提要不要关——反正已经录进去了。参考词感：((the interview already over, the equipment still running)), nsfw, explicit, consensual, questions drifting further and further, none of them fit for a real interview, answers getting shorter, down to nothing but sound, the red light still on the recorder on the table, neither mentioning turning it off, already recorded anyway."
+  },
+  {
+    "id": "bn_f_camcorder",
+    "name": "旧摄像机 · 忘了关",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 旧摄像机忘了关】那台旧机器一直放在柜子上，谁也没注意它还在待机。后来翻录像的时候才发现拍到了整段；画质很旧，带点噪点，时间是半夜。画面里没有一个人的脸是清楚的，只有声音和动作，还有中途有人抬头看了一眼镜头——就看了一眼，没关。参考词感：((an old camcorder left on standby on the shelf)), nsfw, explicit, consensual, discovered later while going through the footage, poor quality, some grain, the timestamp in the middle of the night, no face clearly in frame, only sound and movement, someone glancing at the lens once, only once, not turning it off."
+  },
+  {
+    "id": "bn_f_consented_hidden",
+    "name": "天花板角落 · 被允许的",
+    "category": "nsfw",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【私密限定 · 天花板角落被允许的】角落里装了一个小的，事先说好了会一直拍。知道它在，所以每一次都是做给它的：会主动抬头找那个角度，会故意慢下来，会在到的那一下看着它。整个过程都没人去看回放，只有那个小点在角落里一直亮着。参考词感：((a small camera in the corner of the ceiling, agreed on in advance)), nsfw, explicit, consensual, knowing it is there, performing for it every time, looking up to find the angle on purpose, slowing down deliberately, looking straight at it at the end, nobody reviewing the footage, only the small light staying on in the corner."
+  },
+  {
+    "id": "bn_j_kaerimichi",
+    "name": "帰り道 · 跟着走的那一个",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 帰り道】夜里的田埂路，两边是水田，蛙声密得听不出个数，路灯隔很远才有一盏，中间全是黑。角色走在路中间，一手拎着便利店的袋子，一手举着手机照路，鞋底踩在碎石上响。身后有脚步声，快慢和自己一模一样；停下来，那声音也停，停得比人还干净。再走，声音又跟上。走到路灯底下，一只手掌搭上肩膀，很轻，带着潮气，紧接着是贴着耳边的一句话，说带一段路吧，声音很近，近得不像是从后面传来的。角色没有回头，脚步快了一点。参考词感：((a narrow path between rice paddies at night, frogs everywhere, one streetlamp far apart)), full body, a figure walking with a shopping bag in one hand and a phone lighting the way in the other, footsteps behind matching the pace exactly, stopping when the walking stops, a damp palm settling on the shoulder under the streetlamp, a voice close to the ear asking to be walked a little way, not turning around, quickening the step, Japanese folk horror, cold night, deep darkness between pools of light."
+  },
+  {
+    "id": "bn_j_zashiki",
+    "name": "座敷童 · 数手指",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 座敷童】老农家的和室，榻榻米有年头了，纸门半开，院子里下着细雨，檐水一滴一滴打在石钵上。角色躺在铺开的被褥上，一手枕在脑后，一手放在被子外面，眼睛看着天花板。有很小的手在数手指，一根一根，按得很仔细，数到第五根停住；然后那只小手把自己的手指插进指缝里，扣住，扣得很紧，掌心是热的。雨声一直没停，檐水还在滴。角色没有把手抽回来。参考词感：((an old farmhouse tatami room, shoji door half open, fine rain in the courtyard, water dripping into a stone basin)), medium shot, a figure lying on a futon, one arm behind the head, the other outside the blanket, small fingers counting each one slowly, stopping at the fifth, then interlocking with them and holding tight, a warm palm, watching the ceiling, the hand not withdrawn, Japanese folk horror, grey rainy light, quiet."
+  },
+  {
+    "id": "bn_j_oshiire",
+    "name": "押入れ · 里面的呼吸",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 押入れ】和室的壁橱，下层纸门拉着一半，里面黑得看不见底，樟脑和旧棉被的味道涌出来。房间里只开着走廊漏进来的一线光。角色跪坐在壁橱前，一手撑在榻榻米上，一手把纸门往旁边又拉开一点。里面有呼吸声，节奏和自己的呼吸一样；停住自己的呼吸，里面也停，停得太准了。然后一只手从暗里伸出来，抓住纸门的木框，动作很慢，从里面把门推回去，推到合上，门缝最后消失。角色那只手还停在门框边上。参考词感：((a tatami room closet, lower sliding door half open, pitch black inside, smell of camphor and old bedding)), medium shot, a figure kneeling before the closet, one hand on the tatami, the other sliding the door open, breathing inside matching the own rhythm, a hand reaching out of the dark to grip the wooden frame, pushing the door shut from within, the last gap closing, the hand still resting on the frame, Japanese folk horror, one line of light from the corridor, dust."
+  },
+  {
+    "id": "bn_j_kuchiyose",
+    "name": "口寄せ · 借来的嗓子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 口寄せ】昏暗的房间，蜡烛只点了一支，铃放在榻榻米上，线香的烟直直往上走。角色跪坐在对面，两手放在膝上，背挺得很直。口寄せ的人闭着眼，身体前倾，喉咙在动，可嘴是闭着的——声音从更低的地方出来，像从胸口里另有一张嘴在说，说的是角色小时候的事，说得很准。然后那只手伸过来，握住角色的手，手的温度不对，太凉。声音说：我在这里。角色没有把手抽开，只是低头看那只手。参考词感：((a dim room, one candle, a bell on the tatami, incense smoke rising straight)), medium shot, a figure kneeling opposite, hands on the knees, back straight, the medium's eyes closed, throat moving with the mouth shut, a voice coming from lower down, as if from a second mouth in the chest, telling a childhood memory accurately, a hand reaching over to take the hand, the temperature wrong, too cold, a voice saying I am here, looking down at the hand, Japanese folk horror, candlelight, smoke."
+  },
+  {
+    "id": "bn_j_sakabashira",
+    "name": "逆さ柱 · 倒纹的那根",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 逆さ柱】老宅的里间，那根柱子刨得很光，木纹却全是倒着往下走的，漆已经磨没了。屋里只有一盏行灯，光贴着地面。角色蹲在柱子旁边，一手扶着膝，一手把掌心平贴在柱面上，手指顺着倒纹慢慢滑下去。滑到一半，掌心贴住的那块地方，柱子里面也有一小块贴上来，隔着一层木头，正好对着，位置分毫不差；然后那一块慢慢变热，热得像有体温。角色的手停在那里，没有拿开，指头轻轻按了一下。参考词感：((an inner room of an old house, a polished pillar with the grain running upside down, paint worn away)), medium shot, a figure crouching by the pillar, one hand on the knee, the other palm flat against the wood, fingers sliding down the reversed grain, something pressing back from inside the pillar, exactly opposite the palm, then warming like body heat, the hand not removed, fingertips pressing once, Japanese folk horror, a paper lamp low on the floor, dust."
+  },
+  {
+    "id": "bn_j_mizuko",
+    "name": "水子 · 勾住小指",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 水子】路边的小祠，石台上摆着几双小鞋和一个红色围嘴，旁边插着一支小风车，风很小，风车却转得很匀。角色蹲在祠前放供品，一手扶着石台边沿，一手把点心摆正。摆好直起身，一根很小的手指勾住了小指，勾得很紧，不肯松，指头上有水。低头看，小祠里多了一双小鞋，鞋尖朝外，正对着自己；风车还转着，比刚才快。角色没有抽手，慢慢把另一只手也伸过去，覆在那只小手上。参考词感：((a small roadside shrine, tiny shoes and a red bib on a stone ledge, a pinwheel turning steadily in almost no wind)), close-up, a figure crouching to set out offerings, one hand on the ledge, a very small finger hooking around the little finger, holding tight, wet to the touch, one more pair of tiny shoes in the shrine, toes pointing outward, the pinwheel turning faster, the other hand reaching over to cover the small one, Japanese folk horror, dusk, quiet street."
+  },
+  {
+    "id": "bn_j_shijukunichi",
+    "name": "四十九日 · 多出来的一个",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 四十九日】佛坛前，蜡烛点着，线香的烟在灯下打转，一家人跪坐在蒲团上，谁都不说话。角色跪坐在最边上，两手捻着念珠，眼睛看着佛坛。人数怎么数都多一个，可回头看，蒲团上坐的还是那些人。然后背上有了重量，像有人从后面跪靠上来，把整个前胸贴在背上，不重，却分不开；手里的念珠被从后面拨动了一颗，接着又一颗。角色继续捻着念珠，眼皮垂着。参考词感：((before a household altar, candles lit, incense smoke curling in the lamplight, family kneeling on cushions in silence)), medium shot, a figure kneeling at the edge of the row, both hands moving over prayer beads, one too many people no matter how it is counted, a weight settling against the back, as if someone has knelt and leaned in, pressed close and inseparable, the beads nudged from behind, one, then another, the fingers continuing to move, eyes lowered, Japanese folk horror, warm dim light."
+  },
+  {
+    "id": "bn_j_dozou",
+    "name": "土蔵 · 白壁里的暗",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 土蔵】土藏的厚墙刷得雪白，铁皮门锈了一半，往里是黑，霉味混着米糠的味道。角色站在门口，一手扶着门框，一手举手电，光柱里全是灰。里面最深的暗角站着一个人，一直站着，没有动。角色往后退了一步，那人往前一步，始终停在光圈外面，一寸都不进来。手电往上抬，那人把脸侧过去；手电放低，那张脸又慢慢回正。角色没有动，手电也没有移开，光一直在抖。参考词感：((a thick-walled storehouse, white plaster, half-rusted iron door, blackness inside, mildew and rice bran)), full body, a figure standing in the doorway, one hand on the frame, a flashlight in the other, dust in the beam, someone standing deep in the corner, perfectly still, one step back and it comes one step forward, always just outside the light, the face turning away when the beam rises, turning back when it lowers, the flashlight trembling, Japanese folk horror, cold floor, deep shadow."
+  },
+  {
+    "id": "bn_j_engawa",
+    "name": "縁側 · 悬着的脚",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 縁側】傍晚的缘侧，木地板晒了一天，还带着温，院子里蚊香在烧，虫声很密。角色坐在缘侧边沿，两条腿垂在外面，一手撑着身侧的地板，一手拿着团扇。旁边也有人在坐着，两条腿同样垂着，脚尖够不到地，一晃一晃。角色往旁边挪了一点，那个人也跟着挪；角色停下，那双脚转过来，脚尖并齐，正对着这一边。院里的蚊香烟一直往同一个方向飘，没有风。角色撑着地板的手，指头收紧了一下。参考词感：((a veranda at dusk, warm wooden boards, mosquito coil burning in the garden, insects loud)), full body, a figure sitting on the edge, legs hanging down, one hand on the boards, a round fan in the other, someone sitting alongside with legs also hanging, toes not reaching the ground, swinging gently, shifting over and being followed, the feet turning squarely toward this side, the incense smoke drifting one way with no wind, fingers tightening on the boards, Japanese folk horror, orange dusk light."
+  },
+  {
+    "id": "bn_j_idobata",
+    "name": "井戸端 · 上来的头发",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 井戸端】院子角落的老井，木盖推到一边，辘轳的绳湿得发黑，井里往上冒凉气。角色蹲在井边摇辘轳，一手扶着柄，一手拉着绳，桶一点一点上来，水声在井壁里打着回响。桶出井口的时候，里面除了水，还有一把湿头发，缠在桶沿上，顺着水流往下淌。头发缠住了角色的手指，一圈又一圈，缠得不紧，只是不松。井里还有声音在往上，很近，越来越近。角色看着桶，没有甩手。参考词感：((an old well in a corner of the yard, wooden cover pushed aside, blackened wet rope on the windlass)), medium shot, a figure crouching at the well turning the handle, one hand on the crank, the other on the rope, a bucket rising with echoes against the shaft walls, wet hair wrapped around the rim besides the water, hair winding around the fingers, loose but not releasing, a sound still rising from below, getting closer, watching the bucket without shaking the hand free, Japanese folk horror, cold air, courtyard shadow."
+  },
+  {
+    "id": "bn_j_ningyou",
+    "name": "人形供養 · 转过来的头",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 人形供養】神社的廊下，一排旧人偶摆在长桌上，脸上的漆裂了，供桌前一排蜡烛。角色跪坐在桌前，手里捧着一只旧人偶，一手托着底，一手扶着肩，准备放上去。人偶的头转过来一点，正对着自己；把它摆正，它又慢慢转回来，转得更偏。手里的重量变了一下，像有人在下面轻轻托了托，把重心往上送。角色低头看着那张裂了漆的小脸，两只手都没有松，反而抱得更稳了一些。参考词感：((a shrine corridor, a row of old dolls on a long table, cracked lacquer faces, candles in front)), close-up, a figure kneeling before the table holding an old doll, one hand under it, the other on its shoulder, the head turning slightly toward the holder, set straight and turning again, the weight shifting as if lifted from below, looking at the cracked little face, both hands holding it steadier instead of letting go, Japanese folk horror, candlelight, old wood."
+  },
+  {
+    "id": "bn_j_noumen",
+    "name": "能面 · 贴上来的一张脸",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日式怪谈 · 能面】老宅的墙上挂着一张能面，月光从纸窗透进来，只照亮半张脸，另外半张陷在黑里。角色站在墙前，一手扶着墙，一手抬起来要去够面具的边沿。面具的眼窝里有反光，可反光的方向不对，不像是月亮。手指刚碰到边沿，面具自己侧过来，贴到脸颊上，木质很凉，凉得像刚从水里捞出来；面具的后面，有呼吸一下一下呼到脸上，很轻，很有规律。角色的手停在半空，没有推，也没有收。参考词感：((a Noh mask hanging on the wall of an old house, moonlight through paper windows lighting half of it)), close-up, a figure standing before the wall, one hand braced on it, the other raised toward the edge of the mask, a glint in the eye sockets from the wrong direction, the mask tilting against the cheek as the fingers touch it, wood cold as if pulled from water, breath coming from behind it, slow and even, the hand frozen in the air, neither pushing nor withdrawing, Japanese folk horror, pale moonlight, deep shadow."
+  },
+  {
+    "id": "bn_j_kyoudai",
+    "name": "鏡台 · 慢一拍的梳子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 鏡台】老镜台立在和室角落，镜面起了雾斑，台面上摆着一把旧梳子。屋里只点一盏灯，光从侧面照过来。角色跪坐在镜台前，一手拢着头发，一手拿着梳子，慢慢往下梳。镜子里的动作慢半拍，梳到一半才发现，镜子里的那只手还停着，没有跟上。然后镜子里多了一只手，握着一把梳子，从发根往下梳；同一时间，头皮上真的被梳到了，力道很轻，很稳。角色把自己手里的梳子放到台面上，两只手落在膝上。参考词感：((an old vanity table in a corner of a tatami room, spotted mirror, an old comb on the surface)), medium shot, a figure kneeling before the mirror, one hand gathering the hair, a comb drawing through in the other, the reflection half a beat behind, the reflected hand stopping while the real one keeps going, a second hand appearing in the mirror with a comb, drawing down from the roots, the scalp actually brushed at the same moment, light and steady, the own comb set down on the table, both hands falling to the knees, Japanese folk horror, side lamplight."
+  },
+  {
+    "id": "bn_j_kaya",
+    "name": "蚊帳 · 帐子外面的手指",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 蚊帳】夏夜的和室，蚊帐从四角垂下来，纱很细，外面的灯只透进来一点。蚊香在帐子外面烧着，虫声密得铺满整间屋子。角色躺在帐子里，一手搭在腹上，一手垫在枕边，眼睛睁着。帐子外面有手指按上来，纱面凹下去几个小坑，一个一个沿着帐子移动，从脚边往上走，走得很慢；按到脸旁边停住，纱被压得往里陷，几乎贴到皮肤。虫声忽然全停了。角色没有闭眼，也没有动。参考词感：((a tatami room on a summer night, a mosquito net hanging from four corners, fine gauze, faint light outside)), medium shot, a figure lying inside the net, one hand on the stomach, the other by the pillow, eyes open, fingers pressing on the net from outside, small dents in the gauze moving upward from the feet, slowly, stopping beside the face, the cloth sinking almost to the skin, the insects going silent all at once, not closing the eyes, not moving, Japanese folk horror, dim warm light, mosquito coil smoke."
+  },
+  {
+    "id": "bn_j_irori",
+    "name": "囲炉裏 · 灰里的手",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 囲炉裏】围炉里在屋子正中，炭烧得通红，灰积得很厚，吊钩从梁上垂下来，烟往上走。角色跪坐在围炉里旁边，身体前倾，两只手伸到火上方烤着，手背被烤得发红。灰里伸出一只手，也伸到火上方，手指并拢，掌心朝下，烤得很自然，手腕下面还埋在灰里。角色把手缩回来，那只手也缩回去，缩进灰里，过了一会儿又慢慢伸出来，伸到刚才那个高度，掌心朝上，像在等什么。角色看着那只手，自己的手还悬在半空。参考词感：((a sunken hearth in the middle of the room, red coals, thick ash, a pot hook hanging from the beam, smoke rising)), full body, a figure kneeling at the hearth, leaning forward, both hands held over the fire, the backs of them reddened, a hand rising out of the ash, also held over the fire, fingers together, palm down, the wrist still buried, withdrawn when the own hands withdraw, coming out again a moment later, palm turned up, waiting, the own hands still hovering, Japanese folk horror, warm red glow, soot."
+  },
+  {
+    "id": "bn_j_kakejiku",
+    "name": "掛軸 · 画里多一个",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 掛軸】茶室的壁龛里挂着一幅旧挂轴，画的是几个人在廊下纳凉，天光从纸窗透进来，落在画的下半截。角色跪坐在挂轴前，膝上放着茶碗，一手托着碗底，一手扶着碗沿。画里的人数对不上，怎么数都多出一个，站在最边上，衣服的颜色很淡。画中一个人的袖子是湿的，湿了一大片，往下垂着。然后一滴水落在角色手背上，很凉；抬头看，天花板是干的，纸窗也是干的。角色把茶碗放到膝盖前面，没有喝。参考词感：((a tea room alcove with an old hanging scroll showing figures cooling off on a veranda, daylight on the lower half)), medium shot, a figure kneeling before the scroll, a tea bowl on the knees, one hand under it, the other at the rim, one figure too many in the painting, standing at the edge in pale clothes, a sleeve in the painting soaked through, water dripping from it, a drop landing on the back of the hand, cold, the ceiling dry, the paper window dry, the bowl set down un-drunk, Japanese folk horror, soft daylight, tatami."
+  },
+  {
+    "id": "bn_j_ihai",
+    "name": "位牌 · 后颈上的手",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 位牌】佛坛上一排位牌，黑漆金字，前面点着两支蜡烛，线香的烟在光里翻。角色跪坐在坛前，低着头，双手合掌，额头几乎碰到手背。一只手覆上后颈，掌心很凉，五指分开，按在后颈两侧，力道很稳，像在按着让人把头低下去，低得更深一点。合掌的手忽然放不下来，手腕僵在原处。屋里没有别的声音，只有线香烧到某一节时轻轻一响。角色保持着那个姿势，很久没有再动。参考词感：((a household altar with a row of black lacquered tablets, two candles, incense smoke turning in the light)), close-up, a figure kneeling before the altar, head bowed, palms pressed together, a hand settling on the back of the neck, palm cold, fingers spread to either side, pressing steadily, as if bowing the head lower, the joined hands unable to come down, the wrists locked in place, only the soft crack of incense burning, holding the posture without moving, Japanese folk horror, candlelight, dark wood."
+  },
+  {
+    "id": "bn_j_sotoba",
+    "name": "卒塔婆 · 递过来的一块",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 卒塔婆】墓地里的卒塔婆立成一排，木板上的字被雨洗得发白，风吹得木板互相碰撞，声音很轻很密。角色弯着腰在墓前整理供花，一手扶着水桶，一手把花枝插正。风大了一下，一块卒塔婆倒下来，落在两步外。一只手从墓碑后面伸出来，把木板拾起，递向这一边，递得很稳，停在半空等着。角色直起身，把手里的花放下，伸手接过那块木板，木板是温的，像一直被人握在手里。参考词感：((a graveyard with rows of wooden grave markers, characters washed pale by rain, wind knocking them together softly)), full body, a figure bent over a grave arranging flowers, one hand on a bucket, the other setting stems straight, one marker falling two steps away, a hand reaching from behind a headstone, picking it up, holding it out steadily, waiting in the air, straightening up, setting the flowers down, taking the board, warm as if held a long time, Japanese folk horror, overcast light, wind."
+  },
+  {
+    "id": "bn_j_kyougi",
+    "name": "経木 · 水里漂的薄片",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 経木】夜里河边，水很浅，石头露出来，河面浮着一层薄薄的经木片，白得发亮。角色蹲在水边，一手扶着岸石，一手把经木一片片放进水里，放得很轻。薄片没有顺水走，全往一个方向聚，聚成一小堆；然后水下的手把它们一片片摆正，摆得极整齐。那只手碰到角色的手腕，从下面托了一下，托得很稳，像在扶着不让滑下去。角色没有把手收回来，手指还浸在水里。参考词感：((a riverside at night, shallow water over stones, thin wooden shavings floating, pale and bright)), full body, a figure crouching at the water's edge, one hand on a rock, the other setting the shavings down gently, the shavings not drifting but gathering to one side, hands beneath the surface arranging them neatly, one of them meeting the wrist, supporting it from below, steady, the fingers still in the water, Japanese folk horror, cold night river, moonlight."
+  },
+  {
+    "id": "bn_j_fumikiri",
+    "name": "踏切 · 栏杆放下来的时候",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 踏切】乡下的铁路道口，警示灯开始闪，铃声一下一下响，栏杆慢慢往下放，铁轨在灯下泛着光。角色站在栏杆这一侧，一手扶着自行车把，一手插在口袋里，等着过。栏杆放到底，铁轨对面站着一个人，一直站着，脸朝着这一边。铃声停了，灯也灭了，可栏杆没有升起来；对面的那个人往前迈了一步，踩在铁轨上，脚步一点声音也没有。角色扶着车把的手握紧，脚没有动。参考词感：((a rural railway crossing, warning lights flashing, the bell ringing, the barrier lowering, rails shining under the lamps)), full body, a figure waiting on this side, one hand on bicycle handlebars, the other in a pocket, someone standing on the far side facing this way, the bell stopping, the lights going out, the barrier staying down, the figure stepping forward onto the rails without a sound, hands tightening on the handlebars, feet not moving, Japanese folk horror, night, cold lamp light."
+  },
+  {
+    "id": "bn_j_haisha",
+    "name": "廃病院 · 帘子后面",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 廃病院】废弃病房里只剩几张铁床，隔帘泛黄，地上碎玻璃被踩得响，走廊尽头有风灌进来。角色站在床边，一手拿着手电，一手掀着帘子的一角，光从缝里打进去。帘子另一边有明显的重量，布面往那边坠着，像有人刚在床上坐起来。一只手指从帘子缝里伸出来，勾住袖口，勾得很轻，只是不松；帘子接着动了动，布面撑起来一块，往里收了一下。角色手里的手电还举着，帘子也没有放下。参考词感：((an abandoned hospital ward, a few iron beds, yellowed privacy curtains, broken glass on the floor, wind down the corridor)), medium shot, a figure standing by the bed, a flashlight in one hand, lifting a corner of the curtain with the other, a clear weight on the other side, the cloth sagging, as if someone has just sat up, a finger slipping through the gap to hook the sleeve, light but not letting go, the curtain shifting, bulging inward, the flashlight still raised, the curtain not lowered, Japanese folk horror, cold concrete, dust."
+  },
+  {
+    "id": "bn_j_sandou",
+    "name": "参道 · 拽着衣角的手",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 参道】夜里的参道，石阶往上没入雾里，两边的石灯笼都点着，杉树高得看不到顶。角色沿着石阶往上走，一手提着灯，一手扶着栏杆。石阶数着数着多出一级，再数一遍，还是多。衣角被拽住了，很轻，拽一下，松一下，再拽一下。低头看，是一只小手，从雾里伸出来，抓在衣角上，指节发白。再抬头，两边的石灯笼全灭了，只剩手里这一盏还亮着，光的范围比刚才小了一圈。角色没有停，继续往上走，步伐比刚才慢。参考词感：((a shrine approach at night, stone steps disappearing into fog, stone lanterns lit on both sides, cedars towering)), full body, a figure climbing the steps, a lantern in one hand, the other on the railing, one step too many no matter how it is counted, a tug at the hem of the clothes, again and again, a small hand reaching out of the fog, gripping the fabric, knuckles pale, looking up to find every lantern out, only the carried one still lit, its circle of light smaller than before, walking on without stopping, slower than before, Japanese folk horror, cold fog, cedar shadow."
+  },
+  {
+    "id": "bn_j_sanbenme",
+    "name": "三番目 · 门缝下面的手指",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 三番目】旧校舍的厕所，瓷砖裂了几块，日光灯一闪一闪，水龙头在滴水。角色站在第三间隔间门前，一手扶着门板，一手垂在身侧，正犹豫要不要推。门下的缝里伸进来手指，五根，很慢地往里爬，一根一根，爬过瓷砖的接缝。然后手指一根根收回去，收得很快，门闩在门里被划开，铁片刮着木头，声音很清楚。门自己往里开了一寸，里面的灯管亮了一下，又暗了。角色扶着门的手没有松开，只是往下滑了一点。参考词感：((an old school restroom, cracked tiles, flickering fluorescent light, a dripping tap)), medium shot, a figure standing before the third stall, one hand on the panel, the other at the side, fingers sliding in under the door, five of them, crawling slowly across the tile seams, withdrawing fast, the latch scraping open from inside, the door swinging in an inch on its own, the tube flickering bright then dark, the hand slipping down the panel, Japanese folk horror, cold tile, dripping water."
+  },
+  {
+    "id": "bn_j_kura_nikai",
+    "name": "蔵の二階 · 梯子下面的一只手",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 蔵の二階】土藏二楼的木梯又窄又陡，横档磨得发亮，上面是一片黑，米糠和陈年木头的味道很重。角色爬到梯子中段，一手抓着横档，一手举着灯往上照，脚踩在下一级上，膝盖抵着梯面。脚踝被握住了，很凉，力道不重，只是不松。低头看，梯子下面什么都没有，只有黑；再往上爬一级，那只手跟着往上，握的位置也高了一级。角色把灯换到另一只手，继续往上，脚踝上的手一直没松。参考词感：((a narrow steep wooden ladder to the second floor of a storehouse, worn rungs, darkness above, smell of rice bran and old timber)), medium shot, a figure partway up the ladder, one hand on a rung, a lamp raised in the other, foot on the rung below, knee against the ladder, an ankle gripped, cold, not hard, simply not letting go, looking down at nothing but black, climbing one rung higher, the grip moving up with it, the lamp changed to the other hand, continuing upward, Japanese folk horror, dim warm light, dust."
+  },
+  {
+    "id": "bn_j_kamikiri",
+    "name": "髪切り · 半夜的剪刀声",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【日式怪谈 · 髪切り】和室里熄了灯，只有院子里的月光进来一点，头发在被褥上散开一大片。角色侧躺着，一手垫在脸下，一手放在枕边，眼睛半睁。听见剪刀声，一下，一下，很轻，剪得很慢。头发被一绺一绺拢起来，拢得很齐，接着是剪断的声音，离耳朵很近。伸手摸发梢，齐了，齐得平整。枕边落着一截头发，很长，比自己的长得多；剪刀声又响了一下，这一次，从枕头另一边传来。角色放在枕边的手，慢慢收了回来。参考词感：((a tatami room with the light off, a little moonlight from the garden, hair spread across the futon)), close-up, a figure lying on one side, one hand under the cheek, the other by the pillow, eyes half open, the soft sound of scissors, one snip at a time, very slow, hair gathered in strands, cut close to the ear, the ends coming away even, a length of hair on the pillow, far longer than the own, another snip from the other side of the pillow, the hand slowly drawn back, Japanese folk horror, cold moonlight, dark room."
+  },
+  {
+    "id": "bn_sq_lichun",
+    "name": "立春 · 卷春饼",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 立春卷春饼】二月初的厨房，窗玻璃上还结着薄霜，水汽一遇冷就化成一条条往下淌。平底锅里的薄饼鼓起来，边沿焦了一圈，案板上摊着豆芽、韭黄和一碟甜面酱。角色站在灶前，一手扶着锅柄，一手拿铲子把饼翻个面；另一个人挤在旁边，肩膀贴着肩膀，手指捏了一片豆芽先塞进嘴里，被轻轻拍了一下手背，笑着把另一片递过去。窗外有零星鞭炮声。参考词感：((an early February kitchen, thin frost on the window glass, condensation running down in lines)), medium shot, two people standing shoulder to shoulder at the stove, one holding a pan handle and a spatula, the other sneaking bean sprouts into their mouth, a hand slapped lightly on the wrist, another piece offered over, thin pancakes puffing in the pan, plates of sprouts and chives, sweet bean paste on the counter, distant firecrackers, warm indoor light, cosy everyday atmosphere."
+  },
+  {
+    "id": "bn_sq_yushui",
+    "name": "雨水 · 一把伞",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 雨水一把伞】二月底的冷雨，下了一整天还没停，路边积水映着便利店的灯。屋檐下只有一把伞，撑开也不够两个人，一个人的半边肩膀已经湿透了，外套颜色深了一块。另一个人抬手把伞往那边偏过去，自己这边立刻淋到，又被推回来，来回两次。两人贴着走，鞋子踩进水里，谁都没加快脚步。参考词感：((late February, cold rain all day, roadside puddles reflecting convenience store lights)), full body, two people walking close together under one umbrella, one shoulder soaked through, the coat darker where wet, the umbrella tilting toward the other and back again, shoes stepping into puddles, neither hurrying, narrow street, wet asphalt, neon reflections, cold blue evening, quiet intimacy."
+  },
+  {
+    "id": "bn_sq_jingzhe",
+    "name": "惊蛰 · 半夜的雷",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 惊蛰半夜的雷】三月初，第一声春雷压过屋顶，窗帘被闪光照得一亮一暗，雨点砸在空调外机上。床上两个人本来各睡一边，雷响的那一下，一个人猛地翻过来，抓住另一个人的袖子；被抓住的人没有醒透，只是把手覆上来，顺着后背慢慢拍了两下，眼睛都还闭着。雷声滚远，雨还在下，两只手没有分开。参考词感：((early March, the first spring thunder rolling over the roof, curtains lit by lightning)), medium shot, two people in bed, one rolling over at the thunderclap and grabbing a sleeve, the other half asleep with a hand laid over it, patting the back slowly, eyes still closed, rain hitting the air conditioner unit outside, dark bedroom, flash of white light, warm and safe, cosy night atmosphere."
+  },
+  {
+    "id": "bn_sq_chunfen",
+    "name": "春分 · 放风筝",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 春分放风筝】三月下旬的河堤草坪，风向乱，草被吹得一片倒一片起。风筝在地上滚了好几圈才吃上风，线绷直的那一下，拿线轴的人往后倒退着跑，另一个人举着风筝在后面追，跑得头发全贴在脸上。风筝终于升上去，两个人都仰着头，一个人腾出手把另一个歪掉的帽子扶正。参考词感：((late March, a riverside lawn, grass bending in gusts of wind)), full body, two people running to launch a kite, one backing up with a spool in hand, the other chasing with the kite held overhead, hair plastered to the face, both tilting their heads back once it climbs, one hand reaching over to straighten a crooked hat, clear spring sky, short grass, cheerful warm afternoon."
+  },
+  {
+    "id": "bn_sq_qingming",
+    "name": "清明 · 蒸青团",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 清明蒸青团】四月初的厨房，蒸锅上汽了，玻璃盖蒙着一层白雾，能看见里面一排青绿的团子。艾草的味道很重，糯米粉沾得到处都是。角色两只手都是绿的，正把一团粉压成窝；另一个人从旁边伸手，用指尖挑了一点豆沙馅塞进嘴里，被发现之后干脆又挖了一勺，笑着往后退了半步。窗外细雨，晾着的清明柳还挂着水。参考词感：((early April kitchen, steam clouding the glass lid of a steamer, a row of green rice cakes inside)), medium shot, two people at the counter, one with green dough up to both hands, pressing a ball into a hollow, the other stealing a fingertip of red bean paste and stepping back with a laugh, flour scattered across the counter, mugwort smell, fine rain outside, willow branches dripping by the window, warm domestic mood."
+  },
+  {
+    "id": "bn_sq_guyu",
+    "name": "谷雨 · 收衣服",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 谷雨收衣服】四月下旬的傍晚，雨忽然大起来，阳台上晒的衣服已经湿了一半。两个人一起往外冲，一个人抱着一大摞还没干透的衬衫，另一个人举着晾衣杆往下够最后一件，杆子太长了卡在栏杆上。衣服抱得太多，从中间滑下来两件，一个人弯腰去捡，另一个人把衣架直接套在对方脖子上腾出手来。阳台地上一片水。参考词感：((late April evening, sudden heavy rain, clothes on the balcony already half wet)), full body, two people rushing out onto a balcony, one arms full of damp shirts, the other reaching up with a laundry pole stuck against the railing, laundry slipping and falling, one bending to pick it up, a hanger hung around the other's neck to free a hand, wet floor, rain streaking down, hurried and warm, everyday chaos."
+  },
+  {
+    "id": "bn_sq_lixia",
+    "name": "立夏 · 铺凉席",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 立夏铺凉席】五月初，房间里已经有点闷，电扇开到二档，吹得窗帘一鼓一鼓。竹席刚从柜子里拿出来，卷成一大筒，散着一股放久的味道。两个人跪在地板上把席子拉开，一个人抓着这一头往后退，另一个蹲在前面把卷边压平，压到一半席子弹回去，把蹲着的那个半个人吞进去，另一个笑得撑不住，跪坐在席子上。参考词感：((early May, a stuffy room, an electric fan on the second setting moving the curtains)), medium shot, two people kneeling on the floor unrolling a bamboo mat, one pulling an end back, the other crouching to flatten the curled edge, the mat springing back and half swallowing the one crouching, laughter, sitting back on the mat, pale daylight through the window, warm and relaxed."
+  },
+  {
+    "id": "bn_sq_xiaoman",
+    "name": "小满 · 半个西瓜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 小满半个西瓜】五月下旬，天刚开始真正热起来，傍晚的风还是温的。半个西瓜放在阳台地上，两个人干脆也坐在地上，背靠着墙，一人一把勺子。中间那一块最甜的被人从边上绕过去挖走了，另一个发现了，把勺子举起来比划了一下，最后还是把挖到的那一块递过去。汁水顺着手指往下流到手肘，滴在腿上。参考词感：((late May evening, first real heat, warm breeze)), full body, two people sitting on a balcony floor with backs against the wall, half a watermelon between them, one spoon each, the sweetest centre scooped out from around the edge, a spoon raised in protest, the scooped piece handed over anyway, juice running down the fingers to the elbow, drips on the legs, dusk light, lazy summer warmth."
+  },
+  {
+    "id": "bn_sq_mangzhong",
+    "name": "芒种 · 被子淋雨",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 芒种被子淋雨】六月初的梅雨天，太阳刚出来一会儿就把被子晒上了天台，转眼乌云压过来，雨点砸下来又急又大。两个人抬着一床被子往楼下跑，被子太大，前面的人看不见路，后面的人被被子盖住半个头，一边跑一边喊。冲进楼道的时候两个人都湿了，被子也湿了，只能一起站在楼道口看着外面的雨，笑到说不出话。参考词感：((early June, plum rain season, brief sun then fast dark clouds and heavy rain)), full body, two people carrying a large quilt down from a rooftop, the one in front unable to see over it, the one behind half covered by the quilt, running and shouting, soaked through at the stairwell entrance, standing there watching the rain and laughing, wet hair, grey sky, humid air, warm everyday comedy."
+  },
+  {
+    "id": "bn_sq_xiazhi",
+    "name": "夏至 · 阳台凉面",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 夏至阳台凉面】六月下旬，白天长得不像话，晚上八点天还亮着。阳台上支了张小桌，两碗凉面，黄瓜丝堆得高高的，风扇对着吹，碗里的水珠一直在滑。两个人各坐一边，脚在桌子底下碰着，一个人把碗里的花生挑到另一个碗里，另一个人的筷子正好伸过来，两只筷子在空中撞了一下。楼下的蝉还在叫。参考词感：((late June, daylight still bright at eight in the evening, a small table on a balcony)), medium shot, two people seated across from each other, two bowls of cold noodles topped with shredded cucumber, a fan blowing toward them, condensation on the bowls, feet touching under the table, peanuts picked out and dropped into the other bowl, chopsticks meeting in the air, cicadas below, long summer light, unhurried and content."
+  },
+  {
+    "id": "bn_sq_xiaoshu",
+    "name": "小暑 · 一把扇子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 小暑一把扇子】七月初，晚上停电，空调和风扇一起停了，房间里闷得像蒸笼。两个人躺在凉席上，谁也没穿外套，一个仰着，一个侧过去躺着。侧着的那个手里拿着一把旧蒲扇，一下一下往另一个那边扇，扇到自己这边就停一下，扇得手酸了换一只手。窗外有其他楼的灯还亮着，远远有人在楼下乘凉说话。参考词感：((early July, power outage at night, air conditioning and fan both off, a stifling room)), medium shot, two people lying on a bamboo mat, one on the back, one turned on the side fanning with an old palm-leaf fan, pausing over their own side, switching hands when the arm tires, distant lit windows, voices of neighbours cooling off downstairs, dim warm darkness, quiet tenderness."
+  },
+  {
+    "id": "bn_sq_dashu",
+    "name": "大暑 · 天桥下避雨",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 大暑天桥下避雨】七月下旬的午后，太阳还毒着，雷阵雨说下就下，雨点砸在地上冒白气。天桥底下挤了一排人，两个人站在最边上，一个人手里举着刚买的雪糕，已经化了一半，纸上一片黏，赶紧分给另一个；另一个两只手都用来挡雨，就直接低头咬了一口。雨帘子一样从桥沿挂下来，外面的柏油路蒸得发亮。参考词感：((late July afternoon, sun still fierce, sudden thunderstorm, steam rising off the pavement)), full body, two people standing at the edge of an underpass shelter, one holding a half-melted ice cream bar, the wrapper sticky, offering it over, the other with both hands busy blocking the rain and leaning in to take a bite, sheets of rain pouring off the overpass edge, shining wet asphalt outside, humid grey light, small shared moment."
+  },
+  {
+    "id": "bn_sq_liqiu",
+    "name": "立秋 · 第一次开窗",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气 · 立秋第一次开窗】八月初，立秋那天晚上风忽然变了味道，不再黏在皮肤上。飘窗被推开了，窗帘被风吹得往里鼓。两个人坐在飘窗上，一个人的腿搭在另一个人的腿上，各自捧着一杯温的东西。风一阵一阵进来，吹得人眯了一下眼；说话的声音也慢下来，谁都没有急着说什么。楼下有人在遛狗，链子响。参考词感：((early August, the first cool breeze of autumn, window pushed open, curtains billowing inward)), medium shot, two people sitting on a window seat, one leg resting across the other's lap, each holding a warm drink, eyes narrowing in the breeze, voices slowing down, a dog's leash jingling below, blue evening light, relaxed and comfortable."
+  },
+  {
+    "id": "bn_sq_chushu",
+    "name": "处暑 · 天台看飞机",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 处暑天台看飞机】八月下旬，晚上终于凉了，天台的水泥地还留着一整天的余温。两个人躺在上面，中间放着两罐汽水，罐身全是水珠。一架飞机很低地划过，红灯一闪一闪，一个人抬手指了指，另一个人顺着看过去，手指还举着没放下。天上星星不多，风把晾着的床单吹得贴着栏杆响。参考词感：((late August night, finally cool, rooftop concrete still warm from the day)), full body, two people lying on a rooftop with drink cans between them, condensation on the cans, a low plane crossing with a blinking red light, one pointing up, the other following the finger, the hand still raised, few stars, a drying sheet flapping on the railing, city glow, gentle night atmosphere."
+  },
+  {
+    "id": "bn_sq_bailu",
+    "name": "白露 · 后座抱紧",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 白露后座抱紧】九月初的清晨，早晚已经有了凉意，骑车经过的路面上有一层薄薄的露水，轮胎压过去会带起细小的水珠。前面的人穿着外套，后面的人还没换季，只穿了一件单衣，被风一吹就往前面靠；前面的人空出一只手，把后座那个人环在腰上的手臂按了按，让它贴得更实一点。路边的草叶全是白的。参考词感：((early September morning, a thin layer of dew on the road, cool air)), full body, two people on a bicycle, the rider in a jacket, the passenger in a thin shirt leaning forward against the wind, the rider freeing a hand to press the arms wrapped around the waist, dew white on the grass by the road, quiet street, morning light, windblown, warm and dependable."
+  },
+  {
+    "id": "bn_sq_qiufen",
+    "name": "秋分 · 摇桂花",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 秋分摇桂花】九月下旬的小区院子，桂花开得很满，风一过就落下一层。两个人站在树下，一个人踮着脚去够最低的那根枝条，够到了就轻轻摇，花瓣落在头发上、肩膀上；另一个人两手撑开衣摆接着，接到一半手酸了，干脆把衣摆往上一兜，兜了满满一下。回去的路上谁身上都是香的。参考词感：((late September, a residential courtyard, osmanthus in full bloom)), full body, two people standing under the tree, one on tiptoe pulling down a low branch and shaking it gently, blossoms on the hair and shoulders, the other holding out the front of their shirt to catch them, arms tiring, gathering a shirtful, sweet fragrance everywhere, golden afternoon light, fallen petals on the ground, warm and idyllic."
+  },
+  {
+    "id": "bn_sq_hanlu",
+    "name": "寒露 · 同一条围巾",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【二十四节气 · 寒露同一条围巾】十月初的晚上，露水已经很凉，路面上泛着一层湿光。两个人出门时只带了一条围巾，一个人先把围巾在自己脖子上绕了一圈，剩下的那一截递过去，让另一个也绕上；两个人被这条围巾牵着，只能贴得很近走，走一步撞一下肩膀。说完一句什么，两个人都停下来笑，围巾还连着。参考词感：((early October night, cold dew, wet shine on the pavement)), medium shot, two people sharing one scarf, wound once around one neck and the loose end handed over to wind around the other, kept close together by it, bumping shoulders with each step, stopping to laugh, the scarf still connecting them, streetlight glow, cold breath, warm closeness."
+  },
+  {
+    "id": "bn_sq_shuangjiang",
+    "name": "霜降 · 刮车窗的霜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 霜降刮车窗的霜】十月下旬的清晨，车窗上结了一层白霜，从里面看出去什么也看不见。两个人一起动手，一个人用刮板从中间往外推，推出来的地方立刻又蒙上一层白气；另一个人干脆用袖口在旁边擦，擦出一小块圆的，往里看，正好对上里面看着外面的自己，两个人都愣了一下然后笑了。车里暖气开着，玻璃上全是哈气。参考词感：((late October early morning, white frost on the car windows)), medium shot, two people scraping the windscreen, one pushing a scraper outward from the centre, the cleared patch fogging up again at once, the other wiping with a sleeve and making a small round window, a face looking back from the other side, both startled then laughing, heater running, breath fogging the glass, cold grey morning light, playful warmth."
+  },
+  {
+    "id": "bn_sq_lidong",
+    "name": "立冬 · 包饺子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 立冬包饺子】十一月初，暖气还没来，屋里要靠一件厚外套撑着。桌上撒了一层面粉，一个人擀皮，擀面杖滚得飞快，皮一片片飞出来；另一个人负责包，捏得歪歪扭扭，摆在盖帘上跟旁边那一排整齐的差得很远。擀皮的抽空伸手在包饺子那个人的鼻尖上抹了一下，鼻尖立刻白了一块，被追着打了半桌面粉。参考词感：((early November, heating not on yet, thick coats indoors)), medium shot, two people at a floured table, one rolling wrappers fast with a pin, the other folding crooked dumplings in a row next to a neat line, a fingertip dabbed on a nose leaving a white mark, a chase around the table, flour everywhere, cold room, warm kitchen light, festive everyday mood."
+  },
+  {
+    "id": "bn_sq_xiaoxue",
+    "name": "小雪 · 初雪戴上围巾",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 小雪初雪戴上围巾】十一月下旬，第一场雪刚下来，落在地上就化了，只在车顶和树杈上留了一点白。两个人走在路上，一个人停下来伸手接雪，手心一凉，什么都没接到；另一个人趁这时候把围巾解下来，从后面绕到对方脖子上，绕了两圈，把末端往里塞好。接雪的那个人手还举着，回头看了一眼，没有把围巾拿下来。参考词感：((late November, first snow of the year melting on the ground, a little white on car roofs and branches)), full body, two people walking, one stopping with a hand out to catch snowflakes and catching nothing, the other unwinding a scarf and looping it around from behind, tucking the end in, the hand still raised, glancing back without taking the scarf off, grey sky, wet street, cold breath, tender and quiet."
+  },
+  {
+    "id": "bn_sq_daxue",
+    "name": "大雪 · 一条毯子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气 · 大雪一条毯子】十二月初，外面雪下得很大，窗户上一层雾，玻璃边上结了细小的冰花。屋里暖气开得很足，两个人挤在沙发上，一条毯子只够盖住两个人的腿，谁也没去拿第二条。一个人靠着扶手，另一个人半躺着，头搁在对方肩上，手里的遥控器快要掉了。电视的光在两个人脸上慢慢变色。参考词感：((early December, heavy snow outside, fog on the window, small ice flowers at the edges)), medium shot, two people squeezed onto a sofa under one blanket covering only their legs, one against the armrest, the other half reclining with a head on a shoulder, a remote about to slip from a hand, television light shifting across both faces, warm indoor glow, cosy winter evening."
+  },
+  {
+    "id": "bn_sq_dongzhi",
+    "name": "冬至 · 锅边的热气",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气 · 冬至锅边的热气】十二月下旬，一年里夜最长的一天，厨房的窗早就黑透了。锅里水滚着，一排饺子在翻。一个人站在灶前拿漏勺，另一个人搬了个小凳子坐在旁边等，手里已经捏着筷子。第一只饺子被捞起来，先吹了两下，递到等着的那个人嘴边；对方被烫得直吸气，还是咬了一半，剩下半个又被塞回漏勺里。窗玻璃上的水汽越来越厚。参考词感：((late December, the longest night of the year, kitchen window black outside)), medium shot, two people by the stove, one holding a slotted spoon over boiling dumplings, the other sitting on a small stool waiting with chopsticks ready, the first dumpling lifted, blown on twice, held up to the waiting mouth, a sharp intake of breath at the heat, half bitten, the rest returned to the spoon, steam thickening on the window, warm winter night."
+  },
+  {
+    "id": "bn_sq_xiaohan",
+    "name": "小寒 · 赖在被窝里",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "prompt": "【二十四节气 · 小寒赖在被窝里】一月初的早上，窗外天还灰着，闹钟响过一次被按掉了。被子被拉得很高，只露出两个头顶。一个人已经坐起身一半，被从后面搂住腰又给拽了回去，重新躺平。房间冷，被子外面能看见呼出的白气；被子里是暖的，脚在被子里互相找着对方的位置。参考词感：((early January morning, grey sky outside, alarm already silenced once)), medium shot, two people under a high-pulled quilt with only the tops of their heads showing, one half sitting up and pulled back down by arms around the waist, lying flat again, white breath visible outside the blanket, cold room, warmth underneath, feet finding each other, soft dim light, lazy and affectionate."
+  },
+  {
+    "id": "bn_sq_dahan",
+    "name": "大寒 · 扶着凳子贴春联",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "prompt": "【二十四节气 · 大寒扶着凳子贴春联】一月下旬，一年里最冷的时候，门口的风刮得手都僵了，呼出的气一团一团。一个人踩在小凳子上，举着春联的一头对位置，手指冻得发红；另一个人站在下面扶着凳子，仰着头看高低，一边看一边说再往左一点。贴好之后从凳子上下来，两个人退到台阶下面看，谁也没说话，就那么看了一会儿。参考词感：((late January, the coldest days of the year, wind at the doorway, hands stiff with cold)), full body, two people at a doorway, one standing on a small stool holding up a spring couplet to check the height, fingers red with cold, the other steadying the stool below and looking up, calling for a little more to the left, stepping down, both standing back on the steps to look at it in silence, visible breath, red paper, cold clear light, warm and ceremonial."
+  },
+  {
+    "id": "bn_au_kid_nap",
+    "name": "幼儿园 · 午睡的小床",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【AU 变身 · 幼儿园午睡的小床】午睡室的地板上铺着一排小床，窗帘拉了一半，光斜斜地落在地上。所有人都变成了小孩子，被子只盖到胸口，手露在外面。有人早就睡熟了，被子被踢到脚边；有人睁着眼睛看天花板；还有人偷偷把手伸到隔壁床上戳了一下，被戳的那个翻身躲开。保育老师走进来的时候，所有眼睛一起闭上。参考词感：daycare nap room, a row of small beds on the floor, curtains half drawn, child, children, blanket only up to the chest, small hands outside the blanket, one blanket kicked to the foot of the bed, some asleep, some staring at the ceiling, poking the next bed quietly, one rolling away, all eyes shutting at once as the teacher walks in, soft slanting light, wooden floor."
+  },
+  {
+    "id": "bn_au_kid_puddle",
+    "name": "雨后 · 水洼与雨靴",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【AU 变身 · 雨后的水洼与雨靴】雨刚停，巷子里的积水还没退，一整个天空都在水面上。所有人都变成了小孩子，雨靴比脚大一号，踩下去格外响。有人蹲在边上看了很久，看云在倒影里慢慢移动；有人已经一脚踩进去了，水花溅了一裤腿；还有人举着伞在旁边数，数到第几个水坑才是最大的那个。参考词感：puddles in a narrow alley just after rain, the sky reflected in the water, child, children, rain boots a size too big, loud steps, crouching at the edge watching clouds drift in the reflection, one already stomping into it, muddy splashes on the trousers, someone counting the puddles with an umbrella, overcast soft light, wet stone ground."
+  },
+  {
+    "id": "bn_au_kid_box_castle",
+    "name": "纸箱城堡 · 客厅",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【AU 变身 · 纸箱城堡的客厅】搬家剩下的纸箱全被拆开、叠起来、用胶带粘在一起，客厅中间立起一座歪歪扭扭的城堡。所有人都变成了小孩子，整个人能钻进箱子里，只露出头和手。一个负责画门，一个负责守门，还有一个非要住在最高那一层，箱子晃了两下才勉强稳住。晚饭的香味从厨房飘过来的时候，没有一个肯出来。参考词感：living room with moving boxes unfolded, stacked, taped together, a lopsided cardboard castle in the middle, child, children, small enough to fit inside a box, only heads and hands visible, one drawing a door, one guarding it, one insisting on the top floor, the box wobbling before it settles, kitchen smells drifting in, nobody willing to come out."
+  },
+  {
+    "id": "bn_au_kid_kite",
+    "name": "河堤 · 第一次放风筝",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【AU 变身 · 河堤上第一次放风筝】河堤上的风很大，草被吹得一层层倒下去。所有人都变成了小孩子，腿短，跑起来摇摇晃晃。风筝一开始总是栽下来，栽了七八次才终于吃上风，线在手里绷紧的那一刻，人愣住不敢动，连呼吸都放轻了，生怕它又掉下来。旁边几个人一起仰着头往后倒退，退到差点坐进草里。参考词感：river embankment, strong wind, grass bending in waves, child, children, short legs, running unsteadily, the kite falling again and again, catching the wind on the eighth try, the line going taut in small hands, frozen still, holding the breath, tilting heads back together, stepping backward, nearly sitting down in the grass, late afternoon sky."
+  },
+  {
+    "id": "bn_au_kid_hideout",
+    "name": "树下的秘密基地",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 树下的秘密基地】树根之间刚好凹进去一块，铺上一块旧毯子就是基地了。所有人都变成了小孩子，挤在里面，膝盖顶着膝盖。入口挂着一块纸板，上面歪歪扭扭写着「不许大人进来」。有人带了半包饼干，有人带了一只手电，光打在下巴上照着讲故事，讲到一半自己先被吓到，全部人一起往树根更深处缩。参考词感：a hollow between tree roots, an old blanket laid inside, child, children, squeezed in knee to knee, a piece of cardboard sign hanging at the entrance, crooked letters, half a packet of biscuits, a small flashlight held under the chin while telling a story, getting scared by the own story halfway, all shrinking deeper between the roots, dappled sunlight through leaves."
+  },
+  {
+    "id": "bn_au_kid_kitten",
+    "name": "捡到的小猫 · 纸箱窝",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 捡到的小猫与纸箱窝】纸箱里垫了旧毛巾，小猫缩成一团，只有耳朵在动。所有人都变成了小孩子，围着箱子蹲成一圈，下巴搁在箱子边沿上，一动不动地看。有人把牛奶倒在瓶盖里推过去，有人伸出一根手指试探，被舔了一下立刻缩回来，又慢慢伸回去。谁都不肯先走。参考词感：cardboard box lined with an old towel, a small kitten curled up, only the ears moving, child, children, crouching in a circle around the box, chins resting on the rim, perfectly still, milk poured into a bottle cap and pushed closer, one finger held out to test, licked and pulled back, then offered again slowly, nobody willing to leave first, warm indoor light."
+  },
+  {
+    "id": "bn_au_kid_birthday",
+    "name": "生日 · 蜡烛熄掉那一刻",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 生日蜡烛熄掉那一刻】蛋糕上的蜡烛插得歪歪扭扭，火苗被呼吸吹得一跳一跳。所有人都变成了小孩子，围在桌边，椅子不够高，干脆跪在椅子上，肚子压在桌沿。灯被关掉了，只剩那几簇小火光在眼睛里晃。许愿的时候有人偷偷睁开一只眼看别人，吹的那一下用尽了全身的力气，烟散开之后大家一起鼓掌。参考词感：birthday cake with candles stuck in crooked, flames flickering with each breath, child, children, gathered around the table, kneeling on chairs, bellies against the table edge, lights off, only small flames reflected in the eyes, one eye opened secretly while wishing, blowing with the whole body, smoke drifting, everyone clapping, indoor evening."
+  },
+  {
+    "id": "bn_au_kid_sportsday",
+    "name": "运动会 · 接力棒",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 运动会的接力棒】操场上白线画得笔直，看台上坐满了家长。所有人都变成了小孩子，运动服长到膝盖，号码布别得歪歪扭扭。接力棒递到手心的那一刻，班里的喊声一下子盖过了一切；跑起来的时候脸绷得紧紧的，头发全被风吹到后面，冲过终点还在往前跑了几步才停住，喘着气回头看。参考词感：school sports day, white lines painted straight on the field, parents filling the stands, child, children, sportswear down to the knees, crooked number bibs, the relay baton handed into a palm, the class chanting drowning everything out, sprinting with a strained face, hair blown back, still running a few steps past the finish line, turning around breathless, bright open sky."
+  },
+  {
+    "id": "bn_au_kid_bicycle",
+    "name": "学骑车 · 扶着后座",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 学骑车扶着后座】自行车对现在的人来说太高了，脚只能勉强够到踏板。所有人都变成了小孩子，一开始歪歪扭扭，车把一直在抖。扶着后座的手在某个时刻悄悄松开了，骑车的人没发现，一直往前骑，骑出去好远才回头，回头的一瞬间先是愣住，然后笑到差点摔下来。膝盖上贴着两块创可贴。参考词感：a bicycle too tall for the rider, feet barely reaching the pedals, child, children, wobbling at first, the handlebars shaking, a hand quietly letting go of the seat, riding on without noticing, looking back from far away, freezing for a second then laughing, nearly falling over, plasters on both knees, quiet street, afternoon."
+  },
+  {
+    "id": "bn_au_kid_blackout",
+    "name": "停电的夜 · 手电与被炉",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 停电的夜与手电】整栋楼都黑了，只有窗外远处的窗口还亮着几个。所有人都变成了小孩子，挤在同一个被炉里，膝盖顶着膝盖。手电筒的光在墙上游来游去，照出一只手的影子变成兔子，再变成狼；讲到一半电忽然来了，灯亮起来，所有人同时眯起眼睛，然后一起说等一下，还想再黑一会儿。参考词感：whole building blacked out, a few distant windows still lit, child, children, squeezed into one kotatsu, knees pressed together, flashlight beam wandering across the wall, a hand shadow shaped into a rabbit, then a wolf, the power coming back mid-story, everyone squinting at once, asking to stay dark a little longer, indoor night."
+  },
+  {
+    "id": "bn_au_kid_library",
+    "name": "图书馆 · 书架之间",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 图书馆的书架之间】儿童区的书架比人还高，中间留出一条窄窄的过道。所有人都变成了小孩子，抱着比自己还大的绘本坐在地板上，背靠着书架。有人读得皱起眉头，有人把书举起来挡住脸偷偷打哈欠，还有人已经睡着了，书盖在胸口一起一伏。管理员推着车过来，一群人立刻坐直。参考词感：children's section of a library, shelves taller than the readers, a narrow aisle between them, child, children, sitting on the floor with picture books bigger than themselves, backs against the shelf, one frowning at a page, one hiding a yawn behind a book, one already asleep with the book rising and falling on the chest, sitting up straight when the trolley comes by, quiet, soft daylight."
+  },
+  {
+    "id": "bn_au_kid_bubbles",
+    "name": "追泡泡 · 院子里",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 院子里追泡泡】肥皂水在塑料圈上晃出一层彩色的膜，一吹就是一串泡泡。所有人都变成了小孩子，短腿在院子里乱跑，手伸得高高的去够那些漂得最远的。泡泡一碰就破，破了就再追下一个；有人踩到地上的水滑了一下，坐在地上也不哭，只顾着笑。阳光把每个泡泡都照出一圈彩虹。参考词感：soap film shimmering on a plastic wand, a stream of bubbles drifting up, child, children, short legs running across a courtyard, hands stretched high for the ones drifting farthest, bubbles bursting at a touch, chasing the next one, one slipping on the wet ground, sitting down and laughing instead of crying, a rainbow ring in every bubble, sunny afternoon."
+  },
+  {
+    "id": "bn_au_kid_thunder",
+    "name": "打雷的夜 · 被子里",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 打雷的夜与被子里】雷声隔着屋顶滚过来的时候，窗帘被闪光照得一亮一暗。所有人都变成了小孩子，被子被拉到头顶，缩成一团，只留一条缝透气。每一次雷响，被子里就集体一抖；有人小声数着闪电到雷声之间隔了几秒，数得越大声越不发抖。数到后来真的困了，被子里慢慢没了声音，只剩呼吸。参考词感：thunder rolling over the roof, curtains flashing bright then dark, child, children, blanket pulled over the heads, curled up small, one gap left for air, the whole huddle flinching at every crack, someone counting the seconds between lightning and thunder, louder as the voice shakes less, falling asleep mid-count, only breathing left under the blanket, stormy night."
+  },
+  {
+    "id": "bn_au_kid_sandbox",
+    "name": "沙坑 · 水桶与铲子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 沙坑里的水桶与铲子】沙坑里的沙被翻得又松又软，倒上一点水就能捏出形状。所有人都变成了小孩子，蹲成一圈，裤子膝盖全都脏了。有人在堆一座塔，塔塌了三次，第四次终于立住了；有人负责运水，一趟一趟跑，桶里的水洒了一路；还有人什么都不做，只是用手把沙一捧一捧地扬起来，看它落回去。参考词感：a sandbox dug up loose and soft, a little water making it hold shape, child, children, crouching in a circle, knees of the trousers all dirty, one building a tower that collapses three times, standing on the fourth try, one carrying water back and forth, spilling a trail across the ground, one just scooping sand up and letting it fall back, playground, late afternoon light."
+  },
+  {
+    "id": "bn_au_kid_firstday",
+    "name": "开学第一天 · 新书包",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 开学第一天的新书包】新书包比后背还宽，背上去整个人往后仰了一下。所有人都变成了小孩子，站在校门口，鞋是新的，袜子是新的，连名字牌都还带着硬纸的味道。有人一直在摸书包带子，有人反复确认水壶在不在，有人已经走进去了又跑回来，说要再说一次再见。上课铃响的时候，所有人才终于一起往里跑。参考词感：a new schoolbag wider than the back it hangs on, leaning backward under its weight, child, children, standing at the school gate, new shoes, new socks, name tags still smelling of card, one touching the strap over and over, one checking the water bottle again, one running back out to say goodbye once more, all running in together at the bell, morning light."
+  },
+  {
+    "id": "bn_au_kid_hideseek",
+    "name": "捉迷藏 · 数到十",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 捉迷藏数到十】数的人背对着墙,额头抵着手背，声音拖得很长。所有人都变成了小孩子，四散去找地方：有人钻进晾着的床单后面，露着一双鞋；有人躲到门后，门缝里透出半个影子；还有人慌不择路躲进了同一个地方，两个人挤在一起互相比手势。数到十的时候，院子里安静得能听见风吹床单的声音。参考词感：someone facing the wall with a forehead on the back of the hands, counting slowly, child, children, scattering to hide, one behind hanging bedsheets with shoes still showing, one behind a door with a shadow in the gap, two squeezing into the same hiding place and gesturing at each other, the yard going quiet at ten, sheets flapping in the wind, daytime."
+  },
+  {
+    "id": "bn_au_kid_tooth",
+    "name": "掉牙 · 对着镜子",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 掉牙对着镜子】那颗牙已经摇了好几天，吃饭都要避开那一边。所有人都变成了小孩子，站在洗手台前的小凳子上，仰着头对着镜子张着嘴，用舌尖一遍遍去顶那颗牙，顶得它越摇越厉害。终于掉下来的那一刻先是吓了一跳，然后对着镜子里那个豁了一个口的自己笑起来，笑到自己也觉得好笑。参考词感：a milk tooth loose for days, chewing carefully on one side, child, children, standing on a small stool at the bathroom sink, head tilted back at the mirror, mouth open, tongue pushing at the tooth again and again, loosening it further, startled when it finally comes out, then laughing at the gap in the mirror, laughing at the laughing, bathroom light."
+  },
+  {
+    "id": "bn_au_kid_icecream",
+    "name": "冰淇淋车 · 手里的硬币",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 冰淇淋车与硬币】那首熟悉的曲子从巷口传过来，声音越来越近。所有人都变成了小孩子，攥着硬币跑出去，硬币在手心里捂得发热。车前排起短短的队，每个人都踮着脚往窗口里看，看那勺冰淇淋怎么卷成一圈一圈。拿到手的那一刻先不咬，先举起来给别人看，然后才小心地舔第一口，舔完眯起眼睛。参考词感：a familiar tune drifting from the end of the alley, getting closer, child, children, running out with coins, coins warmed in the palms, a short queue in front of the truck, standing on tiptoes to look into the window, watching the ice cream curl into a spiral, holding it up to show the others before taking a bite, a careful first lick, eyes narrowing, summer street."
+  },
+  {
+    "id": "bn_au_kid_picnic",
+    "name": "野餐 · 三明治与蚂蚁",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 野餐的三明治与蚂蚁】格纹布铺在草地上，篮子里装了三明治和一整盒草莓。所有人都变成了小孩子，坐得歪歪斜斜，一边吃一边看蚂蚁排着队爬上布角。有人把面包屑捏碎了放在旁边，认真地看着它们搬走；有人怕虫子，把脚收到布中间；有人干脆躺下来，看云从树叶的缝隙里过去。参考词感：a checked blanket spread on the grass, a basket of sandwiches and a whole box of strawberries, child, children, sitting askew, watching ants climb the corner of the blanket, breadcrumbs crumbled and set aside, watching them carried away, one pulling both feet up to the middle, one lying flat and watching clouds pass through the gaps in the leaves, spring afternoon."
+  },
+  {
+    "id": "bn_au_kid_snowman",
+    "name": "雪天 · 院子里堆的雪人",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "prompt": "【AU 变身 · 院子里的雪人】雪下了一整夜，院子里的雪厚到能陷进小腿。所有人都变成了小孩子，手套很快就湿透了，指尖冻得发红也不肯进屋。雪球一开始滚得很慢，滚到后来推都推不动；头和身体接上去的时候塌了一次，重新抬上去才稳住。最后把围巾解下来给它，所有人都往后退了两步，看它到底像不像。参考词感：snow fallen all night, deep enough to sink in past the ankles, child, children, gloves soaked through, fingertips red and still refusing to go inside, a snowball rolling slowly then too heavy to push, the head collapsing once when set on, lifted back into place, a scarf unwound and given to it, everyone stepping back to judge whether it looks right, snowy yard, winter daylight."
   }
 ] satisfies BonusPreset[];

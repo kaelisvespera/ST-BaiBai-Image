@@ -1,10 +1,14 @@
 import { expect, it } from 'vitest';
 import {
   applyBonusBackupImport,
+  batchSetBonusPresetsEnabled,
   bonusSettingsDefaults,
+  createCustomBonusCategory,
+  getBonusRandomPool,
   listAllBonusPresets,
   listBonusBackupEntries,
   loadBonusPresetPack,
+  moveBonusPresetsToCategory,
   normalizeBonusSettings,
   parseBonusBackupLibrary,
   rollBonusPresets,
@@ -28,9 +32,9 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   await Promise.all([loadBonusPresetPack(), loadBonusPresetPack()]);
   const { default: pack } = await import('./bonusPresetPack');
   expect(pack.map(row => row.id)).toEqual(bonusPresetPackIds);
-  expect(new Set(bonusPresetPackIds).size).toBe(400);
+  expect(new Set(bonusPresetPackIds).size).toBe(618);
   const baseRows = listAllBonusPresets(defaults);
-  expect(baseRows).toHaveLength(425);
+  expect(baseRows).toHaveLength(643);
   const base = new Map(baseRows.map(row => [row.id, row]));
   for (const row of pack) expect(base.get(row.id)).toEqual({ ...row, builtin: true });
   const personalized = listAllBonusPresets(cfg);
@@ -54,9 +58,9 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
     version: 1, settings: { mode: 'always', customPresets: [{ ...photo, prompt: 'personalized photo prompt' }] },
   }));
   const { next, summary } = applyBonusBackupImport(defaults, legacy);
-  expect(summary).toEqual({ added: 0, overwritten: 1, skipped: 0 });
+  expect(summary).toMatchObject({ added: 0, overwritten: 1, skipped: 0 });
   expect(next.mode).toBe('off');
-  expect(listAllBonusPresets(next)).toHaveLength(425);
+  expect(listAllBonusPresets(next)).toHaveLength(643);
   expect(listAllBonusPresets(next).find(row => row.id === photo.id)?.prompt).toBe('personalized photo prompt');
 
   const renamed = applyBonusBackupImport(next, {
@@ -69,4 +73,14 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   const copied = applyBonusBackupImport(renamed, backup, { duplicateStrategy: 'copy' }).next;
   expect(copied.customPresets.map(row => row.name)).toEqual(['我的生活照', `${photo.name} 副本`]);
   expect(copied.customPresets[1]?.prompt).toBe(photo.prompt);
+
+  const organized = bonusSettingsDefaults();
+  const category = createCustomBonusCategory(organized, { name: '测试合集', baseCategory: 'nsfw', isNsfw: true });
+  expect(moveBonusPresetsToCategory(organized, new Set([photo.id]), category.id)).toBe(1);
+  expect(getBonusRandomPool(organized, category.id).map(row => row.id)).toEqual([photo.id]);
+  expect(getBonusRandomPool(organized).some(row => row.id === photo.id)).toBe(false);
+  expect(batchSetBonusPresetsEnabled(organized, new Set([photo.id]), false)).toBe(1);
+  expect(rollBonusPresets(organized, 1, { category: category.id })).toEqual([]);
+  organized.disabledCategories = ['editorial', 'daily', 'au', 'nsfw', category.id];
+  expect(rollBonusPresets(organized, 3)).toEqual([]);
 });

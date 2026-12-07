@@ -66,6 +66,9 @@ const selectedKeys = ref<Set<string>>(new Set());
 const importMode = ref<BackupModalImportMode>('merge');
 const duplicateStrategy = ref<BackupModalDupStrategy>('overwrite');
 const activeFilter = ref<string>('all');
+const search = ref('');
+const page = ref(0);
+const pageSize = 32;
 
 watch(
   () => [props.open, props.items] as const,
@@ -75,6 +78,8 @@ watch(
     for (const item of list) {
       if (item.defaultChecked !== false) next.add(item.key);
     }
+    search.value = '';
+    page.value = 0;
     selectedKeys.value = next;
     importMode.value = 'merge';
     duplicateStrategy.value = 'overwrite';
@@ -84,11 +89,18 @@ watch(
 );
 
 const visibleItems = computed(() => {
-  if (!props.filterTabs.length || activeFilter.value === 'all') return props.items;
-  return props.items.filter(item => Array.isArray(item.group)
-    ? item.group.includes(activeFilter.value)
-    : item.group === activeFilter.value);
+  const q = search.value.trim().toLocaleLowerCase();
+  return props.items.filter(item => {
+    if (props.filterTabs.length && activeFilter.value !== 'all') {
+      const groups = Array.isArray(item.group) ? item.group : [item.group];
+      if (!groups.includes(activeFilter.value)) return false;
+    }
+    return !q || item.name.toLocaleLowerCase().includes(q);
+  });
 });
+const pageCount = computed(() => Math.max(1, Math.ceil(visibleItems.value.length / pageSize)));
+const pageItems = computed(() => visibleItems.value.slice(page.value * pageSize, (page.value + 1) * pageSize));
+watch([search, activeFilter], () => { page.value = 0; });
 
 const selectedCount = computed(() => selectedKeys.value.size);
 
@@ -218,6 +230,7 @@ function submit(): void {
         </div>
       </div>
 
+      <slot name="extra-options" />
       <!-- 可选分组快捷筛选 -->
       <div v-if="filterTabs.length > 1" class="bsm-tabs">
         <button
@@ -234,6 +247,7 @@ function submit(): void {
         </button>
       </div>
 
+      <input v-if="items.length > 8" v-model="search" type="search" class="bbi-input" aria-label="搜索词条名称" placeholder="搜索名称" :disabled="busy" />
       <!-- 清单工具栏 -->
       <div class="bsm-bar">
         <span class="bsm-count">已选 {{ selectedCount }} / {{ items.length }} 项</span>
@@ -249,7 +263,7 @@ function submit(): void {
       <!-- 勾选清单 -->
       <ul v-if="visibleItems.length" class="bsm-list">
         <li
-          v-for="item in visibleItems"
+          v-for="item in pageItems"
           :key="item.key"
           class="bsm-item"
           :class="{ 'is-checked': selectedKeys.has(item.key) }"
@@ -271,6 +285,11 @@ function submit(): void {
       </ul>
       <p v-else class="bsm-empty">当前分组下没有可选条目</p>
 
+      <nav v-if="pageCount > 1" class="bsm-pages" aria-label="词条分页">
+        <button type="button" class="bbi-btn bbi-btn-sm" :disabled="busy || page === 0" @click="page--">上一页</button>
+        <span>{{ page + 1 }} / {{ pageCount }}</span>
+        <button type="button" class="bbi-btn bbi-btn-sm" :disabled="busy || page + 1 >= pageCount" @click="page++">下一页</button>
+      </nav>
       <footer class="bbi-modal-foot">
         <span class="bbi-modal-foot-spacer"></span>
         <button class="bbi-btn" type="button" :disabled="busy" @click="emit('close')">取消</button>
@@ -297,6 +316,7 @@ function submit(): void {
 </template>
 
 <style scoped>
+.bsm-pages { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--bbi-ink-muted); font-size: 12px; }
 .bsm-modal {
   width: min(468px, calc(100vw - 24px));
   max-height: min(84vh, 660px);
@@ -439,6 +459,7 @@ function submit(): void {
   margin: 0;
   padding: 4px;
   max-height: 260px;
+  min-height: min(90px, 20vh);
   overflow-y: auto;
   border-radius: var(--bbi-radius-sm);
   border: 1px solid var(--bbi-line);

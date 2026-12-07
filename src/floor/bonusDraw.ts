@@ -2,6 +2,7 @@ import { h, render } from 'vue';
 import { loadBonusPresetPack } from '@/autoTag/bonusPresets';
 import { requestFloorBonus } from '@/autoTag/runner';
 import BonusDrawModal from '@/floor/BonusDrawModal.vue';
+import { getBonusCastChatKey, saveBonusCastMemory } from '@/floor/bonusCastMemory';
 import { getContext } from '@/st/context';
 import { stripImageTags } from '@/st/imageTagRegex';
 import { charTagsBeforeFloor } from '@/state/charTags';
@@ -57,6 +58,7 @@ export async function openBonusDrawModal(floor: number, opts: OpenBonusDrawOptio
 
   const entries = charTagsBeforeFloor(floor + 1);
   const floorText = stripImageTags(message.mes ?? '');
+  const chatKey = getBonusCastChatKey(ctx, chatId);
   let closing = false;
   let submitted = false;
 
@@ -77,6 +79,7 @@ export async function openBonusDrawModal(floor: number, opts: OpenBonusDrawOptio
     render(
       h(BonusDrawModal, {
         floor,
+        chatKey,
         entries,
         floorText,
         busy: false,
@@ -90,6 +93,7 @@ export async function openBonusDrawModal(floor: number, opts: OpenBonusDrawOptio
             return;
           }
           submitted = true;
+          saveBonusCastMemory(chatKey, payload.selectedNames, payload.customCast);
           // 立即关闭弹窗转入后台异步生成，绝不锁死界面
           close();
           const wantCount = payload.drawMode === 'pick' ? payload.pickedPresets.length : payload.count;
