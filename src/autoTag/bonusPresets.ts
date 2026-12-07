@@ -1103,6 +1103,22 @@ export function getBonusPresetById(cfg: BonusSettings | null | undefined, id: st
   return listAllBonusPresets(cfg).find(p => p.id === id) ?? null;
 }
 
+/** UI 以全库顺序区分同名条目，原名称与备份字段保持原样。 */
+export function getBonusDisplayTitles(presets: readonly Pick<BonusPreset, 'id' | 'name'>[]): Map<string, string> {
+  const counts = new Map<string, number>();
+  for (const { name } of presets) counts.set(name, (counts.get(name) ?? 0) + 1);
+
+  const positions = new Map<string, number>();
+  const titles = new Map<string, string>();
+  for (const { id, name } of presets) {
+    if ((counts.get(name) ?? 0) < 2) continue;
+    const index = (positions.get(name) ?? 0) + 1;
+    positions.set(name, index);
+    titles.set(id, `${name}（${index}）`);
+  }
+  return titles;
+}
+
 /**
  * 判断内置词条的实质内容（名称 / 分类 / 换装 / 画幅 / 提示词）是否偏离出厂默认。
  * 仅仅切换勾选开关（enabled 打开或关闭）不视为「已改」，避免产生误解。

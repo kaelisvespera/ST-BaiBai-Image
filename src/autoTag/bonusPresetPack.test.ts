@@ -4,6 +4,7 @@ import {
   batchSetBonusPresetsEnabled,
   bonusSettingsDefaults,
   createCustomBonusCategory,
+  getBonusDisplayTitles,
   getBonusRandomPool,
   listAllBonusPresets,
   listBonusBackupEntries,
@@ -62,6 +63,14 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   expect(next.mode).toBe('off');
   expect(listAllBonusPresets(next)).toHaveLength(643);
   expect(listAllBonusPresets(next).find(row => row.id === photo.id)?.prompt).toBe('personalized photo prompt');
+
+  const sameName = ['bn_nsfw_doctor_coat', 'bn_cp_doctor'].map(id => base.get(id)!);
+  expect(sameName[0]?.name).toBe(sameName[1]?.name);
+  expect(sameName[0]?.prompt).not.toBe(sameName[1]?.prompt);
+  const numbered = getBonusDisplayTitles(baseRows);
+  expect(sameName.map(row => numbered.get(row.id))).toEqual(sameName.map((row, i) => `${row.name}（${i + 1}）`));
+  const sameNameBackup = JSON.parse(serializeBonusBackup(defaults, new Set(sameName.map(row => row.id))));
+  expect(sameName.map(row => sameNameBackup.library.builtinOverrides[row.id].name)).toEqual(sameName.map(row => row.name));
 
   const renamed = applyBonusBackupImport(next, {
     ...legacy,

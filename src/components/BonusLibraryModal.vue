@@ -9,6 +9,7 @@ import {
   canAddCustomBonusCategory,
   createCustomBonusCategory,
   deleteCustomBonusCategory,
+  getBonusDisplayTitles,
   isBuiltinBonusEdited,
   listAllBonusCategories,
   listAllBonusPresets,
@@ -83,6 +84,7 @@ const mergeTargetId = ref<BonusCategory>('daily');
 
 const categories = computed<BonusCategoryMeta[]>(() => listAllBonusCategories(props.bonusSettings));
 const allPresets = computed<BonusPreset[]>(() => listAllBonusPresets(props.bonusSettings));
+const displayTitles = computed(() => getBonusDisplayTitles(allPresets.value));
 const canAddCategory = computed(() => canAddCustomBonusCategory(props.bonusSettings));
 
 const BASE_CAT_OPTIONS = BONUS_BUILTIN_CATEGORIES.map(id => ({
@@ -113,7 +115,7 @@ const hasActiveFilter = computed(
 const pausedCategories = computed(() => new Set(props.bonusSettings.disabledCategories));
 // computed 仅在有搜索词时读取。同一份词库的长提示词只转换一次。
 const searchableText = computed(() => new Map(
-  allPresets.value.map(p => [p.id, (p.name + ' ' + p.prompt).toLowerCase()]),
+  allPresets.value.map(p => [p.id, ((displayTitles.value.get(p.id) ?? p.name) + ' ' + p.prompt).toLowerCase()]),
 ));
 const filteredPresets = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
@@ -659,7 +661,7 @@ const mergingCatTotalCount = computed(() =>
               />
               <span class="blm-cat-name">{{ group.cat.name }}</span>
               <Icon v-if="group.cat.builtin" name="lock" :size="11" class="blm-cat-lock" title="内置基础大类" />
-              <span v-if="group.cat.isNsfw" class="blm-tag is-nsfw">NSFW</span>
+              <span v-if="group.cat.isNsfw && !group.cat.builtin" class="blm-tag is-nsfw">私密</span>
               <span v-if="!group.cat.enabled && !batchMode" class="blm-tag is-paused">已暂停</span>
               <span class="blm-cat-count">
                 {{ hasActiveFilter ? `命中 ${group.visibleItems.length} / ` : '' }}{{ group.enabledCount }}/{{ group.allItems.length }}
@@ -669,7 +671,7 @@ const mergingCatTotalCount = computed(() =>
             <div class="blm-cat-ops">
               <button
                 type="button"
-                class="blm-mini-btn"
+                class="blm-mini-btn blm-cat-add"
                 title="在此分类下新增特典"
                 @click.stop="emit('add-preset', group.cat.id)"
               >
@@ -690,6 +692,13 @@ const mergingCatTotalCount = computed(() =>
 
           <!-- 独立操作副栏：避免与分类名、NSFW 标签挤在同一行 -->
           <div v-if="!batchMode && openMenuCatId === group.cat.id" class="blm-cat-toolbar">
+            <button
+              type="button"
+              class="blm-tool-pill blm-cat-add-mobile"
+              @click.stop="emit('add-preset', group.cat.id)"
+            >
+              <Icon name="plus" :size="12" /> 新增特典
+            </button>
             <button
               v-if="group.allItems.length > 0"
               type="button"
@@ -729,7 +738,7 @@ const mergingCatTotalCount = computed(() =>
             :class="{ 'has-many': group.visibleItems.length >= 3 }"
           >
             <li v-if="!group.visibleItems.length" class="blm-item-empty">
-              此分类暂无特典词条，点右上角「+」即可添加
+              此分类暂无特典词条
             </li>
             <li v-if="firstRow(group)" aria-hidden="true" :style="{ height: firstRow(group) * rowHeight + 'px', flexShrink: 0 }"></li>
             <li
@@ -747,7 +756,7 @@ const mergingCatTotalCount = computed(() =>
                 type="checkbox"
                 class="bbi-checkbox"
                 :checked="batchMode ? batchSelectedIds.has(preset.id) : preset.enabled"
-                :aria-label="(batchMode ? '选择' : '启用') + preset.name"
+                :aria-label="(batchMode ? '选择' : '启用') + (displayTitles.get(preset.id) ?? preset.name)"
                 @change="batchMode ? toggleBatchItem(preset.id) : togglePresetEnabled(preset)"
               />
               <button
@@ -756,7 +765,7 @@ const mergingCatTotalCount = computed(() =>
                 @click="batchMode ? toggleBatchItem(preset.id) : emit('edit-preset', preset)"
               >
                 <div class="blm-item-top">
-                  <span class="blm-item-name">{{ preset.name }}</span>
+                  <span class="blm-item-name" :title="displayTitles.get(preset.id) ?? preset.name">{{ displayTitles.get(preset.id) ?? preset.name }}</span>
                   <span class="blm-item-badges">
                     <span class="blm-badge">{{ preset.restyleOutfit ? '换装' : '保服' }}</span>
                     <span
@@ -1124,6 +1133,10 @@ const mergingCatTotalCount = computed(() =>
   flex-shrink: 0;
 }
 
+.blm-tool-pill.blm-cat-add-mobile {
+  display: none;
+}
+
 .blm-mini-btn {
   border: 1px solid transparent;
   background: transparent;
@@ -1307,6 +1320,24 @@ const mergingCatTotalCount = computed(() =>
 }
 
 @media (max-width: 560px) {
+  .blm-cat-add,
+  .blm-cat-lock {
+    display: none;
+  }
+  .blm-tool-pill.blm-cat-add-mobile {
+    display: inline-flex;
+  }
+  .blm-cat-toggle,
+  .blm-cat-ops > button {
+    min-height: 44px;
+  }
+  .blm-cat-ops > button {
+    min-width: 32px;
+  }
+  .blm-cat-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .blm-cat-drawer__grid {
     grid-template-columns: 1fr;
   }

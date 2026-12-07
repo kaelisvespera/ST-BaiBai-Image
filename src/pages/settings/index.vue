@@ -8,6 +8,7 @@ import {
   BONUS_TRIGGER_MODES,
   canAddCustomBonusCategory,
   getBonusCategoryLabel,
+  getBonusDisplayTitles,
   hasIncomingCustomCategories,
   isBuiltinBonusEdited,
   listAllBonusCategories,
@@ -935,6 +936,7 @@ async function exportBonusPresets(preselectedIds?: Set<string>): Promise<void> {
     return;
   }
   const all = listAllBonusPresets(bonusSettings.value);
+  const displayTitles = getBonusDisplayTitles(all);
   const customOrEditedIds = new Set(
     all
       .filter(p => !p.builtin || isBuiltinBonusEdited(bonusSettings.value, p.id))
@@ -956,7 +958,7 @@ async function exportBonusPresets(preselectedIds?: Set<string>): Promise<void> {
     const isEdited = !p.builtin || isBuiltinBonusEdited(bonusSettings.value, p.id);
     return {
       key: p.id,
-      name: p.name,
+      name: displayTitles.get(p.id) ?? p.name,
       badge: getBonusCategoryLabel(bonusSettings.value, p.category),
       subBadge: !p.builtin ? '自定义' : isEdited ? '已改' : '内置',
       group: isEdited ? ['custom', p.category] : [p.category],
@@ -979,6 +981,7 @@ async function onBonusImportChange(e: Event): Promise<void> {
     await loadBonusPresetPack();
     const lib = parseBonusBackupLibrary(await file.text());
     const entries = listBonusBackupEntries(lib, bonusSettings.value);
+    const displayTitles = getBonusDisplayTitles(entries);
     if (!entries.length) {
       toastr.info('该备份文件里没有可导入的盲盒词条', '画集特典');
       return;
@@ -997,7 +1000,7 @@ async function onBonusImportChange(e: Event): Promise<void> {
     bonusBackupFilters.value = [];
     bonusBackupItems.value = entries.map(item => ({
       key: item.id,
-      name: item.name,
+      name: displayTitles.get(item.id) ?? item.name,
       badge: item.categoryLabel,
       subBadge: item.builtin ? '内置修改' : '自定义',
       conflict: item.conflict,
@@ -1259,7 +1262,7 @@ async function confirmUpdate() {
         <Collapsible title="版本更新说明" :open="false" lazy>
           <div class="bbi-field">
             <h3 class="bbi-field-label">v0.3.9-tt.16</h3>
-            <p class="bbi-field-hint">合入冬雪版 0.0.8 的特典分类管理和开盒阵容记忆。可在词库里创建分类、移动条目和暂停分类参与全库随机。14 份特典去重后新增 218 套，沿用附件原文。</p>
+            <p class="bbi-field-hint">合入冬雪版 0.0.8 的特典分类管理和开盒阵容记忆。14 份特典去重后新增 218 套，沿用附件原文。同名词条在词库和开盒界面用序号区分。</p>
           </div>
           <div class="bbi-field">
             <h3 class="bbi-field-label">v0.3.9-tt.15</h3>

@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import {
   extractBonusCastFromEntries,
+  getBonusDisplayTitles,
   getBonusRandomPool,
   listAllBonusCategories,
   listAllBonusPresets,
@@ -67,6 +68,7 @@ const customAppearance = ref('');
 const showAddCustom = ref(false);
 
 const allPresets = computed(() => listAllBonusPresets(bonusCfg));
+const displayTitles = computed(() => getBonusDisplayTitles(allPresets.value));
 const categories = computed(() => listAllBonusCategories(bonusCfg));
 const allRandomPool = computed(() => getBonusRandomPool(bonusCfg));
 const randomPool = computed(() => category.value === 'all' ? allRandomPool.value : getBonusRandomPool(bonusCfg, category.value));
@@ -86,7 +88,7 @@ const channelOptions = computed(() => [
 
 const searchIndex = computed(() => allPresets.value.map(preset => ({
   preset,
-  text: `${preset.name} ${preset.prompt}`.toLowerCase(),
+  text: `${displayTitles.value.get(preset.id) ?? preset.name} ${preset.prompt}`.toLowerCase(),
 })));
 const pickMatches = computed(() => {
   const query = pickSearch.value.trim().toLowerCase();
@@ -342,8 +344,8 @@ onMounted(() => {
             <p class="bbi-bm-hint" role="status">已选 {{ pickedPresets.length }} / 3 套</p>
             <div v-if="pickedPresets.length" class="bbi-bm-chips">
               <span v-for="preset in pickedPresets" :key="preset.id" class="bbi-bm-chip is-active">
-                <span>{{ preset.name }}</span>
-                <button type="button" class="bbi-bm-chip-x" :aria-label="`取消选择 ${preset.name}`" @click="togglePickPreset(preset.id)">×</button>
+                <span>{{ displayTitles.get(preset.id) ?? preset.name }}</span>
+                <button type="button" class="bbi-bm-chip-x" :aria-label="`取消选择 ${displayTitles.get(preset.id) ?? preset.name}`" @click="togglePickPreset(preset.id)">×</button>
               </span>
             </div>
             <p v-if="!pickGroups.length" class="bbi-bm-hint">没有匹配的特典样式。</p>
@@ -370,7 +372,7 @@ onMounted(() => {
                     :aria-pressed="pickedIds.includes(preset.id)"
                     @click="togglePickPreset(preset.id)"
                   >
-                    <span class="bbi-bm-preset-name">{{ preset.name }}</span>
+                    <span class="bbi-bm-preset-name">{{ displayTitles.get(preset.id) ?? preset.name }}</span>
                     <span v-if="preset.restyleOutfit" class="bbi-bm-preset-meta">换装</span>
                   </button>
                 </div>
