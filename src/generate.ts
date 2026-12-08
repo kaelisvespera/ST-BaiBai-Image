@@ -58,6 +58,7 @@ export interface GenerateInput {
    * MOSS layout JSON——bbox 是像素坐标,画幅定了才算得出来,所以不能提前存进 tag。
    */
   comic?: ComicLayout;
+  isBonus?: boolean;
   /**
    * 可选覆盖本次 NAI 出图所用方案（供正文卡片「快捷重Roll（循环K）」按钮使用），
    * 仅作用于这一次出图，绝不改动主出图方案或导演模式。
@@ -274,7 +275,7 @@ export async function generateImage(
       if (resolvedRefs.length) {
         runConfig = { ...runConfig, preciseRefs: resolvedRefs };
       }
-      const isComicDirector = ensureDirectorPresets().activeModeId === 'comic';
+      const isComicDirector = !input.isBonus && ensureDirectorPresets().activeModeId === 'comic';
       const output = await generateNaiImage(
         runConfig,
         // characters 原样透传:不支持的模型由 buildNaiParameters 自己滤掉(同一口径
@@ -285,6 +286,7 @@ export async function generateImage(
           characters,
           seed: input.seed,
           size,
+          ...(input.isBonus ? { isBonus: true } : {}),
           ...(isComicDirector ? { comicDirectorMode: true } : {}),
         },
         signal,

@@ -5984,5 +5984,2755 @@ export default [
     "orientation": "auto",
     "enabled": true,
     "prompt": "【AU 变身 · 院子里的雪人】雪下了一整夜，院子里的雪厚到能陷进小腿。所有人都变成了小孩子，手套很快就湿透了，指尖冻得发红也不肯进屋。雪球一开始滚得很慢，滚到后来推都推不动；头和身体接上去的时候塌了一次，重新抬上去才稳住。最后把围巾解下来给它，所有人都往后退了两步，看它到底像不像。参考词感：snow fallen all night, deep enough to sink in past the ankles, child, children, gloves soaked through, fingertips red and still refusing to go inside, a snowball rolling slowly then too heavy to push, the head collapsing once when set on, lifted back into place, a scarf unwound and given to it, everyone stepping back to judge whether it looks right, snowy yard, winter daylight."
+  },
+  {
+    "id": "bn_meal_morning_egg",
+    "name": "清晨 · 煎蛋与偷吐司",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 清晨煎蛋与偷吐司】清晨的厨房，百叶窗把光切成条状：一人站在灶台前翻煎蛋、锅边还有一片焦了边的吐司，另一人从背后伸手去偷盘子里那片、被轻轻拍开手背；两人都还穿着宽松睡衣、头发翘着，台面上有倒了的盐罐与半杯橙汁。若单人则独自趴在台面上等煎蛋、下巴搁在手背。参考词感：((morning kitchen breakfast scene)), one flipping a fried egg at the stove, burnt-edged toast on the plate, the other sneaking a hand from behind, a light slap on the back of the hand, loose pajamas and messy bedhead, tipped salt shaker and half a glass of orange juice, slatted morning light, clean neutral skin tone, cozy domestic comedy."
+  },
+  {
+    "id": "bn_meal_rush_crepe",
+    "name": "早高峰 · 豆浆与煎饼",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 早高峰豆浆与煎饼】路边早餐摊的铁板还冒着热气：一人举着加了双蛋的煎饼、另一只手替另一人拿着烫手的豆浆，两人站在人行道上吃，油纸袋被捏出褶皱；身后是赶路的自行车与还没熄的街灯。若单人则一手煎饼一手豆浆、边吹边小口咬。参考词感：((street breakfast stall rush hour)), hot griddle with an egg crepe, one holding a double-egg crepe and the other steaming soy milk, eating while standing on the sidewalk, crinkled paper bags, bicycles passing behind, street lamps still on, cold morning air with warm steam, clean food colors, everyday city slice-of-life."
+  },
+  {
+    "id": "bn_meal_xiaolongbao",
+    "name": "早餐店 · 小笼包与醋",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 小笼包与醋】老式早餐店的小方桌：竹蒸笼刚掀开、白气涌上来，一人夹起一只小笼包小心地咬开一个小口吹气，另一人把醋碟往他手边推，桌上有掉落的姜丝与半张折起来的报纸。若单人则捧着蒸笼、用勺托着一只、眯起眼吹。参考词感：((traditional breakfast shop xiaolongbao)), bamboo steamer just opened with rising steam, one biting a small hole and blowing, the other sliding the vinegar dish closer, fallen ginger shreds and a folded newspaper, worn square table, warm steam against cool window light, thin translucent dough texture, tender everyday detail."
+  },
+  {
+    "id": "bn_meal_brunch",
+    "name": "早午餐 · 松饼与咖啡",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 早午餐松饼与咖啡】周末睡到近中午的窗边小桌：松饼塔上的奶油正往下滑、蓝莓滚到盘边，一人切下一块叉起来递到另一人嘴边、另一人还捧着咖啡杯没放下、腿上搭着毛毯。若单人则趴在桌上、叉子叼在嘴边、面前是被切开一角却没动过的松饼。参考词感：((lazy weekend brunch by the window)), pancake stack with melting cream and blueberries rolling to the plate edge, one lifting a forkful to the other lips, the other still holding a coffee cup, blanket over the lap, late morning light, clean bright colors, unhurried intimate mood."
+  },
+  {
+    "id": "bn_meal_bento",
+    "name": "午休天台 · 双层便当",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 午休天台双层便当】写字楼天台的水泥台与排风管：双层便当摊开、一格煎蛋卷一格炸鸡，一人把炸鸡全夹到另一人饭盒里、被抓到后假装看风景；另一人袖口别着工牌（画面上不出现任何文字），风把纸巾吹得直翻。若单人则坐在排风管旁吃便当、膝盖上摊着手机。参考词感：((office rooftop lunch break)), open two-tier bento with rolled omelette and fried chicken, one moving all the chicken into the other lunchbox, caught and pretending to look away, blank badge clipped to a sleeve, wind flipping tissues, concrete rooftop vents, cool daylight, friendly teasing mood."
+  },
+  {
+    "id": "bn_meal_ramen",
+    "name": "拉面店 · 吧台与溏心蛋",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 拉面店吧台与溏心蛋】窄长吧台的拉面店：两碗面并排、热气糊住半面镜子，一人伸长筷子把另一碗里的溏心蛋夹走半个、另一人抬眼看过来；桌上有冰水杯、辣油瓶与垒起来的小碟。若单人则独自低头吸面、热气扑在脸上、溏心蛋还完整。参考词感：((ramen shop counter)), two steaming bowls side by side, steam fogging the mirror, one reaching chopsticks over to steal half a soft-boiled egg, the other looking up, ice water glass and chili oil bottle, stacked small plates, narrow counter, warm steam against cool mirror light, concentrated eating expressions."
+  },
+  {
+    "id": "bn_meal_sandwich",
+    "name": "街角 · 三明治与纸杯咖啡",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 街角三明治与纸杯咖啡】赶路的午后：两人靠在写字楼外墙边站着吃，一人咬着三明治的另一头、另一人正把它往自己这边拉；纸杯咖啡夹在臂弯里、领带被扯松、西装外套搭在肩上。若单人则单手拿三明治、另一手回消息、纸杯夹在下巴与肩膀之间。参考词感：((standing street lunch sandwiches)), leaning against an office wall, one biting the other end of the same sandwich while the other pulls it back, paper coffee cup tucked in an elbow, loosened tie and jacket over the shoulder, blurred foot traffic behind, cold flat daylight, quick intimate bite, urban slice-of-life."
+  },
+  {
+    "id": "bn_meal_last_piece",
+    "name": "家庭餐桌 · 最后一块",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 家庭餐桌最后一块】晚饭快吃完的餐桌：空盘、剩一点酱汁、一壶凉掉的茶，两人的筷子同时夹住最后一块红烧肉、谁也不肯先松；一人挑了挑眉、另一人已经先笑出来。若单人则把最后一块夹进自己碗里、又愣了一下。参考词感：((family dinner table last piece standoff)), empty plates with leftover sauce, cold teapot, two pairs of chopsticks clamped on the last piece of braised pork, one raising an eyebrow, the other starting to laugh, warm overhead light while skin stays clean, homely cluttered table, playful domestic tension."
+  },
+  {
+    "id": "bn_meal_hotpot",
+    "name": "火锅 · 七上八下",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 火锅七上八下（务必横屏构图）】翻滚的红汤与清汤鸳鸯锅：一人拿着漏勺在辣锅里七上八下地涮毛肚、另一人举着碗在旁边等着接，桌上堆着空盘、啤酒瓶与蘸料碗，蒸汽把两人的刘海吹得乱翘。若单人则独自守着锅、筷子停在半空、被辣得伸了伸舌头。参考词感：((hot pot dinner scene)), bubbling divided pot of red and clear broth, one swirling tripe in a strainer, the other holding out a bowl to catch it, stacked empty plates and beer bottles, dipping sauce bowls, steam lifting messy bangs, warm broth glow with clean natural skin, lively communal eating."
+  },
+  {
+    "id": "bn_meal_bbq",
+    "name": "夏夜烧烤 · 塑料凳",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 夏夜烧烤塑料凳】街边烧烤摊的红色塑料凳与折叠桌：竹签堆成小山、烤串还在滴油，一人被辣得吸气、另一人拿纸巾替他擦嘴角；旁边冰柜的灯照着半张脸，小虫绕着灯泡转。若单人则一手烤串一手冰啤酒、仰头灌一口。参考词感：((summer night street barbecue)), red plastic stools and a folding table, a mountain of skewers still dripping, one gasping from the spice, the other wiping the corner of his mouth with a tissue, freezer light on half a face, moths around a bulb, hot smoky air, cool blue night with warm skewer glow, casual street intimacy."
+  },
+  {
+    "id": "bn_meal_home_dishes",
+    "name": "家常菜 · 三菜一汤",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 家常菜三菜一汤】下班后的厨房与餐桌：一人系着围裙在灶前收汁、另一人刚进门还在解袖扣、顺手把买回来的菜放下；桌上三菜一汤、电饭煲还开着盖、抽油烟机嗡嗡响。若单人则系着围裙、一手端锅一手拿铲、回头看向门口。参考词感：((home-cooked dinner kitchen)), one at the stove reducing a sauce in an apron, the other just home unbuttoning a cuff and setting down groceries, three dishes and a soup on the table, rice cooker lid open, range hood hum, warm kitchen light with clean skin tone, steam and everyday clutter, quiet domestic warmth."
+  },
+  {
+    "id": "bn_meal_cake",
+    "name": "餐厅 · 分一块蛋糕",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 餐厅分一块蛋糕】安静的西餐厅角落：桌上只有一块切面漂亮的蛋糕、插着两支叉子，一人把它推到两人中间、另一人已经叉走一角；高脚杯里剩一点酒、桌布雪白、光从一盏小壁灯打下来。若单人则独自对着那块蛋糕、两支叉子都摆在面前。参考词感：((restaurant sharing one slice of cake)), single plated cake slice with two forks, one pushing it toward the middle, the other already lifting a bite, wine glasses with a little left, crisp white tablecloth, single wall sconce light, refined quiet, clean cool tones, intimate sharing gesture."
+  },
+  {
+    "id": "bn_meal_noodle_night",
+    "name": "凌晨 · 冰箱光下的泡面",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 凌晨冰箱光下的泡面】凌晨两点的家里：厨房的顶灯关着，只有冰箱门敞开的一道冷白光把两个人照出来。一人坐在冰箱前的地板上、膝上搁着那口小锅，另一人正把锅里唯一的荷包蛋夹到他碗里、自己先喝了一口汤；锅边还搭着筷子与撕开的料包，地板上有两双拖鞋。若单人则独自盘腿坐在冰箱光里、抱着锅、低头吹面。参考词感：((midnight instant noodles in fridge light)), kitchen lights off, cold white glow from the open refrigerator, one sitting on the floor with a small pot on the lap, the other moving the only fried egg into his bowl, first sip of broth taken, torn seasoning packet and chopsticks, two pairs of slippers, cool light with warm steam, quiet tired tenderness."
+  },
+  {
+    "id": "bn_meal_crayfish",
+    "name": "夜宵 · 小龙虾与啤酒",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 夜宵小龙虾与啤酒】铺着塑料布的圆桌：通红的小龙虾堆成小山、一次性手套与湿巾散在桌边，一人剥好一只递到另一人嘴边、自己手上全是汤汁；冰啤酒瓶壁挂着水珠，风扇在头顶慢慢转。若单人则戴着手套独自剥虾、剥好的堆在小碟里。参考词感：((late night crayfish feast)), red crayfish piled on a plastic-covered table, disposable gloves and wet wipes, one holding a peeled one up to the other lips with sauce-covered fingers, sweating beer bottles, ceiling fan turning, warm red food against a cool night, messy joyful eating."
+  },
+  {
+    "id": "bn_meal_overtime",
+    "name": "加班 · 外卖与显示器",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 加班外卖与显示器】深夜办公室只剩两盏台灯：外卖盒摊在键盘旁、显示器冷光照着泡面与一次性筷子，一人夹起一筷子递到另一人嘴边、另一人眼睛还盯着屏幕；桌上还有空咖啡杯与散落的便签。若单人则一手鼠标一手筷子、泡面在旁边等着。参考词感：((overtime desk late night takeout)), takeout boxes beside a keyboard, monitor glow on instant noodles and disposable chopsticks, one lifting a bite to the other lips, the other still staring at the screen, empty coffee cups, dark office with two desk lamps, cool monitor light, tired but fond, modern workday intimacy."
+  },
+  {
+    "id": "bn_meal_milk",
+    "name": "睡前 · 牛奶与饼干",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 睡前牛奶与饼干】夜里只开一盏小灯的厨房：一人在小锅里热牛奶、另一人坐在台面上晃着腿、手里捏着半块饼干；微波炉的灯亮着，窗外的城市只剩零星光点。若单人则捧着热牛奶杯、用饼干蘸着吃、眼睛快闭上。参考词感：((midnight kitchen warm milk and biscuits)), one heating milk in a small pot, the other sitting on the counter swinging legs with half a biscuit, microwave light on, sparse city lights outside, single small lamp, soft cool night with clean skin, sleepy cozy intimacy."
+  },
+  {
+    "id": "bn_meal_milktea",
+    "name": "街头 · 一杯奶茶两根吸管",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 街头一杯奶茶两根吸管】街边奶茶店门口：一杯加了珍珠与奶盖的奶茶插着两根吸管，一人先低头喝一口、再把杯子推给另一人；另一人接过去时两个人的手指在杯壁上碰到，背景是排队的人与发亮的灯箱（灯箱上没有可读文字）。若单人则抱着杯子边走边喝、另一根吸管还立着。参考词感：((street milk tea shared cup)), one cup with two straws, pearls and milk foam, one taking a sip then pushing the cup over, fingers meeting on the cup, a queue of people and a glowing sign box without text, bright cheerful daylight, clean fresh colors, sweet casual intimacy."
+  },
+  {
+    "id": "bn_meal_cones",
+    "name": "夏日 · 甜筒融化前",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 夏日甜筒融化前】盛夏街边：一人的甜筒已经开始化、奶油顺着手指往下流，另一人抓着他的手腕把那一口咬掉、又替他擦掉手背上的；阳光很硬、影子很短、蝉声仿佛在画面之外。若单人则仰头舔掉快要滴落的一角、另一只手举着纸巾。参考词感：((summer ice cream cone melting)), melting soft serve running down the fingers, one gripping the wrist and biting the tip off, the other wiping the back of the hand, hard summer sunlight and short shadows, crisp bright palette, clean skin, playful urgent summer moment."
+  },
+  {
+    "id": "bn_meal_chips",
+    "name": "沙发 · 薯片与电影",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 沙发薯片与电影】客厅沙发上的电影夜：一人抱着整袋薯片、另一人把手伸进袋子里摸，电视的光在两人脸上闪；茶几上有倒了的可乐罐与散落的遥控器，毯子滑到地上。若单人则裹着毯子抱着袋子、眼睛盯着屏幕。参考词感：((movie night sofa chips)), one hugging the whole bag of chips, the other reaching into it, tv glow flickering on both faces, tipped cola can and scattered remotes, blanket slipping to the floor, dark room with screen light, cozy casual intimacy."
+  },
+  {
+    "id": "bn_meal_watermelon",
+    "name": "夏天 · 半个西瓜两把勺",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 夏天半个西瓜两把勺】夏天的阳台或地板上：半个西瓜放在盆里、两把勺子各挖各的一侧，一人挖到最甜的中心那块、犹豫了一下还是递到另一人嘴边；旁边是风扇与凉席。若单人则抱着半个西瓜、勺子停在中间那块上方。参考词感：((half watermelon two spoons summer)), watermelon half in a basin, two spoons digging from either side, one holding up the sweetest center piece to the other lips, electric fan and woven mat, hot bright afternoon, clean fresh red and green, lazy summer intimacy."
+  },
+  {
+    "id": "bn_meal_takoyaki",
+    "name": "路上 · 章鱼小丸子",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 路上章鱼小丸子】傍晚的街道：一盒刚出炉的章鱼小丸子、柴鱼片还在动，一人用竹签戳起一颗吹了两下、烫得直吸气，另一人替他拿着包与外套；身后是刚亮起的招牌与下班的人流。若单人则边走边吹、竹签举在嘴边。参考词感：((walking and eating takoyaki)), fresh box with dancing bonito flakes, one spearing a ball with a pick and blowing on it, burned tongue expression, the other carrying bag and coat, signs just lighting up and evening commuters, street dusk, clean warm food against cool evening, cheerful everyday bite."
+  },
+  {
+    "id": "bn_meal_picnic",
+    "name": "野餐 · 草地与三明治",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 野餐草地与三明治（建议横屏构图）】公园草地上的格纹布：三明治切开两半、水果与汽水散在布上，风把纸巾和餐巾吹跑，一人追出去、另一人笑着按住要被吹飞的帽子；树影在布上晃。若单人则躺在格纹布上、半边三明治放在胸口、手遮着太阳。参考词感：((picnic on park grass)), checked blanket, halved sandwiches, fruit and soda bottles, wind snatching napkins, one chasing them, the other holding down a flying hat, tree shadows swaying over the blanket, bright green and blue, breezy carefree afternoon."
+  },
+  {
+    "id": "bn_meal_baking",
+    "name": "厨房 · 面粉与奶油",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 厨房面粉与奶油】一起做甜点的厨房：台面上全是面粉、打蛋器还滴着奶油、烤箱透出光，一人把奶油抹到另一人鼻尖、得逞地笑，另一人手里还端着筛子。若单人则独自筛面粉、鼻尖沾了一点白。参考词感：((baking together in the kitchen)), flour everywhere, whisk dripping cream, oven glowing, one dabbing cream on the other nose and grinning, the other still holding a sifter, flour handprints on the counter, warm oven light with clean skin, playful mess, sweet baking aroma implied."
+  },
+  {
+    "id": "bn_meal_doorstep",
+    "name": "雨夜门口 · 留给你的那份",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【一日三餐 · 雨夜门口留给你的那份】雨夜的家门口或公司楼下：一人撑着伞、手里拎着一个还冒热气的打包袋，另一人刚到、肩膀湿了一半；袋口打开是给对方留的那份，酱汁还热、纸袋被水汽洇软。若单人则站在门口、袋口敞开、低头看着那份饭。参考词感：((rainy night doorstep takeout)), one under an umbrella holding a steaming takeout bag, the other just arrived with a wet shoulder, bag opened to show a saved portion, sauce still hot, paper bag softened by steam, wet pavement reflections, cool rain against warm food, quiet caring gesture."
+  },
+  {
+    "id": "snow_art_01",
+    "name": "名畫 - 戴珍珠耳環的少女",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【古典肖像構圖】胸上近景，純黑背景。角色側身坐著突然回眸看向鏡頭、嘴唇微張，柔和側光打亮臉龐並投下深邃陰影。耳垂戴著一顆光澤珍珠耳環，保留角色原有外貌與衣著（或自然混搭藍黃頭巾），不指定性別。upper body portrait, pure black background, looking back over shoulder at viewer, parted lips, single pearl earring, optional blue and yellow headscarf, soft directional side lighting, chiaroscuro, no text, no watermark."
+  },
+  {
+    "id": "snow_art_02",
+    "name": "名畫 - 霧海上的旅人",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【史詩風景構圖】背面平視中遠景。角色背對鏡頭站在高聳嶙峋的深色岩石巔峰上，單手插袋或扶著手杖，俯瞰腳下翻湧無邊的白色雲海與霧中遠山，陰雲天空光線戲劇化。保持角色原有外貌與衣著，不指定性別。medium-wide shot from behind, standing on a rugged rocky peak, overlooking a vast sea of white clouds and misty mountain peaks, dramatic overcast sky, windblown clothes, no text, no watermark."
+  },
+  {
+    "id": "snow_art_03",
+    "name": "名畫 - 吶喊",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【戲劇表情構圖】正面半身近景。角色站在斜向延伸的木橋欄杆前景中，雙手緊緊捧住臉頰、張大眼睛與嘴巴露出誇張驚恐表情。背景是血紅與橙黃劇烈旋轉的扭曲晚霞天空及深藍峽灣。保持角色原有外貌與衣著，不指定性別。medium close-up, hands on cheeks, shocked expression with open mouth, diagonal wooden bridge railing in foreground, swirling red and orange sunset sky, dark blue fjord below, dramatic lighting, no text, no watermark."
+  },
+  {
+    "id": "snow_art_04",
+    "name": "名畫 - 星空",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【奇幻夜景構圖】半身微側近景。角色站在山頂石造陽台邊回眸望向鏡頭，前景一側有火焰般的深色柏樹剪影；頭頂是旋轉流動的深藍夜空、發光金色星團與明亮新月，山腳下是靜謐燈火小鎮。保持角色原有外貌與衣著，不指定性別。medium shot on a hilltop balcony, looking back at viewer, dark cypress tree silhouette in foreground, swirling deep blue night sky, glowing golden stars, bright crescent moon, sleeping village lights below, no text, no watermark."
+  },
+  {
+    "id": "snow_art_05",
+    "name": "名畫 - 神奈川衝浪裏",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【動態海浪構圖】中遠景平視鏡頭。角色站在前景木船或海邊礁石上保持平衡、望向浪濤；身後是張牙舞爪撲面而來的巨型白色碎浪與飛濺水花，遠方海平面盡頭是靜謐的雪頂富士山。保持角色原有外貌與衣著，不指定性別。medium-wide shot, standing on a wooden boat, giant curling ocean waves and crashing white sea foam behind, dynamic water splashes, distant snow-capped Mount Fuji on horizon, crisp daylight, no text, no watermark."
+  },
+  {
+    "id": "snow_art_06",
+    "name": "名畫 - 人類之子",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【超現實肖像構圖】正面對稱半身鏡頭。角色筆直站在低矮石牆前，身後是平靜海面與多雲天空；一顆翠綠青蘋果懸浮在角色臉部前方（遮住半張臉或微偏一側露出眼神），光線均勻冷靜。保持角色原有外貌與衣著，不指定性別。symmetrical straight-on medium portrait, standing before a low stone wall, ocean and cloudy sky in background, a floating green apple hovering in front of the face, surreal composition, soft overcast daylight, no text, no watermark."
+  },
+  {
+    "id": "snow_art_07",
+    "name": "名畫 - 記憶的永恆",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【超現實荒漠構圖】中遠景平視鏡頭。黃昏金光下的荒涼沙灘與遠處海岸懸崖，角色坐在或靠在方形石塊旁；幾塊軟垂融化的懷錶掛在枯樹枝與石塊邊緣，地面拉出長長夕陽影子。保持角色原有外貌與衣著，不指定性別。wide-medium surreal shot on a golden sunset desert beach, person seated beside a stone block, melting pocket watches draped over a bare tree branch and stone edge, distant coastal cliffs, long shadows, no text, no watermark."
+  },
+  {
+    "id": "snow_art_08",
+    "name": "名畫 - 撐陽傘的女人",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【清新仰拍構圖】低角度仰拍半身鏡頭。角色站在微風吹拂的翠綠草坡上回頭微笑望向鏡頭，手撐一把白色陽傘，背後是湛藍天空與蓬鬆白雲；陽光穿透陽傘在髮絲邊緣勾出明亮光暈。保持角色原有外貌與衣著，不指定性別。low-angle medium shot from below, standing on a sunlit grassy hill, holding a white parasol, looking back at viewer, bright blue sky with fluffy white clouds, windblown grass, backlit rim light, no text, no watermark."
+  },
+  {
+    "id": "snow_art_09",
+    "name": "名畫 - 夜鷹",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【電影夜景構圖】視角位於昏暗空蕩的深夜街頭，透過巨大的弧形玻璃櫥窗向內拍攝中景。角色獨自坐在燈光明亮的復古街角美式餐館吧檯前，冷暗街道與暖黃室內燈光形成強烈明暗孤獨感。保持角色原有外貌與衣著，不指定性別。cinematic medium shot viewed from outside through a large glass window at night, person sitting alone at the counter of a brightly lit retro corner diner, dark empty city street in foreground, warm interior light, no text, no watermark."
+  },
+  {
+    "id": "snow_art_10",
+    "name": "名畫 - 窗邊讀信的少女",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【靜謐室內構圖】側面半身近景。角色站在敞開的木框玻璃窗旁，雙手捧著一封信低頭專注閱讀；柔和自然天光從左側窗戶照亮臉龐，玻璃窗面上隱約映出角色的側臉倒影。保持角色原有外貌與衣著，不指定性別。side profile medium close-up, standing beside an open wooden window, holding and reading a letter, soft directional daylight from window, faint reflection on window glass, dim quiet room, no text, no watermark."
+  },
+  {
+    "id": "snow_art_11",
+    "name": "名畫 - 睡蓮池與日本橋",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【花園光影構圖】平視中景鏡頭。角色靠在一座弧形綠色木製花園小橋的欄杆上微笑看景，橋下是鋪滿粉白睡蓮與垂柳倒影的靜謐池塘，斑駁樹影與陽光灑在水面上。保持角色原有外貌與衣著，不指定性別。medium shot leaning on the railing of an arched green wooden garden bridge, tranquil pond covered in water lilies and weeping willow reflections below, dappled sunlight through lush foliage, no text, no watermark."
+  },
+  {
+    "id": "snow_art_12",
+    "name": "名畫 - 向日葵",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【明媚靜物構圖】正面半身近景，溫暖明黃色牆面背景。角色坐在或站在木桌旁，桌上的素色陶罐裡插滿盛開的金黃色向日葵，陽光溫暖明亮，氣氛歡快治癒。保持角色原有外貌與衣著，不指定性別。medium portrait, warm yellow wall background, seated beside a wooden table with a ceramic vase full of bright yellow sunflowers, warm golden sunlight, cheerful bright atmosphere, no text, no watermark."
+  },
+  {
+    "id": "snow_art_13",
+    "name": "名畫 - 雨中巴黎街道",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人雨景構圖】平視中遠景。陰雨天的寬闊歐式石板街道上，兩名角色並肩共撐一把黑色雨傘漫步，濕潤地面倒映著微光，背景是典雅的歐式石造建築與復古街燈。保持角色原有外貌與衣著，不指定性別。medium-wide shot on a rainy European cobblestone street, two people walking side by side sharing a black umbrella, wet glistening pavement reflections, classic stone buildings and vintage lamppost in background, overcast daylight, no text, no watermark."
+  },
+  {
+    "id": "snow_art_14",
+    "name": "名畫 - 美國哥德式",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人幽默肖像】正面對稱半身構圖。兩名角色並肩筆直站立、面無表情一臉嚴肅地直視鏡頭，其中一人手裡垂直握著一把三齒乾草叉，背後是帶有哥德式尖頂窗的白色木屋。保持角色原有外貌與衣著，不指定性別。straight-on symmetrical medium portrait, two people standing side by side with serious deadpan expressions looking at viewer, one holding a pitchfork upright, white wooden house with a gothic arched window behind, crisp daylight, no text, no watermark."
+  },
+  {
+    "id": "snow_art_15",
+    "name": "名畫 - 吻",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人浪漫構圖】中近景鏡頭。兩名角色在開滿野花的草坡邊緣緊緊相擁，左側角色微側頭閉眼，右側角色低頭輕吻對方臉頰，背景是閃耀著金色光斑與華麗幾何紋樣的夢幻金箔光暈。保持角色原有外貌與衣著，不指定性別。medium close-up of two people embracing closely on a flower-covered meadow edge, one gently kissing the other's cheek, shimmering gold leaf pattern background, warm golden glow, intimate romantic pose, no text, no watermark."
+  },
+  {
+    "id": "snow_art_16",
+    "name": "名畫 - 阿諾菲尼的婚禮",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人古典室內構圖】正面對稱全身鏡頭。古典歐式房間內，兩名角色並肩站立、手牽著手望向鏡頭，身後牆壁正中央掛著一面圓形凸面鏡，左側高窗透入柔和自然光。保持角色原有外貌與衣著，不指定性別。full-body symmetrical indoor portrait, two people standing side by side holding hands, round convex mirror on the back wall, ornate chandelier, soft daylight streaming from a left window, no text, no watermark."
+  },
+  {
+    "id": "snow_art_17",
+    "name": "名畫 - 船上的午宴",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人午後聚會構圖】平視中景鏡頭。陽光燦爛的河畔露台，頭頂是紅白條紋遮陽篷，兩名角色隨意靠在木製陽台欄杆邊微笑交談，身旁木桌上擺著水果與玻璃酒杯，背後是波光粼粼的河面與帆船。保持角色原有外貌與衣著，不指定性別。medium shot on a sunlit riverside terrace under a striped awning, two people leaning on a wooden balcony railing chatting and smiling, table with wine glasses and fruit, sparkling river with sailboats behind, no text, no watermark."
+  },
+  {
+    "id": "snow_art_18",
+    "name": "名畫 - 煎餅磨坊的舞會",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人花園約會構圖】平視中景鏡頭。繁茂綠樹葉縫灑下斑駁光影的露天花園咖啡座，兩名角色並肩或對坐在小圓桌旁舉杯微笑交談，背景是溫暖虛化的樹影與人群光斑。保持角色原有外貌與衣著，不指定性別。medium shot at an outdoor garden cafe, two people sitting at a small round table chatting and smiling, dappled sunlight filtering through green trees, warm bokeh lights in background, summer afternoon, no text, no watermark."
+  },
+  {
+    "id": "snow_art_19",
+    "name": "名畫 - 更大的水花",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人夏日泳池構圖】平視中遠景。陽光耀眼的現代極簡別墅泳池邊，一人站在碧藍泳池邊緣低頭看水，另一人在清澈池水中游泳並激起一片潔白水花，背後是棕櫚樹與現代玻璃建築。保持角色原有外貌與衣著，不指定性別。medium-wide shot by a bright sunlit modern swimming pool, one person standing on the pool edge looking down, the other splashing in turquoise water with a dramatic white water splash, palm trees and minimalist house behind, no text, no watermark."
+  },
+  {
+    "id": "snow_art_20",
+    "name": "名畫 - 芭蕾舞排練室",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【雙人練功房構圖】平視中遠景。鋪著木地板、有著高大拱形窗戶的古典練功房，自然日光斜射進室內；一人扶著木製把桿伸展壓腿，另一人站在旁邊微笑注視交談，姿態優雅自然。保持角色原有外貌與衣著，不指定性別。medium-wide shot in a sunlit wooden dance studio with tall arched windows, one person stretching at a wooden ballet barre while the other stands nearby watching and smiling, warm natural window light, candid atmosphere, no text, no watermark."
+  },
+  {
+    "id": "snow_art_21",
+    "name": "名畫 - 創造亞當",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興史詩構圖】寬畫幅平視中遠景鏡頭，明亮開闊的淡色天空背景。畫面呈現強烈的高低與姿態對比：左下方的第一名角色半躺斜倚在翠綠傾斜的岩石草坡上，一腿微曲、單肘支撐地面，身體懶散後仰，朝畫面中央平伸出一隻手臂，手腕與食指自然放鬆微垂；右上方的第二名角色則完全呈水平姿態凌空飛翔在半空中，身後環繞著翻湧的雲團與隨風飄揚的深紅布幔，身體微傾朝向左方，充滿力量地將一隻手臂筆直向前伸出。兩名角色伸長的手臂在畫面正中央橫向相對，兩根食指指尖即將觸碰、僅留出一絲微妙空隙，形成極具張力的視覺焦點。柔和莊嚴的古典天光灑滿畫面。保持兩名角色原有外貌與衣著，不指定性別。wide horizontal epic Renaissance composition against a bright pale sky, strong dynamic pose contrast: on the lower left the first person reclines lazily on their side atop a sloped green rocky hillside, propping themselves slightly on one elbow with one knee bent, extending one arm horizontally toward the center with a relaxed wrist and finger; on the upper right the second person flies horizontally mid-air surrounded by billowing clouds and flowing crimson drapery, stretching one arm straight and powerfully toward the left, both outstretched index fingers nearly touching in the exact center of the frame with a tiny dramatic gap between them, windblown hair and clothes, luminous classical daylight, no text, no watermark."
+  },
+  {
+    "id": "snow_art_22",
+    "name": "名畫 - 蒙娜麗莎",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興肖像構圖】正面微側的半身坐姿鏡頭。角色端坐在木椅上，身體微側、頭部轉正平視鏡頭，嘴角帶著一抹若有似無的神秘微笑；雙手自然交疊放在前景膝上。背景是籠罩在薄霧中的蜿蜒河流、石橋與遠方山谷，柔和溫暖的自然光均勻照亮臉龐。保持角色原有外貌與衣著，不指定性別。half-body seated portrait, body angled slightly, looking directly at viewer with a subtle enigmatic smile, hands folded gently in foreground, hazy winding river and distant misty mountains in background, soft warm lighting, no text, no watermark."
+  },
+  {
+    "id": "snow_art_23",
+    "name": "名畫 - 維納斯的誕生",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興神話構圖】正面平視全身鏡頭，碧藍海浪與柔和晨曦天空背景。角色優雅地站在漂浮於海面的一枚巨大白色扇貝殼中央，海風吹拂起長髮與衣襬，空中飄散著粉紅色玫瑰花瓣，一側海岸邊可見繁茂的綠樹枝葉，晨光溫柔通透。保持角色原有外貌與衣著，不指定性別。full-body composition, standing gracefully on a giant white scalloped seashell floating on turquoise ocean waves, windblown hair and clothes, drifting pink rose petals in the air, coastal trees on side, soft golden dawn light, no text, no watermark."
+  },
+  {
+    "id": "snow_art_24",
+    "name": "名畫 - 最後的晚餐",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興對稱構圖】正面完全對稱的室內中遠景鏡頭。古典石造大廳內擺著一張橫向長餐桌，鋪著白色桌布並擺放麵包與酒杯；角色獨自端坐在長桌正中央，雙手平靜地向兩側微張放在桌面上，神情安詳從容。身後牆面有三扇長方形大窗，窗外可見明亮的遠山與藍天。保持角色原有外貌與衣著，不指定性別。symmetrical straight-on medium-wide shot, seated at the exact center of a long horizontal dining table with white tablecloth, bread and goblets on table, arms spread calmly on table, serene expression, three rectangular windows behind overlooking bright hills, no text, no watermark."
+  },
+  {
+    "id": "snow_art_25",
+    "name": "名畫 - 雅典學院",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興建築構圖】正面平視中遠景，宏偉的古典大理石拱門與層層拱頂大廳。兩名角色並肩沿著大廳中央的寬闊石階向下漫步，正在熱烈交談；左側角色單手食指指向上方天空，右側角色掌心向下朝前比劃手勢，陽光從高處灑入柱廊。保持角色原有外貌與衣著，不指定性別。medium-wide shot in a grand classical hall with towering marble archways, two people walking side by side down wide stone steps in lively conversation, one pointing upward with an index finger while the other gestures forward, sunlit colonnade, no text, no watermark."
+  },
+  {
+    "id": "snow_art_26",
+    "name": "名畫 - 抱銀鼠的女子",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興暗調肖像】胸上微側近景，純黑深邃背景。角色身體微側，雙手溫柔地抱著一隻毛色雪白纖細的小白貂（銀鼠）靠在胸前，頭部轉向畫面一側望向遠方，神情沉靜優雅；柔和的側光打亮臉部與白貂毛髮。保持角色原有外貌與衣著，不指定性別。upper-body portrait against a pure black background, cradling a sleek white ferret in both hands, head turned looking off to the side with a calm elegant expression, soft directional side lighting, no text, no watermark."
+  },
+  {
+    "id": "snow_art_27",
+    "name": "名畫 - 西斯廷聖母（托腮構圖）",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文藝復興趣味構圖】微仰拍胸上近景，柔和發光的雲朵背景。兩名角色並肩靠在前景一處木質窗台邊緣，雙肘撐在台面上、雙手托著下巴或臉頰，一起抬頭向上望去，帶著既夢幻又略顯百無聊賴的可愛神情。保持角色原有外貌與衣著，不指定性別。close-up from slightly below, two people side by side leaning elbows on a wooden ledge in foreground, resting chins in their hands, looking upward with dreamy slightly bored expressions, soft luminous clouds behind, no text, no watermark."
+  },
+  {
+    "id": "snow_art_28",
+    "name": "名畫 - 拿破崙翻越阿爾卑斯山",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【史詩英雄構圖】極具張力的低角度仰拍中遠景，風雪交加的崎嶇岩石山隘背景。角色騎在一匹前蹄高高躍起的駿白馬上，一手緊握韁繩，另一手向高處山巔英雄般揮指，衣襬與披風在狂風中劇烈飛揚，頭頂是翻湧的陰雲。保持角色原有外貌與衣著，不指定性別。dramatic low-angle medium-wide shot on a rocky snowy mountain pass, riding a rearing white horse, one hand holding reins and the other pointing heroically upward toward the peak, windblown clothes, dramatic stormy clouds, no text, no watermark."
+  },
+  {
+    "id": "snow_art_29",
+    "name": "名畫 - 鞦韆",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【古典花園互動構圖】平視中遠景，陽光穿透濃密綠葉的夢幻森林花園。一人坐在綁著紅絲絨繩的木鞦韆上高高盪向半空、衣襬飛揚；另一人半躺在前景盛開的玫瑰花叢中仰頭微笑望著對方，幾束金色陽光斜射入林間。保持角色原有外貌與衣著，不指定性別。medium-wide shot in a lush sunlit forest garden, one person swinging high on a velvet-roped swing with fluttering clothes, second person reclining among blooming roses in foreground looking up smiling, golden sunbeams through trees, no text, no watermark."
+  },
+  {
+    "id": "snow_art_30",
+    "name": "名畫 - 自由引導人民",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【史詩群像構圖】微仰拍中遠景鏡頭，經典的金字塔型構圖，硝煙瀰漫的 19 世紀巴黎石塊與木條街壘戰場。主角位居畫面正中央最高處，大步踩在木頭與碎石堆成的街壘頂端向左前方邁進，身體前傾、轉頭回望身後激勵眾人，神情堅定充滿感召力；主角高高舉起一隻手揮舞著一面迎風獵獵作響的大型藍白紅法蘭西三色國旗，另一隻手緊握著一把裝有刺刀的復古長步槍。主角左右兩側簇擁著奮勇向前的 19 世紀歐洲革命群眾 NPC：左側是一名頭戴黑色高禮帽、身穿深色外套的持槍男子與揮舞軍刀的武裝平民，右側是一名高舉手槍吶喊衝鋒的少年，前景地面散落著木樑碎石。整片天空籠罩在翻湧濃密的暖金與灰白色火藥硝煙中，強烈暖光穿透煙霧照亮主角與三色旗，右側遠方薄霧中隱約可見哥德式大教堂的雙塔剪影。保持主角原有外貌與衣著，不指定性別。dynamic slightly low-angle wide-medium pyramidal group composition on a smoky 19th-century cobblestone and wooden barricade, central protagonist striding boldly forward atop the rubble mound turning their head back in profile with a determined inspiring gaze, raising one arm high waving a large billowing blue-white-red French tricolor flag and gripping a vintage bayoneted musket in the other hand, surrounded by charging 19th-century Parisian revolutionary crowd NPCs including a man in a black top hat and dark coat holding a rifle on the left and a young boy raising pistols charging forward on the right, thick swirling golden-ochre and grey gunsmoke filling the air, dramatic warm sunlight breaking through battle haze, faint silhouette of twin Gothic cathedral towers in distant right mist, no text, no watermark."
+  },
+  {
+    "id": "bn_lit_romeo",
+    "name": "罗密欧与朱丽叶 · 阳台夜话",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 阳台夜话】夜色里的石砌阳台与爬满藤蔓的墙：一人从上方阳台俯身下来，另一人在下方仰头，两人之间只隔一段石栏与半臂的距离，指尖几乎相触却停在半空；月光从侧面斜照，浅色裙摆与敞开的衬衫都被照得发亮，藤叶与铁艺栏杆投出细碎影子。若单人则伏在栏杆上向画外伸手，另一手攥着裙角或袖口。参考词感：((shakespearean balcony night scene)), stone balcony with climbing vines and wrought iron railing, one leaning down from above, one reaching up from below, fingertips almost touching, moonlight raking from the side, pale dress and open shirt, dappled leaf shadows, cool moonlight with clean natural skin tone, romantic tragedy atmosphere, painterly chiaroscuro."
+  },
+  {
+    "id": "bn_lit_sirens",
+    "name": "奥德赛 · 塞壬之缚",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 塞壬之缚】雾中的黑色礁石与海面：一人被粗糙绳索绑在船桅上、身体前倾挣扎着要往歌声的方向去，另一人死死捂住自己的耳朵、用肩膀抵住他；海雾里隐约可见几个半人半鸟的剪影停在礁石上，船板湿滑、绳结粗粝，海盐在皮肤上结成白痕。若单人则独自被绑在桅杆上、仰头望向雾里的剪影，绳索勒进衣袖。参考词感：((odyssey sirens scene)), black rocks in sea fog, one lashed to the mast straining toward the song, the other pressing hands over the ears and bracing him with a shoulder, half-bird silhouettes watching from the rocks, wet deck and coarse rope, cold sea spray, dramatic haze, muted teal and slate palette, mythic tension."
+  },
+  {
+    "id": "bn_lit_dante",
+    "name": "神曲 · 提灯引路",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 提灯引路】螺旋上升的环形石廊：一人提着油灯走在前，另一人跟在半步之后，光只照亮脚下三两级石阶，远处是星尘与隐约的光环；衣摆被上升的气流带起，两人的影子在石壁上被拉得极长。若单人则独自提灯回望，身后是深不见底的螺旋。参考词感：((divine comedy ascent scene)), spiraling stone gallery, one carrying an oil lamp ahead, the other half a step behind, light falling only on the next few steps, distant stardust and faint halos, garments lifted by rising air, long shadows on the stone wall, cool blue-grey palette with a warm lamp glow, solemn pilgrimage mood."
+  },
+  {
+    "id": "bn_lit_faust",
+    "name": "浮士德 · 书房的契约",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 书房的契约】烛火将尽的书房：摊开的羊皮卷、墨水瓶、星盘与堆叠的旧书，一人执笔在契约末尾签名，另一人的手掌覆在他手背上、指尖压着纸角不让它卷起；光只从烛台与一扇高窗进来，两张脸一半亮一半沉在阴影里。若单人则独自握笔悬在签名处，墨滴将落未落。参考词感：((faustian study pact scene)), guttering candlelight, open parchment scroll and inkpot, astrolabe and stacked old books, one signing the pact, the other hand covering his hand and holding the page flat, half-lit faces in shadow, deep umber and candle gold, tense quiet, gothic scholar atmosphere."
+  },
+  {
+    "id": "bn_lit_wuthering",
+    "name": "呼啸山庄 · 荒原呼唤",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 荒原呼唤】暴雨将至的石楠荒原：一人立在齐腰的石楠丛中朝远处呼喊、深色大衣被风撕扯，另一人在远处的石屋窗后、手掌贴在玻璃上；云层压得极低，草浪被风压成一片银灰。若单人则独自立在荒原边缘、衣角翻飞、望向那扇亮着的窗。参考词感：((wuthering heights moor scene)), storm-bruised heather moor, one shouting into the wind with a dark coat torn sideways, the other behind a distant cottage window with a palm on the glass, low heavy clouds, silver-grey grass waves, cold desaturated palette, raw wind and longing."
+  },
+  {
+    "id": "bn_lit_pride",
+    "name": "傲慢与偏见 · 雨中告白",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 雨中告白】英式庄园外的碎石小径与修剪整齐的树篱，雨下得正急：一人刚伸出手又收回、雨水顺着下颌滴下，另一人撑着伞却没有递过去，两人的距离近到衣角相碰。若单人则独自站在雨里、伞半垂、肩膀已经湿透。参考词感：((jane austen rainy confession scene)), english manor gravel path and clipped hedges, sudden heavy rain, one hand half raised then withdrawn, water dripping from the jaw, the other holding an umbrella not offered, hem and sleeve almost touching, wet wool and linen, cool grey-green palette, restrained longing."
+  },
+  {
+    "id": "bn_lit_phantom",
+    "name": "歌剧魅影 · 地下湖",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 地下湖】幽暗的地下湖面：无数烛台从水中升起，一艘小船缓缓靠向石岸，一人坐在船头、黑色斗篷铺开，另一人立在岸边提着灯；半张白面具被掀到额角，只露出一只眼睛与下颌线。若单人则独自坐在船头，面具掀到一半，烛光在水面碎成一片。参考词感：((phantom of the opera underground lake)), candle stands rising from black water, a small boat gliding toward a stone landing, one seated with a spread black cloak, the other standing with a lantern, white half mask pushed up to the temple, one eye and jawline revealed, warm candle points on cold water, gothic opera atmosphere."
+  },
+  {
+    "id": "bn_lit_lesmis",
+    "name": "悲惨世界 · 街垒之夜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 街垒之夜（务必横屏构图）】夜色里的鹅卵石街垒：翻倒的马车、木桶与撕破的旗帜，一人把最后一发子弹塞进另一人的掌心、又握了一下他的手指，枪管还在冒烟；火把的光只照亮半个面孔与一地碎玻璃。若单人则独自靠在街垒上、手里攥着那枚子弹、远处是火光。参考词感：((les miserables barricade night)), cobblestone barricade of overturned carts and barrels, one pressing the last cartridge into the other open palm and closing the fingers, smoking musket barrel, torchlight on half a face and broken glass, cold blue night with fire accents, quiet finality, gritty romantic drama."
+  },
+  {
+    "id": "bn_lit_nutcracker",
+    "name": "胡桃夹子 · 糖果王国",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 糖果王国】糖霜与糖果构成的宫殿：拱门像拉开的糖丝、地面铺着杏仁糖砖，一排锡兵举着蜡烛立在两旁；两人正在跳一段双人舞，一人的手搭在另一人腰后、另一人提着裙摆转身，雪花般的糖粉从穹顶落下。若单人则独自踮脚旋转、糖粉落在发顶与肩上。参考词感：((nutcracker candy kingdom scene)), spun sugar arches and marzipan floor, rows of tin soldiers holding candles, a pair mid-waltz, a hand at the small of the back, skirt lifting in a turn, sugar snow drifting from the dome, pastel candy palette with clean skin tone, whimsical ballet fantasy, sparkling detail."
+  },
+  {
+    "id": "bn_lit_redhood",
+    "name": "小红帽 · 雪林狼影",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 雪林狼影】积雪的针叶林小径：红斗篷在雪地里像一滴血，一人把另一人挡在身后、抬起手示意别动，林间有一双发亮的眼睛与半截灰色身影。若单人则独自站在林间、红斗篷被风掀起、身后是那两点眼睛。参考词感：((little red riding hood snowy forest scene)), vivid red hood against deep snow, one shielding the other and raising a hand to stop, glowing eyes and a grey shape between the pines, falling snow and long blue shadows, cold desaturated forest, fairytale dread, crisp storybook rendering."
+  },
+  {
+    "id": "bn_lit_snow",
+    "name": "白雪公主 · 水晶棺",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 水晶棺】林间空地上的一具透明水晶棺：棺中一人闭眼躺着、双手交叠，棺外一人俯身、额头几乎贴上棺盖，一只红苹果滚落在雪与落叶之间；光从树隙落下，在棺面折成细碎的白。若单人则独自俯身贴近棺盖、掌印留在玻璃上。参考词感：((snow white glass coffin scene)), clear crystal coffin in a forest clearing, one lying inside with hands folded and eyes closed, the other bending close with forehead almost against the lid, red apple rolled among snow and fallen leaves, light broken into white shards on the glass, quiet grief, cool fairytale palette, delicate detail."
+  },
+  {
+    "id": "bn_lit_mermaid",
+    "name": "人鱼公主 · 泡沫与刀",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 泡沫与刀】月下的礁石与海面：一人半身浸在黑水里、湿发贴在肩头、尾鳍在浪里若隐若现，另一人跪在礁石上朝她伸手；一把刀被放在石缝间，刃口反着月光。若单人则独自伏在礁石上、手里握着那把刀、望向远处的船灯。参考词感：((little mermaid moonlight reef scene)), half submerged in black water, wet hair on bare shoulders, iridescent tail barely visible in the swell, one kneeling on the reef reaching down, a knife left in a rock crevice catching moonlight, distant ship lights, cold silver-blue palette, tragic fairytale longing."
+  },
+  {
+    "id": "bn_lit_dream",
+    "name": "红楼梦 · 共读西厢",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 共读西厢】大观园的花树下：两人并肩坐在石凳上同看一本书，一人手指着书页、另一人侧头凑近，花瓣落在摊开的书页与肩上；身后是粉墙、月洞门与一树将谢的花。若单人则独自捧书、花瓣落在书页上、指尖停在一行字。参考词感：((dream of the red chamber garden reading scene)), two sitting shoulder to shoulder over one book on a stone bench, one pointing at the page, the other leaning in, petals falling on the open book and shoulders, whitewashed wall and moon gate, a tree of fading blossoms, soft spring light, delicate gongbi lineart, quiet intimacy."
+  },
+  {
+    "id": "bn_lit_peony",
+    "name": "牡丹亭 · 游园惊梦",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 游园惊梦】园林的月洞门与回廊，雾气漫过石阶：一人水袖低垂、像刚从梦里走出来，另一人立在花影之外、伸出手又不敢碰；满园是开到极盛的白花与将落的雨。若单人则独自在回廊里回头、水袖拖在地上、雾里似有人影。参考词感：((peony pavilion garden dream scene)), moon gate and covered corridor, mist drifting over stone steps, one with long water sleeves hanging low like waking from a dream, the other standing beyond the flower shadows reaching out but not touching, white blossoms at full bloom, rain about to fall, pale ink and jade palette, kunqu opera dreamlike mood."
+  },
+  {
+    "id": "bn_lit_western",
+    "name": "西厢记 · 月下听琴",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 月下听琴】寺院矮墙的两侧：一人在墙内抚琴、月色落在琴弦与指尖，另一人在墙外贴着墙听、掌心按在青砖上；墙头有竹影与一角飞檐。若单人则独自在墙外贴墙、闭着眼、手掌按在砖面上。参考词感：((western chamber moonlit qin scene)), low temple wall at night, one playing a guqin inside with moonlight on the strings, the other pressed to the wall outside listening with a palm on the blue bricks, bamboo shadows over the wall, upturned eaves, cool moonlit blue, tender secrecy."
+  },
+  {
+    "id": "bn_lit_butterfly",
+    "name": "梁祝 · 长亭化蝶",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 长亭化蝶】长亭与古道，雨后的山色：一人撑着伞站在亭下回望、另一人已走出几步却忽然停住，两只蝴蝶绕在伞骨与发间；衣袂与草叶朝同一个方向飘。若单人则独自立在长亭里、伞半收、一只蝴蝶停在伞骨上。参考词感：((butterfly lovers pavilion farewell)), roadside pavilion and old mountain road after rain, one under an umbrella looking back, the other a few steps away stopped mid-turn, two butterflies circling the umbrella ribs and hair, sleeves and grass blowing the same way, cool green mist, bittersweet parting."
+  },
+  {
+    "id": "bn_lit_holmes",
+    "name": "贝克街 · 雾夜的文件",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 雾夜的文件】贝克街公寓的窗内：壁炉、堆到天花板的书、化学瓶与一把小提琴，两人各坐椅子一端、中间摊着一份文件，一人举着放大镜、另一人端着茶；窗外是浓雾与煤气灯。若单人则独自坐在窗边、手里夹着那份文件、烟斗的青烟升起。参考词感：((baker street apartment night scene)), cluttered victorian sitting room, fireplace, books to the ceiling, chemical bottles and a violin, two seated at either end of a document, one with a magnifying glass, the other holding a teacup, fog and gas lamps beyond the window, warm lamp against cool fog, quiet deduction mood."
+  },
+  {
+    "id": "bn_lit_dracula",
+    "name": "德古拉 · 古堡高窗",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 古堡高窗】古堡高窗前的石室：厚重窗帘被风掀起、月光落在地板上像一道刀口；一人背光而立、斗篷边缘泛着暗红，另一人坐在床沿被托起下巴、脖颈的线条露在光里（克制，不出现齿痕）。若单人则独自立在窗前、斗篷被风灌满、月光切过侧脸。参考词感：((dracula castle high window scene)), heavy curtains lifted by wind, moonlight cutting across the stone floor, one standing against the light in a dark cloak, the other seated on the bed edge with chin lifted, throat line caught by the moon, restrained gothic menace, deep crimson and moon silver, no bite marks, cold elegant danger."
+  },
+  {
+    "id": "bn_lit_frankenstein",
+    "name": "弗兰肯斯坦 · 雷雨实验",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 雷雨实验】雷雨夜的实验室：铜制电极、玻璃罐与缠绕的线圈，电弧在两人之间噼啪作响；一人按住实验台上的皮带、另一人举着电极，雷光把两张脸照成青白。若单人则独自站在仪器前、手按在开关上、电弧在镜片里反光。参考词感：((frankenstein laboratory storm scene)), brass electrodes and glass jars, coiled wires, a crackling electric arc between two figures, one holding down the straps on the table, the other raising the electrode, lightning turning both faces pale blue-white, rain on the high windows, romantic-era science gothic, dramatic sparks."
+  },
+  {
+    "id": "bn_lit_dorian",
+    "name": "道林·格雷 · 画像与镜",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 画像与镜】蒙尘的画室：一幅被布半掩的巨大画像、一面立镜、散落的画笔与松节油；一人站在镜前、另一人站在画布旁、手停在布沿上，镜中同时映出两个人的脸。若单人则独自站在镜前，镜中映出的却是画布上的人。参考词感：((dorian gray portrait and mirror scene)), dusty atelier, huge canvas half covered by cloth, standing mirror, scattered brushes and turpentine, one before the mirror, the other by the canvas with a hand on the cloth, both faces reflected, dim side light, dark academia gothic, unsettling duality."
+  },
+  {
+    "id": "bn_lit_liaozhai",
+    "name": "聊斋 · 婴宁的花园",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 婴宁的花园】荒废却盛开的花园：断墙、海棠、爬满石阶的藤与一口废井；一人藏在花枝后笑、只露出半张脸与一枝海棠，另一人站在小径上愣住；纸窗后的灯光透出来。若单人则独自坐在花树下、手里捻着一枝海棠、身后是那扇亮着的纸窗。参考词感：((liaozhai garden encounter scene)), overgrown garden with a broken wall and crabapple blossoms, vines crawling over stone steps, an old well, one half hidden behind flowering branches laughing, only half a face and a blossom visible, the other frozen on the path, a paper window glowing behind, soft moonlit garden, chinese ghost-story romance, delicate brushwork."
+  },
+  {
+    "id": "bn_lit_whitesnake",
+    "name": "白蛇传 · 断桥借伞",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 断桥借伞】西湖断桥的雨：桥面湿亮、柳枝垂到水面、远处是塔影与雾；一人撑伞立在桥这头、另一人冒雨从桥那头走来，伞被往前递出、两只手同时碰到伞柄。若单人则独自撑伞立在断桥上，另一把伞还握在手里。参考词感：((white snake broken bridge rain scene)), wet stone bridge over a lake, willow branches trailing the water, pagoda shadow in the mist, one waiting with an umbrella, the other walking through the rain, hands meeting on the umbrella handle, rain streaks and reflected lights, cool green-grey palette, fateful first meeting."
+  },
+  {
+    "id": "bn_lit_magpie",
+    "name": "牛郎织女 · 鹊桥",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 鹊桥（务必横屏构图）】星河低垂的夜空：成千上万只喜鹊搭成一座横跨银河的长桥，两人从桥的两端走向中间、衣带被星风吹起；脚下是流动的星屑与云雾。若单人则独自站在鹊桥中央、伸手向远处那一点光。参考词感：((magpie bridge across the milky way)), river of stars hanging low, thousands of magpies forming a bridge across the galaxy, two walking from either end toward the middle, ribbons lifted by stellar wind, flowing stardust and clouds below, deep indigo and silver palette, mythic reunion, vast romantic scale."
+  },
+  {
+    "id": "bn_lit_scheherazade",
+    "name": "一千零一夜 · 灯下夜谈",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【文学名场面 · 灯下夜谈】宫殿或帐篷的夜里：一盏铜油灯把光投在帐幕上、两个人的影子被放大到墙面；一人盘腿坐着讲故事、手比划着，另一人侧躺撑着头听、眼睛半阖，周围是织毯、靠垫与铜器。若单人则独自坐在灯旁、影子在帐幕上被拉成一个巨人。参考词感：((one thousand and one nights storytelling scene)), brass oil lamp casting light on a tent wall, two enlarged shadows on the fabric, one sitting cross-legged telling a story with raised hands, the other lying on one side propped on an elbow listening with half-closed eyes, woven rugs cushions and brass vessels, warm lamp against the cool night, intimate mythic hush."
+  },
+  {
+    "id": "bn_jh_witch_mirror",
+    "name": "魔女之家 · 镜屋",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 魔女之家：镜屋】四面墙全是镜子，镜与镜之间立着细高的烛台，烛火把无数个她照进镜子里，一层套一层。角色换上那座宅子里女孩的衣服——墨绿色连衣裙、发后系一条红色缎带——站在镜子中央，一只手贴着镜面。镜子里那个她还抬着手，慢了半拍；等她把这只手放下，镜中的手才跟上来。脸保留角色自身的发色、瞳色与五官，服装按原作轮廓穿，不画成原作角色。参考词感：((a room lined with mirrors and thin candelabras)), rpg maker horror aesthetic, deep green dress with a red ribbon, palm flat against the glass, infinite reflections, one reflection half a beat behind, doubled candle flames, cold mirror light with clean skin, symmetrical composition, uncanny stillness."
+  },
+  {
+    "id": "bn_jh_witch_corridor",
+    "name": "魔女之家 · 走廊尽头的画",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 魔女之家：走廊尽头的画】一条长得不像话的木地板走廊，两侧墙上一排金框肖像，红地毯被踩得发暗，烛台的火苗全朝一个方向偏。角色换上粉色连衣裙、白色小圆领与棕色皮鞋，提着一盏小油灯，站在走廊尽头回头看。身后画框里的人物眼睛都转了过来，只有离她最近的那一幅是干净的，像刚被人擦过。脸保留角色自身的发色、瞳色与五官。参考词感：((the witch's house corridor, rows of gold-framed portraits, dark red carpet)), rpg maker horror aesthetic, pink dress with white collar and brown shoes, small oil lamp, looking back over the shoulder, painted eyes turned toward her, one frame wiped clean, warped perspective, muted desaturated palette, dust in the air, creeping dread."
+  },
+  {
+    "id": "bn_jh_mad_doll",
+    "name": "狂父 · 玩偶工房",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 狂父：玩偶工房】长工作台上摆着做到一半的人偶，玻璃罐里泡着成排的眼珠，缝纫机、丝线与剪刀摊了一桌。角色换上那座宅子里女孩的衣服——蓝色连衣裙、红色缎带、白色围裙——坐在工作台前，手里捏着一只还没缝上眼睛的人偶；背后那排成品人偶全都朝着她，只有最靠里的一具头是歪的。脸保留角色自身的发色、瞳色与五官。参考词感：((a doll workshop with half-finished dolls, jars of glass eyes)), rpg maker horror aesthetic, blue dress with red ribbon and white apron, sewing machine and loose thread, a doll without eyes in her hands, rows of finished dolls facing her, one head tilted, dusty workshop, dim warm lamp with clean skin, quiet wrongness."
+  },
+  {
+    "id": "bn_jh_mad_lab",
+    "name": "狂父 · 地下实验室",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 狂父：地下实验室】瓷砖墙的地下室，天花板一盏冷白灯，中间是不锈钢手术台，旁边推车上排着器械，墙角玻璃罐里泡着看不清的东西。角色肩头披着那件过大的白大褂，里面还是蓝裙与红缎带，站在手术台边，一手按着台面，指尖沾到一点暗红。脸保留角色自身的发色、瞳色与五官。参考词感：((a tiled basement laboratory, stainless steel operating table)), rpg maker horror aesthetic, oversized white coat over a blue dress and red ribbon, cold white ceiling light, instruments on a cart, jars along the wall, a dark red smear under her fingertips, sterile tiles, desaturated green-grey palette, clinical dread."
+  },
+  {
+    "id": "bn_jh_aod_corridor",
+    "name": "杀戮天使 · B6 走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 杀戮天使：B6 走廊】地下楼层的走廊，墙皮剥落露出底下的砖，顶上一排灯管有一支在闪；地上有拖行的暗红痕迹，尽头是一道铁门。角色换上那层楼女孩的衣服——白衬衫、深色裙子、手臂和小腿缠着绷带——赤脚站在走廊中间，一手贴着墙回头。脸保留角色自身的发色、瞳色与五官。参考词感：((a decaying basement corridor with peeling paint, one flickering fluorescent tube)), rpg maker horror aesthetic, white shirt and dark skirt, bandaged arms and calves, barefoot, palm flat on the wall, looking back, dark red drag marks on the floor, iron door at the end, industrial grime, cold green-grey palette, tense stillness."
+  },
+  {
+    "id": "bn_jh_aod_moon",
+    "name": "杀戮天使 · 月光下的铁窗",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 杀戮天使：月光下的铁窗】破窗，铁栏，月亮压得很低，光像刀一样切进来，把地板分成明暗两半。角色换上白衬衫与深色裙、缠着绷带，站在明的那一半里仰头看窗；暗的那一半站着一个高大的影子，手里垂着镰刀，没有动。脸保留角色自身的发色、瞳色与五官。参考词感：((a broken window with iron bars, low moon, light cutting the floor in two)), rpg maker horror aesthetic, white shirt and dark skirt with bandages, standing in the lit half looking up, a tall silhouette in the shadow with a lowered scythe, hard split of light and dark, cold blue moonlight with clean skin, stark composition, quiet threat."
+  },
+  {
+    "id": "bn_jh_ib_red",
+    "name": "恐怖美术馆 · 红之间",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 恐怖美术馆：红之间】整间展厅都是红的：红墙、红地毯、红丝绒长凳，墙上挂着一排暗色调的画。角色换上那幅画里女孩的红裙与白领，站在展厅中央，裙摆和地毯几乎分不出来；正对着她的那幅画里，原本站着的红裙女子不见了，只剩一片空。脸保留角色自身的发色、瞳色与五官。参考词感：((a red exhibition room, red walls and carpet, dark paintings)), rpg maker horror aesthetic, red dress with white collar, standing in the middle, skirt blending into the carpet, the painting facing her now empty where a figure stood, velvet bench, dim gallery light, monochrome red palette, uncanny absence."
+  },
+  {
+    "id": "bn_jh_ib_frames",
+    "name": "恐怖美术馆 · 画框走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 恐怖美术馆：画框走廊】长廊两侧挂满画，画框一幅比一幅大，尽头那幅画的门是开着的。角色换上那件蓝色外套与绿围巾（借自画中世界的男人），站在走廊中间，侧头看最近的一幅画；画里那个人的姿势变了，正对着她。脸保留角色自身的发色、瞳色与五官。参考词感：((a gallery corridor lined with paintings of growing size, a painted door ajar at the end)), rpg maker horror aesthetic, blue jacket and green scarf, looking sideways at the nearest frame, the painted figure now facing her, pose changed, dim museum lighting, long perspective, muted colors, creeping wrongness."
+  },
+  {
+    "id": "bn_jh_ao_corridor",
+    "name": "青鬼 · 洋馆长廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 青鬼：洋馆长廊】日式洋馆的长走廊，木地板被踩得发亮，两侧是一扇扇同款的门，尽头有一个蓝色的影子。角色换上那所学校的制服——白衬衫、深色百褶裙、领结——手里攥着一支快没电的手电，站在走廊一半的位置回头看。脸保留角色自身的发色、瞳色与五官。参考词感：((a long corridor in a western-style japanese mansion, identical doors on both sides)), rpg maker horror aesthetic, school uniform with pleated skirt and ribbon, a dying flashlight, standing halfway and looking back, a blue silhouette at the far end, worn wooden floor, dim yellow lamp with clean skin, crude low-res horror charm, suffocating perspective."
+  },
+  {
+    "id": "bn_jh_ao_window",
+    "name": "青鬼 · 窗外的脸",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 青鬼：窗外的脸】房间的玻璃窗，外面黑得看不见院子，只有玻璃上贴着一张脸——蓝色的，眼睛很大，正往里看，一只手也按在玻璃上。角色换上校服，站在离窗三步远的地方，手电的光打在玻璃上，把自己也照了出来。脸保留角色自身的发色、瞳色与五官。参考词感：((a window at night, a blue face pressed against the glass)), rpg maker horror aesthetic, school uniform, standing three steps back, flashlight aimed at the glass, the blue face with wide eyes looking in, a hand flat on the outside of the pane, her own reflection doubled on the glass, crude horror charm, cold blue palette, frozen moment."
+  },
+  {
+    "id": "bn_jh_cp_corridor",
+    "name": "尸体派对 · 天神小学走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 尸体派对：天神小学走廊】废弃的小学走廊，荧光灯只剩一盏，教室门一扇开一扇关，墙上有一排往下滑的手印。角色换上日式水手服，手里捏着一张折过的纸条，站在走廊中间，脚下的地砖有一块是翻起来的。脸保留角色自身的发色、瞳色与五官。参考词感：((an abandoned elementary school corridor, one fluorescent light left)), rpg maker horror aesthetic, sailor uniform, folded paper note in hand, handprints sliding down the wall, one classroom door open and one shut, a lifted floor tile underfoot, dirty tiles, sickly green fluorescent light, ominous quiet."
+  },
+  {
+    "id": "bn_jh_yume_neon",
+    "name": "梦日记 · 粉紫梦境走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 梦日记：粉紫梦境走廊】只有梦里才有的走廊：墙是粉紫的，地板上浮着看不懂的图案，两侧的门一扇比一扇歪，尽头没有墙，只有一片黑。角色换上那件白毛衣与红裙，赤脚站在走廊中间，一只手按在墙上；脚下的图案在她按下去的一瞬间动了一下，像活的东西被碰醒了。脸保留角色自身的发色、瞳色与五官。参考词感：((a dreamlike neon corridor, pink and violet walls, floating patterns on the floor)), rpg maker horror aesthetic, white sweater and red skirt, barefoot, one hand on the wall, crooked doors along both sides, the corridor ending in darkness, the floor pattern shifting under her touch, surreal pastel palette with deep black, dream logic, quiet unease."
+  },
+  {
+    "id": "bn_jh_rain_village",
+    "name": "雾雨之森 · 雨中的村道",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 雾雨之森：雨中的村道】山里的旧村道，雨下得很密，两边是湿透的木屋与矮墙，路面积着水，映出一盏没亮的门灯。角色换上素色衬衫与深色长裙，撑着一把旧伞站在路中间，脚边放着一只旅行袋；屋檐下有一只鸟形的影子，停在横梁上，没有飞走。脸保留角色自身的发色、瞳色与五官。参考词感：((a rainy village road in the mountains, wet wooden houses and low walls)), rpg maker horror aesthetic, plain blouse and dark long skirt, an old umbrella, travel bag at the feet, a bird-shaped shadow perched under the eaves, puddled road reflecting a dead door lamp, heavy rain, cold desaturated green-grey palette, suffocating village silence."
+  },
+  {
+    "id": "bn_jh_crooked_stairs",
+    "name": "扭曲男 · 歪斜的楼梯",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 扭曲男：歪斜的楼梯】老公寓的楼道，楼梯整段都是歪的，一级高一级低，扶手拧成一道弧；墙上的油漆剥落，声控灯只亮半层。角色换上旧夹克与松开领口的白衬衫，站在楼梯中间，一手扶着拧弯的扶手，另一只手心摊着一枚同样歪的硬币。脸保留角色自身的发色、瞳色与五官。参考词感：((a crooked staircase in an old apartment building, every step leaning)), rpg maker horror aesthetic, worn jacket over an unbuttoned white shirt, hand on the warped banister, a bent coin in the open palm, half-lit stairwell, peeling paint, cold tungsten light with clean skin, distorted perspective, lonely dread."
+  },
+  {
+    "id": "bn_jh_crooked_face",
+    "name": "扭曲男 · 窗上的歪脸",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 扭曲男：窗上的歪脸】公寓的窗，玻璃上有一层薄雾，屋里的灯从背后照出来，把窗照成一面镜子。角色换上旧夹克与白衬衫，站在窗前，一只手撑在窗框上；镜面一样的玻璃里，身后多出一张脸——很高，歪着脖子，笑得比正常人宽。脸保留角色自身的发色、瞳色与五官。参考词感：((an apartment window at night, fogged glass acting as a mirror)), rpg maker horror aesthetic, worn jacket and white shirt, hand on the window frame, a tall crooked figure reflected behind, neck bent, a smile far too wide, warm interior light against cold glass, doubled reflection, claustrophobic framing, quiet terror."
+  },
+  {
+    "id": "bn_jh_sandman_street",
+    "name": "沙人 · 全城都在睡",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 沙人：全城都在睡】深夜的街道，商店的灯还亮着，卷帘门半开，路上的人却全都在睡——有人靠着墙站着睡，有人坐在马路牙子上，头垂着。角色换上睡衣，外面随便披了件开衫，赤脚站在街心，手里攥着一把钥匙；细沙正从每家每户的门缝里慢慢流出来。脸保留角色自身的发色、瞳色与五官。参考词感：((a city street at night where everyone is asleep, shop lights still on)), rpg maker horror aesthetic, pajamas under a hastily thrown cardigan, barefoot in the middle of the road, a key clenched in one hand, people asleep against walls and on curbs, fine sand seeping from under every door, cold streetlight palette with clean skin, silent surreal dread."
+  },
+  {
+    "id": "bn_jh_boogie_castle",
+    "name": "布吉人 · 城堡走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 布吉人：城堡走廊】旧城堡的走廊，墙上是织锦挂毯与一排没点的烛台，地毯一路铺到看不见的尽头，尽头的门缝里漏出一条光。角色换上一件借来的旧式礼裙，裙摆拖在地毯上，手里提着一只蜡烛，站在走廊中间回头；挂毯上的人像被人重新绣过，脸的位置空着。脸保留角色自身的发色、瞳色与五官。参考词感：((a castle corridor with tapestries and unlit candelabras)), rpg maker horror aesthetic, old-fashioned gown trailing on the carpet, candle in hand, looking back, the embroidered figures on the tapestry missing their faces, door ajar at the far end with a line of light, cold stone walls, muted jewel tones, oppressive grandeur."
+  },
+  {
+    "id": "bn_jh_misao_classroom",
+    "name": "操 · 异界化的教室",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 操：异界化的教室】本来是普通的教室，桌椅却全都浮在半空，黑板上写满了同一个名字，写到一半被血一样的暗红抹开；窗外的天是脏的红色。角色换上西装外套式的校服，站在讲台边，手里捏着一支粉笔，抬头看浮得最高的那张桌子；桌子底下垂着一双穿着室内鞋的脚。脸保留角色自身的发色、瞳色与五官。参考词感：((a classroom where desks and chairs float in mid air, a blackboard covered with the same name)), rpg maker horror aesthetic, blazer school uniform, chalk in hand, looking up at the highest floating desk, a pair of indoor shoes hanging beneath it, dirty red sky outside, dark red smear across the board, warped gravity, sickly palette, cursed school atmosphere."
+  },
+  {
+    "id": "bn_jh_mermaid_bath",
+    "name": "人鱼沼 · 洋馆的浴室",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 人鱼沼：洋馆的浴室】山中洋馆的浴室，瓷砖缝里发黑，浴缸里放满水，水色偏绿，像从沼泽里直接舀上来的；地面积着水，镜子上全是水汽。角色换上深色外套与长裤，袖子挽到肘上，蹲在浴缸边，一只手伸进水里；水面下有很长的一束头发慢慢散开。脸保留角色自身的发色、瞳色与五官。参考词感：((a bathroom in a mountain mansion, a tub full of green swamp water)), rpg maker horror aesthetic, dark jacket with sleeves rolled to the elbow, crouching at the tub edge, one hand in the water, long strands of hair spreading under the surface, wet floor, fogged mirror, sickly green light, dank tiles, queasy stillness."
+  },
+  {
+    "id": "bn_jh_endroll_room",
+    "name": "END ROLL · 设施的单间",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · END ROLL：设施的单间】白色的小单间，只有一张床、一张铁桌，桌上放着一支注射器与一只空药瓶；墙上有人用指甲划出来的竖线，一排一排，数不清。角色换上浅色的病号服，坐在床沿，手里转着那支注射器；门上的小窗外面，走廊的灯一盏一盏在灭。脸保留角色自身的发色、瞳色与五官。参考词感：((a small white facility room with a bed and an iron table, a syringe and an empty vial)), rpg maker horror aesthetic, pale hospital gown, sitting on the bed edge, turning the syringe in one hand, rows of fingernail scratches on the wall, corridor lights going out one by one beyond the door slot, clinical white light with clean skin, cold minimal composition, quiet despair."
+  },
+  {
+    "id": "bn_jh_alicemare_door",
+    "name": "Alicemare · 禁断的门",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · Alicemare：禁断的门】设施的长走廊，壁纸是褪色的花纹，两侧的门都关着，只有尽头那一扇半开着，门缝里透出不属于室内的、暖得不正常的光。角色换上旧式白衬衫与深色背带裤，站在门前，一只手已经搭在把手上；门缝里伸出一只小小的、戴着白手套的手，正把一枚怀表往外递。脸保留角色自身的发色、瞳色与五官。参考词感：((a long facility corridor with faded patterned wallpaper, one door ajar at the end)), rpg maker horror aesthetic, old white shirt and dark suspender trousers, hand on the doorknob, a small white-gloved hand reaching out of the gap offering a pocket watch, warm impossible light from inside, drawn perspective, muted sepia and grey, dreamlike unease."
+  },
+  {
+    "id": "bn_jh_rekinder_town",
+    "name": "Re:Kinder · 死去的城镇",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · Re:Kinder：死去的城镇】原本热闹的商店街，现在没有一家店开着灯，招牌歪着，地上散着没人收的东西；空气里没有声音，连风都像停了。角色换上褪色的短袖衬衫与帆布鞋，站在街心，手里攥着一张回家的车票，脚边有一只倒下的人形，被尘土盖了一半。脸保留角色自身的发色、瞳色与五官。参考词感：((a dead shopping street, all shops dark, crooked signs)), rpg maker horror aesthetic, faded short-sleeve shirt and canvas shoes, return ticket clenched in hand, a fallen figure half covered by dust at the feet, abandoned goods on the ground, no wind, overcast grey light, muted decay palette, hollow silence."
+  },
+  {
+    "id": "bn_jh_kyoigetsu_house",
+    "name": "狂い月 · 幽灵废宅",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · 狂い月：幽灵废宅】山里的旧宅，屋顶破了一块，月光正好从那块缺口直直落下来，把木地板照出一块方形；地上摊着天文观测用的星图与本子，纸角被水泡皱。角色换上校服，外面套了件连帽外套，站在那块月光里，一手扶着塌了半边的门框；走廊深处有另一个人背对着她站着，肩膀在轻轻发抖。脸保留角色自身的发色、瞳色与五官。参考词感：((an abandoned mountain house with a hole in the roof, moonlight falling through)), rpg maker horror aesthetic, school uniform under a hooded jacket, hand on a half-collapsed doorframe, star charts and a notebook spread on the wet floor, another figure deeper in the corridor facing away, shoulders trembling faintly, cold silver-blue moonlight, dust and mold, oppressive night silence."
+  },
+  {
+    "id": "bn_jh_mogeko_station",
+    "name": "Mogeko Castle · 异界车站",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【日恐解谜AU · Mogeko Castle：异界车站】深夜的电车站，站台的灯管有一半不亮，长椅上坐着几个姿势不自然的人，脸都被阴影盖住；铁轨对面的墙不是墙，是一座城堡的外墙，窗户一扇扇亮着。角色换上海军领的校服，外套搭在臂弯里，站在黄线以内，手里捏着一张没有站名的车票。脸保留角色自身的发色、瞳色与五官。参考词感：((an otherworldly train station at night, half the platform lights dead)), rpg maker horror aesthetic, sailor-collar school uniform with the jacket over one arm, ticket without a station name in hand, figures seated unnaturally on the bench with faces in shadow, castle wall instead of the opposite wall, lit windows, cold fluorescent light with clean skin, surreal wrongness, faint amusement."
+  },
+  {
+    "id": "bn_aaa_detroit",
+    "name": "底特律：变人 · 雨夜证物",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 底特律：变人：雨夜证物】雨夜的案发现场，警戒灯把雨丝照成斜线。两人都穿着仿生人的制服——深蓝外套、臂章、太阳穴一枚会呼吸的蓝色指示灯；一人蹲在雨里捏起装着蓝色血液的证物袋，另一人站在他身后撑伞，伞面偏向他那边。两个人的手都停在半空，谁都知道这份证物最后指向谁。脸保留角色自身的发色、瞳色与五官，只借这套服装。参考词感：((detroit become human style rainy crime scene, android uniform with LED temple light)), neo-noir, blue blood evidence bag, one crouching in the rain, the other holding an umbrella tilted toward him, both hands hesitating, cold police lights on wet asphalt, rain streaks, clean skin, tense partnership."
+  },
+  {
+    "id": "bn_aaa_tombraider",
+    "name": "古墓丽影 · 竖井绳降",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 古墓丽影：竖井绳降】地下古墓的竖井，石壁上全是青苔与藤，绳子从上面垂下来。一人踩着岩壁往下放绳，另一人在下面举着火把接应，火光把壁上那排看不懂的刻纹照出来；上面那人的手套已经磨破，绳子还在往下滑。脸保留角色自身的发色、瞳色与五官，只借探险者的机能装束。参考词感：((tomb raider style vertical shaft in an ancient tomb)), climbing rope, one rappelling down the rock face, the other below with a torch, mossy walls covered in carved glyphs, worn gloves, dangling rope, dust in the torchlight, cool damp palette, adventure tension."
+  },
+  {
+    "id": "bn_aaa_zelda",
+    "name": "塞尔达传说 · 大师之剑",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 塞尔达传说：大师之剑】海拉鲁草原的尽头，一把剑插在石台上，剑身映着流云。一人握住剑柄正要拔剑，另一人站在旁边，把手按在他手背上；远处的城堡还在冒烟，风把草压向同一边。脸保留角色自身的发色、瞳色与五官，服装借自海拉尔的勇者与公主。参考词感：((zelda style hyrule grassland, master sword in a stone pedestal)), blue tunic and leather bracers, one gripping the hilt, the other hand over his, ruined castle smoking in the distance, wind over grass, golden hour light with clean skin, mythic composition, hopeful dread."
+  },
+  {
+    "id": "bn_aaa_pokemon",
+    "name": "宝可梦 · 草丛里的眼睛",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 宝可梦：草丛里的眼睛】黄昏的野外，草长到膝盖，风一吹就伏下去。一人半蹲着，手里捏着一颗红白球，另一人蹲在他旁边，食指竖在嘴前；草丛深处有两点发亮的眼睛，肩上那只黄色的电气鼠已经把尾巴竖了起来。脸保留角色自身的发色、瞳色与五官，服装借自训练家的短夹克与背包。参考词感：((pokemon style tall grass at dusk, two trainers crouching)), trainer jacket and backpack, a red and white ball in hand, finger to lips, glowing eyes deep in the grass, a yellow electric mouse on the shoulder with its tail raised, warm dusk sky with clean skin, childhood wonder, breath held."
+  },
+  {
+    "id": "bn_aaa_rdr2",
+    "name": "荒野大镖客2 · 雪原营地",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 荒野大镖客2：雪原营地】雪原上的营地，篝火只烧着一小堆，马在旁边甩头；一人坐在木箱上擦枪，另一人裹着毯子靠在货车轮边，手里捧着一只搪瓷杯。雪落在两个人肩上都没有化，谁也没有提明天的事。脸保留角色自身的发色、瞳色与五官，服装借自西部牛仔的厚呢大衣与皮手套。参考词感：((red dead redemption style snowy camp, a small campfire)), cowboy hat and heavy wool coat, one cleaning a rifle on a crate, the other wrapped in a blanket by the wagon wheel, enamel cup, snow not melting on their shoulders, horse nearby, cold blue night with firelight, weary loyalty."
+  },
+  {
+    "id": "bn_aaa_witcher",
+    "name": "巫师3 · 酒馆角落",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 巫师3：酒馆角落】烟雾缭绕的酒馆角落，桌上摊着一张怪物契约与几枚硬币；一人穿着猎魔人的皮甲，银剑靠在椅背上，另一人把斗篷帽檐压得很低，食指正点在契约上的一处。窗外在下雨，火光照着两个人半张脸。脸保留角色自身的发色、瞳色与五官，服装借自猎魔人与术士。参考词感：((witcher style tavern corner, a monster contract on the table)), worn leather armor, silver sword leaning against the chair, hooded cloak, coins on the table, rain outside the window, candlelight and pipe smoke, muted earthy palette, conspiratorial mood."
+  },
+  {
+    "id": "bn_aaa_eldenring",
+    "name": "艾尔登法环 · 黄金树",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 艾尔登法环：黄金树】黄金树在远处发着光，把云都染成金色；两人站在断崖边，一人披着破斗篷、握着断剑，另一人身上浮着淡淡的金色赐福光。其中一人抬手指向那棵树，另一人抓住了他的手腕，像在拦住他。脸保留角色自身的发色、瞳色与五官，服装借自褪色者的破旧铠甲与斗篷。参考词感：((elden ring style golden tree glowing in the distance, cliff edge)), tattered cloak, broken sword, faint golden grace light on one of them, one hand pointing at the tree, the other gripping the wrist to hold him back, ash and embers in the air, epic scale, somber awe."
+  },
+  {
+    "id": "bn_aaa_darksouls",
+    "name": "黑暗之魂 · 篝火",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 黑暗之魂：篝火】破败的城墙下有一堆篝火，火里插着一把螺旋剑；一人坐在地上添柴，铠甲缺了一块肩甲，另一人跪在旁边，把一枚骨片递过去。远处的王城已经黑掉，只剩轮廓。脸保留角色自身的发色、瞳色与五官，服装借自不死人的残破铠甲。参考词感：((dark souls style bonfire with a coiled sword, ruined city walls)), battered armor missing a pauldron, one feeding the fire, the other kneeling and offering a bone shard, burnt-out castle silhouette in the distance, embers rising, cold gloom with warm fire, quiet resolve."
+  },
+  {
+    "id": "bn_aaa_bloodborne",
+    "name": "血源诅咒 · 月下街道",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 血源诅咒：月下街道】维多利亚式的街道，石板湿滑，煤气灯一盏盏亮着；一人穿着猎人风衣与三角帽，提着一盏手提灯，另一人靠在墙边，手按着肋侧，指尖沾着一点暗红。月亮大得不正常，把两个人的影子拉得很长。脸保留角色自身的发色、瞳色与五官，服装借自猎人。参考词感：((bloodborne style victorian street at night, gas lamps)), hunter coat and tricorn hat, handheld lantern, the other leaning against the wall with a hand at the ribs, a little dark red at the fingertips, unnaturally large moon, wet cobblestones, gothic horror, cold palette."
+  },
+  {
+    "id": "bn_aaa_godofwar",
+    "name": "战神 · 北欧雪原",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 战神：北欧雪原】北欧的雪原，风把雪吹成横线；一人背着斧头走在前面，另一人跟在他身后半步，两人都穿着皮毛与皮甲。前面留下一串脚印，后面那串总踩在同一处；远处有符文石的光。脸保留角色自身的发色、瞳色与五官，服装借自北欧战士的毛皮装束。参考词感：((god of war style norse snowfield, wind blowing snow sideways)), fur and leather armor, axe on the back, one walking ahead, the other half a step behind stepping in the same footprints, frozen pines, cold grey light, solemn protectiveness, quiet strength."
+  },
+  {
+    "id": "bn_aaa_tlou",
+    "name": "最后生还者 · 废墟与吉他",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 最后生还者：废墟与吉他】长满草的城市废墟，一栋塌了一半的楼里还留着一把旧吉他；一人坐在断墙边调弦，另一人蹲在窗口望风。墙上有干掉的菌斑，地板上长出草来，阳光从破洞落进来。脸保留角色自身的发色、瞳色与五官，服装借自末日旅人的旧夹克与背包。参考词感：((the last of us style overgrown city ruins, half-collapsed building)), old acoustic guitar, one tuning it by the broken wall, the other keeping watch at the window, dried fungal stains on the wall, grass growing through the floor, dusty sunlight, muted green and grey, weary tenderness."
+  },
+  {
+    "id": "bn_aaa_uncharted",
+    "name": "神秘海域 · 遗迹边缘",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 神秘海域：遗迹边缘】热带遗迹，石柱上爬满藤，地面塌了一块；一人从上面伸手把另一人拉上来，两个人的手上全是泥。远处有瀑布的声音，水汽把光散成一片白。脸保留角色自身的发色、瞳色与五官，服装借自探险家的衬衫与枪套。参考词感：((uncharted style jungle ruins, vines on stone pillars)), one pulling the other up over a collapsed floor, muddy hands, waterfall mist in the distance, sweaty shirts and holster, saturated green, adventure lighting, breathless grin."
+  },
+  {
+    "id": "bn_aaa_cyberpunk",
+    "name": "赛博朋克2077 · 夜之城天台",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 赛博朋克2077：夜之城天台】夜之城的屋顶，霓虹在远处铺开，广告牌的光在两个人脸上不断变色；一人坐在水箱边，手臂上的义体接口发着微光，另一人靠在栏杆上，把一枚芯片在指间弹来弹去。脸保留角色自身的发色、瞳色与五官，服装借自夜之城的皮夹克与战术裤。参考词感：((cyberpunk 2077 style night city rooftop, neon skyline)), leather jacket and tactical pants, glowing cyberware port on the arm, one sitting on the water tank, the other flipping a chip by the railing, neon light shifting across their faces, rain-slick rooftop, chrome and magenta, clean skin, restless intimacy."
+  },
+  {
+    "id": "bn_aaa_assassinscreed",
+    "name": "刺客信条 · 屋顶与钟楼",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 刺客信条：屋顶与钟楼】文艺复兴城市的屋顶，红瓦一直铺到钟楼；两人蹲在屋脊上，兜帽被风掀起一点，一人指着广场上的目标，另一人按住他的手腕让他别急。钟楼上的白鸽被惊起来，扑棱棱飞了一片。脸保留角色自身的发色、瞳色与五官，服装借自刺客的兜帽长袍与袖剑。参考词感：((assassin's creed style renaissance rooftops, red tile roofs)), hoods lifted slightly by the wind, one pointing at a target in the square, the other holding his wrist to wait, pigeons rising from the bell tower, warm stone city with clean skin, tense stealth, sweeping view."
+  },
+  {
+    "id": "bn_aaa_residentevil",
+    "name": "生化危机 · 洋馆打字机",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 生化危机：洋馆打字机】旧洋馆走廊的尽头，一台老打字机摆在桌上，旁边是半盒色带与一罐绿色草药；一人坐在桌前打字，另一人背对着走廊，手电的光照着暗处。地毯上有一道拖痕，一直拖到看不见的地方。脸保留角色自身的发色、瞳色与五官，服装借自 S.T.A.R.S. 式的战术背心。参考词感：((resident evil style mansion corridor, old typewriter on a desk)), typewriter and ribbon box, a jar of green herbs, one typing, the other facing the dark corridor with a flashlight, drag marks on the carpet, wood paneling, cold greenish light, survival horror tension."
+  },
+  {
+    "id": "bn_aaa_silenthill",
+    "name": "寂静岭 · 浓雾长街",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 寂静岭：浓雾长街】整条街被浓雾吞掉，能见度只有几步；一人握着手电走在前，另一人抓着他的衣角跟在后面。雾里有一个三角形的轮廓，正慢慢地转过来，两个人同时停住了。脸保留角色自身的发色、瞳色与五官，服装借自普通人的旧外套。参考词感：((silent hill style street swallowed by thick fog, very low visibility)), flashlight in hand, the other clutching the hem of his coat, a triangular silhouette turning slowly in the fog, ash falling like snow, rusted chain-link fence, oppressive grey, dread, frozen step."
+  },
+  {
+    "id": "bn_aaa_ff7",
+    "name": "最终幻想7 · 米德加下层",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 最终幻想7：米德加下层】钢铁城市的下层，管道与蒸汽占满视野，远处魔晄炉的光把天染成绿色；一人背着大剑站在铁架上，另一人站在他旁边，手搭在他肩上。蒸汽从脚下的格栅里冒出来。脸保留角色自身的发色、瞳色与五官，服装借自神罗战士的无袖高领与皮背带。参考词感：((final fantasy 7 style midgar industrial slums, pipes and steam)), sleeveless turtleneck and leather harness, huge sword on the back, one hand on his shoulder, mako glow turning the sky green, steam vents, gritty sci-fi, cool palette with clean skin, quiet resolve."
+  },
+  {
+    "id": "bn_aaa_nier",
+    "name": "尼尔：机械纪元 · 废墟都市",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 尼尔：机械纪元：废墟都市】长满草的城市废墟，大楼只剩骨架；一人穿着黑色连衣裙、眼睛蒙着黑布，另一人跟在她侧后方，身上有战斗留下的划痕。远处一只机械生命体正缓缓走过，谁都没有先动。脸保留角色自身的发色、瞳色与五官，服装借自寄叶部队的黑色制服。参考词感：((nier automata style ruined city overgrown with grass, skeletal buildings)), black dress and blindfold, the other walking at her side with scratches from battle, a machine lifeform crossing in the distance, rusted rebar, pale sunlight, melancholic beauty, still and quiet."
+  },
+  {
+    "id": "bn_aaa_sekiro",
+    "name": "只狼 · 苇名城天守",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 只狼：苇名城天守】苇名城的城墙与天守，樱花被风吹得满天；一人单膝跪在瓦上，义手撑着地，另一人站在他身后，刀还没入鞘。远处有狼烟升起，风把花瓣卷过屋脊。脸保留角色自身的发色、瞳色与五官，服装借自苇名忍者的破旧装束。参考词感：((sekiro style japanese castle walls and keep, cherry blossoms in the wind)), kneeling on the roof tiles with a prosthetic arm braced, the other standing behind with the blade not yet sheathed, smoke signals in the distance, pink petals on grey stone, tense stillness, cool light."
+  },
+  {
+    "id": "bn_aaa_ghost",
+    "name": "对马岛之魂 · 红叶坡",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 对马岛之魂：红叶坡】满山红叶，风掠过时整片树都在响；两名武士站在坡上，一人手握刀柄，另一人把弓背在身后，铠甲上落着叶子。远处的海面发白，天边压着云。脸保留角色自身的发色、瞳色与五官，服装借自武士的甲胄与阵羽织。参考词感：((ghost of tsushima style maple hills in autumn, wind through red leaves)), samurai armor with leaves resting on it, one hand on the sword hilt, the other with a bow on the back, pale sea in the distance, red and gold leaves in the air, cinematic wide composition, solemn beauty."
+  },
+  {
+    "id": "bn_aaa_deathstranding",
+    "name": "死亡搁浅 · 时间雨",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 死亡搁浅：时间雨】荒原上落着雨，雨点砸在地上冒起细烟；一人背着高高的货架，胸前挂着 BB 舱，另一人正替他把肩带理正。远处只有一座孤零零的塔，云压得很低。脸保留角色自身的发色、瞳色与五官，服装借自送货人的防护服与背架。参考词感：((death stranding style wasteland under timefall rain, rain smoking on the ground)), tall cargo rack on the back, BB pod on the chest, the other adjusting his shoulder strap, a lonely tower in the distance, grey-green sky, quiet bond, vast emptiness."
+  },
+  {
+    "id": "bn_aaa_halo",
+    "name": "光环 · 环带之下",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 光环：环带之下】巨大的环带横在天上，云从环的内侧缓缓飘过；一名斯巴达战士站在残骸上，盔甲上有弹痕，头盔抱在臂弯里，另一人站在他旁边，手里拿着数据板。脸保留角色自身的发色、瞳色与五官，服装借自斯巴达战士的护甲。参考词感：((halo style ringworld arching across the sky, clouds drifting along its inner surface)), spartan armor with bullet scars, helmet tucked under the arm, data pad in hand, wreckage underfoot, epic sci-fi scale, cool blue light, quiet determination."
+  },
+  {
+    "id": "bn_aaa_skyrim",
+    "name": "上古卷轴5 · 龙骨与龙吼",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 上古卷轴5：龙骨与龙吼】雪原上，一头龙的骨架插在雪里，肋骨围成一圈；一人站在骨架前仰起头，喉咙里正要发出龙吼，另一人半跪在旁边捂着耳朵。雪落在骨头上，声音像是从地底来的。脸保留角色自身的发色、瞳色与五官，服装借自诺德人的铁甲与毛皮斗篷。参考词感：((skyrim style snowy plain with a dragon skeleton), one standing before the bones about to shout, the other kneeling and covering his ears, iron armor and fur cloak, falling snow, grey sky, nordic stone ruins, mythic tension."
+  },
+  {
+    "id": "bn_aaa_fallout",
+    "name": "辐射 · 废土公路",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 辐射：废土公路】辐射废土，锈掉的车壳在公路上一字排开，天空是脏的黄绿色；一人穿着动力装甲，面罩掀开，另一人站在旁边，手腕上的哔哔小子亮着绿光。风把沙吹过路面。脸保留角色自身的发色、瞳色与五官，服装借自废土居民的护甲与装备。参考词感：((fallout style post-apocalyptic wasteland, rusted car shells in a row)), power armor with the visor raised, pip-boy glowing green on the wrist, sickly yellow-green sky, dust and debris, retro-futuristic, harsh light, companionship."
+  },
+  {
+    "id": "bn_aaa_bioshock",
+    "name": "生化奇兵 · 海底城走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 生化奇兵：海底城走廊】海底城市的走廊，窗外是深蓝的海水与游过的巨大影子，装饰艺术的铜饰与玻璃穹顶已经被水压出细裂纹；一人穿着旧式西装，另一人穿着旧式长裙，两人站在窗前，谁都没有说话。脸保留角色自身的发色、瞳色与五官，服装借自海底城的年代装束。参考词感：((bioshock style underwater city corridor, art deco brass and glass)), a huge shadow passing outside the window, cracked glass dome, vintage suit and old-fashioned dress, deep blue water light, art deco details, eerie grandeur, shared silence."
+  },
+  {
+    "id": "bn_aaa_monsterhunter",
+    "name": "怪物猎人 · 巨兽之前",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 怪物猎人：巨兽之前】荒野的岩地，一头巨兽正低头嗅地面，鳞片反着干硬的光；两名猎人躲在岩石后，一人握紧大剑，另一人比了个手势。风把沙吹过岩缝，巨兽的尾巴扫断了半棵树。脸保留角色自身的发色、瞳色与五官，服装借自猎人用兽皮与金属混编的护甲。参考词感：((monster hunter style rocky wilderness, a huge beast sniffing the ground)), layered monster-hide and metal armor, great sword ready, the other signaling with a hand, hiding behind a boulder, dust and scale sheen, dramatic scale, tense teamwork."
+  },
+  {
+    "id": "bn_aaa_horizon",
+    "name": "地平线 · 机械兽饮水",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 地平线：机械兽饮水】草原上，一只机械兽低头饮水，背上的蓝光灯一盏盏亮着；一人蹲在草丛里拉开弓，另一人趴在她旁边，手掌按在地上感受震动。草很高，风一过就把两个人埋进去半截。脸保留角色自身的发色、瞳色与五官，服装借自部落猎人的皮甲与彩绳。参考词感：((horizon zero dawn style grassland, a machine beast drinking, blue lights along its back)), tribal leather armor with colored cords, bow drawn low in the grass, the other lying beside her with a hand on the ground feeling the tremors, tall grass, dawn light, sci-fi tribal, breath held."
+  },
+  {
+    "id": "bn_aaa_spiderman",
+    "name": "漫威蜘蛛侠 · 屋顶水塔",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 漫威蜘蛛侠：屋顶水塔】纽约的屋顶，水塔旁边；一人倒挂在檐口，红蓝紧身衣的面罩拉到下巴，另一人坐在水塔边沿，手里拿着相机。城市的灯在下面一直铺到看不见的地方。脸保留角色自身的发色、瞳色与五官，服装借自那套红蓝紧身衣。参考词感：((marvel's spider-man style new york rooftop at night, water tower)), red and blue suit with the mask pulled down to the chin, one hanging upside down from the ledge, the other sitting on the water tower edge with a camera, city lights far below, cool night, playful intimacy, vertigo."
+  },
+  {
+    "id": "bn_aaa_bg3",
+    "name": "博德之门3 · 营地夜谈",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 博德之门3：营地夜谈】野外的营地，篝火、帐篷与摊开的地图；一人坐在地上磨剑，另一人抱着一本法术书靠在树干上，火光把两个人的影子投到帐篷上。地图上压着一枚小石头，风一吹布就响。脸保留角色自身的发色、瞳色与五官，服装借自冒险者的皮甲与斗篷。参考词感：((baldur's gate 3 style wilderness camp at night, campfire and tents)), leather armor and cloak, one sharpening a sword on the ground, the other leaning on a tree with a spellbook, map spread out, shadows of both on the tent, warm fire with clean skin, quiet companionship."
+  },
+  {
+    "id": "bn_aaa_persona5",
+    "name": "女神异闻录5 · 屋顶怪盗",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 女神异闻录5：屋顶怪盗】夜晚的都市屋顶，远处的霓虹像融化了一样；一人戴着白色面具、黑风衣的下摆被风掀起，另一人站在他旁边，面具推到额头上，手里捏着一张卡片。城市的声音在下面很远。脸保留角色自身的发色、瞳色与五官，服装借自怪盗的黑风衣与面具。参考词感：((persona 5 style city rooftop at night, melting neon)), black trench coat with the hem lifted by the wind, white mask, one with the mask pushed up to the forehead holding a calling card, stylized red and black palette, dramatic pose, cool attitude, night air."
+  },
+  {
+    "id": "bn_g2_stardew",
+    "name": "星露谷物语 · 雨天的农场",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 星露谷物语：雨天的农场】下雨的农场，泥地被踩出一串脚印，鸡舍的灯亮着；一人扛着锄头站在田埂上，另一人撑着伞小跑过来，把外套披在他肩上。远处的巴士站还亮着一盏灯，雨点砸在水洼里。脸保留角色自身的发色、瞳色与五官，只借农场主的工装外套与胶靴。参考词感：((stardew valley style farm in the rain, muddy field)), hoe over the shoulder, the other running over with an umbrella and draping a jacket on him, chicken coop light, bus stop lamp in the distance, pixel-game coziness rendered as illustration, soft green and grey, domestic warmth."
+  },
+  {
+    "id": "bn_g2_terraria",
+    "name": "泰拉瑞亚 · 地下小屋",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 泰拉瑞亚：地下小屋】地下一间用木头和石头搭起来的小屋，火把插在土墙上，箱子里塞满矿石与旧武器；一人坐在工作台前敲打铁砧，另一人蹲在门口，用身体把一只史莱姆挡在外面。脸保留角色自身的发色、瞳色与五官，只借工匠的皮围裙与护目镜。参考词感：((terraria style underground wooden shelter, torches on the dirt walls)), crates full of ore, one working at a bench, the other crouching at the doorway holding back a slime, warm torchlight, pixel-craft aesthetic, cozy survival, earthy palette."
+  },
+  {
+    "id": "bn_g2_minecraft",
+    "name": "我的世界 · 矿洞火把",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 我的世界：矿洞火把】方块堆出来的矿洞，火把插在岩壁上，脚下是木轨与散落的木箱；一人举着火把走在前面，另一人跟在后面，手里攥着几块刚挖到的矿石。前方有一段阶梯往下，看不见底。脸保留角色自身的发色、瞳色与五官，只借矿工的短斗篷与背包。参考词感：((minecraft style blocky cave with torches on the walls)), rails and wooden crates, one leading with a torch, the other following with ore in hand, cubic rock, warm torchlight, pixel-block aesthetic, adventurous quiet, deep shadow."
+  },
+  {
+    "id": "bn_g2_hollowknight",
+    "name": "空洞骑士 · 地下长椅",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 空洞骑士：地下长椅】地下虫国的长椅，四周是黑色的藤与垂下来的光点；一人坐在长椅上闭着眼，另一人靠在椅背上，把一盏小灯放在两个人中间。远处有水滴落下来的声音，一层一层。脸保留角色自身的发色、瞳色与五官，只借旅人的旧斗篷与长钉。参考词感：((hollow knight style underground kingdom bench, dark vines and hanging light motes)), one sitting with eyes closed, the other leaning on the backrest, a small lantern between them, distant dripping, deep blue with pale glow, melancholic calm, hand-drawn fantasy."
+  },
+  {
+    "id": "bn_g2_hades",
+    "name": "哈迪斯 · 冥河渡口",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 哈迪斯：冥河渡口】冥界的河岸，红色的河水慢慢流，渡船停在岸边；一人握着燃烧的剑站在沙上，另一人站在船头，伸手要把他拉上来。远处是冥府的门，门缝里透出金光。脸保留角色自身的发色、瞳色与五官，只借冥界战士的轻甲与披风。参考词感：((hades style underworld riverbank, red water and a ferry)), burning blade in hand, the other on the boat reaching down to pull him up, gates of the underworld beyond, red and gold light, greek mythic, embers in the air, dramatic composition."
+  },
+  {
+    "id": "bn_g2_celeste",
+    "name": "蔚蓝 · 雪山缆车站",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 蔚蓝：雪山缆车站】雪山的缆车站，风把雪吹进候车亭；一人坐在长椅上喘气，另一人蹲下来替他把鞋带重新系紧。缆车停在半空，玻璃上全是霜。脸保留角色自身的发色、瞳色与五官，只借登山者的冲锋衣与围巾。参考词感：((celeste style snowy mountain cable car station, snow blowing into the shelter)), one catching his breath on the bench, the other crouching to tighten his shoelaces, cable car stopped midair with frosted glass, cold blue light, quiet encouragement, breath fog."
+  },
+  {
+    "id": "bn_g2_undertale",
+    "name": "传说之下 · 遗迹走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 传说之下：遗迹走廊】紫色的遗迹走廊，墙上挂着会眨眼的图案，垂下来的藤把光挡住一半；一人站在岔路口举着一盏小灯，另一人抓着披风的一角跟在后面。地上散着几根骨头。脸保留角色自身的发色、瞳色与五官，只借旅人的条纹毛衣与旧靴。参考词感：((undertale style purple ruins corridor, blinking patterns on the walls)), one holding a small lamp at the crossroads, the other clutching the corner of his cloak, bones on the floor, pixel-game aesthetic as illustration, violet and dusty gold, gentle eerie mood."
+  },
+  {
+    "id": "bn_g2_cuphead",
+    "name": "茶杯头 · 1930 卡通舞台",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 茶杯头：1930 卡通舞台】老动画片一样的舞台上，幕布拉开，聚光灯打下来；一人穿着背带裤与白手套，另一人穿着连衣裙，两个人背靠背，手里各举着一件夸张的道具，中间有一只巨大的骰子。画面有胶片颗粒与轻微跳帧。脸保留角色自身的发色、瞳色与五官，只借这套卡通装束。参考词感：((cuphead style 1930s cartoon stage, curtains drawn and a spotlight)), suspenders and white gloves, a dress, back to back, oversized props and a giant die, rubber-hose animation charm, film grain and flicker, warm sepia with clean skin, playful danger."
+  },
+  {
+    "id": "bn_g2_animalcrossing",
+    "name": "动物森友会 · 摇树",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 动物森友会：摇树】小岛上的果树林，地上落着叶子与几个果子；一人抱着树干用力摇，另一人举着网兜在下面接。远处是海、码头和一艘小船。脸保留角色自身的发色、瞳色与五官，只借岛民的宽松衬衫与草帽。参考词感：((animal crossing style island orchard, leaves on the ground)), one shaking a tree, the other holding a net below to catch, sea and pier in the distance, bright pastel palette, round soft shapes, cheerful afternoon, gentle comedy."
+  },
+  {
+    "id": "bn_g2_sims",
+    "name": "模拟人生 · 屋顶与绿水晶",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 模拟人生：屋顶与绿水晶】屋顶平台上，一枚绿水晶形状的标记悬在半空；一人躺在躺椅上，另一人端着两杯饮料走过来。泳池的水在墙上折出光斑，楼下有人在烧烤。脸保留角色自身的发色、瞳色与五官，只借夏日家居装。参考词感：((the sims style rooftop with a floating green crystal)), one lying on a lounge chair, the other carrying two drinks, pool light rippling on the wall, bright suburban afternoon, clean stylized look, playful domesticity."
+  },
+  {
+    "id": "bn_g2_overcooked",
+    "name": "胡闹厨房 · 着火的厨房",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 胡闹厨房：着火的厨房】窄小的厨房里着了两处火，锅在冒黑烟；一人抱着灭火器冲过去，另一人站在切菜台上大喊（画面里不出现任何文字）。地上全是掉落的食材与被撞翻的桶。脸保留角色自身的发色、瞳色与五官，只借厨师围裙与头巾。参考词感：((overcooked style tiny chaotic kitchen, two small fires and a smoking pan)), one rushing with a fire extinguisher, the other standing on the counter shouting, dropped ingredients on the floor, bright cartoon colors, exaggerated motion, comic panic."
+  },
+  {
+    "id": "bn_g2_odyssey",
+    "name": "超级马里奥 奥德赛 · 都市国屋顶",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 超级马里奥 奥德赛：都市国屋顶】高楼的屋顶，一顶帽子形状的飞船停在旁边；一人把帽子抛起来，另一人跳起来去接。城市在脚下发光，广告牌的光在两个人身上变颜色。脸保留角色自身的发色、瞳色与五官，只借红帽与背带裤。参考词感：((super mario odyssey style city rooftops, a hat-shaped airship)), one tossing a cap into the air, the other jumping to catch it, glowing city below, bright primary colors, playful dynamic pose, cartoon charm, dusk light."
+  },
+  {
+    "id": "bn_g2_splatoon",
+    "name": "斯普拉遁 · 涂鸦巷",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 斯普拉遁：涂鸦巷】被墨汁涂满的小巷，墙面被分成两种颜色；一人举着墨水枪从拐角探出半个身子，另一人蹲在涂料桶后面比手势。地上全是滑腻的墨，踩一脚就会滑。脸保留角色自身的发色、瞳色与五官，只借街头风的连帽衫与护目镜。参考词感：((splatoon style alley covered in ink, two colors on the walls)), ink gun peeking around the corner, the other crouching behind a paint bucket signaling, slippery ink on the ground, vivid neon colors, dynamic playful combat, urban style."
+  },
+  {
+    "id": "bn_g2_kirby",
+    "name": "星之卡比 · 糖果云",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 星之卡比：糖果云】糖果色的云上浮着星星形状的小岛；一人坐在云边晃腿，另一人把一只圆滚滚的粉色小生物举起来。远处挂着一道彩虹，风把云吹得很慢。脸保留角色自身的发色、瞳色与五官，只借柔和的针织衫。参考词感：((kirby style candy-colored clouds, a star-shaped floating island)), one sitting on the cloud edge swinging legs, the other lifting a round pink creature, rainbow in the distance, soft pastel palette, dreamy cute, gentle joy."
+  },
+  {
+    "id": "bn_g2_metroid",
+    "name": "银河战士 · 废弃星球设施",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 银河战士：废弃星球设施】荒废的外星设施，破裂的管道在喷蒸汽；一人穿着动力装甲、肩炮收起，另一人蹲在控制台前接线。警报灯在头顶一圈圈转，把两个人的影子扫来扫去。脸保留角色自身的发色、瞳色与五官（头盔抱在臂弯），只借这套动力装甲。参考词感：((metroid style derelict alien facility, broken pipes venting steam)), power armor with the arm cannon folded, helmet under the arm, the other crouching at a console rewiring, rotating alarm light, cold sci-fi palette, isolated tension."
+  },
+  {
+    "id": "bn_g2_fireemblem",
+    "name": "火焰纹章 风花雪月 · 学院回廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 火焰纹章 风花雪月：学院回廊】修道院学院的石回廊，彩窗把光切成几条；一人抱着书靠在柱子上，另一人穿着骑士制服，把剑横在膝上擦拭。远处有钟声，风把回廊尽头的旗子吹起来。脸保留角色自身的发色、瞳色与五官，只借学院制服与骑士装。参考词感：((fire emblem three houses style monastery cloister, stained glass light)), holding books against a pillar, the other in knight uniform wiping a sword across the knees, stone arches, cold daylight with clean skin, quiet devotion, bells in the distance."
+  },
+  {
+    "id": "bn_g2_gtav",
+    "name": "GTA V · 洛圣都夜路",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · GTA V：洛圣都夜路】夜里的高速路，一辆跑车停在路肩，车灯照着山坡下的城市；一人靠在车门上，另一人坐在引擎盖上，手里转着车钥匙。远处有直升机在盘旋，探照灯扫过山坡。脸保留角色自身的发色、瞳色与五官，只借街头风的夹克与墨镜。参考词感：((gta v style night highway above a city, a sports car on the shoulder)), leaning on the door, the other sitting on the hood with keys, city lights below, helicopter circling far off, neon and asphalt, cool attitude, cinematic night."
+  },
+  {
+    "id": "bn_g2_watchdogs",
+    "name": "看门狗 · 地下停车场",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 看门狗：地下停车场】地下停车场，日光灯有一排是坏的；一人坐在车顶上，笔电的屏幕照着脸，另一人站在柱子边放哨。远处有车灯扫过来，两个人同时低下头。脸保留角色自身的发色、瞳色与五官，只借风衣与连帽衫。参考词感：((watch dogs style underground parking garage, half the lights dead)), sitting on a car roof with a laptop, the other standing watch by a pillar, headlights sweeping in the distance, concrete and shadow, hacker mood, cool blue."
+  },
+  {
+    "id": "bn_g2_deadspace",
+    "name": "死亡空间 · 医疗舱",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 死亡空间：医疗舱】飞船的医疗舱，手术灯还亮着，地上有拖行的痕迹；一人穿着工程装甲，正把另一人的手臂缠好绷带。走廊尽头的通风管里传来金属刮擦声。脸保留角色自身的发色、瞳色与五官（面罩掀开），只借工程师装甲。参考词感：((dead space style ship medical bay, the operating light still on)), engineer rig armor with the visor raised, bandaging the other's arm, drag marks on the floor, metal scraping from the vent at the end of the corridor, sterile cold light, survival horror tension."
+  },
+  {
+    "id": "bn_g2_portal",
+    "name": "传送门 · 玻璃观察室",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 传送门：玻璃观察室】实验室的玻璃观察室，墙上有一排看不懂的测试编号；一人把传送门开在自己脚下，另一人站在对面，手里抱着一只方块。天花板上有一个红色的镜头在慢慢转。脸保留角色自身的发色、瞳色与五官，只借测试员的连体服。参考词感：((portal style glass observation room, test chamber walls)), a portal opened on the floor, the other holding a cube, red camera lens rotating above, white sterile panels, blue and orange portal glow, dark humor, tense cooperation."
+  },
+  {
+    "id": "bn_g2_halflife",
+    "name": "半条命 · 黑山走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 半条命：黑山走廊】研究所的走廊，天花板塌了一半，警报灯在闪；一人握着撬棍，另一人抱着一个发光的样本容器。远处有东西在爬，声音越来越近。脸保留角色自身的发色、瞳色与五官，只借研究员的白衬衫与防化背心。参考词感：((half-life style research facility corridor, collapsed ceiling)), crowbar in hand, the other carrying a glowing sample container, alarm lights flashing, something crawling in the distance, industrial sci-fi, tense, cold fluorescent light."
+  },
+  {
+    "id": "bn_g2_l4d",
+    "name": "求生之路 · 安全屋",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 求生之路：安全屋】安全屋的门被铁皮钉死，桌上摊着一张地图与一支手电；一人靠在墙上喘气，另一人蹲在门口听外面的动静。门外的拍击声一下一下，越来越密。脸保留角色自身的发色、瞳色与五官，只借幸存者的旧外套与背包。参考词感：((left 4 dead style safe room with the door boarded up)), flashlight and map on the table, one panting against the wall, the other crouching at the door listening, knocking outside getting denser, dim emergency light, exhausted tension."
+  },
+  {
+    "id": "bn_g2_ff15",
+    "name": "最终幻想15 · 公路与露营灯",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 最终幻想15：公路与露营灯】荒野公路边，车停在路肩，露营灯挂在车门上；一人坐在车顶，另一人靠在车门边，两个人一起看远处的城市光。夜风把外套吹起来。脸保留角色自身的发色、瞳色与五官，只借公路旅行的夹克与背心。参考词感：((final fantasy 15 style roadside camp at night, a car on the shoulder)), one sitting on the roof, the other leaning on the door, city lights far away, camping lantern, starry sky, brotherly warmth, cinematic composition."
+  },
+  {
+    "id": "bn_g2_dq11",
+    "name": "勇者斗恶龙11 · 教堂前的史莱姆",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 勇者斗恶龙11：教堂前的史莱姆】小镇教堂的石阶前，一只史莱姆蹦过来；一人蹲下去伸手，另一人站在旁边笑着看。钟楼在头顶，云跑得很快。脸保留角色自身的发色、瞳色与五官，只借勇者的轻甲与披风。参考词感：((dragon quest 11 style town church steps, a slime hopping over)), one crouching with a hand out, the other standing and smiling, bell tower above, warm fantasy colors, clean painterly style, gentle adventure."
+  },
+  {
+    "id": "bn_g2_persona4",
+    "name": "女神异闻录4 · 雨天的电器店",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 女神异闻录4：雨天的电器店】小镇电器店的橱窗里摆着一排电视，全都在放雪花；一人站在雨里看着屏幕，另一人举着伞站在他旁边。玻璃上映出两个人的脸，叠在雪花上。脸保留角色自身的发色、瞳色与五官，只借高中校服与雨衣。参考词感：((persona 4 style small town electronics shop window full of tvs, static on every screen)), standing in the rain, the other holding an umbrella, both faces reflected in the glass, rainy small-town street, yellow and grey, quiet mystery."
+  },
+  {
+    "id": "bn_g2_xenoblade",
+    "name": "异度神剑 · 巨神之背",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 异度神剑：巨神之背】巨神背上的草原，远处是另一尊巨神的轮廓；一人站在崖边，另一人坐在草地上举着望远镜。云从脚下流过去，风把草吹倒一片。脸保留角色自身的发色、瞳色与五官，只借旅人的轻甲与长围巾。参考词感：((xenoblade style grassland on a giant's back, another giant silhouette in the distance)), one at the cliff edge, the other sitting on the grass with binoculars, clouds drifting below, epic scale, green and blue, awe, wind."
+  },
+  {
+    "id": "bn_g2_kingdomhearts",
+    "name": "王国之心 · 键刃与星空",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 王国之心：键刃与星空】星空下的小岛，海水黑得发蓝；一人握着键刃站在礁石上，另一人坐在沙滩上望着他。远处有几点光在往上升。脸保留角色自身的发色、瞳色与五官，只借冒险者的短夹克与手套。参考词感：((kingdom hearts style island under a starry sky, dark blue sea)), keyblade held on the reef, the other sitting on the sand looking up, glowing specks rising in the distance, warm sand with cool sky, dreamy adventure, quiet resolve."
+  },
+  {
+    "id": "bn_g2_ittakestwo",
+    "name": "双人成行 · 工具箱",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 双人成行：工具箱】被放大的工具箱里，螺丝与钉子像家具一样大；一人站在扳手上，另一人从绳子滑下来。背景是书架与台灯，光把影子投得很大。脸保留角色自身的发色、瞳色与五官，只借那两个玩偶的小衣服。参考词感：((it takes two style oversized toolbox, screws and nails like furniture)), one standing on a wrench, the other sliding down a rope, bookshelf and desk lamp in the background, playful scale, warm workshop light, cooperative adventure."
+  },
+  {
+    "id": "bn_g3_hitman",
+    "name": "杀手 · 酒店长廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 杀手：酒店长廊】高级酒店的走廊，地毯厚得听不见脚步；一人穿着剪裁利落的西装，手里提着银色的箱子，另一人靠在门边，戴着耳机假装在打电话。尽头的房门开着一条缝，缝里有光。脸保留角色自身的发色、瞳色与五官，只借这套西装与皮手套。参考词感：((hitman style luxury hotel corridor, thick carpet)), sharp suit and silver case, earpiece, the other leaning by the door pretending to be on a call, door ajar at the end with light inside, warm hallway light with clean skin, elegant tension."
+  },
+  {
+    "id": "bn_g3_dishonored",
+    "name": "耻辱 · 面具与鼠",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 耻辱：面具与鼠】瘟疫笼罩的旧城，巷子里有老鼠成群跑过；一人戴着金属面具、穿着长外衣，另一人裹着斗篷蹲在屋顶边缘，下面是巡逻的卫兵。雾很重，煤气灯只亮到一半。脸保留角色自身的发色、瞳色与五官，只借刺客的长外衣与面具。参考词感：((dishonored style plague-ridden old city alley, rats running in packs)), metal mask, long coat, cloak, crouching on a rooftop edge, guards patrolling below, heavy fog, whale-oil lamp glow, stealth tension."
+  },
+  {
+    "id": "bn_g3_mgs",
+    "name": "合金装备 · 雪原潜入",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 合金装备：雪原潜入】阿拉斯加的雪原，探照灯扫过铁丝网；一人趴在雪里，脸被雪的反光映得发白，另一人蹲在他身后，替他压住被风掀起的伪装布。铁丝网下面有一道被剪开的口子。脸保留角色自身的发色、瞳色与五官，只借潜行者的紧身雪地装。参考词感：((metal gear solid style snowy infiltration, a searchlight sweeping the fence)), prone in the snow, the other crouching behind holding down the camouflage cloth, a cut opening at the bottom of the chain-link fence, cold blue night, breath held, tactical tension."
+  },
+  {
+    "id": "bn_g3_splintercell",
+    "name": "细胞分裂 · 夜视仪",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 细胞分裂：夜视仪】停电的写字楼，一人戴着三眼夜视仪蹲在通风口边，另一人贴在门后，手指按在门把上。走廊里有人在小声说话，声音越来越近。脸保留角色自身的发色、瞳色与五官，只借潜行者的紧身装备与夜视仪。参考词感：((splinter cell style blacked-out office floor, three-lens night vision goggles)), crouching by a vent, the other pressed behind a door with a hand on the handle, voices in the corridor getting closer, green night vision glow, tension, cold."
+  },
+  {
+    "id": "bn_g3_rainbowsix",
+    "name": "彩虹六号 · 破门之前",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 彩虹六号：破门之前】狭窄的公寓走廊，门板上已经贴好了破门炸药；一人举着盾牌，另一人抬手示意倒数。门缝下面有一点光，里面有人在挪动。脸保留角色自身的发色、瞳色与五官，只借战术背心与护具。参考词感：((rainbow six style narrow apartment hallway, a breach charge on the door)), riot shield raised, the other signaling a countdown, light under the door, movement inside, tactical gear, dusty floor, tense standoff."
+  },
+  {
+    "id": "bn_g3_farcry",
+    "name": "孤岛惊魂 · 热带哨站",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 孤岛惊魂：热带哨站】热带丛林边的哨站，铁皮屋顶被晒得发亮，远处有东西在烧；一人趴在草丛里用望远镜看，另一人把弓箭搭好，草叶挡了半个镜头。脸保留角色自身的发色、瞳色与五官，只借轻便的丛林装与皮带。参考词感：((far cry style tropical outpost, a tin roof glaring in the sun)), prone in tall grass with binoculars, the other nocking an arrow, smoke rising in the distance, insect hum, saturated green, tense ambush."
+  },
+  {
+    "id": "bn_g3_justcause",
+    "name": "正当防卫 · 空中抓钩",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 正当防卫：空中抓钩】海岛的山谷，直升机在头顶盘旋；一人用抓钩挂在滑索上，另一人抓着同一根绳索，两个人被风扯得摇来晃去。脚下是棕榈林与海。脸保留角色自身的发色、瞳色与五官，只借冒险者的背心与手套。参考词感：((just cause style island valley, helicopter overhead)), grappling hook on a zipline, two people on the same rope, swinging in the wind, palms and sea below, blue sky, action chaos, playful danger."
+  },
+  {
+    "id": "bn_g3_sleepingdogs",
+    "name": "热血无赖 · 雨夜街市",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 热血无赖：雨夜街市】雨夜的街市，霓虹招牌把水洼染成红绿；一人穿着白衬衫、领口解开，另一人站在他侧后半步，手里攥着一把还没撑开的伞。街对面有人靠在车边看着这边。脸保留角色自身的发色、瞳色与五官，只借这件白衬衫与皮夹克。参考词感：((sleeping dogs style rainy market street in hong kong, neon in puddles)), white shirt unbuttoned, the other half a step behind holding a closed umbrella, dense signage without readable text, wet asphalt, someone leaning on a car across the street, tense."
+  },
+  {
+    "id": "bn_g3_yakuza",
+    "name": "如龙 · 神室町夜街",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 如龙：神室町夜街】霓虹挤满整条街，地面湿得反光；一人解开白西装的外套，另一人站在他侧后半步，手插在口袋里。巷口站着几个人，谁也没有先动。脸保留角色自身的发色、瞳色与五官，只借这套白西装与黑衬衫。参考词感：((yakuza style neon night street, wet reflective pavement)), white suit open, the other half a step behind with hands in pockets, a group at the alley mouth, pink and cyan neon, urban night, tense standoff."
+  },
+  {
+    "id": "bn_g3_ghostrecon",
+    "name": "幽灵行动 · 山地观察",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 幽灵行动：山地观察】山地的高地，风把草压平；一人趴在岩石后举着测距仪，另一人半跪着展开地图。远处山谷里有一支车队正往上走。脸保留角色自身的发色、瞳色与五官，只借侦察兵的迷彩与望远镜。参考词感：((ghost recon style mountain overwatch, wind flattening the grass)), rangefinder, the other on one knee with a map, a convoy moving in the valley below, camo gear, cold daylight, quiet focus."
+  },
+  {
+    "id": "bn_g3_cod",
+    "name": "使命召唤 · 夜视清楼",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 使命召唤：夜视清楼】断电的居民楼，烟从楼梯间漫出来；一人打着夜视仪贴墙前进，另一人跟在他后面，一只手搭在他肩上。楼上有脚步声，停了一下又走。脸保留角色自身的发色、瞳色与五官，只借战术装备与夜视仪。参考词感：((call of duty style blacked-out apartment building, smoke in the stairwell)), night vision goggles, moving along the wall, the other following with a hand on his shoulder, footsteps upstairs pausing then continuing, green glow, tension."
+  },
+  {
+    "id": "bn_g3_battlefield",
+    "name": "战地 · 坦克旁的包扎",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 战地：坦克旁的包扎】沙尘里的战场，坦克停在残墙下；一人靠着履带滑坐下来，另一人蹲在旁边替他缠手。远处还有炮声，灰尘一直没落。脸保留角色自身的发色、瞳色与五官，只借战场上的作战服与防尘围巾。参考词感：((battlefield style dusty battlefield, a tank beside a broken wall)), sliding down against the tracks, the other crouching to wrap his hand, distant artillery, smoke and sand, gritty light, exhausted bond."
+  },
+  {
+    "id": "bn_g3_borderlands",
+    "name": "无主之地 · 卡通废土",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 无主之地：卡通废土】卡通描边的废土，公路边立着一台锈掉的加油机；一人扛着夸张的枪，另一人坐在车头，手里抛着一颗弹壳。远处有一道沙虫扬起的尘柱。脸保留角色自身的发色、瞳色与五官，只借废土风格的皮夹克与护目镜。参考词感：((borderlands style cel-shaded wasteland, a rusted gas pump on the roadside)), oversized gun, the other sitting on the hood flipping a shell casing, a dust plume from a sand worm, bold outlines, saturated colors, playful chaos."
+  },
+  {
+    "id": "bn_g3_gears",
+    "name": "战争机器 · 掩体后换弹",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 战争机器：掩体后换弹】被炸塌的街道，掩体是一块翻倒的水泥板；一人靠着掩体换弹，另一人背对着他警戒。重型装甲上全是灰，弹壳在脚边堆了一小片。脸保留角色自身的发色、瞳色与五官，只借这套厚重的动力装甲。参考词感：((gears of war style bombed street, a concrete slab as cover)), reloading behind cover, the other facing out to watch, dust on heavy armor, shell casings at the feet, grey-brown palette, gritty tension."
+  },
+  {
+    "id": "bn_g3_overwatch",
+    "name": "守望先锋 · 未来城市天台",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 守望先锋：未来城市天台】未来城市的天台，远处有悬浮的运输船慢慢开过；一人穿着轻甲，另一人坐在通风口上，把护目镜推到额头上。城市的灯很干净，空气里有雨后的味道。脸保留角色自身的发色、瞳色与五官，只借那套轻甲的轮廓。参考词感：((overwatch style futuristic city rooftop, floating transport ships)), light armor, the other sitting on a vent with goggles pushed up, bright clean sci-fi, optimistic palette, calm between fights."
+  },
+  {
+    "id": "bn_g3_destiny2",
+    "name": "命运2 · 异星遗迹",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 命运2：异星遗迹】异星的巨大遗迹，几何构筑物浮在半空；一人穿着守护者的装甲，另一人站在他旁边，摊开手掌，掌心浮着一团光。没有风，也没有声音。脸保留角色自身的发色、瞳色与五官，只借守护者的装甲。参考词感：((destiny 2 style alien ruins, geometric structures floating)), guardian armor, the other with light in an open palm, cold alien sky, mysterious scale, silence, quiet wonder."
+  },
+  {
+    "id": "bn_g3_division",
+    "name": "全境封锁 · 雪中纽约",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 全境封锁：雪中纽约】暴雪后的街道，废弃的车被雪埋了一半，拐角有一顶橙色的隔离帐篷；两人背着特工背包穿过路口，一人忽然抬手示意停下——雪地上有一串新的脚印。脸保留角色自身的发色、瞳色与五官，只借特工的背包与羽绒外套。参考词感：((the division style snow-covered street, cars half buried)), agent backpacks with orange straps, one raising a hand to stop, fresh footprints in the snow, quarantine tent at the corner, grey-white blizzard light, tactical tension."
+  },
+  {
+    "id": "bn_g3_titanfall",
+    "name": "泰坦陨落 · 机甲座舱",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 泰坦陨落：机甲座舱】机甲驾驶舱里满屏都是红色警报；一人坐在驾驶位上，头盔掀开，另一人站在旁边扶着座椅。舱外是燃烧的战场，烟从破口灌进来。脸保留角色自身的发色、瞳色与五官，只借驾驶员的战斗服。参考词感：((titanfall style mech cockpit, red warning lights on the screens)), pilot in the seat with the visor up, the other holding the seat, burning battlefield outside the canopy, smoke and sparks, urgent mood."
+  },
+  {
+    "id": "bn_g3_evilwithin",
+    "name": "恶灵附身 · 精神病院走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 恶灵附身：精神病院走廊】废弃的精神病院走廊，墙皮剥落，轮椅倒在地上；一人举着手电，另一人跟在他身后，脚边有一滩暗色的水。灯管在头顶一闪一闪。脸保留角色自身的发色、瞳色与五官，只借调查员的风衣。参考词感：((the evil within style abandoned asylum corridor, peeling walls)), an overturned wheelchair, flashlight in hand, the other following close, a dark puddle at the feet, flickering light, survival horror."
+  },
+  {
+    "id": "bn_g3_alienisolation",
+    "name": "异形隔离 · 通风管",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 异形隔离：通风管】空间站的维修通道，管壁上有黏液在反光；一人爬在前面，另一人跟在后面，手里拿着追踪器，屏幕上的一个点正在靠近。脸保留角色自身的发色、瞳色与五官，只借工程师的连体服。参考词感：((alien isolation style maintenance vent, slime reflecting on the walls)), crawling ahead, the other behind with a motion tracker, a dot moving closer on the screen, cramped metal tunnel, cold sweat, dread."
+  },
+  {
+    "id": "bn_g3_outlast",
+    "name": "逃生 · 摄像机",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 逃生：摄像机】破败的院内，夜视摄像机举在手里；一人贴着墙，另一人在他旁边，手指按住他的手腕让他别动。走廊深处有什么东西拖着脚步。脸保留角色自身的发色、瞳色与五官，只借记者的旧外套。参考词感：((outlast style ruined asylum, night vision camcorder)), pressed against the wall, the other beside him holding his wrist still, green night vision grain, scuffing footsteps deeper in the corridor, breath held, dread."
+  },
+  {
+    "id": "bn_g3_littlenightmares",
+    "name": "小小梦魇 · 巨大房间",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 小小梦魇：巨大房间】尺度错乱的房间，桌椅像楼一样高；一人站在桌脚边抬头看，另一人抓着一条布幔往上爬。灯泡在头顶晃，影子被拉得很长。脸保留角色自身的发色、瞳色与五官，只借雨衣与短裤。参考词感：((little nightmares style oversized room, furniture like buildings)), standing at the table leg looking up, the other climbing a curtain, bulb swinging overhead, distorted scale, dim warm lamp, surreal horror."
+  },
+  {
+    "id": "bn_g3_untildawn",
+    "name": "直到黎明 · 雪山小屋",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 直到黎明：雪山小屋】雪山上的木屋，窗外风雪很大，壁炉快灭了；一人裹着毯子坐在壁炉前，另一人站在窗边，手电照着外面的雪地——雪地上有一串脚印，正在往这边来。脸保留角色自身的发色、瞳色与五官，只借冬季的厚外套。参考词感：((until dawn style snowbound cabin, blizzard outside)), blanket by the fireplace, the other at the window with a flashlight, footprints in the snow approaching, dying fire, cold blue light, dread."
+  },
+  {
+    "id": "bn_g3_metro",
+    "name": "地铁 · 隧道与滤芯",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 地铁：隧道与滤芯】地铁隧道深处，生锈的轨道旁点着一小堆火；一人戴着防毒面具，另一人替他换滤芯，动作很轻。隧道深处有风声，像呼吸。脸保留角色自身的发色、瞳色与五官，只借废土旅人的防毒面具与厚外套。参考词感：((metro style underground tunnel, a campfire by rusted rails)), gas mask, the other replacing the filter carefully, wind from the tunnel depths like breathing, dim firelight, post-apocalyptic, quiet care."
+  },
+  {
+    "id": "bn_g3_prey",
+    "name": "掠食 · 太空站走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 掠食：太空站走廊】空无一人的空间站走廊，一人举着手电，另一人盯着地上的杯子——杯子正在自己移动。警报灯在远处慢慢转。脸保留角色自身的发色、瞳色与五官，只借空间站的工程师服。参考词感：((prey style empty space station corridor)), flashlight in hand, the other staring at a mug on the floor, the mug moving on its own, alarm light turning in the distance, cold sci-fi light, mimic tension."
+  },
+  {
+    "id": "bn_g3_control",
+    "name": "控制 · 红色走廊",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 控制：红色走廊】联邦机构的办公楼，走廊被红光充满；一人穿着风衣，另一人站在他旁边，几页文件悬在半空慢慢旋转。建筑的结构不太对，楼梯通向天花板。脸保留角色自身的发色、瞳色与五官，只借调查员的风衣。参考词感：((control style brutalist office corridor flooded with red light)), trench coat, documents floating and rotating in midair, impossible geometry, cold concrete, eerie power, restrained awe."
+  },
+  {
+    "id": "bn_g3_alanwake",
+    "name": "心灵杀手 · 雾中小镇",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 心灵杀手：雾中小镇】湖边小镇的夜路，雾从湖面漫上来；一人举着手电，另一人抱着一台旧打字机，两个人都往同一个方向看。湖面上有一盏灯在晃。脸保留角色自身的发色、瞳色与五官，只借作家的旧夹克与围巾。参考词感：((alan wake style foggy lakeside town at night)), flashlight in hand, the other carrying an old typewriter, fog rolling off the lake, a light swaying on the water, cold blue, suspense."
+  },
+  {
+    "id": "bn_g3_deathloop",
+    "name": "死亡循环 · 循环的黄昏",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 死亡循环：循环的黄昏】复古未来风格的海边平台，太阳正要落下去；一人靠在栏杆上，另一人低头看着手表，秒针在倒着走。海面很平，远处有几艘船。脸保留角色自身的发色、瞳色与五官，只借六十年代的复古未来装束。参考词感：((deathloop style retro-futuristic seaside platform, sunset)), leaning on the railing, the other watching a watch with the second hand moving backwards, flat sea, ships in the distance, 1960s sci-fi style, warm sunset with clean skin, loop tension."
+  },
+  {
+    "id": "bn_g3_persona3",
+    "name": "女神异闻录3 · 月光馆屋顶",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 女神异闻录3：月光馆屋顶】学校的屋顶，月亮很亮，云走得很慢；一人握着召唤器，另一人站在他旁边，手按在他手上。远处钟楼的指针停在某一刻。脸保留角色自身的发色、瞳色与五官，只借校服与臂章。参考词感：((persona 3 style school rooftop at night, bright moon)), evoker in hand, the other's hand over his, clock tower in the distance with the hands stopped, blue moonlit palette, quiet resolve."
+  },
+  {
+    "id": "bn_g3_ff16",
+    "name": "最终幻想16 · 召唤兽",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 最终幻想16：召唤兽】荒野上，巨大的召唤兽在远处成形，光把云都烧开；一人握着剑站在前面，另一人站在他身后，手按在他背上。风把两个人的衣摆往同一个方向吹。脸保留角色自身的发色、瞳色与五官，只借显化者的轻甲与斗篷。参考词感：((final fantasy 16 style eikon forming over a wasteland, clouds burning with light)), sword in hand, the other behind with a hand on his back, epic scale, orange light with clean skin, mythic confrontation."
+  },
+  {
+    "id": "bn_g3_nierreplicant",
+    "name": "尼尔：复制体 · 废墟喷泉",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 尼尔：复制体：废墟喷泉】长满草的城市废墟，喷泉里居然还有水；一人坐在喷泉边，另一人站在他面前，手里拿着一朵白花。天色很淡，废墟的影子拖得很长。脸保留角色自身的发色、瞳色与五官，只借旅人的旧外套。参考词感：((nier replicant style ruined city overgrown with grass, a fountain still running)), sitting on the fountain edge, the other standing before him with a white flower, pale sunlight, melancholic beauty, stillness."
+  },
+  {
+    "id": "bn_g3_danganronpa",
+    "name": "弹丸论破 · 学级裁判",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 弹丸论破：学级裁判】圆形的审判厅，座椅围成一圈，屏幕上闪着看不清的字；一人拍桌站起来，另一人坐在对面，手指点着下巴。空气里全是紧张。脸保留角色自身的发色、瞳色与五官，只借校服。参考词感：((danganronpa style circular trial room, seats in a ring)), screens with unreadable glyphs, one slamming the desk and standing, the other seated opposite with a finger to the chin, bold pop-art palette, absurd tension."
+  },
+  {
+    "id": "bn_g3_aceattorney",
+    "name": "逆转裁判 · 法庭",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 逆转裁判：法庭】木质的法庭，辩护席与检察席相对；一人双手撑桌站起来，另一人抱着文件站在对面，额头已经出汗。法官的影子投在背后的墙上。脸保留角色自身的发色、瞳色与五官，只借律师的西装与徽章。参考词感：((ace attorney style wooden courtroom, defense and prosecution benches)), one rising with both hands on the desk, the other holding files opposite with sweat on the forehead, dramatic perspective, warm wood and clean skin, courtroom tension."
+  },
+  {
+    "id": "bn_g3_fireemblemawakening",
+    "name": "火焰纹章 觉醒 · 战场",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 火焰纹章 觉醒：战场】开阔的战场，旗帜被风吹得直响；一人持剑挡在另一人前面，另一人的手按在他肩上。远处敌军的队列正在移动，尘土扬起来。脸保留角色自身的发色、瞳色与五官，只借骑士的轻甲与披风。参考词感：((fire emblem awakening style open battlefield, banners snapping in the wind)), sword raised in front, the other's hand on his shoulder, enemy lines moving in the distance, painterly fantasy, tense formation."
+  },
+  {
+    "id": "bn_g3_wow",
+    "name": "魔兽世界 · 暴风城城门",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 魔兽世界：暴风城城门】暴风城的城门，旗帜与石像在两边；一人穿着板甲，另一人披着法袍，两个人并肩往城门里走。天上有狮鹫掠过。脸保留角色自身的发色、瞳色与五官，只借联盟的板甲与法袍。参考词感：((world of warcraft style stormwind city gate, banners and statues)), plate armor, the other in a robe, walking in side by side, gryphons passing overhead, epic fantasy, warm stone, sense of arrival."
+  },
+  {
+    "id": "bn_g3_diablo",
+    "name": "暗黑破坏神 · 地狱熔炉",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 暗黑破坏神：地狱熔炉】燃烧的地狱熔炉，铁链从高处垂下来；一人握着剑，另一人举起法杖，火从脚下的裂缝里冒出来。熔炉的火光把两个人的脸照得忽明忽暗。脸保留角色自身的发色、瞳色与五官，只借冒险者的铠甲与兜帽。参考词感：((diablo style hellish forge, chains hanging from above)), sword in hand, the other raising a staff, fire from the cracks underfoot, dark fantasy, ember light with clean skin, grim resolve."
+  },
+  {
+    "id": "bn_g3_dontstarve",
+    "name": "饥荒 · 荒野篝火",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 饥荒：荒野篝火】手绘描线的荒野，夜里有奇怪的眼睛在树后闪；一人坐在篝火边添柴，另一人握着长矛警戒。风把火星吹得到处都是。脸保留角色自身的发色、瞳色与五官，只借荒岛求生者的破外套与草帽。参考词感：((don't starve style hand-drawn wilderness at night, eyes behind the trees)), sitting by the campfire feeding it, the other holding a spear on watch, sparks in the wind, ink-line art style, dark whimsy, tense."
+  },
+  {
+    "id": "bn_g3_ori",
+    "name": "精灵与萤火意志 · 幽光森林",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 精灵与萤火意志：幽光森林】发光的水下森林，水面上的光斑一层层往下落；一人蹲在溪边，另一人站在浅水里，伸手接住一只发光的小精灵。四周的树在发光。脸保留角色自身的发色、瞳色与五官，只借精灵的轻披风。参考词感：((ori and the will of the wisps style luminous forest, a stream)), crouching at the stream, the other standing in the shallow water catching a glowing spirit, soft teal and pale gold, painterly, gentle wonder."
+  },
+  {
+    "id": "bn_g3_deadcells",
+    "name": "死亡细胞 · 被诅咒的城堡",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 死亡细胞：被诅咒的城堡】破败的城堡走廊，挂毯烂了一半；一人举着盾，另一人扛着大剑，脚下有绿色的黏液。走廊尽头有什么东西在挪动。脸保留角色自身的发色、瞳色与五官，只借流浪者的破斗篷。参考词感：((dead cells style ruined castle corridor, torn tapestries)), shield raised, the other with a greatsword, green slime on the floor, something moving at the end of the corridor, pixel-art aesthetic as illustration, moody palette."
+  },
+  {
+    "id": "bn_g3_hotlinemiami",
+    "name": "迈阿密热线 · 霓虹与面具",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 迈阿密热线：霓虹与面具】八十年代的夜店走廊，霓虹是粉与青；一人戴着动物面具，另一人靠在墙上，手里握着一根球棒。地毯上有拖痕，音乐像在很远的地方。脸保留角色自身的发色、瞳色与五官，只借八十年代的夹克。参考词感：((hotline miami style 80s nightclub corridor, pink and cyan neon)), animal mask, the other leaning on the wall with a bat, drag marks on the carpet, synthwave palette, brutalist tension."
+  },
+  {
+    "id": "bn_g3_katanazero",
+    "name": "武士零 · 霓虹与刀",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 武士零：霓虹与刀】雨夜的霓虹街道，一人穿着风衣、手按在刀柄上，另一人站在他侧后，替他撑着伞。雨点把招牌的光打碎在水洼里。脸保留角色自身的发色、瞳色与五官，只借刺客的风衣与刀。参考词感：((katana zero style neon street in the rain, one-hit tension)), trench coat and katana, the other behind holding an umbrella for him, neon broken in the puddles, dark synth palette, poised silence."
+  },
+  {
+    "id": "bn_g3_pikmin",
+    "name": "皮克敏 · 黄昏的花园",
+    "category": "au",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【游戏AU · 皮克敏：黄昏的花园】黄昏的花园，草比人还高；一人蹲在草丛里，另一人站在旁边，脚边围着一群小小的彩色生物。远处有一枚发光的东西卡在草叶间。脸保留角色自身的发色、瞳色与五官，只借探险者的工装。参考词感：((pikmin style garden at dusk, grass taller than a person)), crouching in the grass, the other standing with tiny colorful creatures around the feet, a glowing object caught between the blades, warm dusk with clean skin, whimsical scale, gentle adventure."
+  },
+  {
+    "id": "bn_date_jellyfish",
+    "name": "水族馆 · 水母墙前",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 水母墙前】一整面墙的水母缸，暗蓝色，光从水里透出来，水母一点点往上漂，又慢慢胀开。两个人并排站着，谁也没说话；一人伸手贴着玻璃，另一人把手覆在他手背上，一起看同一只水母游过去。镜头从侧后方拍，两张脸映在玻璃上，叠在水母的光里。参考词感：((jellyfish wall at an aquarium, dark blue light from the tank)), medium shot from behind, two standing side by side, one palm flat on the glass, the other hand covering it, jellyfish pulsing slowly, both faces reflected on the glass, drifting blue glow, clean cool tones, quiet wonder, held breath."
+  },
+  {
+    "id": "bn_date_touchpool",
+    "name": "水族馆 · 触摸池边",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 触摸池边】开放式的触摸池，水只到手腕，池底是浅沙和圆石子。一人卷起袖子把手伸进去，摸到一只海星，回头叫另一人快来看；另一人也伸手进来，两只手在水里碰到，谁都没有先拿出来。池边的灯打在水面上，一圈圈晃。参考词感：((touch pool at an aquarium, shallow water and pebbles)), close-up of hands in water, sleeves rolled to the elbow, wet forearms, one lifting a starfish, the other reaching in, fingertips meeting underwater, neither pulling away, ripples and reflected light, candid delight, cool aquarium light."
+  },
+  {
+    "id": "bn_date_ferriswheel",
+    "name": "游乐园 · 摩天轮升到最高",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "portrait",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 摩天轮升到最高】摩天轮的轿厢很小，两个人只能挨着坐。升到最高处停了一下，城市的灯全在脚下。一人把额头贴在玻璃上看，另一人没看外面，在看他的侧脸；轿厢轻轻晃，玻璃上有一小片雾气，被手指画了个圈。参考词感：((ferris wheel cabin at night, city lights far below)), intimate two shot inside a small gondola, forehead against the glass, the other watching his profile instead of the view, gentle sway, a circle drawn in the fogged glass, warm cabin light with clean skin, quiet height, tender stillness."
+  },
+  {
+    "id": "bn_date_fireworks",
+    "name": "游乐园 · 闭园前的烟花",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 闭园前的烟花】夜场闭园前最后一场烟花，人站得很近。第一发炸开的时候两个人一起抬头；第二发的时候一人偏头去看另一人，正好被抓到。光在脸上一明一暗，谁都没说话，人群的声音像隔了一层。参考词感：((fireworks over an amusement park at night)), low angle two shot, both looking up at the first burst, one turning to look at the other and being caught, light flashing across their faces, crowd blurred behind, cool night sky with colored bursts, warm reflections on skin, held breath."
+  },
+  {
+    "id": "bn_date_painting",
+    "name": "美术馆 · 一幅画前站很久",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 一幅画前站很久】展厅很大，一幅画前只有他们两个人。一人抱着外套站在画前不动，另一人站在半步之后，看了会儿画，又看他的后颈；最后伸手，把他踩在鞋跟下的裤脚拉出来，又顺手抚平。抛光的地面映出两个人，展厅里安静得能听见脚步的回声。参考词感：((a quiet museum gallery, one large painting)), medium shot from behind, one standing still before the canvas, the other half a step back, reaching to free a trouser cuff caught under the heel and smoothing it, polished floor reflections, cool gallery light, hushed atmosphere, small tender gesture."
+  },
+  {
+    "id": "bn_date_closinggallery",
+    "name": "美术馆 · 闭馆前的空展厅",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 闭馆前的空展厅】闭馆广播已经响过一遍，展厅里只剩他们两个。一人倒退着走，张开手臂说这样看画才好看；另一人跟在后面替他挡着护栏，怕他撞上。脚步声在空厅里来回撞，远处的灯一盏一盏灭下去。参考词感：((an empty museum gallery just before closing)), full body, one walking backwards with arms spread, the other following to keep him off the railing, footsteps echoing, lights going out one by one in the distance, long shadows on the polished floor, cool white walls, playful and quiet."
+  },
+  {
+    "id": "bn_date_icerail",
+    "name": "溜冰场 · 扶手边",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 扶手边】冰场边的扶手，一人第一次上冰，抓着扶手不敢松，膝盖绷得笔直，脚尖还在打滑；另一人站在他前面倒着滑，伸出手，说松开一点试试。两个人呼出的白气在冷空气里散开，冰面上全是划痕。参考词感：((ice rink beginner holding the rail)), medium shot, one gripping the barrier with stiff knees, skates slipping, the other skating backwards in front with a hand held out, encouraging smile, fog of breath, scratched ice, cold fluorescent light, wobbling balance."
+  },
+  {
+    "id": "bn_date_icecenter",
+    "name": "溜冰场 · 散场前的中央",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 散场前的冰场中央】快散场了，冰场上只剩几对。两人在中间慢慢转，一人把手搭在另一人腰后，其实滑得都不好，转了两圈差点一起摔下去，扶住了才笑出声。冰面反着顶灯的光，笑声在冷空气里很响。参考词感：((almost empty ice rink at closing time)), full body, two gliding slowly in the center, a hand at the small of the back, wobbly turns, nearly falling together, catching each other, laughter, scratched ice reflecting the overhead lights, cold air, flushed cheeks."
+  },
+  {
+    "id": "bn_date_nightsea",
+    "name": "海边 · 夜里的海",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 夜里的海】退潮后的沙滩是湿的，能照出天。两个人脱了鞋拎在手里，沿着水线慢慢走；浪一上来就一起往后退，退完又往前走。远处的灯塔亮一下、暗一下，风把裤脚吹得贴在脚踝上。参考词感：((night beach at low tide, wet sand reflecting the sky)), full body, two walking barefoot along the waterline carrying their shoes, stepping back from the surf then forward again, lighthouse beam pulsing, dark sea, cool blue night, wind at the ankles, quiet companionship."
+  },
+  {
+    "id": "bn_date_telescope",
+    "name": "天文馆 · 屋顶的望远镜",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 屋顶的望远镜】天文馆的屋顶平台，一台老式折射望远镜对着天。一人弯着腰调焦，另一人凑在目镜前，说看到了；调焦的人凑过去看同一个位置，两个人的额头差点碰到，又都停了一下。天文台的圆顶在背后黑着，呼出的气都是白的。参考词感：((rooftop observatory with an old refractor telescope)), medium shot, one bending to focus, the other at the eyepiece, foreheads almost touching when switching places, dome silhouette behind, night sky, white breath in cold air, quiet excitement, shared silence."
+  },
+  {
+    "id": "bn_date_emptyscreen",
+    "name": "电影院 · 散场后的空影厅",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 散场后的空影厅】字幕放完，顶灯还没亮，整个厅只剩他们。一人还靠在椅背上没动，另一人走到银幕前，回头看空座位上的那一个；放映窗漏下一道光，把过道照成一条灰白的带子，座椅一排排陷在暗里。参考词感：((empty cinema after the credits, house lights still down)), wide shot, one still in the seat, the other walking down to the screen and turning back, projector light leaking from the booth, rows of empty seats in shadow, cold blue glow, dust in the beam, lingering mood."
+  },
+  {
+    "id": "bn_date_greenhouse",
+    "name": "玻璃温室 · 雨天",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 雨天的玻璃温室】雨打在玻璃顶上，声音很密；温室里全是湿的绿，叶子比人还大，水汽糊在玻璃上。一人仰头接檐口滴下来的水，另一人从他背后凑过去看同一滴落下的位置；走道很窄，两个人错身的时候肩膀擦到。参考词感：((glass greenhouse in the rain, rain drumming on the roof)), medium shot, dense wet greenery, oversized leaves, condensation on the glass, one catching drips from the gutter, the other leaning in behind him, narrow aisle, shoulders brushing as they pass, humid green light, soft rustle."
+  },
+  {
+    "id": "bn_date_rooftopdance",
+    "name": "天台 · 晾衣绳之间",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 天台晾衣绳之间】天台的水泥地上还留着水痕，晾衣绳上挂着没干的床单。一人把小音箱放在水箱盖上放歌，另一人被他拉着走了两步，拖鞋在湿地上差点滑出去；风把床单吹起来，正好把两个人隔开，又落下去。参考词感：((rooftop with laundry lines, a small speaker on the water tank)), full body, two dancing badly between hanging sheets, one pulled into a step, slippers nearly slipping on the wet concrete, wind lifting the sheets between them and dropping again, city rooftops behind, late afternoon light, easy laughter."
+  },
+  {
+    "id": "bn_date_recordstore",
+    "name": "唱片店 · 一人一只耳机",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 唱片店一人一只耳机】唱片店角落的试听位，只有一副耳机。一人把一边耳罩扣在自己头上，另一人也凑过来，把另一边戴上；放的是同一首，所以两个人的头会跟着同一下重音轻轻点。身后的黑胶箱一格格立着，店里的灯偏黄，也不吵。参考词感：((record store listening corner, one pair of headphones)), close two shot, sharing one headphone each, heads nodding on the same beat, rows of vinyl records behind, warm lamp light with clean skin, quiet shared moment, slight sway."
+  },
+  {
+    "id": "bn_date_kite",
+    "name": "公园草坪 · 放风筝",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 公园放风筝】公园的草坡，风不小。一人举着风筝往前跑，另一人放线，线轴转得飞快；风筝刚起来又栽下来，两个人一起笑，然后蹲在草地上重新理线，风把头发吹得乱七八糟。参考词感：((grassy hill in a park, kite flying, strong wind)), full body, one running with the kite raised overhead, the other letting out string with the spool spinning, kite dipping and falling, both laughing, crouching on the grass to untangle the line, bright sky, wind-blown hair, carefree afternoon."
+  },
+  {
+    "id": "bn_date_bowling",
+    "name": "保龄球馆 · 球道",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 保龄球馆】保龄球馆里灯很暗，球道很亮。一人刚扔完，站在原地看球歪歪扭扭地滚进沟里，另一人从后面走上来，抓着他的手腕带他重新做了一个转身的动作；球滚过去，这次倒了七个。参考词感：((bowling alley, dark room and bright lanes)), medium shot, one staring at a gutter ball, the other stepping up behind and guiding his wrist through the motion, pins scattering, glossy lane reflections, neon accents, playful competition, mock outrage."
+  },
+  {
+    "id": "bn_date_arcade",
+    "name": "街机厅 · 投篮机",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 街机厅投篮机】电玩城的角落，投篮机的倒计时一直在响。一人连着投进，另一人抱着他的外套在旁边替他数数，数着数着开始耍赖，直接把球从他手里抢过来自己投。彩色灯在两个人脸上闪。参考词感：((arcade basketball machine, countdown beeping)), medium shot, one sinking shot after shot, the other holding a jacket and counting, then stealing a ball to shoot too, colorful arcade lights, motion blur of the ball, competitive laughter, bright saturated glow."
+  },
+  {
+    "id": "bn_date_nocturnal",
+    "name": "动物园 · 夜行动物馆",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 夜行动物馆】夜行动物馆里几乎全暗，只有展窗里一点幽绿的光。一人凑在玻璃前找，另一人也凑过去，两个人的呼吸在玻璃上留下一小片雾；里面有什么动了一下，他们同时往后退了半步，手却还在原来的位置，握着。参考词感：((nocturnal house at a zoo, almost dark with faint green glow in the enclosures)), close two shot, both leaning toward the glass, breath fogging a small patch, something stirring inside, both stepping back half a step, hands still clasped, dim green light, hushed voices."
+  },
+  {
+    "id": "bn_date_dinosaur",
+    "name": "博物馆 · 恐龙骨架厅",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 恐龙骨架厅】自然博物馆的骨架厅，天花板很高，一副完整的骨架从这头架到那头。一人仰着头倒退着走，另一人拉着他的袖子，怕他撞到展台的柱子；高窗的光斜下来，把骨架的影子投在地上。参考词感：((natural history museum hall with a mounted dinosaur skeleton overhead)), wide shot, one walking backwards looking up, the other holding his sleeve to keep him off the column, tall ceiling, light from high windows, long skeleton shadows on the floor, awe and quiet, echoing footsteps."
+  },
+  {
+    "id": "bn_date_flowermarket",
+    "name": "花市 · 收摊前",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 花市收摊前】花市快收摊了，地上全是水和剪下来的花枝。一人蹲下来挑，闻一枝又放下，再拿另一枝；另一人抱着已经选好的那一把站在旁边等，顺手把他后颈上沾的一片叶子拿掉。参考词感：((flower market near closing, wet ground and cut stems)), medium shot, one crouching to choose and lift a stem to smell it, the other holding a bought bunch, picking a stray leaf off his nape, buckets of flowers, cool evening light, wet concrete reflections, unhurried."
+  },
+  {
+    "id": "bn_date_tent",
+    "name": "露营地 · 搭帐篷",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 露营地搭帐篷】郊外的营地，天快黑了。一人钻在帐篷里撑杆，另一人在外面扶着，帐篷一半塌下来，两个人隔着布说话、笑；营灯挂在旁边的树上，小虫绕着光转。参考词感：((campsite at dusk, a half-collapsed tent)), full body, one inside pushing the pole up, the other bracing outside, fabric sagging between them, talking through the canvas, lantern on a tree, moths in the light, deep blue evening, warm lantern glow with clean skin."
+  },
+  {
+    "id": "bn_date_theatre",
+    "name": "剧场 · 谢幕之后",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 剧场谢幕之后】戏散了，观众走光了，侧台的门还开着。一人从后台出来，脸上的妆还没卸，另一人在空座席间等他，手里拿着他的外套；舞台上只留了一盏场灯，光柱里全是浮尘。参考词感：((empty theatre after the curtain call, one work light left on)), medium shot, one coming out from the wings still in stage makeup, the other waiting among empty seats with his coat, red velvet seats, dust in the single beam, quiet after the applause, cool backstage shadow."
+  },
+  {
+    "id": "bn_date_shrine",
+    "name": "神社 · 冬天抽签",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 神社冬天抽签】冬天的小神社，石阶上还有一层薄雪。一人摇签筒，摇出一支，另一人凑过来看签号；两个人一起去找对应的抽屉，抽出来一看，都是好签。一人把自己那张折好，塞进了对方的口袋。参考词感：((small shrine in winter, thin snow on the stone steps)), medium shot, one shaking the wooden omikuji box, the other leaning in to read the number, both opening their drawers, good fortune slips, one folding his slip into the other pocket, red torii in the background, cold clear light, quiet joy."
+  },
+  {
+    "id": "bn_date_riverride",
+    "name": "河堤 · 夜里骑车",
+    "category": "daily",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【约会 · 河堤夜里骑车】河堤的自行车道，夜里没什么人，路灯一盏一盏从头顶过去。一人骑在前面，忽然单手扶把回过头来说话；另一人跟在后面，被风灌得眯起眼，还是笑了。河面上有一长条抖动的灯影。参考词感：((bike path along a river levee at night, street lamps passing overhead)), tracking shot, one riding ahead and turning back with one hand off the bar, the other following with eyes narrowed against the wind, river lights shimmering in a long stripe, cool night air, motion and laughter, headlight beam on the path."
+  },
+  {
+    "id": "bn_art_renaissance",
+    "name": "文艺复兴 · 柔光对望",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 文艺复兴柔光对望】以文艺复兴祭坛画式的对称构图框住两个人：三角稳定布局、极柔的边缘渐隐（sfumato）、背景是雾化的丘陵与远处塔楼，天光自上斜落。两人相隔一步对望，一人伸手递出某件小物（一枚旧戒指、一封折好的信、一支玫瑰），另一人按住胸口或轻扶对方手腕；衣料垂坠厚重（亚麻、丝绒、织锦），发丝被光勾出细边。只借古典构图与柔光，不画宗教圣像。若单人则把「递物」改成一人向画外伸手、另一手按胸，留出被注视的空位。参考词感：((renaissance oil painting composition)), symmetrical pyramidal arrangement, sfumato soft edges, hazy tuscan hills and a distant tower, one step apart facing each other, offering a small ring or folded letter, hand pressed to the chest, heavy damask and linen drapery, soft cool daylight, clean neutral skin tone, museum varnish texture."
+  },
+  {
+    "id": "bn_art_baroque",
+    "name": "巴洛克 · 圣光与拉扯",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 巴洛克圣光拉扯】强烈的单侧天光把两个人从深黑里切出来：对角线构图、翻卷的织物与飞扬的发丝构成动势。一人抓住另一人的手腕往光里拉，另一人半侧身回头、衣领已被拽松；深色背景只留一道窗帘或石柱与几粒浮尘，肌肤被光雕出高光，阴影沉到极黑。若单人则改为独自伸手向光源、衣摆翻卷，像刚被谁松开。参考词感：((baroque chiaroscuro painting)), dramatic single shaft of light, diagonal composition, billowing drapery and flying hair, one pulling the other by the wrist into the light, loosened collar, deep black background with dust motes, sculpted highlights on skin, deep impasto shadows, cool skin tone against gilded light, dynamic baroque tension."
+  },
+  {
+    "id": "bn_art_rococo",
+    "name": "洛可可 · 秋千窃语",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 洛可可秋千私语】粉彩花园里的秋千：一人坐在缠着蔷薇的秋千上回身，另一人站在身后推绳，折扇半遮着脸、鞋尖轻点花瓣；浅粉、薄荷绿、鸢尾紫的柔和色板，缎带、褶边与蕾丝带着瓷偶般的光泽，背景是修剪成弧形的树篱与喷泉。若单人则改为独自坐在秋千上回头看向画外、裙摆与缎带扬起。参考词感：((rococo garden swing painting)), pastel palette of blush mint and iris, one seated on a rose-vined swing turning back, the other pushing the rope, folding fan half hiding the face, lace frills and silk ribbons, porcelain-like soft sheen, manicured hedges and a fountain, dappled afternoon light, clean skin tone, delicate rococo brushwork."
+  },
+  {
+    "id": "bn_art_neoclassical",
+    "name": "新古典 · 大理石誓言",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 新古典大理石誓言】冷白大理石柱廊与对称台阶，人物被推到画面中央、像两尊正在呼吸的雕像：衣褶是雕塑感的简洁直线。两人各伸一只手停在即将相触的一寸之间，另一手各自压在胸前，身体笔直、下颌微收，克制到几乎能听见呼吸；背景是灰蓝天空与几何柱影。若单人则只画一人伸手停在半空，脚边放着一副空手套或一枚戒指。参考词感：((neoclassical painting)), cool white marble colonnade, sculptural drapery with clean folds, hands reaching but not touching, one inch of space between fingertips, upright restrained posture, grey-blue sky and geometric column shadows, crisp rim light, museum plaster texture, austere elegance."
+  },
+  {
+    "id": "bn_art_romanticism",
+    "name": "浪漫主义 · 暴风裹挟",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 浪漫主义暴风裹挟】云海翻涌的孤岩上，狂风把披风与长发都扯向一侧：一人张开斗篷把另一人裹进怀里，两人同望远方翻卷的暴雨与一线天光；远景是暗蓝群山与碎裂云层，近景草叶伏倒。若单人则独自立在崖边、披风裹紧、望向风暴。参考词感：((romanticism stormy seascape painting)), rugged cliff above a sea of clouds, gale tearing the cloak sideways, one wrapping the other inside the cloak, both gazing at the distant storm, dark blue mountains and broken clouds, bent grass in the foreground, sublime scale, cool dramatic light, expressive brushwork."
+  },
+  {
+    "id": "bn_art_realism",
+    "name": "写实主义 · 谷仓午后",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 写实主义谷仓午后】灰调的现实主义农舍或谷仓：干草垛、木梁、铁皮窗漏进一道灰白的光。两人刚干完活，一人替另一人拍掉肩上的麦屑、抹平被汗黏住的领口，手上还带着灰尘与薄茧，粗布衬衫袖子卷到手肘，谁也没说话。若单人则坐在草垛上低头系靴带、肩上搭着一条毛巾。参考词感：((realist genre painting)), grey-toned barn interior, hay bales and timber beams, pale light through a tin window, chaff floating in the air, one brushing straw off the other shoulder, tucking a damp collar, rough linen sleeves rolled to the elbow, weathered hands, quiet unsentimental mood, muted earth-neutral palette."
+  },
+  {
+    "id": "bn_art_impressionism",
+    "name": "印象派 · 舞会光斑",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 印象派舞会光斑】以碎笔触与光斑构成的舞会或河岸舞池：水晶吊灯的光被分解成上千个蓝紫与乳白的点，两人搂着彼此旋转——一人手落在另一人腰侧、另一人仰头笑，裙摆与燕尾甩出速度；脸部允许被光打碎、不必画清晰五官，重点在光与动作。若单人则独自回身旋转、裙摆扬起、手还停在半空像刚被松开。参考词感：((impressionist ballroom painting)), broken brushwork, chandelier light shattered into blue-violet and cream dabs, a pair waltzing, hand on the waist, head tipped back laughing, skirt and tailcoat swinging, faces dissolving into light, wet-on-wet texture, cool lilac and pearl palette."
+  },
+  {
+    "id": "bn_art_postimpressionism",
+    "name": "后印象派 · 麦田并坐",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 后印象麦田并坐】厚涂漩涡笔触的金褐麦田与旋转夜空（表现性的旋涡而非写实星空）：两人并肩坐在田埂上，肩膀相靠、帽檐几乎碰在一起，一人膝上摊着速写本、另一人正把草茎绕在手指；远处柏树像火焰一样扭动。若单人则独自躺在麦田里、手背遮住眼睛、草帽扣在胸口。参考词感：((post-impressionist thick impasto painting)), swirling golden wheat field, tormented swirling night sky, two sitting shoulder to shoulder on a ridge, hat brims nearly touching, sketchbook on the lap, grass stem wound around a finger, flame-like cypress, visible brush ridges, cool blue-violet sky against the field, clean cool-neutral skin tone."
+  },
+  {
+    "id": "bn_art_symbolism",
+    "name": "象征主义 · 岸边倒影",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 象征主义岸边倒影】幽蓝雾夜的水畔：一人站在石阶上俯身，另一人只存在于水中倒影里（或隔着薄雾站在对岸），两指尖停在将触到水面的一瞬；冷月、睡莲、幽绿磷光与隐约星点，画面像一场不愿醒的梦。若单人则只剩一人与自己的倒影对望、手伸向水面。参考词感：((symbolist dreamlike painting)), misty blue night by still water, one leaning from stone steps, the other only as a reflection in the water, fingertips almost touching the surface, cold moon, water lilies, faint green phosphorescence, hazy star specks, melancholic reverie, muted indigo and violet palette, soft dissolving edges."
+  },
+  {
+    "id": "bn_art_nouveau",
+    "name": "新艺术 · 藤蔓缠绕",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 新艺术藤蔓缠绕】穆夏式平面装饰：一圈藤蔓与花冠构成的拱形画框、背后金色圆形光晕、石版印刷的四色平涂与细黑线勾边。两人的发丝与同一条藤蔓缠绕在一起、侧脸相对，衣料被简化成流畅曲线与几何花朵纹样，一人指尖停着一只蝴蝶。若单人则独自被藤蔓环住、低头看向掌心的花。参考词感：((art nouveau lithograph poster)), mucha-style arched floral frame, hair and a single vine braided together, profiles facing each other, flat four-color lithograph palette with fine black linework, stylized flowing curves and geometric flower patterns, butterfly on a fingertip, decorative halo disc behind, delicate ornamental border, elegant poster composition."
+  },
+  {
+    "id": "bn_art_secession",
+    "name": "分离派 · 金箔几何",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 分离派金箔几何】克林姆特式金箔与马赛克方块：画面被金色正方形与螺旋纹分割，人物像被嵌进一块拜占庭马赛克里；两人贴得极近，额头几乎相抵，一人闭眼、另一人抬眼看他，肌肤用柔和的写实笔触、衣饰用平面金箔几何块，形成强烈对比。若单人则独自被金箔方块包围、掌心托着一小块金箔。参考词感：((vienna secession gold leaf painting)), klimt-style gold squares and spiral motifs, figures embedded like byzantine mosaic, foreheads almost touching, one with closed eyes, one looking up, soft realistic skin against flat metallic gold, patterned robe of geometric blocks, opulent ornamental field, crisp decorative edges."
+  },
+  {
+    "id": "bn_art_expressionism",
+    "name": "表现主义 · 扭曲的房间",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 表现主义扭曲房间】尖锐扭曲的室内：墙壁与地板被画成倾斜的楔形、窗框歪斜，灯光是刺目的冷白与深红（肤色保持干净不脏）；两人在这个变形的房间里紧紧抓住彼此的手臂或衣领，像在互相确认对方还存在，表情介于惊惧与依存之间，线条粗砺、笔触暴躁。若单人则独自贴墙、双手抱头或死死抓着窗框。参考词感：((expressionist painting)), violently skewed room with wedge-shaped walls and floor, distorted window frame, harsh cold white and deep red light, two gripping each other arms and collar, frightened yet dependent expressions, raw jagged linework, aggressive brushwork, angular composition, psychological tension."
+  },
+  {
+    "id": "bn_art_cubism",
+    "name": "立体主义 · 碎裂的拥抱",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 立体主义碎裂拥抱】把一次拥抱拆成多视角几何块面：两张脸、四只手与衣褶被分解成菱形与梯形，棕灰蓝的克制色板、细密的黑色结构线；拥抱的轮廓仍然成立，但被切成碎片，一人的左脸与另一人的右眼出现在同一平面上。若单人则把自己的侧脸与正脸并置、手部被拆成三个角度的块面。参考词感：((cubist painting)), a single embrace fractured into multiple viewpoints, faces and hands broken into facets, muted ochre grey and slate blue, fine black structural lines, overlapping planes, analytic cubism, still readable silhouette of two bodies, restrained palette, flat geometric light."
+  },
+  {
+    "id": "bn_art_futurism",
+    "name": "未来主义 · 速度残影",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 未来主义速度残影（务必横屏构图）】飞驰中的螺旋楼梯、敞篷车或列车踏板，速度线把两个人拉出多重残影：一人伸手抓住另一人的手腕，衣角与发丝都被拉成向后的平行线，机械的弧线与三角箭头交错，色板是钢灰、钴蓝与一点点橙红火星。若单人则独自在运动中回头、残影在身后拖开。参考词感：((futurist painting of speed)), spiraling staircase in motion, multiple ghosted afterimages, one grabbing the other wrist, hair and coat pulled into trailing parallel lines, mechanical arcs and triangular vectors, steel grey and cobalt with sparks of vermilion, dynamic diagonal composition, sense of velocity."
+  },
+  {
+    "id": "bn_art_constructivism",
+    "name": "构成主义 · 红黑斜切",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 构成主义红黑斜切】红、黑、米白三色的构成主义海报：粗重的斜切色块把画面劈开，两人被分在斜线两侧、只在一角手指相触；几何圆与直线穿过身体，衣料简化成平涂色块，画面像一张宣传画但绝不含任何文字。若单人则独自站在斜线交汇处、一只手举起成剪影。参考词感：((constructivist poster composition)), bold diagonal red black and cream blocks, two figures split by the diagonal, fingertips meeting at one corner, geometric circles and straight bars crossing the bodies, flat graphic garments, no text, hard-edged shapes, graphic poster energy."
+  },
+  {
+    "id": "bn_art_bauhaus",
+    "name": "包豪斯 · 几何剧场",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 包豪斯几何剧场】三原色与基本形的舞台：圆形、三角与方块堆出一个抽象台阶，两个人各站一块色台、像在对峙又像在共演一出无声剧；服装被简化为几何剪裁（直线肩、色块拼接），色板是红黄蓝加灰白，没有多余装饰，构图严格对齐。若单人则站在台阶最高处、一只手扶着一枚悬浮的球体。参考词感：((bauhaus geometric theater)), primary red yellow and blue with grey white, circles triangles and squares as stage set, two figures on separate color blocks, confrontation and duet, simplified geometric tailoring, straight shoulders and color-block panels, strict alignment, flat even lighting, abstract modernist stage design."
+  },
+  {
+    "id": "bn_art_surrealism",
+    "name": "超现实主义 · 门间牵手",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 超现实主义门间牵手】荒漠里两扇独立矗立的门，各自通向不同的天空；两人分别站在门里、从门框伸出手在沙地上方相握；远处一只融化的钟搭在石头上，地平线压得极低、影子长得不合理，天空是过分平静的蓝。若单人则只有一扇门，门里伸出的手牵着自己的另一个影子。参考词感：((surrealist desert painting)), two freestanding doors in a wasteland, each opening onto a different sky, hands reaching through the frames to clasp, melting clock draped over a rock, impossibly low horizon, elongated unreasonable shadows, unnaturally calm blue sky, dream logic, smooth meticulous rendering."
+  },
+  {
+    "id": "bn_art_pop",
+    "name": "波普 · 单幅四色叠印",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 波普单幅四色叠印】单幅画面里的波普丝网印：同一对脸被四层撞色叠印（品红、青、柠黄、黑），网点颗粒与粗黑描边，色板故意错版一点点，背景是平涂亮色块与漫画式放射线；两人靠得很近，一人抬下巴、一人垂眼，像被印在同一张海报上的两次曝光。不要画成四格分镜或多联画，只做单幅叠印。若单人则同一张脸双重叠影、两色错位。参考词感：((pop art silkscreen print)), single frame with four overprinted color layers, magenta cyan lemon and black, halftone dots and heavy black outlines, slight deliberate misregistration, flat bright background with a comic sunburst, two faces close together, chin lifted and lowered eyes, double-exposure poster feel, glossy print surface."
+  },
+  {
+    "id": "bn_art_abstractexpressionism",
+    "name": "抽象表现 · 画布手印",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 抽象表现画布手印】巨大的画布前，泼溅与滴流的颜料（钴蓝、钛白、黑、一点朱红）在两个人身上留下对方的掌印与指痕；一人把沾满颜料的手按在另一人脸颊或肩上，另一人抓着对方的手腕，赤足踩在铺满色的地板上，动作既像一场创作也像一场争执。若单人则独自站在画布前、满手颜料、掌印留在自己胸口。参考词感：((abstract expressionist action painting)), huge canvas with drips and splatters, cobalt titanium white black and a touch of vermilion, paint handprints on skin and clothes, one pressing a paint-covered palm to the other cheek, gripping the wrist, bare feet on a paint-smeared floor, raw gestural energy, thick impasto, cool blue dominant."
+  },
+  {
+    "id": "bn_art_ukiyoe",
+    "name": "浮世绘 · 江户夜雨",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 浮世绘江户夜雨】木版画的平面世界：深蓝夜色、斜落的白色雨线与卷云纹，两人共撑一把和伞走在河岸，一人把伞倾向另一人、自己的肩已经湿了；和服是靛蓝与白的细纹、腰带束得整齐，木屐踏过水面倒影。若单人则独自撑伞回望、雨线在身后斜落。参考词感：((ukiyo-e woodblock print)), flat indigo night sky, stylized white rain lines and curling cloud motifs, two sharing one paper umbrella on a riverbank, umbrella tilted toward the other, one shoulder wet, indigo and white patterned kimono, neat obi, wooden geta on wet stone, reflections in the water, crisp contour lines, traditional japanese print texture."
+  },
+  {
+    "id": "bn_art_dunhuang",
+    "name": "敦煌 · 飘带相连",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 敦煌飘带相连（建议横屏构图）】土红、石青、石绿与泥金的壁画世界：斑驳墙面、剥落的颜料与细密金线；两个人被同一条长飘带缠在一起，衣纹是铁线描，姿态带飞天的舒展感，一人在上轻托另一人的手，背景是藻井纹样与散落的宝相花。若单人则独自腾空、飘带绕身、手托一盏莲灯。参考词感：((dunhuang mural painting)), weathered wall with flaking pigment, mineral red azurite green and mud gold, two figures bound by a single long silk ribbon, iron-wire contour lines, apsara-like flowing posture, one lifting the other hand, caisson ceiling patterns and lotus motifs, aged fresco texture, sacred serene atmosphere."
+  },
+  {
+    "id": "bn_art_bluegreen",
+    "name": "青绿山水 · 崖边系披风",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "landscape",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 青绿山水崖边（建议横屏构图）】石青石绿的重彩山水：层叠峰峦、云海与细金线勾出的轮廓，山崖上有一方石台；两人在崖边对坐，一人正替另一人系好被山风吹开的披风带子，衣袂与云气同向流动，远处有飞瀑与松。若单人则独立崖边、披风被风灌满、望向云海。参考词感：((blue-green landscape painting)), layered peaks in azurite and malachite, sea of clouds, fine gold contour lines, a stone terrace on the cliff, two sitting facing each other, tying a windblown cloak strap for the other, sleeves and mist flowing the same direction, distant waterfall and pine, mineral pigment texture, serene grandeur."
+  },
+  {
+    "id": "bn_art_inkwash",
+    "name": "水墨 · 一叶舟",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · 水墨一叶舟】极简水墨：大面积留白、浓淡五墨、宣纸纤维；画面下方一叶小舟，两人一坐一立，一人执伞、一人抚琴或垂手看水，只以几笔浓墨交代衣纹与发丝，远山用淡墨一抹，水纹以留白暗示。若单人则独自坐在船头、伞斜搁、墨色在脚边晕开。参考词感：((ink wash painting)), vast negative space, five tones of black ink, visible rice paper fibers, a small boat low in the frame, one seated one standing, holding an umbrella or resting hands on a qin, garments and hair suggested by a few dark strokes, distant hills in pale ink, water implied by blank paper, minimal literati elegance."
+  },
+  {
+    "id": "bn_art_deco",
+    "name": "Art Deco · 金黑露台",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【艺术史画派 · Art Deco 金黑露台】1920 年代装饰艺术：金与黑的几何放射、阶梯状摩天楼轮廓、镀金线条与黑漆地砖；两人站在摩天楼露台的栏杆边，一人举杯、另一人侧身靠栏回望，裙摆与燕尾都是几何剪裁与金属光泽，背景是城市灯火与放射状光束。若单人则独自倚栏、杯中酒映着城市灯。参考词感：((art deco painting)), gold and black geometric sunburst, stepped skyscraper silhouettes, gilded lines and lacquered floor, two standing at a rooftop balustrade, one raising a glass, the other turned back leaning on the rail, geometric dress and tailcoat with metallic sheen, city lights and radial beams, sleek 1920s glamour, crisp graphic elegance."
+  },
+  {
+    "id": "snow_film_01",
+    "name": "電影 - 魔戒",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【奇幻電影劇照】極端前景透視的電影特寫鏡頭：畫面最前景是一隻手的拇指與食指，緊貼鏡頭捏著一枚素面金戒指，指尖與戒身佔據畫面中央偏左且因極近距離而帶有輕微景深虛化；鏡頭透過金戒指的圓孔向後看去，角色的臉部正好被框在戒指圓環內與後方，角色微微仰頭、雙眼睜大且神情癡迷專注地盯著戒指。背景是昏暗崎嶇的岩石洞穴與跳動的橘紅火光。整體籠罩在溫暖濃烈的橘金火光與深暗陰影中，具電影菲林顆粒感。保持角色原有外貌與衣著，不指定性別。extreme foreground forced-perspective cinematic close-up, thumb and index finger pinching a plain gold ring right in front of the camera lens, character's face framed directly through the center of the ring, obsessed intense gaze staring at the ring, warm fiery orange cavern glow, dramatic shadows, film grain, no text, no watermark."
+  },
+  {
+    "id": "snow_film_02",
+    "name": "電影 - 低俗小說",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【復古電影劇照】中景平視鏡頭，兩名角色在復古美式餐廳的舞池或低矮舞台上相對而立，身體微側、膝蓋微曲，正在跳復古扭扭舞；兩人同時抬起手，將伸直的食指與中指比成橫向 V 字從各自眼前緩緩劃過，彼此眼神鎖定對方，神情冷酷而專注。兩人膝上或全身完整入鏡，彼此保持約一步的互動距離。背景是昏暗的復古美式餐廳，可見紅色卡座、復古霓虹燈牌與虛化的觀眾。暖色調舞台頂光與霓虹色光交錯，帶有 90 年代 35mm 膠片質感與細微顆粒。保持角色原有外貌與衣著，不指定性別。medium level cinematic shot of two people facing each other on a retro American diner dance floor, dancing the twist, both sweeping two fingers across their eyes with a cool focused gaze, vintage diner booths and neon signs blurred in background, warm stage lighting, 1990s 35mm film grain, no text, no watermark."
+  },
+  {
+    "id": "snow_film_03",
+    "name": "電影 - 愛樂之城",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【歌舞電影劇照】正面平視中遠景鏡頭，深藍紫色的星光暮色夜空下，兩名角色站在高處山頂觀景台的暗色平地上共舞，兩人全身完整入鏡並位於畫面左半部。兩人靠近彼此擺出輕快俏皮的雙人舞姿：左側角色微側背對鏡頭、高高舉起左臂向左上方伸展並輕輕向後勾起一腳；右側角色面向對方、高高舉起右臂向右上方伸展、微曲雙膝邁出舞步，兩人的內側手在腰際附近輕輕交錯，面帶笑容對視。畫面中右方的觀景台邊緣立著兩根低矮的深色木樁，畫面最右側邊緣獨自矗立著一盞修長的復古路燈，燈罩散發明亮柔和的白色光暈。觀景台下方是一望無際、閃爍著點點燈火的城市夜景平原，遠方地平線是連綿的深色山脈剪影，畫面上半部則是點綴微弱星光的純淨深紫藍色夜空。保持兩名角色原有外貌與衣著，不指定性別。straight-on wide-medium cinematic still at a dark elevated hilltop scenic overlook at night, two people in full body dancing joyfully on the left half of the frame, each raising their outer arm high diagonally upward in opposite directions with playful bent-knee dance steps and inner hands meeting near waist level, smiling at each other, two short dark wooden posts along the center-right overlook edge, one tall slender vintage streetlamp glowing bright white near the far right edge, vast sparkling nocturnal city lights stretching across the valley below, dark mountain ridge silhouette along the horizon, deep vibrant violet-indigo starry night sky filling the upper half, romantic cinematic lighting, no text, no watermark."
+  },
+  {
+    "id": "snow_film_04",
+    "name": "電影 - 泰坦尼克號",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【經典電影劇照】近距離腰上中近景鏡頭，從正前側四分之三角度平視拍攝，兩名角色佔據畫面絕大部分、臉部與表情清晰可見。前方角色位於畫面中央偏右，身體微微朝向右前方，雙臂向左右兩側水平完全張開延伸至畫面邊緣，迎風露出開朗沉醉的微笑；後方角色緊貼站在其身後偏左處，雙手輕輕扶著前方角色的腰際，臉緊靠在對方耳後與肩側，側臉微笑凝視著前方角色。背景是柔和虛化的濃郁橘金色與暮紫色落日天空，僅在畫面左上方露出幾條深色斜向船隻纜繩剪影以暗示郵輪環境。溫暖夕陽金光打亮兩人臉龐與衣袖，海風輕拂髮絲，具復古電影柔焦與細膩膠片顆粒。保持兩名角色原有外貌與衣著，不指定性別。tight waist-up medium close-up cinematic still from a front-left three-quarter angle, two people filling most of the frame with both faces clearly visible, front person centered-right stretching both arms wide horizontally out toward the frame edges with a blissful smile, second person standing directly behind them on the left gently holding their waist and smiling warmly in profile beside their cheek, softly blurred rich golden-orange and dusky violet sunset sky background, subtle dark diagonal ship rigging cables in upper left corner, warm golden sunset light, windblown hair, soft 1990s film grain, no text, no watermark."
+  },
+  {
+    "id": "snow_film_05",
+    "name": "電影 - 這個殺手不太冷",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【經典電影劇照】平視中景鏡頭，兩名角色在紐約舊公寓昏暗的室內走廊並肩走向鏡頭前方；左側角色雙手抱著一盆葉片翠綠的盆栽植物，右側角色單手提著一個深色硬殼公文包，兩人神情平靜克制、並肩同行，膝上或半身清晰入鏡。背景是斑駁的舊牆面、深色木門與微弱的走廊壁燈，透出冷調青灰與微暖室內光交織的 90 年代膠片色調與細微顆粒。保持角色原有外貌與衣著，不指定性別。medium level cinematic shot of two people walking side by side toward the camera down a dimly lit vintage New York apartment corridor, one holding a potted green houseplant, the other carrying a dark briefcase, calm composed expressions, weathered walls and warm sconce light in background, muted cool-warm 1990s film grain, no text, no watermark."
+  },
+  {
+    "id": "snow_film_06",
+    "name": "電影 - 教父",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【經典電影劇照】正面略側的中近景鏡頭，昏暗深沉的復古木質書房內；一名角色端坐在高背深色皮椅上，單手輕撫著蜷縮在自己膝上的一隻黑貓，微微低頭或目光沉靜地看向畫面一側，神情威嚴冷靜。強烈的暖橘色陽光透過百葉窗斜射而入，在暗色木質牆面與角色半邊臉上投下清晰的條狀光影，其餘空間隱沒在深邃陰影中。經典明暗對照法光影、濃郁暖琥珀 70 年代復古膠片質感與細膩顆粒。保持角色原有外貌與衣著，不指定性別。medium close-up cinematic shot in a dimly lit vintage wood-paneled study, one person seated in a dark leather armchair calmly stroking a black cat on their lap, dramatic warm sunlight streaming through Venetian blinds casting striped shadows across half their face and the dark room, classic chiaroscuro lighting, rich amber 1970s film grain, no text, no watermark."
+  },
+  {
+    "id": "snow_film_07",
+    "name": "電影 - 楚門的世界",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【超現實電影劇照】正面對稱的中遠景鏡頭，平靜如鏡的淺色水面上延伸出一道通往高處的白色階梯，階梯盡頭是一扇嵌入「畫著藍天白雲的弧形牆壁」中的白色小門，小門微微敞開露出門後的一片純黑；角色站在階梯頂端靠近門邊的位置，身體微側、回頭望向鏡頭，面帶釋然平靜的微笑，全身完整入鏡。畫面乾淨極簡，柔和均勻的日間自然光，清晰的藍白雲朵牆面與水面倒影形成強烈戲劇對比。保持角色原有外貌與衣著，不指定性別。symmetrical wide-medium surreal cinematic shot, a white staircase rising from calm mirror-like water leading to a small white door set into a painted blue sky and white clouds wall, the door slightly ajar revealing pitch black behind it, person standing at the top of the stairs turning back to look at the camera with a calm relieved smile, clean minimalist daylight, soft film texture, no text, no watermark."
+  },
+  {
+    "id": "snow_film_08",
+    "name": "電影 - 銀翼殺手2049",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【科幻電影劇照】低角度仰拍的雙人雨夜中遠景鏡頭。畫面左側中景是一尊極為巨大、半透明發光的粉紫色全息投影，投影呈現的是左側角色的完整外貌與衣著（化作發光的霓虹粉紫半透明全息質感），巨型投影微微俯身、向右下方的另一名角色伸出一隻手，神情溫柔專注地低頭凝視對方。畫面右側前景是真實站立在潮濕暗色天台邊緣的第二名角色，以背側四分之三角度入鏡，仰起頭直視左側的巨型投影，形成強烈的體型比例對比。細雨紛飛，背景是冷青色雨霧籠罩的暗色未來摩天大樓與濕潤地面反光。左側濃郁的粉紫霓虹光映照在右側角色的輪廓上，與深暗青藍夜色形成強烈撞色。保持兩名角色原有外貌與衣著，不指定性別。low-angle wide-medium cyberpunk cinematic still in a rainy neon night, on the left side a colossal glowing translucent pink and magenta holographic projection of the first character leaning down and reaching out a hand, on the lower right foreground the second real character standing on a dark wet overlook seen from a three-quarter rear view tilting their head up looking directly at the giant hologram, dramatic size contrast, falling rain, hazy dark futuristic skyscrapers in background, intense magenta neon glow from the left contrasting with deep cool teal shadows, wet reflections, anamorphic film aesthetic, no text, no watermark."
+  },
+  {
+    "id": "snow_film_09",
+    "name": "電影 - 阿基拉",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【動作電影劇照】極具衝擊力的低角度動態透視鏡頭，角色駕駛一輛流線型深紅或深色重型未來電單車，在夜間柏油公路上橫向甩尾急停；車身大幅度向側方壓低傾斜，前輪猛然轉向鏡頭前方，後輪與地面劇烈摩擦濺起耀眼的紅色電光火花與濃密白煙。角色一腳穩穩撐地、雙手緊握車把，轉頭眼神銳利地直視鏡頭前方，人物與機車完整入鏡。背景是夜色中的都市高架公路與高速流動的霓虹燈光殘影。強烈的動態模糊與高對比街燈光影，具經典賽博動作片質感。保持角色原有外貌與衣著，不指定性別。dynamic low-angle action cinematic still, akira bike slide, person leaning low sideways on a heavy futuristic motorcycle drifting horizontally across dark asphalt, front wheel angled sharply toward camera, bright red sparks and thick white tire smoke erupting from rear wheel, one foot braced on ground, sharp gaze looking forward, night urban highway with streaking neon lights, intense motion, no text, no watermark."
+  },
+  {
+    "id": "snow_film_10",
+    "name": "電影 - 權力的遊戲",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【奇幻電影劇照】低角度微仰拍的中遠景鏡頭，昏暗宏偉的中世紀石造王座大廳內；角色姿態威嚴而從容地端坐在由數百把扭曲熔鑄的黑鐵長劍堆砌而成的巨大鐵王座上，一隻手自然搭在劍柄扶手上，身體微側、下巴微揚，目光冷靜銳利地望向鏡頭，膝上或全身完整入鏡。背景是高聳的哥德式石柱與高窗，幾束冷白色自然天光穿透微塵斜射進大廳，與深邃暗影形成強烈明暗對比，質感厚重史詩。保持角色原有外貌與衣著，不指定性別。low-angle medium-wide dark fantasy cinematic still, person seated powerfully on the iron throne forged from hundreds of twisted black swords, one hand resting on a sword hilt armrest, calm commanding gaze toward camera, dimly lit grand stone hall with tall Gothic pillars and shafts of cool daylight piercing through high windows, dramatic chiaroscuro shadows, rich film grain, no text, no watermark."
+  },
+  {
+    "id": "snow_film_11",
+    "name": "電影 - 你的名字",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【唯美電影劇照】黃昏魔幻時刻（Magic Hour）的平視中遠景鏡頭，兩名角色相隔幾步站在俯瞰山谷與湖泊的翠綠山頂草坡上；兩人同時轉過身回頭望向彼此，神情專注而動容，山風輕輕吹動兩人的髮絲與衣角，全身完整入鏡。頭頂天空呈現由深靛藍過渡到紫紅、再到地平線暖橘色的漸層晚霞，一顆耀眼的亮藍色彗星拖著分裂成兩道的發光長尾劃破天際。夕陽金邊勾勒出兩人溫暖的輪廓光，畫面通透唯美並帶有柔和光暈。保持角色原有外貌與衣著，不指定性別。wide-medium cinematic still at twilight magic hour, two people standing a few steps apart on a grassy mountain ridge turning back to look at each other, windblown hair and clothes, dramatic gradient sky in deep indigo, violet, and sunset orange, a glowing bright blue comet splitting into two luminous trails across the sky, golden sunset rim lighting, emotional atmosphere, soft lens flare, no text, no watermark."
+  },
+  {
+    "id": "hk32",
+    "name": "香港 - 花樣年華海報",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【花樣年華車窗構圖】鏡頭從出租車外正面透過後座車窗近拍，視角水平。兩人並肩坐在後座：左邊一人坐直，右邊一人將頭靠在對方肩上，兩人安靜地垂眼。畫面以兩張臉為主，緊裁至頭部、脖子和少量肩膀；車窗黑色上沿與側框構成前景，玻璃上透出少量模糊燈光倒影。暖黃與橘紅漏光從畫面邊緣滲入，帶 Wong Kar-wai style 的暖色菲林顆粒、柔焦光暈和微過曝高光，人物面部清楚。保留角色原有外貌與服裝。straight-on level close-up through a taxi rear-seat window, two faces and necks filling frame, only a little shoulder visible, one head resting on the other's shoulder, dark window frame and subtle reflections in foreground, Wong Kar-wai style warm amber light leaks, soft film grain, no text, no watermark."
+  },
+  {
+    "id": "hk34",
+    "name": "香港 - 重慶森林海報",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【電影單格劇照構圖】王菲版《重慶森林》的扶梯鏡頭，不要鏡面或倒影。鏡頭非常靠近人物，從正面偏側方、約肩膀高度拍攝，取胸口以上半身；人物站在扶手電梯上，上身明顯向鏡頭前傾，肩膀和臉靠近鏡頭，臉再轉向畫面左側，視線望向側方遠處，不看鏡頭。人物佔畫面大部分，背景只留扶梯踏階與扶手由近到遠的斜線、少量模糊乘客和冷色室內光。不要畫成直挺站立、全身遠景、低頭看地或看鏡頭；不指定性別、髮型或衣服，不要鏡子、倒影、碗或櫃檯。single close cinematic film still on an escalator, chest-up crop, camera very close at shoulder height from a front three-quarter angle, upper body leaning toward the lens, face turned to viewer's left and gazing off-frame, escalator rails and steps run diagonally behind, blurred station crowd, no mirror, no reflection, no full-body view, no text, no watermark."
+  },
+  {
+    "id": "hk35",
+    "name": "香港 - 無間道名場面 - 對唔住，我係差人",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產電影名場面】天台對話的緊張一刻，直幅電影海報構圖。鏡頭採過肩近中景：左側前景只留一人的肩膀與後腦作模糊框景；對面角色在右側清晰入焦，神情平靜而堅決，持槍手臂橫過畫面，槍口指向對方頭部。維港和城市只作天台後方的柔焦背景。重點放在清楚的眼神、兩人距離和伸直的手臂，不畫成雙方互相對射，不要巨大槍口貼鏡頭。這是「對唔住，我係差人」那一刻，不要把台詞寫在圖上。Infernal Affairs rooftop reveal, cinematic over-the-shoulder medium close-up, one foreground shoulder blurred, opposite figure in sharp focus with steady expression and extended gun arm, Victoria Harbour softly blurred behind, no reciprocal gunfight, no text, no watermark."
+  },
+  {
+    "id": "hk37",
+    "name": "香港 - 縱橫四海海報",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產電影海報構圖】參考《縱橫四海》紅色敞篷車劇照。鏡頭在車外正前方、略高於乘客視線，從擋風玻璃前向車廂近拍；畫面由車內人物的頭部和上半身主導。車頭紅色車身只在畫面最下方露出一小條，擋風玻璃的黑色細框橫過人物胸前，中央有小型後視鏡；右側可見方向盤與駕駛者，左側是副駕，背景是柔焦灰藍色路面。人物輕鬆微笑或神情自信，看向前方，整體像九十年代香港電影的抓拍畫面。使用角色及適合的同行者，不要求特定人數或固定性別；人物自然坐在車內，若有額外同行者可從後座靠近前方入鏡。保留角色原本外貌與衣著，不強制換裝。不要把整輛車或巨大車頭放在畫面中心，不要改成車側、黃色幾何背景或汽車廣告。front-of-car slightly elevated close shot, red convertible, passengers' faces and upper bodies dominate frame, windshield frame across lower chest, small rear-view mirror, steering wheel on viewer's right, only narrow red hood strip at bottom, blurred gray-blue road behind, relaxed Hong Kong 1990s film still, no text, no watermark."
+  },
+  {
+    "id": "hk38",
+    "name": "香港 - 春光乍洩海報",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產電影海報構圖】直幅《春光乍洩》電影海報：兩人緊靠著躺在屋頂或高處平台邊緣，身體橫向位於畫面下半部，頭部靠近，臉朝不同方向；鏡頭從稍遠處平視或微俯拍，人物不看鏡頭。畫面上半部保留大片淺藍至灰藍天空，遠處城市模糊。天空留白處加入大型優雅草寫英文片名「Happy Together」，字樣完整，位置在人物上方，不能遮住人物或臉；整體如電影海報。保持角色原有外貌與衣著，不指定性別，不加其他文字或香港地標。Happy Together movie poster, two people lying close together along lower frame, large open pale blue sky above, elegant cursive title “Happy Together” in the sky above the figures, lettering does not overlap people, soft teal film tones, no other text, no watermark."
+  },
+  {
+    "id": "hk39",
+    "name": "香港 - 古惑仔海報",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產電影海報構圖】直幅九十年代香港黑幫片群像海報：角色和同行者站在最前方，一人在畫面中央偏前，另一人錯開半步站在側後方；兩張臉清楚，身後只用幾個模糊人影和霓虹街燈帶出兄弟團體感，不讓背景人物搶走主角。低機位中遠景，街道透視向深處延伸，夜色有藍綠霓虹、少量紅光和濕地反射，氣氛嚴肅又有江湖義氣。保持卡中人物，不指定性別或服裝；不要血腥、不要誇張武器特寫、不要可讀招牌或片名字樣。1990s Hong Kong triad film poster, two leads in staggered foreground, indistinct crew silhouettes behind, neon Kowloon street, low-angle medium-wide composition, blue-green night with red accents, no text, no watermark."
+  },
+  {
+    "id": "hk40",
+    "name": "香港 - 大話西遊 - 如果愛你有期限，我想係一萬年",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【大話西遊電影構圖】橘紅色岩洞內，鏡頭從石台前方低角度正面拍攝。角色俯身靠近鏡頭，雙手握住並拿起孫悟空的金剛箍：一個金屬頭箍，正面兩端向內捲成對稱的雙螺旋，形狀清晰可辨。金箍位於畫面下方前景，角色的臉在上方中央，視線落在手中金箍；石台邊緣出現在最底部，洞壁映著暖色火光。保留角色原有外貌與服裝。低機位、前景放大的電影劇照構圖。Journey to the West Monkey King golden headband, Sun Wukong circlet with two inward curling spiral ends, held in both hands above a stone altar, face centered behind it, low frontal cinematic shot, orange cave and warm firelight, no text, no watermark."
+  },
+  {
+    "id": "hk41",
+    "name": "香港 - 功夫 - 包租婆",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產電影喜劇追逐】在香港舊唐樓之間的狹窄走廊或天井裡，角色在前景拔腿跑向鏡頭，身體、臉和慌張表情都清楚可見；包租婆在角色身後追趕，身體前傾、動作誇張而有速度感。兩人同時完整而清晰地構成畫面的主體，前景角色較大，後方包租婆也容易辨認；不要只露出主角的手腳。背景可見舊唐樓斑駁牆面、門窗、走廊與晾衣物。包租婆是中等身形、結實的中年女性，頭上彩色髮卷、寬鬆睡衣、嘴邊香煙，表情凶悍。鏡頭從正前方略低處拍攝，像一張無厘頭電影劇照。保持主角原有外貌衣著。Hong Kong slapstick chase, protagonist clearly visible running toward camera in foreground, frightened face and body visible, iconic landlady chasing behind, both recognizable, old tong lau tenement corridor, low frontal cinematic shot, colorful hair curlers, loose pajamas, no text, no watermark."
+  },
+  {
+    "id": "hk42",
+    "name": "香港 - 國產凌凌漆海報 1",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【電影單格劇照構圖】黑白中近景，單一連續畫面。主角在中央，頭微低、嘴邊叼一支香煙；幾名制服警員只在他身後形成背景半圓。畫面左右各只有一名警員伸出一隻手，各拿一個打火機，兩個小火苗從左右靠近同一支香煙。全畫面最多兩隻伸出的手、最多兩個打火機；其餘警員雙手留在自己身邊，不伸手。鏡頭取胸口以上，主角完整置中，不要極端大頭特寫、不從上方俯拍，不要一圈手和火機。black-and-white single film still, centered chest-up figure with head lowered and one cigarette, uniformed officers form a shallow background semicircle, exactly two hands and two lighters reach in from left and right to light that cigarette, all other officers keep hands down, no extra hands, no crowd of lighters, no collage, no text, no watermark."
+  },
+  {
+    "id": "hk45",
+    "name": "香港 - 毒舌大狀海報",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產律政電影海報】單人主視覺：角色坐在一張深酒紅色皮革高背扶手椅上，雙臂自然搭在椅扶手，雙腿交疊，姿態從容而有把握；鏡頭略低、正面對稱拍攝，人物全身與椅子都完整入鏡。身後是石拱走廊連續向遠方收窄，拱門中央透出柔和日光，椅子的深紅色與冷灰石牆形成對比。只呈現一人與拱廊，不加陪審團、書架或其他演員；服裝依律政海報的法庭造型呈現，不指定演員長相，不生成片名或字樣。Hong Kong legal drama poster, one barrister seated confidently in a deep burgundy leather armchair, full-body frontal symmetrical composition, low camera, repeating stone arches receding to daylight, no extra cast, no text, no watermark."
+  },
+  {
+    "id": "hk46",
+    "name": "香港 - 九品芝麻官 - 我全都要",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產喜劇神態構圖】按《九品芝麻官》「我全都要」劇照的雙人距離和表情安排：左側人物突然貼近右側人物，臉轉向對方，眉眼緊皺、神情貪心又斬釘截鐵；左手抬在胸前，手指微張作強勢強調。右側人物被迫靠後，肩膀僵住、眼睛睜大，側頭看著左邊人物，表情錯愕無語。胸口以上緊密雙人近景，左邊人物略高、右邊人物略退；背景是深紅色布幔和模糊的中式室內裝飾。只模仿神態、手勢、人物距離和構圖，不指定角色卡人物的性別、年齡、服裝或長相，不加字幕與台詞。Justice My Foot inspired comedic close two-shot, one figure leaning in with an emphatic claw-like hand gesture and intense greedy expression, the other recoiling with wide-eyed disbelief, tight chest-up asymmetrical framing, deep red drapery, mimic expression and composition only, no text, no watermark."
+  },
+  {
+    "id": "hk47",
+    "name": "香港 - 無間道名場面 - 你啲臥底一定要天台見？",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【港產電影名場面】同一場天台對峙的另一個角度：從兩人身側平視拍成寬幅全身雙人鏡頭，左側人物面向右、雙手留在身後；右側人物面向左，手臂伸直，槍口水平指向對方頭部。兩人分站畫面兩端，距離和伸出的手臂形成一條橫向張力線；天台矮牆橫過下方，維港水面、船隻和港島樓群佔據大半背景。使用真實眼平視角，不俯拍、不貼臉、不讓車或建築遮住人物；只有右側人物持槍，不互相對射。不要在圖上寫對白。Infernal Affairs rooftop standoff from side angle, wide eye-level full-body two-shot, two figures facing each other at opposite sides, one extended arm aiming across the frame, rooftop parapet, Victoria Harbour with boats and Hong Kong skyline, no text, no watermark."
+  },
+  {
+    "id": "hk48",
+    "name": "香港 - 國產凌凌漆 2",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【電影造型單人劇照】只生成一張單一連續的半身畫面。角色穿黑色西裝外套、白襯衫、打鮮明的多色橫條紋領帶，戴黑色圓頂禮帽；領帶要有清楚連續的紅、橙、黃、綠、藍、紫色橫帶，從結到胸前都能看見。人物臉部完整露出，沒有口罩，鏡頭取胸口以上，動作可由 AI 自由安排，但服裝是畫面重點。背景簡潔、帶九十年代港產間諜喜劇的室內色調。不要改成單色領帶、不要漏掉禮帽或領帶，不要複製人物、不要上下分格、不要拼貼或文字。single one-person chest-up Hong Kong spy-comedy film still, face fully visible, black bowler hat, black suit jacket, white shirt, vivid horizontal rainbow-striped tie with red orange yellow green blue purple bands, any natural pose, outfit clearly visible, one continuous image only, no mask, no duplicate figure, no split panels, no collage, no text, no watermark."
+  },
+  {
+    "id": "hk36",
+    "name": "香港 - 英雄本色 - 燒美金點煙",
+    "category": "daily",
+    "restyleOutfit": false,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【電影單格劇照】只生成一張單一、連續的直幅畫面：不可上下分格、不可拼貼、不可重複人物、不可加分隔線或第二個畫面。近距離胸像，人物正面面向鏡頭並直視觀眾，神情冷靜；一隻手在臉旁捏著一張展開、清楚看得出是綠色美元鈔票的紙幣，紙幣上角正在燃燒，火焰直接碰到嘴邊香煙的煙頭。鈔票、火焰、香煙和看鏡頭的臉必須同時清楚可見。人物穿黑色長外套、戴深色墨鏡。不要用打火機或火柴，不要低頭看火，不要遮住紙幣，不要生成雙格、前後兩張或上下重複構圖。single unbroken portrait film still, one person looking directly at camera, black long coat and dark sunglasses, clearly visible green US dollar bill held beside face, bill corner burning and flame touching cigarette tip, bill flame cigarette and face all visible, one image only, no diptych, no collage, no repeated panels, no divider, no lighter, no match, no text, no watermark."
   }
 ] satisfies BonusPreset[];

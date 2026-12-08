@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import {
   BONUS_BUILTIN_CATEGORIES,
   BONUS_CATEGORY_LABELS,
@@ -47,17 +47,35 @@ const emit = defineEmits<{
 
 // 每个已展开分类只有可见的几行挂载，批量操作仍以整个筛选结果为准。
 const rowHeight = 52;
-const windowSize = 11;
+const windowSize = 20;
+const bodyRef = ref<HTMLElement | null>(null);
+let scrollFrame = 0;
 const firstRows = ref<Record<string, number>>({});
 
 function firstRow(group: CategoryGroup): number {
   return Math.min(firstRows.value[group.cat.id] ?? 0, Math.max(0, group.visibleItems.length - windowSize));
 }
 
-function trackScroll(id: string, event: Event): void {
-  const offset = (event.currentTarget as HTMLElement).scrollTop;
-  firstRows.value[id] = Math.max(0, Math.floor(offset / rowHeight) - 2);
+function syncVisibleRows(): void {
+  scrollFrame = 0;
+  const body = bodyRef.value;
+  if (!body) return;
+  const viewport = body.getBoundingClientRect();
+  for (const section of body.querySelectorAll<HTMLElement>('section[data-cat-id]')) {
+    const list = section.querySelector('ul.blm-items');
+    if (!list) continue;
+    const bounds = list.getBoundingClientRect();
+    if (bounds.bottom < viewport.top || bounds.top > viewport.bottom) continue;
+    const id = section.dataset.catId!;
+    const first = Math.max(0, Math.floor((viewport.top - bounds.top) / rowHeight) - 3);
+    if ((firstRows.value[id] ?? 0) !== first) firstRows.value[id] = first;
+  }
 }
+
+function scheduleVisibleRows(): void {
+  if (!scrollFrame && bodyRef.value) scrollFrame = requestAnimationFrame(syncVisibleRows);
+}
+onBeforeUnmount(() => { if (scrollFrame) cancelAnimationFrame(scrollFrame); });
 
 type StatusFilter = 'all' | 'enabled' | 'disabled' | 'custom';
 
@@ -163,6 +181,8 @@ const categoryGroups = computed<CategoryGroup[]>(() => {
     .filter(g => !hasActiveFilter.value || g.visibleItems.length > 0);
 });
 
+watch([categoryGroups, expandedCats, bodyRef, catPanelMode, batchMode, () => props.covered], scheduleVisibleRows, { flush: 'post' });
+
 const totalActiveCount = computed(() =>
   allPresets.value.filter(p => p.enabled && !pausedCategories.value.has(p.category)).length,
 );
@@ -228,9 +248,17 @@ function toggleCatExpand(catId: string): void {
   firstRows.value[catId] = 0;
   if (hasActiveFilter.value) return;
   const next = new Set(expandedCats.value);
-  if (next.has(catId)) next.delete(catId);
-  else next.add(catId);
+  const body = bodyRef.value;
+  const section = body && [...body.querySelectorAll<HTMLElement>('section[data-cat-id]')]
+    .find(el => el.dataset.catId === catId);
+  const collapsing = next.delete(catId);
+  const restore = collapsing && body && section && section.getBoundingClientRect().top < body.getBoundingClientRect().top - 1;
+  if (!collapsing) next.add(catId);
   expandedCats.value = next;
+  if (restore) void nextTick(() => {
+    body.scrollTop += section.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    scheduleVisibleRows();
+  });
 }
 
 function toggleExpandAll(): void {
@@ -626,7 +654,7 @@ const mergingCatTotalCount = computed(() =>
       </div>
 
       <!-- 核心多层可折叠词库列表 -->
-      <div class="blm-body">
+      <div ref="bodyRef" class="blm-body" tabindex="0" @scroll.passive="scheduleVisibleRows">
         <div v-if="!categoryGroups.length" class="blm-empty">
           没有匹配当前搜索或筛选条件的特典词条
         </div>
@@ -634,6 +662,7 @@ const mergingCatTotalCount = computed(() =>
         <section
           v-for="group in categoryGroups"
           :key="group.cat.id"
+          :data-cat-id="group.cat.id"
           class="blm-cat"
           :class="{ 'is-paused': !group.cat.enabled && !batchMode }"
         >
@@ -733,10 +762,7 @@ const mergingCatTotalCount = computed(() =>
             v-if="isCatExpanded(group.cat.id)"
             :key="JSON.stringify([searchQuery, statusFilter])"
             class="blm-items"
-            tabindex="0"
             :aria-label="group.cat.name"
-            @scroll.passive="trackScroll(group.cat.id, $event)"
-            :class="{ 'has-many': group.visibleItems.length >= 3 }"
           >
             <li v-if="!group.visibleItems.length" class="blm-item-empty">
               此分类暂无特典词条
@@ -818,9 +844,19 @@ const mergingCatTotalCount = computed(() =>
   width: min(740px, calc(100vw - 24px));
   height: min(86vh, 720px);
   height: min(86dvh, 720px);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+.blm-modal > .bbi-modal-head,
+.blm-modal > .bbi-modal-foot,
+.blm-toolbar,
+.blm-actions,
+.blm-cat-drawer,
+.blm-batch-bar {
+  flex-shrink: 0;
 }
 
 .blm-title-wrap {
@@ -1029,13 +1065,16 @@ const mergingCatTotalCount = computed(() =>
 }
 
 .blm-body {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding-right: 2px;
+  padding: 0 2px 12px 0;
 }
 
 .blm-empty {
@@ -1050,19 +1089,22 @@ const mergingCatTotalCount = computed(() =>
   border: 1px solid var(--bbi-line);
   border-radius: 9px;
   background: var(--bbi-surface-2);
-  overflow: hidden;
+  overflow: clip;
 }
 
-.blm-cat.is-paused > .blm-cat-head {
+.blm-cat.is-paused > .blm-cat-head .blm-cat-toggle {
   opacity: 0.7;
 }
 
 .blm-cat-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 7px;
   padding: 7px 10px;
-  background: color-mix(in srgb, var(--bbi-surface) 88%, transparent);
+  background: var(--bbi-surface, var(--bbi-bg));
 }
 
 .blm-cat-toggle {
@@ -1208,13 +1250,7 @@ const mergingCatTotalCount = computed(() =>
   display: flex;
   flex-direction: column;
   gap: 0;
-  max-height: 224px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
 
-.blm-items.has-many {
-  min-height: 162px;
 }
 
 .blm-item-empty {

@@ -6,7 +6,7 @@ import { generateNaiImage } from '@/backends/nai';
 import { acquireNaiSlot } from '@/floor/genQueue';
 import { activeTagKind, backendStatus, decideSeed, generateImage, tagBlockReason } from '@/generate';
 import { getContext } from '@/st/context';
-import { activeNaiEndpoint, activeNaiPlan, defaultCardAvatarRefOptions, newNaiEndpoint, newNaiPlan, settings, type NaiModel, type NaiPreciseRef } from '@/state/settings';
+import { activeNaiEndpoint, activeNaiPlan, ensureDirectorPresets, setActiveDirectorMode, defaultCardAvatarRefOptions, newNaiEndpoint, newNaiPlan, settings, type NaiModel, type NaiPreciseRef } from '@/state/settings';
 
 vi.mock('@/backends/nai', async importOriginal => ({
   ...(await importOriginal<typeof import('@/backends/nai')>()),
@@ -544,4 +544,20 @@ describe('按 ST 角色卡隔离 + 全局精准参考解算(NAI)', () => {
     });
     expect(vi.mocked(generateNaiImage).mock.calls[2][0].preciseRefs).toEqual([]);
   });
+});
+
+it('keeps NAI story comic direction isolated from bonus cards', async () => {
+  naiReady();
+  const previous = ensureDirectorPresets().activeModeId;
+  setActiveDirectorMode('comic');
+  try {
+    await generateImage({ prompt: '1girl, story beat', seed: 10 });
+    expect(vi.mocked(generateNaiImage).mock.lastCall?.[1]).toMatchObject({ comicDirectorMode: true });
+    await generateImage({ prompt: '1girl, bonus portrait', seed: 11, isBonus: true });
+    const bonus = vi.mocked(generateNaiImage).mock.lastCall?.[1];
+    expect(bonus?.isBonus).toBe(true);
+    expect(bonus?.comicDirectorMode).toBeUndefined();
+  } finally {
+    setActiveDirectorMode(previous);
+  }
 });
