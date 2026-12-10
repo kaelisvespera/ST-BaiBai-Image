@@ -1261,12 +1261,12 @@ async function confirmUpdate() {
 
         <Collapsible title="版本更新说明" :open="false" lazy>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.18</h3>
-            <p class="bbi-field-hint">合入冬雪版 0.0.8.1 / 0.0.8.2：特典词库单层滚动，分类标题吸顶；特典出图不再继承正文的漫画分镜设置。收录八份特典词包。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.19</h3>
+            <p class="bbi-field-hint">修复盲盒画布可能撑高页面的问题；改词重画可保留本次原图种子；特典分类扩至 30 个，收录怼脸特写 76 条。词库仍按需加载、分类内分页。</p>
           </div>
           <div class="bbi-field">
-            <h3 class="bbi-field-label">v0.3.9-tt.17</h3>
-            <p class="bbi-field-hint">调整盲盒词库管理的备份按钮。「导入」和「导出」并排显示，手机窄屏也会在同一行。</p>
+            <h3 class="bbi-field-label">v0.3.9-tt.18</h3>
+            <p class="bbi-field-hint">合入冬雪版 0.0.8.1 / 0.0.8.2：特典词库单层滚动，分类标题吸顶；特典出图不再继承正文的漫画分镜设置。收录八份特典词包。</p>
           </div>
         </Collapsible>
       </div>

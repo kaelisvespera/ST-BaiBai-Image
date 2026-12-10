@@ -21,7 +21,9 @@ export type AutoGenerateMode = 'auto' | 'force';
 /** 卡片展示相位(与 Card.vue 的 Phase 同构;这里只列判定用得到的)。 */
 export type AutoGeneratePhase = 'pending' | 'queued' | 'generating' | 'ready' | 'stale' | 'error';
 
-const flags = new Map<string, AutoGenerateMode>();
+export type SeedLock = { backend: 'nai' | 'comfyui'; seed: number };
+export type AutoGenerateRequest = { mode: AutoGenerateMode; seedLock?: SeedLock };
+const flags = new Map<string, AutoGenerateRequest>();
 
 function key(chatId: string, messageId: number, swipeId: number, seq: number): string {
   return `${chatId}|${messageId}|${swipeId}|${seq}`;
@@ -33,13 +35,25 @@ export function markForAutoGenerate(
   swipeId: number,
   seq: number,
   mode: AutoGenerateMode = 'auto',
+  seedLock?: SeedLock,
 ): void {
-  flags.set(key(chatId, messageId, swipeId, seq), mode);
+  flags.set(key(chatId, messageId, swipeId, seq), { mode, seedLock });
 }
 
 /** 已折叠的特典只需要为正在等待自动出图的槽位挂载卡片。 */
 export function hasAutoGenerate(chatId: string, messageId: number, swipeId: number, seq: number): boolean {
   return flags.has(key(chatId, messageId, swipeId, seq));
+}
+
+export function getAutoGenerateRequest(chatId: string, messageId: number, swipeId: number, seq: number): AutoGenerateRequest | undefined {
+  return flags.get(key(chatId, messageId, swipeId, seq));
+}
+
+export function takeAutoGenerateRequest(chatId: string, messageId: number, swipeId: number, seq: number): AutoGenerateRequest | undefined {
+  const k = key(chatId, messageId, swipeId, seq);
+  const request = flags.get(k);
+  flags.delete(k);
+  return request;
 }
 
 /** 消费本槽位的自动生成标记:有则删除并返回其模式(只触发一次),无则 null。 */
@@ -49,11 +63,7 @@ export function consumeAutoGenerate(
   swipeId: number,
   seq: number,
 ): AutoGenerateMode | null {
-  const k = key(chatId, messageId, swipeId, seq);
-  const mode = flags.get(k);
-  if (mode === undefined) return null;
-  flags.delete(k);
-  return mode;
+  return takeAutoGenerateRequest(chatId, messageId, swipeId, seq)?.mode ?? null;
 }
 
 /**

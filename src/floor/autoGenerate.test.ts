@@ -4,6 +4,8 @@ import {
   clearAutoGenerateFlags,
   clearAutoGenerateForFloor,
   consumeAutoGenerate,
+  getAutoGenerateRequest,
+  takeAutoGenerateRequest,
   markForAutoGenerate,
   shouldAutoGenerate,
   type AutoGeneratePhase,
@@ -91,4 +93,16 @@ describe('shouldAutoGenerate', () => {
       expect(shouldAutoGenerate('force', phase)).toBe(true);
     }
   });
+});
+
+it('scopes a locked seed to exactly one request and clears it when discarded', () => {
+  const lock = { backend: 'nai' as const, seed: 42 };
+  markForAutoGenerate('locked', 3, 0, 1, 'force', lock);
+  expect(getAutoGenerateRequest('locked', 3, 0, 1)?.seedLock).toEqual(lock);
+  expect(takeAutoGenerateRequest('locked', 3, 1, 1)).toBeUndefined();
+  expect(takeAutoGenerateRequest('locked', 3, 0, 1)).toEqual({ mode: 'force', seedLock: lock });
+  expect(takeAutoGenerateRequest('locked', 3, 0, 1)).toBeUndefined();
+  markForAutoGenerate('locked', 3, 0, 1, 'force', lock);
+  expect(consumeAutoGenerate('locked', 3, 0, 1)).toBe('force');
+  expect(getAutoGenerateRequest('locked', 3, 0, 1)).toBeUndefined();
 });

@@ -2,7 +2,7 @@ import { h, render } from 'vue';
 
 import PromptEditor from '@/floor/PromptEditor.vue';
 import { cancelFloorTags, requestSlotTag } from '@/autoTag/runner';
-import { markForAutoGenerate, consumeAutoGenerate } from '@/floor/autoGenerate';
+import { markForAutoGenerate, consumeAutoGenerate, type SeedLock } from '@/floor/autoGenerate';
 import { hydrateMessage } from '@/floor/hydrate';
 import { awaitTagPlan, isTagPlanning, runTagPlan } from '@/floor/tagPlanState';
 import { slotKey } from '@/floor/genState';
@@ -46,6 +46,7 @@ export interface PromptEditorAt {
 }
 
 export interface PromptEditorOptions {
+  seedLock?: SeedLock;
   at: PromptEditorAt;
   /** 解析出的原始内容(弹窗的初值与「有没有真的改」的基准)。 */
   content: ImageTagContent;
@@ -100,6 +101,7 @@ async function writeBack(
   openedMessage: STMessage,
   content: ImageTagContent,
   regenerate: boolean,
+  seedLock?: SeedLock,
 ): Promise<boolean> {
   const context = getContext();
   if (!context) {
@@ -116,7 +118,7 @@ async function writeBack(
   // 标记必须挂在写回**之前**:写回即触发重水合、卡片挂载时消费标记(同 autoTag/runner.ts)。
   // force 模式无条件开跑 —— 用户点的就是「重新生成」,即便这条提示词以前出过图。
   if (regenerate) {
-    markForAutoGenerate(at.chatId, at.messageId, at.swipeId, at.seq, 'force');
+    markForAutoGenerate(at.chatId, at.messageId, at.swipeId, at.seq, 'force', seedLock);
   }
 
   let result: Awaited<ReturnType<typeof applyMessageText>>;
@@ -360,6 +362,7 @@ export function openPromptEditor(options: PromptEditorOptions): void {
         historyCount: options.historyCount,
         configured: options.configured,
         blockedReason: options.blockedReason ?? '',
+        currentSeed: options.seedLock?.seed,
         busy,
         rewriting: isTagPlanning(planKey),
         rewritten,
@@ -371,11 +374,11 @@ export function openPromptEditor(options: PromptEditorOptions): void {
         onCancelRewrite: () => {
           if (currentEditorContext(options.at, openedMessage)) cancelFloorTags(options.at.messageId);
         },
-        onApply: (value: ImageTagContent, regenerate: boolean) => {
+        onApply: (value: ImageTagContent, regenerate: boolean, lockSeed: boolean) => {
           if (busy || closing) return;
           busy = true;
           paint();
-          void writeBack({ ...options.at, rawTag }, openedMessage, value, regenerate).then(ok => {
+          void writeBack({ ...options.at, rawTag }, openedMessage, value, regenerate, lockSeed ? options.seedLock : undefined).then(ok => {
             busy = false;
             if (ok) close();
             else paint();

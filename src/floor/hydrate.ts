@@ -2,7 +2,7 @@ import { h, render, watch, type VNode } from 'vue';
 
 import BonusDeckCard, { type BonusDeckItem } from '@/floor/BonusDeckCard.vue';
 import Card from '@/floor/Card.vue';
-import { clearAutoGenerateFlags, hasAutoGenerate } from '@/floor/autoGenerate';
+import { clearAutoGenerateFlags, hasAutoGenerate, getAutoGenerateRequest } from '@/floor/autoGenerate';
 import { cardStyleSheet, cardStyleTextFallback } from '@/floor/cardStyles';
 import { onChatMutation } from '@/floor/chatObserver';
 import { setNaiConcurrency } from '@/floor/genQueue';
@@ -78,14 +78,17 @@ function ensureShadow(anchor: HTMLElement): ShadowRoot {
 
   const shadow = anchor.attachShadow({ mode: 'open' });
   const sheet = cardStyleSheet();
+  let styled = false;
   if (sheet) {
-    // 全部卡片共享同一个 CSSStyleSheet 对象:N 张卡零重复、零重复解析
-    shadow.adoptedStyleSheets = [sheet];
-  } else {
-    // 老浏览器兜底:每个 shadow 一份 <style>
+    try {
+      shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, sheet];
+      styled = shadow.adoptedStyleSheets.includes(sheet);
+    } catch { /* Older WebViews may expose the property but reject assignment. */ }
+  }
+  if (!styled) {
     const style = document.createElement('style');
     style.textContent = cardStyleTextFallback();
-    shadow.appendChild(style);
+    shadow.prepend(style);
   }
 
   for (const [prop, value] of Object.entries(CARD_INHERITED_RESET)) {
@@ -178,6 +181,7 @@ export function hydrateMessage(messageId: number, ctx: STContext): void {
               layout: content.layout ?? null,
               bonus: content.bonus,
               autoGeneratePending: hasAutoGenerate(chatId ?? '-', messageId, swipeId, seq),
+              autoGenerateRequest: getAutoGenerateRequest(chatId ?? '-', messageId, swipeId, seq),
               tag: tags[seq],
               messageId,
               seq,
@@ -201,6 +205,7 @@ export function hydrateMessage(messageId: number, ctx: STContext): void {
           desired.set(key, {
             anchor: anchors[seq],
             vnode: h(Card, {
+              autoGenerateRequest: getAutoGenerateRequest(chatId ?? '-', messageId, swipeId, seq),
               prompt: content.tag,
               nl: content.nl,
               negative: content.negative,

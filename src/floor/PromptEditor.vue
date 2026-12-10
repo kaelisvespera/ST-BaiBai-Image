@@ -34,6 +34,7 @@ const props = defineProps<{
    * 「应用并重新生成」不可点——重写会按当前方案出一条对不上号的 tag,出图则注定被拒。
    */
   blockedReason?: string;
+  currentSeed?: number;
   /** 忙碌中(写回正在进行):禁用底部按钮,避免连点写两次。 */
   busy?: boolean;
   /**
@@ -55,7 +56,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   /** 应用;regenerate=true 表示写回后直接开跑出图。 */
-  (e: 'apply', value: ImageTagContent, regenerate: boolean): void;
+  (e: 'apply', value: ImageTagContent, regenerate: boolean, lockSeed: boolean): void;
   /** 请求 AI 重写这一张的提示词(可带用户的指定修改要求;落盘与出图由调用方做,本组件只负责把结果读回草稿)。 */
   (e: 'rewrite', instruction: string): void;
   /** 取消在途的 AI 重写。 */
@@ -193,9 +194,11 @@ function removeCharacter(index: number): void {
   characters.value.splice(index, 1);
 }
 
+const lockSeed = ref(false);
+
 function apply(regenerate: boolean): void {
   if (!canApply.value) return;
-  emit('apply', draft.value, regenerate);
+  emit('apply', draft.value, regenerate, regenerate && lockSeed.value);
 }
 
 function rewrite(): void {
@@ -412,6 +415,11 @@ onBeforeUnmount(() => {
         把提示词改回原样即可全部找回)。
       </p>
 
+      <label v-if="currentSeed !== undefined && !drawBlocked" class="bbi-switch-row">
+        <span class="bbi-field-label">锁定原图种子</span>
+        <input v-model="lockSeed" type="checkbox" class="bbi-checkbox" :disabled="busy" />
+      </label>
+      <p v-if="currentSeed !== undefined && !drawBlocked" class="bbi-field-hint">只用于这一次重新生成，不修改出图方案。</p>
       <p v-if="error" class="bbi-editor-error">{{ error }}</p>
 
       <footer class="bbi-modal-foot">

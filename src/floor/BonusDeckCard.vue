@@ -21,6 +21,7 @@ export interface BonusDeckItem {
   layout: ComicLayout | null;
   bonus: BonusTagMeta;
   autoGeneratePending: boolean;
+  autoGenerateRequest?: import('@/floor/autoGenerate').AutoGenerateRequest;
   tag: string;
   messageId: number;
   seq: number;
@@ -349,6 +350,8 @@ const inViewport = ref(typeof IntersectionObserver === 'undefined');
 let rafId = 0;
 let io: IntersectionObserver | null = null;
 let ro: ResizeObserver | null = null;
+let resizeFrame = 0;
+const FX_BLEED = 14;
 let chargeTimer: ReturnType<typeof setTimeout> | null = null;
 let revealTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -377,13 +380,15 @@ function prefersReducedMotion(): boolean {
 
 function resizeFxCanvas(): void {
   const canvas = fxCanvasRef.value;
-  if (!canvas || !inViewport.value) return;
+  const host = rootRef.value;
+  if (!canvas || !host || !inViewport.value) return;
   if (!expanded.value && phase.value === 'idle') renderPolyStarFrame();
-  const rect = canvas.getBoundingClientRect();
+  // Never read the canvas: its backing size must not feed the layout observer.
+  const rect = host.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  fxW = rect.width;
-  fxH = rect.height;
+  fxW = Math.min(rect.width + 2 * FX_BLEED, 1200);
+  fxH = Math.min(rect.height + 2 * FX_BLEED, 2000);
   const width = Math.round(fxW * dpr);
   const height = Math.round(fxH * dpr);
   if (canvas.width === width && canvas.height === height) return;
@@ -801,13 +806,20 @@ onMounted(() => {
     io.observe(rootRef.value);
   }
   if (typeof ResizeObserver !== 'undefined' && rootRef.value) {
-    ro = new ResizeObserver(() => resizeFxCanvas());
+    ro = new ResizeObserver(() => {
+      if (resizeFrame || !inViewport.value) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        resizeFxCanvas();
+      });
+    });
     ro.observe(rootRef.value);
   }
   ensureLoopRunning();
 });
 
 onBeforeUnmount(() => {
+  if (resizeFrame) cancelAnimationFrame(resizeFrame);
   stopLoop();
   if (chargeTimer) clearTimeout(chargeTimer);
   if (revealTimer) clearTimeout(revealTimer);
@@ -822,6 +834,7 @@ onBeforeUnmount(() => {
   <div
     ref="rootRef"
     class="bbi-bonus-deck"
+    style="position: relative"
     :class="[
       `bbi-bbx--${activeSkin}`,
       {
@@ -835,7 +848,8 @@ onBeforeUnmount(() => {
     :data-offscreen="!inViewport || undefined"
   >
     <!-- 实时 Canvas 氛围星尘与开盒清透光学特效层（视口外自动休眠 0 消耗） -->
-    <canvas ref="fxCanvasRef" class="bbi-bbx-fx" aria-hidden="true" />
+    <canvas ref="fxCanvasRef" class="bbi-bbx-fx" aria-hidden="true"
+      style="position:absolute;top:-14px;left:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none" />
 
     <!-- 折叠态：3 款真 3D 立体动态盲盒舞台（零笨重矩形卡感） -->
     <button
@@ -996,6 +1010,7 @@ onBeforeUnmount(() => {
             >
               <Card
                 v-if="item.autoGeneratePending || (expanded && idx === activeIndex)"
+                :auto-generate-request="item.autoGenerateRequest"
                 :prompt="item.prompt"
                 :nl="item.nl"
                 :negative="item.negative"

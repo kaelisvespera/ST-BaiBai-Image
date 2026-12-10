@@ -33,9 +33,9 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   await Promise.all([loadBonusPresetPack(), loadBonusPresetPack()]);
   const { default: pack } = await import('./bonusPresetPack');
   expect(pack.map(row => row.id)).toEqual(bonusPresetPackIds);
-  expect(new Set(bonusPresetPackIds).size).toBe(893);
+  expect(new Set(bonusPresetPackIds).size).toBe(969);
   const baseRows = listAllBonusPresets(defaults);
-  expect(baseRows).toHaveLength(918);
+  expect(baseRows).toHaveLength(994);
   const base = new Map(baseRows.map(row => [row.id, row]));
   for (const row of pack) expect(base.get(row.id)).toEqual({ ...row, builtin: true });
   const personalized = listAllBonusPresets(cfg);
@@ -50,6 +50,8 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   };
   expect(rollBonusPresets(withoutDaily, 1, { category: 'daily' })).toEqual([]);
 
+  expect(baseRows.filter(row => row.id.startsWith('bn_closeup_'))).toHaveLength(76);
+  expect(base.get('bn_closeup_01')).toMatchObject({ builtin: true, category: 'editorial' });
   expect(base.get('bn_meal_morning_egg')).toMatchObject({ builtin: true, category: 'daily' });
   const photo = base.get('bn_photo_daily_01')!;
   const backup = parseBonusBackupLibrary(serializeBonusBackup(defaults, new Set([photo.id])));
@@ -62,7 +64,7 @@ it('keeps the additional catalog lazy and preserves existing edits when the pack
   const { next, summary } = applyBonusBackupImport(defaults, legacy);
   expect(summary).toMatchObject({ added: 0, overwritten: 1, skipped: 0 });
   expect(next.mode).toBe('off');
-  expect(listAllBonusPresets(next)).toHaveLength(918);
+  expect(listAllBonusPresets(next)).toHaveLength(994);
   expect(listAllBonusPresets(next).find(row => row.id === photo.id)?.prompt).toBe('personalized photo prompt');
 
   const sameName = ['bn_nsfw_doctor_coat', 'bn_cp_doctor'].map(id => base.get(id)!);

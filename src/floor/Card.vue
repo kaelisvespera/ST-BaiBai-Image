@@ -9,7 +9,8 @@ import { effectiveOrientation, type Orientation } from '@/backends/size';
 import Icon from '@/components/Icon.vue';
 import { confirmDialog } from '@/components/confirm';
 import { backendStatus, decideSeed, generateImage, tagBlockReason } from '@/generate';
-import { consumeAutoGenerate, shouldAutoGenerate } from '@/floor/autoGenerate';
+import { takeAutoGenerateRequest, shouldAutoGenerate, type AutoGenerateRequest, type SeedLock } from '@/floor/autoGenerate';
+import { getWorkflowPlaceholders } from '@/backends/comfyui';
 import { isCollapsed, setCollapsed } from '@/floor/collapseState';
 import { imageDownloadFileName, saveImageFile } from '@/floor/download';
 import {
@@ -72,6 +73,7 @@ import { formatPromptText, parseImageTags } from '@/st/imageTagRegex';
  */
 
 const props = defineProps<{
+  autoGenerateRequest?: AutoGenerateRequest;
   /** tag 原文解析出的 tag 部分(danbooru 短 tag;展示与生成用)。 */
   prompt: string;
   /** tag 原文解析出的自然语言部分(无则空串;生成时写入 %nl% 占位符)。 */
@@ -330,7 +332,15 @@ const pendingHint = computed(() => {
 /** 当前绑定的快捷重Roll方案（仅 NAI 渠道生效；未绑定或停用时为 null，卡片不展示该按钮）。 */
 const quickRerollPlan = computed(() => (naiActive.value ? activeQuickRerollPlan() : null));
 
-async function generate(naiPlanOverride?: NaiPlan): Promise<void> {
+function usableSeedLock(lock: SeedLock | undefined): lock is SeedLock {
+  if (!lock || lock.backend !== settings.defaultBackend || !Number.isSafeInteger(lock.seed) || lock.seed <= 0) return false;
+  if (lock.backend === 'nai') return true;
+  const preset = activeComfyPreset();
+  try { return preset.mode === 'simple' || getWorkflowPlaceholders(preset.workflow).includes('seed'); }
+  catch { return false; }
+}
+
+async function generate(naiPlanOverride?: NaiPlan, seedLock?: SeedLock): Promise<void> {
   if (busy.value || planning.value || !canGenerate.value) return;
   const slot = key.value;
   const currentHash = hash.value;
@@ -376,7 +386,7 @@ async function generate(naiPlanOverride?: NaiPlan): Promise<void> {
   try {
     // 发起时就确定种子(NAI 方案种子 > 0 时用固定值;否则随机),随结果落盘进 extra
     // (entry.seed),历史翻页可查/可复用。口径在 generate.ts,与公开接口同源。
-    const seed = decideSeed(settings.defaultBackend, undefined, planSnapshot);
+    const seed = decideSeed(settings.defaultBackend, usableSeedLock(seedLock) ? seedLock.seed : undefined, planSnapshot);
     // 历史埋点:seed 已定、请求将发,此刻登记。图片本身不进 store(dataURL 会爆内存,
     // 且图随后就落盘进 ST 了)——只留元信息 + 楼层坐标,够回溯「这张图是怎么来的」。
     historyId = safeHistory(() =>
@@ -502,7 +512,12 @@ function toggleFavoriteCurrent(): void {
  * 提示词的真源是正文,故写回与后续重水合都在 promptEditor.ts 里做,本组件不参与。
  */
 function openEditor(): void {
+  const entry = shownEntry.value;
+  const backend = entry?.meta?.backend;
+  const seedLock = (backend === 'nai' || backend === 'comfyui') && typeof entry?.seed === 'number'
+    ? { backend, seed: entry.seed } : undefined;
   openPromptEditor({
+    seedLock: usableSeedLock(seedLock) ? seedLock : undefined,
     at: {
       chatId: props.chatId,
       messageId: props.messageId,
@@ -589,20 +604,21 @@ function downloadCurrent(): void {
 // props patch 而非重挂,onMounted 不会再跑;tag 一变必须立刻作废旧提示词的任务。
 watch(hash, current => reconcileGen(key.value, current), { immediate: true });
 
-onMounted(() => {
+function runMarkedGeneration(): void {
   // 「写入 tag 后自动生成图片」:本槽位带着标记水合挂载 → 消费标记并直接开始生成。
   // **标记一律先消费再判断**:留着它会在日后同槽位重现(比如用户删掉旧图)时被新卡片
   // 误认领,凭空开跑一次用户没点过的生成。判定本身抽成 shouldAutoGenerate 纯函数
   // (本组件没有单测,留在这儿锁不住),口径见 floor/autoGenerate.ts。
   // 未配置后端时不跑(卡片维持 pending,显示配置引导);标记同样已消费掉。
   if (!props.chatId) return;
-  const mode = consumeAutoGenerate(props.chatId, props.messageId, props.swipeId, props.seq);
-  if (!mode) return;
-  if (!shouldAutoGenerate(mode, phase.value)) return;
+  const request = takeAutoGenerateRequest(props.chatId, props.messageId, props.swipeId, props.seq);
+  if (!request || !shouldAutoGenerate(request.mode, phase.value)) return;
   // 类型对不上的 tag 静默跳过(卡片上自有提示与整楼重来的入口)
   if (!canGenerate.value) return;
-  void generate();
-});
+  void generate(undefined, request.seedLock);
+}
+onMounted(runMarkedGeneration);
+watch(() => props.autoGenerateRequest, request => { if (request) runMarkedGeneration(); }, { flush: 'post' });
 </script>
 
 <template>

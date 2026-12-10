@@ -8734,5 +8734,765 @@ export default [
     "enabled": true,
     "builtin": false,
     "prompt": "【電影單格劇照】只生成一張單一、連續的直幅畫面：不可上下分格、不可拼貼、不可重複人物、不可加分隔線或第二個畫面。近距離胸像，人物正面面向鏡頭並直視觀眾，神情冷靜；一隻手在臉旁捏著一張展開、清楚看得出是綠色美元鈔票的紙幣，紙幣上角正在燃燒，火焰直接碰到嘴邊香煙的煙頭。鈔票、火焰、香煙和看鏡頭的臉必須同時清楚可見。人物穿黑色長外套、戴深色墨鏡。不要用打火機或火柴，不要低頭看火，不要遮住紙幣，不要生成雙格、前後兩張或上下重複構圖。single unbroken portrait film still, one person looking directly at camera, black long coat and dark sunglasses, clearly visible green US dollar bill held beside face, bill corner burning and flame touching cigarette tip, bill flame cigarette and face all visible, one image only, no diptych, no collage, no repeated panels, no divider, no lighter, no match, no text, no watermark."
+  },
+  {
+    "id": "bn_closeup_01",
+    "name": "怼脸特写 · 清晨刚醒",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 清晨刚醒】清晨的卧室，窗帘只拉开一道缝，光落在皱起的枕头上，把绒毛照得发亮。单人镜头：角色侧躺，脸颊压出淡淡的枕痕，几缕头发贴在嘴角，一只手还攥着被角没松开；睡衣领口歪到一边，锁骨上留着被压红的印子。镜头几乎贴到脸上，背景软成一片暖白。表情：还没完全醒，眼睛半睁，睫毛在光里发亮。脸保留角色自身的发色、瞳色与五官，服装按场景替换。参考词感：((extreme close-up portrait just waking up, morning light through a gap in the curtains)), pillow crease on the cheek, hair clinging to the corner of the mouth, hand still gripping the blanket, loose pajama collar with a red mark on the collarbone, heavy half-open eyes, lashes catching the light, 85mm, shallow depth of field, detailed skin texture, warm white bokeh."
+  },
+  {
+    "id": "bn_closeup_02",
+    "name": "怼脸特写 · 浴室的水汽里",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 浴室的水汽里】刚洗完澡，浴室里全是雾，灯被水汽糊成一团白。单人镜头：角色站在雾里，湿发贴在鬓角，脸上还有没擦干的水；浴巾松垮地搭在肩上，一只手把挡住眼睛的头发拨开。表情：被热气熏得整个人发软，眼睛半睁。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a steam-filled bathroom)), fog-dimmed light, damp hair at the temples, water still on the face, towel slipping off the shoulder, brushing hair out of the eyes, eyes half open and soft from the heat, 85mm, head-on view, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_03",
+    "name": "怼脸特写 · 雨天车窗",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雨天车窗】出租车后座，雨点砸在玻璃上，外面的红灯绿灯被拉成一条条水痕。单人镜头：角色把额头抵在玻璃上，睫毛几乎碰到水，呼出的气在窗上晕开一小块；风衣领子立着，围巾松了一半。镜头从车厢内斜着拍过去，玻璃上的雨和脸叠在一起。表情：放空，嘴角没有表情。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up, forehead against a rainy car window)), raindrops on the glass, city lights streaked outside, breath fogging a small patch, eyelashes almost touching the water, upturned trench collar, blank stare, 35mm, shallow depth of field, cool blue light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_04",
+    "name": "怼脸特写 · 毛巾裹着湿发",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 毛巾裹着湿发】浴室的灯被水汽柔化，看不出影子。单人镜头：头发用毛巾裹成一团，几缕湿发从边上漏下来贴在颈侧往下滴水；角色微微仰头，水珠从下颌滑到喉咙。肩上只搭着毛巾，锁骨和肩膀的皮肤还泛着热出来的红。表情：仰着脸，眼睛半闭，像在等水汽散。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up portrait with a towel wrapped around wet hair)), damp strands escaping onto the neck, water running from the jaw to the throat, flushed skin from the heat, misty bathroom, eyes half closed, 85mm, shadowless light, detailed skin texture, wet highlights."
+  },
+  {
+    "id": "bn_closeup_05",
+    "name": "怼脸特写 · 深夜台灯与信纸",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 深夜台灯与信纸】深夜的书桌只亮一盏台灯，灯罩把光压成一小片暖黄。单人镜头：角色戴细框眼镜，镜片上映出两个光点；手里捏着一封旧信的一角，纸边被反复折得发毛。头发松松挽着，几缕落在颈后，衬衫领口松开一颗扣子。表情：读到某一句，眉心轻轻皱了一下。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up at a desk lit by a single lamp at night)), thin-frame glasses with two lamp reflections, holding the corner of a folded letter, worn paper edge, loose strands at the nape, shirt collar open one button, a small frown, 50mm, warm lamp light, dark falloff, detailed pores, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_06",
+    "name": "怼脸特写 · 雪地里的霜",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雪地里的霜】雪地里，围巾被拉到鼻子下面，绒毛上结了一层白霜。单人镜头：睫毛挂着细雪，鼻尖和颧骨冻得发红，呼出的白气刚散开；帽子压着额前的碎发，雪花落在帽檐上没化。背后是灰白的坡和一棵枯树。表情：眯着眼挡雪，牙关有点紧。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a snowy field, scarf pulled up under the nose)), frost on the scarf fibers, fine snow on the lashes, red nose and cheekbones, white breath dispersing, hat pressing the bangs down, snow on the brim, 85mm, cold blue light, detailed skin texture, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_07",
+    "name": "怼脸特写 · 演出后台的汗",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 演出后台的汗】演出刚结束，灯泡镜一圈一圈亮着，侧台已经暗了。单人镜头：角色额角全是汗，几缕头发黏在皮肤上，耳返还挂在耳朵上；毛巾举到一半停在脸边，演出服的领口被汗浸深了一块。表情：喘，眼神还没从台上收回来。脸保留角色自身的发色、瞳色与五官，服装按演出装替换。参考词感：((extreme close-up backstage after a performance)), sweat on the temples, hair sticking to the skin, in-ear monitor still in, towel paused at the cheek, sweat-darkened collar, dazed post-stage eyes, ring of vanity bulbs, 50mm, hot light, detailed pores, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_08",
+    "name": "怼脸特写 · 书架后",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 书架后】图书馆很高的书架之间，角色从两排书中间探出半张脸。单人镜头：手指还按在一本书的书脊上，灰尘在斜射的光柱里慢慢翻。光只照到一只眼和半边脸颊，另一半沉在阴影里。表情：被发现时愣了一下，眼睛睁大。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up peeking between tall library shelves)), fingers resting on a book spine, dust motes turning in a shaft of light, half the face in shadow, one eye lit, widened startled eyes, 50mm, warm dusty light, film grain, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_09",
+    "name": "怼脸特写 · 末班地铁",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 末班地铁】末班车厢，顶灯冷白。单人镜头：角色一手抓吊环，一手扶立杆，隧道灯从窗外一闪一闪扫过脸；领口松着，围巾垂到胸前。表情：累到不想管表情，眼皮往下垂。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up on the last train, one hand on the strap)), cold white ceiling light, tunnel lights sweeping across the face, loosened collar, scarf hanging to the chest, eyelids heavy, 35mm, motion blur outside, cool palette, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_10",
+    "name": "怼脸特写 · 便利店冷柜前",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 便利店冷柜前】深夜便利店的冷柜前，冷白灯从下往上照，把人照得有点发青。单人镜头：角色拉开门，冷气涌出来，睫毛上蒙了一层薄雾；手里捏着一枚硬币，柜门还没关。卫衣帽子搭在颈后。表情：盯着货架发呆，嘴微微张着。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up at a convenience store cooler at night)), cold light from below, mist spilling from the open door, thin mist on the lashes, a coin between the fingers, hood down at the nape, vacant stare, mouth slightly open, 35mm, fluorescent light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_11",
+    "name": "怼脸特写 · 海边的风与盐",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 海边的风与盐】海边风很大，头发被吹得横在脸前。单人镜头：角色用手背把头发拨开，手背上有一层细盐；晒过的皮肤泛红，唇上起了干皮。背景是过曝到发白的海面，一条浪线横过来。表情：眯眼，笑到一半被风吹歪。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up at the seaside, wind blowing hair across the face)), brushing hair away with the back of the hand, fine salt on the skin, sun-flushed cheeks, chapped lips, overexposed sea and a white surf line, squint and a half-formed smile, 50mm, harsh sunlight, detailed skin."
+  },
+  {
+    "id": "bn_closeup_12",
+    "name": "怼脸特写 · 雨夜霓虹伞下",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雨夜霓虹伞下】雨夜，伞沿的水一滴一滴往下落。单人镜头：霓虹从侧面打过来，一半脸是红的，一半是青的；湿发贴在额角，风衣领子立着，眼里有灯的倒影。伞骨在脸颊上压出一道浅浅的影。表情：抬头看灯，有点心不在焉。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up under an umbrella in the rain at night)), water dripping from the rim, neon split red and cyan across the face, wet hair at the temple, upturned collar, lights reflected in the eyes, umbrella rib shadow on the cheek, 50mm, rain-slick skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_13",
+    "name": "怼脸特写 · 地毯上",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 地毯上】卧室地毯上，角色趴着，下巴搁在交叠的手臂上，抬眼往上看。单人镜头：头发散在脸侧，睡裙肩带滑下去一截，脚踝在身后翘着。背景是床脚和一只翻倒的抱枕。表情：像在等一句答复，眼睛不眨。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up, lying on a bedroom rug, chin on folded arms, looking up)), hair spread beside the face, slip strap slipping off one shoulder, ankles raised behind, bed leg and overturned cushion behind, unblinking expectant eyes, 50mm, soft indoor light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_14",
+    "name": "怼脸特写 · 阳台的晾衣绳",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 阳台的晾衣绳】午后阳台，晾着的床单在风里鼓起又落下。单人镜头：角色靠在栏杆边，光透过床单在脸上晃出一片光斑；手里捏着一只木夹子，头发被风吹到嘴角。表情：被光晃得眯起眼。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up on a sunny balcony, laundry billowing in the wind)), dappled light through the sheet, a wooden clothespin in hand, hair blown across the lip, railing behind, squinting into the light, 50mm, warm afternoon light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_15",
+    "name": "怼脸特写 · 副驾回头",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 副驾回头】夜里的车里，安全带斜过胸口。单人镜头：角色听见什么转过头来，路灯一盏一盏从脸上滑过去；手里还捏着手机，屏幕的光映在下巴上。表情：愣住，眉毛抬了一半。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in the passenger seat at night, turning to look)), seatbelt across the chest, streetlights sliding across the face, phone glowing under the chin, caught off guard, half-raised brows, 35mm, mixed cool and warm light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_16",
+    "name": "怼脸特写 · 化妆间的灯下",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 化妆间的灯下】化妆间的灯泡一圈一圈亮着，光从正面压过来。单人镜头：角色正用粉扑按在脸颊上，发夹别着刘海，颈侧有一缕没夹住；身后是挂满衣服的衣架。表情：对着空气检查自己的妆，嘴唇抿了一下。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up under a ring of vanity bulbs)), pressing a powder puff to the cheek, hairpins in the bangs, one strand loose at the neck, clothes rack behind, checking her own face, lips pressed, 50mm, warm bulb light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_17",
+    "name": "怼脸特写 · 凌晨的冰箱光",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 凌晨的冰箱光】凌晨三点，厨房没开灯，只有冰箱门开着。单人镜头：角色弯腰探进冷光里，手扶着门沿，光从下往上打在脸上，眼睛下面压出两道阴影；睡衣外面套着件宽大的旧卫衣，袖口盖过手指。表情：困，但舍不得睡。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a dark kitchen lit only by the open fridge)), cold light from below, shadows under the eyes, oversized old hoodie, sleeves over the fingers, hand on the door edge, sleepy but refusing to sleep, 35mm, blue-green light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_18",
+    "name": "怼脸特写 · 老照相馆",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 老照相馆】老式照相馆，柔光箱在脸侧打出一片软光。单人镜头：角色坐在木凳上，穿着借来的旧式衬衫，领口别一枚旧胸针；背景是手绘的布景幕，接缝露在身后。表情：按摄影师说的别动，下巴微微抬着。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in an old photo studio, softbox light from the side)), vintage shirt with an old brooch, sitting on a wooden stool, hand-painted backdrop with a visible seam, chin slightly lifted, 85mm, soft even light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_19",
+    "name": "怼脸特写 · 森林逆光",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 森林逆光】森林里，逆光从叶缝漏下来。单人镜头：角色抬手挡光，指缝间露出一只眼睛；一只小飞虫停在肩头，发间卡着一片叶子。表情：被光刺得睁不开，又忍不住看。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a forest, backlit through leaves)), hand raised to shade the light, one eye through the fingers, a small insect on the shoulder, a leaf caught in the hair, squinting but still looking, 50mm, warm sunlight, green bokeh, detailed skin."
+  },
+  {
+    "id": "bn_closeup_20",
+    "name": "怼脸特写 · 天台的风",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 天台的风】天台上风很大，头发糊了半张脸。单人镜头：角色侧过头，用手把头发别到耳后，指节上有一道旧疤；衬衫被风吹得贴住肩线。表情：被风吹得眯眼，嘴角压着。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up on a windy rooftop, hair blown across half the face)), tucking hair behind the ear, an old scar on the knuckle, shirt pressed to the shoulder by wind, squint, mouth pressed, 35mm, cool daylight, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_21",
+    "name": "怼脸特写 · 泳池边的水珠",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 泳池边的水珠】泳池边，角色刚摘掉泳镜，眼下留着一圈浅红的压痕。单人镜头：头发湿透贴在颈侧，水从下巴滴到锁骨；肩上有晒痕，皮肤上还挂着细小的水珠。背景是晃动的蓝色水面，光斑在她脸上跳。表情：被水里的光晃得眯了一下。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up at the pool edge, goggles just taken off)), pale red goggle marks under the eyes, wet hair on the neck, water dripping from the chin, tan lines on the shoulder, droplets catching light, rippling blue water behind, squinting at the glare, 50mm, bright sunlight, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_22",
+    "name": "怼脸特写 · 雪夜的窗霜",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雪夜的窗霜】雪夜的窗边，玻璃上结着霜花。单人镜头：角色把脸凑近窗，呼出的气在霜上化开一个小洞，洞里能看见外面的雪；毛衣领口很高，袖口盖住半只手。表情：鼻尖快贴到玻璃，眼睛盯着洞里那一点雪。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up by a frosted window on a snowy night)), breath melting a small hole in the frost, snow visible through it, high sweater collar, sleeve covering half the hand, eyes fixed on the tiny hole, cold blue light, warm skin, detailed texture, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_23",
+    "name": "怼脸特写 · 毕业拨穗",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 毕业拨穗】礼堂外，学士帽歪着，穗子垂在额前。单人镜头：角色正抬手把穗子拨到一边，眼睛却看向别处；学士服的领口露出一截白衬衫，肩上有彩带落下的影子。表情：嘴上在笑，眼神已经飘到人群外面。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up after graduation, cap tilted with the tassel hanging over the forehead)), brushing the tassel aside, gaze drifting off to the side, gown collar over a white shirt, blurred crowd and streamers behind, smiling mouth with distant eyes, 85mm, bright daylight, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_24",
+    "name": "怼脸特写 · 画室咬画笔",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 画室咬画笔】画室里，角色咬着画笔的尾端，手上还沾着颜料。单人镜头：围裙的带子在颈后系着，头发别到耳后，额角蹭了一小块蓝；背景是没画完的画布和一排颜料管。表情：退后一步看画，眉头拧着。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in an art studio, paintbrush held between the teeth)), paint on the fingers, apron tie at the nape, hair tucked behind the ear, a smudge of blue at the temple, unfinished canvas and paint tubes behind, frowning at the work, 50mm, cool north light, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_25",
+    "name": "怼脸特写 · 旧书店的光柱",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 旧书店的光柱】旧书店的角落，光从高窗落下来，灰尘在光柱里慢慢翻。单人镜头：角色低头翻一本旧书，书页的黄边映在脸上，手指夹在书页之间；毛衣袖口磨起了小球。表情：看到一行字，嘴唇无声地跟着动。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in a second-hand bookstore, dust in a shaft of light)), head bent over an old book, yellowed page edge reflecting on the cheek, fingers between the pages, pilled sweater cuff, lips moving silently along the line, 50mm, warm dusty light, film grain, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_26",
+    "name": "怼脸特写 · 飞机舷窗",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 飞机舷窗】飞机舷窗边，光从窗口大片地打进来。单人镜头：角色把毯子拉到肩头，侧脸靠着窗框，耳机线垂在胸前；窗外是过曝的云海。表情：睡不着的困，眼睛停在某个点上。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up by an airplane window, blanket pulled to the shoulder)), cheek against the window frame, earphone cable across the chest, overexposed sea of clouds outside, tired eyes fixed on nothing, 50mm, bright window light, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_27",
+    "name": "怼脸特写 · 伞下抬头",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 伞下抬头】雨里，角色把伞往后倾了一点，抬头看伞骨上滚落的水珠。单人镜头：伞布是深色的，雨在伞面上敲出密密的响声；领口被雨水打湿一小片，脸上有细小的水点。表情：看水珠看得出神，嘴微微张着。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up under an umbrella looking up at the ribs)), umbrella tilted back, water rolling along the ribs, dark canopy, a small wet patch at the collar, fine raindrops on the face, absorbed in the falling drops, mouth slightly open, 50mm, cool grey light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_28",
+    "name": "怼脸特写 · 生日蜡烛前",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 生日蜡烛前】关了大灯的房间，只有桌上的蜡烛亮着。单人镜头：角色双手合十抵在唇前，烛光从下往上照，眼睛里有两个小火苗；额前的碎发被光勾出边。表情：许愿到一半，眼睛睁开一条缝。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up by candlelight, hands clasped at the lips)), warm light from below, two small flames reflected in the eyes, loose bangs rimmed by the light, eyes opening a slit mid-wish, dark room, streamers blurred behind, clean detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_29",
+    "name": "怼脸特写 · 自动贩卖机前",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 自动贩卖机前】深夜路边，贩卖机的灯是唯一的光源，把整面墙照成一块发白的矩形。单人镜头：角色半蹲着按按钮，光从正面糊在脸上，投币口的声音刚响过；外套下摆垂到地上，手背上有一道冻出来的红。表情：盯着落货口，等着。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in front of a glowing vending machine at night)), crouching to press the button, white light flattening the face, coat hem touching the ground, red knuckles from the cold, waiting for the flap to open, 35mm, cold white light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_30",
+    "name": "怼脸特写 · 天文台的红光",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 天文台的红光】天文台的夜里，只有一盏红光电筒亮着。单人镜头：角色把红光斜照在脸侧，另一只手扶着望远镜的目镜，红光把皮肤照成暗红，眼睛里有一点反光；背景是圆顶的阴影与铜色的仪器。表情：凑在目镜上，呼吸放轻。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in an observatory lit only by a red flashlight)), red light raking across one side of the face, hand on the telescope eyepiece, dome shadow and brass instruments behind, holding the breath, deep red and black palette, one catchlight in the eye, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_31",
+    "name": "怼脸特写 · 早高峰的玻璃",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 早高峰的玻璃】早高峰的公交车上，玻璃上全是呵气和水痕。单人镜头：角色用手背在玻璃上擦出一小块，额头几乎贴上去看外面的街；耳后别着一缕头发，外套肩线被挤得发皱。表情：看着窗外某家店，眼神停住了。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up against a fogged bus window at rush hour)), wiping a small patch clear with the back of the hand, forehead nearly touching the glass, staring at something on the street, a strand tucked behind the ear, wrinkled coat shoulder, 35mm, cold morning light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_32",
+    "name": "怼脸特写 · 长焦偷拍",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 长焦偷拍】对面楼的窗内，窗帘拉开一条缝。单人镜头：角色不知道有人在拍，正低头整理袖口，窗框和半幅窗帘压在画面边上；长焦把背景压成一块糊掉的灰。表情：专注在自己的事上，眉心微蹙。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme telephoto candid, shot from across the street)), window frame and half-drawn curtain at the edges, subject unaware, adjusting a cuff, compressed background, small frown of concentration, 200mm, grainy, slightly soft focus."
+  },
+  {
+    "id": "bn_closeup_33",
+    "name": "怼脸特写 · 监控画面",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 监控画面】便利店角落的监控视角。单人镜头：角色抬头，正好看向摄像头，鱼眼把脸往两边拉宽；画面四角有时间戳和噪点，红外影像偏灰绿。表情：发现被拍到时的一瞬迟疑，嘴没合上。脸保留角色自身的发色、瞳色与五官。参考词感：((CCTV security camera close-up, fisheye lens)), looking up straight into the lens, timecode overlay in the corner, grey-green IR tint, heavy grain and scanlines, wide-angle distortion, an instant of hesitation, mouth not closed, low resolution."
+  },
+  {
+    "id": "bn_closeup_34",
+    "name": "怼脸特写 · 宴会上的闪光灯",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 宴会上的闪光灯】酒会现场，摄影师刚按下快门。单人镜头：闪光把脸打得发白，身后的人群一下被压暗；角色下意识偏了下头，肩上落着彩纸，杯沿还贴在嘴边刚放下。表情：被闪到，笑还没收。脸保留角色自身的发色、瞳色与五官，服装按正式场合替换。参考词感：((close-up at a party, direct flash just fired)), face blown out slightly by the flash, crowd falling into darkness behind, head turned away a little, confetti on the shoulder, smile not yet gone, hard shadows, 35mm, grainy."
+  },
+  {
+    "id": "bn_closeup_35",
+    "name": "怼脸特写 · 街头被举起相机",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 街头被举起相机】街上，一个陌生人突然举起相机对准角色。单人镜头：角色刚好回头，半张脸被橱窗的反光劈开；围巾被风掀起一角，背景的行人虚成一条条彩色的线。表情：错愕，嘴微张，脚还没站稳。脸保留角色自身的发色、瞳色与五官。参考词感：((street candid, a stranger's camera raised)), turning back mid-step, half the face split by shop window reflection, scarf lifted by wind, passers-by streaked into blur, startled parted lips, mid-stride, 28mm, slight motion blur."
+  },
+  {
+    "id": "bn_closeup_36",
+    "name": "怼脸特写 · 家用 DV 的录像",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 家用 DV 的录像】家用摄像机的手持视角，画面有点歪，角落有日期水印。单人镜头：角色凑近镜头，伸手想挡，指尖模糊在前景；客厅的灯在身后排成一串光点。表情：笑着躲，眼睛弯起来。脸保留角色自身的发色、瞳色与五官。参考词感：((handheld home video close-up, camcorder footage)), tilted frame, date stamp in the corner, hand reaching to block the lens, fingers blurred in the foreground, living room lights strung behind, laughing and dodging, low resolution, VHS grain."
+  },
+  {
+    "id": "bn_closeup_37",
+    "name": "怼脸特写 · 电梯监控",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 电梯监控】电梯轿厢的监控视角，鱼眼把四角拉弯。单人镜头：角色抬头看摄像头，一只手还按着开门键，金属壁上的反光把脸照成冷灰色；楼层数字在角落一闪一闪。表情：知道被拍，还是抬眼看了一下，嘴唇抿着。脸保留角色自身的发色、瞳色与五官。参考词感：((elevator security camera close-up, fisheye)), looking up at the camera, hand on the door-open button, brushed metal reflections, floor indicator blinking in the corner, lips pressed, wide distortion, grain."
+  },
+  {
+    "id": "bn_closeup_38",
+    "name": "怼脸特写 · 雨后的温室",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雨后的温室】雨刚停，温室的玻璃顶上还挂着水，光被水珠切成碎块落下来。单人镜头：角色站在一排蕨类前面，叶片上的水蹭在她手腕上；衬衫袖口卷到手肘，头发被热气蒸得贴住额角。表情：被湿热闷得发懒，眼睛半垂。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up inside a wet greenhouse after rain)), water beads on the glass roof, fragmented light falling on the face, damp shirt cuff rolled to the elbow, hair clinging to the forehead, fern leaves behind, humid haze, sleepy half-lowered eyes, 50mm, green light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_39",
+    "name": "怼脸特写 · 赛博雨巷",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 赛博雨巷】窄巷两侧全是招牌的残光，雨把地面泡成一面镜子。单人镜头：角色靠在卷帘门上，雨水顺着下颌线往下走；耳后有一道义体的接缝，缝里透出很细的蓝光。表情：懒得躲雨，眼里反射着一块跳动的广告。脸保留角色自身的发色、瞳色与五官，服装按赛博风格替换。参考词感：((extreme close-up in a rainy cyberpunk alley)), neon reflections on wet asphalt, leaning against a shutter door, water running along the jawline, a cybernetic seam behind the ear glowing faint blue, a flickering ad reflected in the eyes, 35mm, teal and magenta light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_40",
+    "name": "怼脸特写 · 客栈窗边",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 客栈窗边】木窗半开，外面是雨里的青石街。单人镜头：角色坐在窗台上，一只手搭在膝上的剑柄上，另一只手把湿掉的发带从额前拨开；粗布衣领磨得有点起毛。表情：听见楼下的脚步声，眼睛往窗缝外瞟。脸保留角色自身的发色、瞳色与五官，服装按武侠风格替换。参考词感：((close-up at a wooden inn window in the rain)), hand resting on a sword hilt, brushing a wet hair ribbon from the forehead, coarse cloth collar fraying at the edge, eyes sliding toward the window gap, old stone street blurred outside, 50mm, warm lantern light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_41",
+    "name": "怼脸特写 · 戏院后台的胭脂",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 戏院后台的胭脂】后台的镜子缺了一角，灯泡一只亮一只灭。单人镜头：角色正用指尖把胭脂在颊上抹开，戏服的领子立着，水钻头面还没戴稳；镜子里映出半张妆、半张素的脸。表情：练着上台前那个笑。脸保留角色自身的发色、瞳色与五官，服装按民国戏班风格替换。参考词感：((close-up backstage at an old theater, rouge on the fingertips)), chipped mirror, one working bulb, high costume collar, rhinestone headpiece not yet pinned, half made-up face reflected, rehearsing a stage smile, 50mm, warm amber light, film grain."
+  },
+  {
+    "id": "bn_closeup_42",
+    "name": "怼脸特写 · 空间站舷窗",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 空间站舷窗】空间站的舷窗外是黑到发蓝的太空和一颗很亮的星。单人镜头：角色的头发在失重里浮起来，一缕贴在脸颊前没落下去；舱内的按钮光从侧面打过来，映在护目镜的边缘。表情：看得出神，忘了眨眼。脸保留角色自身的发色、瞳色与五官，服装按航天服内层替换。参考词感：((extreme close-up by a space station porthole)), hair floating weightless in strands, one lock hovering before the cheek, button lights from the side, a bright star outside the black window, not blinking, 85mm, cool cabin light, detailed skin, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_43",
+    "name": "怼脸特写 · 潜水头盔面罩里",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 潜水头盔面罩里】老式铜头盔的面罩里，呼吸把玻璃蒙上一层白。单人镜头：角色的脸被面罩的圆窗框住，一缕湿发贴在额头上，面罩边缘挂着水；外面是发绿的深海，几条小鱼在光柱里穿。表情：睁大眼，呼吸放得很慢。脸保留角色自身的发色、瞳色与五官，服装按潜水服替换。参考词感：((extreme close-up inside a brass diving helmet)), breath fogging the glass, face framed by the round window, wet hair on the forehead, water on the rim, green deep sea outside, fish in a light shaft, wide eyes, slow breath, 50mm, underwater light."
+  },
+  {
+    "id": "bn_closeup_44",
+    "name": "怼脸特写 · 神社祭典的灯笼",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 神社祭典的灯笼】祭典的夜里，纸灯笼一串串挂在头顶，光从上面压下来。单人镜头：角色把狐狸面具推到头顶，脸上还留着面具边缘压出的浅印；浴衣的领口被汗浸软，团扇插在腰带里。表情：看烟花的方向，眼睛先亮起来。脸保留角色自身的发色、瞳色与五官，服装按浴衣替换。参考词感：((extreme close-up at a shrine festival under paper lanterns)), fox mask pushed up onto the head, a faint mask crease on the face, yukata collar softened by sweat, folding fan tucked in the obi, eyes lighting up toward the fireworks, 50mm, warm lantern light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_45",
+    "name": "怼脸特写 · 雪夜列车",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雪夜列车】夜行列车靠窗的座位，暖气把车窗烘出一圈雾。单人镜头：角色把额头靠在窗上，呵气在玻璃上化开，外面是掠过去的雪和零星的灯；绒布座椅的边磨得发白，围巾堆在颈间。表情：半睡，眼皮打架。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up by the window of a night train in snow)), forehead against the cold glass, breath fogging the pane, snow and scattered lights rushing past, worn velour seat edge, scarf piled at the neck, drowsy eyelids fighting sleep, 35mm, warm cabin light, film grain."
+  },
+  {
+    "id": "bn_closeup_46",
+    "name": "怼脸特写 · 老茶馆的竹帘",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 老茶馆的竹帘】老茶馆的窗边挂着竹帘，光被切成一条条落在脸上。单人镜头：角色端着盖碗，热气刚掀起来，茶的汽扑在鼻尖上；竹帘的影子横过她的眼。表情：眯起眼看帘外的街。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up by a bamboo blind in an old teahouse)), grid of bamboo shadows across the face, holding a lidded cup, steam curling up to the nose, squinting out at the street, 50mm, warm afternoon light, film grain, detailed skin."
+  },
+  {
+    "id": "bn_closeup_47",
+    "name": "怼脸特写 · 钟楼的机芯",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 钟楼的机芯】钟楼内部，巨大的齿轮在身后慢慢转，灰尘在光里浮。单人镜头：角色凑近机芯看，一根铜轴的反光打在脸颊上；手上戴着白手套，指尖沾了一点黑油。表情：专注到屏住呼吸。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up inside a clock tower, giant gears turning behind)), leaning close to the mechanism, brass reflection on the cheek, white gloves with a smear of black oil, holding the breath in concentration, dust in the air, 50mm, shafts of daylight, detailed skin."
+  },
+  {
+    "id": "bn_closeup_48",
+    "name": "怼脸特写 · 灯塔顶的风",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 灯塔顶的风】灯塔顶的栏杆外是黑海，探照灯每隔几秒扫过来一次。单人镜头：角色抓着栏杆，风把头发全部掀到脑后，外套被吹得鼓起来；灯扫过的瞬间，脸被照亮又暗下去。表情：被风吹得闭眼，又睁开。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up on a lighthouse balcony at night)), hand gripping the railing, hair blown straight back, coat billowing, the beam sweeping past and lighting the face then dropping it into dark, eyes closed against the wind then opening, 35mm, cold blue light, grain."
+  },
+  {
+    "id": "bn_closeup_49",
+    "name": "怼脸特写 · 火场后的烟尘",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 火场后的烟尘】火刚灭，空气里全是灰。单人镜头：角色摘下头盔面罩，额头上留下一圈压痕，睫毛和眉毛上落了一层白灰；反光条的火服被水浇透，领口还冒着一点热气。表情：累到说不出话，眼睛却还在找什么。脸保留角色自身的发色、瞳色与五官，服装按消防装备替换。参考词感：((extreme close-up after a fire, soot in the air)), helmet visor off, a ring mark on the forehead, white ash on the lashes and brows, waterlogged reflective turnout gear, steam rising from the collar, too tired to speak but still searching, 50mm, grey daylight, detail and grain."
+  },
+  {
+    "id": "bn_closeup_50",
+    "name": "怼脸特写 · 花火大会",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 花火大会】河堤上全是人，第一发烟花炸开。单人镜头：角色仰着头，烟花的光在她脸上炸开又熄灭，颜色一变再变；浴衣的袖子被旁边的人挤得贴住手臂，手里还捏着没拆的团扇。表情：嘴微微张开，忘了眨眼。脸保留角色自身的发色、瞳色与五官，服装按浴衣替换。参考词感：((extreme close-up at a fireworks festival, looking up)), fireworks bursting and reflecting color across the face, color shifting with each shell, yukata sleeve pressed by the crowd, an unopened fan in hand, mouth slightly open, not blinking, 50mm, night sky light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_51",
+    "name": "怼脸特写 · 旧影院最后一排",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 旧影院最后一排】旧影院的最后一排，银幕的光一阵一阵扫过来。单人镜头：角色把下巴搁在椅背上，眼睛看着前方，泪在眼眶里还没掉；扶手上放着一桶吃了一半的爆米花。表情：被某一场戏击中了，呼吸停着。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in the back row of an old cinema)), chin on the seat back, screen light flickering across the face, tears gathering without falling, half-eaten popcorn on the armrest, breath held, 50mm, blue screen light, film grain."
+  },
+  {
+    "id": "bn_closeup_52",
+    "name": "怼脸特写 · 雪中露天温泉",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雪中露天温泉】雪落在露天温泉的水面上，热气一层层往上翻。单人镜头：角色把下巴浸到水面，只露出半张脸，湿发贴在脸颊两侧；睫毛上挂着水汽凝成的小珠，肩上落了一点雪。表情：被热气熏得发困，眼睛眯着。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in an outdoor hot spring in the snow)), chin at the waterline, half the face above water, wet hair against the cheeks, tiny beads of vapor on the lashes, snow on the shoulder, steam rising, sleepy half-closed eyes, 50mm, soft warm light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_53",
+    "name": "怼脸特写 · 雨夜的电话亭",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 雨夜的电话亭】街角的老电话亭，玻璃上全是雨。单人镜头：角色握着听筒，另一只手按在玻璃上，玻璃外的街灯被雨泡成一团黄；亭内的光从头顶下来，把脸照得很白。表情：听着那头的人说话，眼睛盯着玻璃上的水。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up inside a phone booth on a rainy night)), receiver held to the ear, palm against the wet glass, streetlights blurred into yellow outside, overhead light making the face pale, listening, eyes fixed on the water on the glass, 35mm, cool light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_54",
+    "name": "怼脸特写 · 楼道声控灯",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 楼道声控灯】老楼楼道，灯是声控的，刚被一声咳嗽点亮。单人镜头：角色站在两级台阶之间，手里拎着塑料袋，回头往上看；灯只照亮一小片，另一半脸沉在暗里，墙上贴着撕了一半的小广告。表情：被自己弄出的声响吓了一下。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a stairwell, sound-activated light just turned on)), standing between two steps, bag in hand, looking back up, half the face in shadow, torn flyers on the wall, startled by her own noise, 35mm, one harsh bulb, grain."
+  },
+  {
+    "id": "bn_closeup_55",
+    "name": "怼脸特写 · 便利店雨檐下",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 便利店雨檐下】便利店的雨檐下，雨顺着铁皮往下淌。单人镜头：角色刚收伞，水顺着伞骨甩到脸上，发梢全湿了；一只手还攥着伞柄，另一只手擦眼角的水。表情：被水溅到，皱着鼻子。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up under a store awning in the rain)), umbrella just closed, water flung from the ribs onto the face, wet hair ends, wiping water from the eye, wrinkled nose, 35mm, cold light from the store window, rain streaks, detailed skin."
+  },
+  {
+    "id": "bn_closeup_56",
+    "name": "怼脸特写 · 深夜的洗衣房",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 深夜的洗衣房】自助洗衣房，滚筒在身后转，荧光灯有一根在闪。单人镜头：角色坐在塑料椅上等，膝盖上摊着一本没翻页的杂志；一只手撑着下巴，袖口卷到手肘。表情：困到发呆，眼皮沉。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in a late-night laundromat, drums spinning behind)), sitting on a plastic chair, unread magazine on the knees, chin propped on one hand, sleeve rolled to the elbow, sleepy vacant stare, 35mm, flickering fluorescent light, grain."
+  },
+  {
+    "id": "bn_closeup_57",
+    "name": "怼脸特写 · 公交站的灯箱前",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 公交站的灯箱前】深夜公交站，广告灯箱是唯一亮着的东西。单人镜头：角色靠在站牌边，等的车还没来，灯箱的光从侧后方把轮廓勾出来；围巾绕了两圈，手里捏着公交卡。表情：往路的尽头看，眼睛没什么焦点。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up at a bus stop lit by an ad lightbox at night)), leaning on the sign, rim light from behind, scarf wrapped twice, card between the fingers, staring down the empty road, unfocused eyes, 35mm, cool light, grain."
+  },
+  {
+    "id": "bn_closeup_58",
+    "name": "怼脸特写 · 站台的隧道风",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 站台的隧道风】地铁要进站，隧道里的风先扑过来。单人镜头：角色站在黄线后，风把头发和外套下摆全吹起来，一只手压着头发，另一只手拎着包；站台灯的冷白在脸上压出一层薄光。表情：被风呛了一下，眯眼。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up on a subway platform as the train approaches)), wind lifting hair and coat hem, one hand holding the hair down, bag in the other, cold platform light, squinting against the gust, 35mm, motion blur, grain."
+  },
+  {
+    "id": "bn_closeup_59",
+    "name": "怼脸特写 · 出租车后座打盹",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 出租车后座打盹】夜里的出租车，车窗外灯一盏一盏滑过去。单人镜头：角色靠在后座打盹，头一点一点往下掉，安全带勒在肩前；手里还捏着手机，屏幕已经暗了。表情：半睡半醒，眉头松开了。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up dozing in the back seat of a taxi at night)), head nodding, seatbelt across the shoulder, phone in hand with the screen off, half asleep, brows relaxed, streetlights sliding past, 35mm, warm interior light."
+  },
+  {
+    "id": "bn_closeup_60",
+    "name": "怼脸特写 · 进门脱围巾",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 进门脱围巾】从外面回来，门还没关严，冷气跟着进来。单人镜头：角色正在解围巾，鼻尖和耳朵冻得发红，围巾的绒毛蹭在脸颊上；大衣肩头落着没化的雪。表情：被暖气一扑，眼睛先软下来。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up just inside the door, unwinding a scarf)), red nose and ears from the cold, scarf fibers against the cheek, snow on the coat shoulder, eyes softening in the sudden warmth, 50mm, warm indoor light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_61",
+    "name": "怼脸特写 · 电风扇前",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 电风扇前】夏天的小房间，老电风扇转着头吹。单人镜头：角色坐在地板上，脸正对着风扇，头发被吹得乱七八糟；背心贴在皮肤上，脖子上有一层薄汗。表情：闭着眼享受那一点凉。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in front of an old electric fan in summer)), hair blown messy, tank top clinging to the skin, a sheen of sweat on the neck, eyes closed enjoying the breeze, 35mm, warm tungsten light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_62",
+    "name": "怼脸特写 · 接住捧花之后",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 接住捧花之后】婚礼的院子里，捧花刚被接住。单人镜头：角色低头看怀里的花，花瓣上的水蹭在下巴上；伴娘服肩带滑了一点，头发上落着几片礼花纸屑。表情：笑到一半，眼睛先湿了。脸保留角色自身的发色、瞳色与五官，服装按伴娘服替换。参考词感：((close-up right after catching the bouquet)), looking down at the flowers, wet petals against the chin, a strap slipped a little, confetti in the hair, half a laugh with eyes already wet, 50mm, warm afternoon light, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_63",
+    "name": "怼脸特写 · 毕业照刚拍完",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 毕业照刚拍完】集体照刚拍完，队伍散了。单人镜头：角色往旁边走开两步，正把学士服领口扯松，另一只手扶着帽子；身后是还在摆姿势的人群。表情：终于能松口气，肩膀垮下来。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up right after the graduation group photo)), stepping aside, tugging the gown collar loose, other hand on the cap, crowd still posing behind, relieved exhale, shoulders dropping, 85mm, bright daylight, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_64",
+    "name": "怼脸特写 · 散场时回头",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 散场时回头】演唱会散场，人潮往出口涌。单人镜头：角色被人流推着走，忽然回头找谁，头发被挤乱，脸上的亮片妆糊了一点；手里还攥着荧光棒，光已经暗下去。表情：在人群里找一张脸。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in a crowd leaving a concert, turning back)), pushed along by the crowd, hair messed up, glitter makeup smudged, a dimming glowstick in hand, searching the crowd for a face, 35mm, house lights, slight motion blur."
+  },
+  {
+    "id": "bn_closeup_65",
+    "name": "怼脸特写 · 躲进屋檐下",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 躲进屋檐下】雨突然下大，角色跑进一家店的门檐下。单人镜头：肩膀湿了一片，头发贴在额头上，正低头把水从袖口拧出来；身后是雨帘和糊掉的招牌。表情：跑得有点喘，抬头看雨。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up under a shop awning, just out of the rain)), shoulder soaked, hair stuck to the forehead, wringing water from the cuff, rain curtain behind, catching her breath, looking up at the rain, 35mm, wet pavement reflections, detailed skin."
+  },
+  {
+    "id": "bn_closeup_66",
+    "name": "怼脸特写 · 洗车房的水雾",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 洗车房的水雾】洗车房里，高压水枪刚扫过，水雾在灯下浮成一层白。单人镜头：角色站在车旁边，头发和脸上全是细小的水珠，袖口湿到手肘；手里的水枪还在滴水。表情：被水雾糊了眼睛，笑着躲。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a car wash, water mist in the air)), fine droplets on the face and hair, sleeves wet to the elbow, nozzle dripping in hand, mist hazing the light, laughing and dodging the spray, 35mm, cold work light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_67",
+    "name": "怼脸特写 · 深夜加油站",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 深夜加油站】凌晨的加油站，顶灯白得刺眼。单人镜头：角色靠在车边等加油，一只手插在口袋里，另一只手捏着一张加油卡，冷得缩着脖子；头顶的灯把影子压得很短。表情：盯着油表跳数字，面无表情。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up at a gas station late at night)), leaning against the car, card in hand, shoulders hunched against the cold, short shadow under the canopy light, watching the pump numbers climb, blank expression, 35mm, harsh white light, grain."
+  },
+  {
+    "id": "bn_closeup_68",
+    "name": "怼脸特写 · 阁楼的天窗下",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 阁楼的天窗下】老房子的阁楼，天窗漏下一道斜光，灰在光里翻。单人镜头：角色跪坐在旧木箱旁边，手上沾着灰，正把一只锈铁盒打开；身后堆着蒙布的旧家具。表情：被灰呛了一下，皱着鼻子。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in an attic under a skylight)), kneeling by an old wooden chest, dust on the fingers, opening a rusted tin, dust turning in the slanted light, nose wrinkled from the dust, sheeted furniture behind, 50mm, warm dusty light, film grain."
+  },
+  {
+    "id": "bn_closeup_69",
+    "name": "怼脸特写 · 清晨市场的水汽",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 清晨市场的水汽】清晨的菜市场，水产区的冰上冒着白气。单人镜头：角色蹲在摊位前，指尖沾着泥和水，正挑着带泥的青菜；身侧的泡沫箱堆得很高，摊主的手从画面外递来一个塑料袋。表情：跟摊主说着什么，眉毛挑起来。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up at a morning wet market)), crouching by a stall, mud and water on the fingertips, picking greens, stacked foam boxes beside, a plastic bag handed in from off-frame, brows raised mid-haggle, cold mist from the ice, 35mm, early morning light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_70",
+    "name": "怼脸特写 · 堆完雪人之后",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 堆完雪人之后】雪地里，雪人刚堆好。单人镜头：角色站在雪人旁边，手套上全是雪，鼻尖冻红，围巾上落着雪；呼出的白气一团一团往上飘。表情：看着自己的作品，笑得有点傻。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up next to a just-built snowman)), snow on the gloves, red nose, snow on the scarf, white breath in puffs, a silly proud smile, 50mm, overcast snow light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_71",
+    "name": "怼脸特写 · 礁石上的浪花",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 礁石上的浪花】海边礁石，浪拍上来溅起白沫。单人镜头：角色站在湿滑的石头上，浪花溅到脸上，头发被海水打湿贴在颈侧；手里提着鞋，裤脚卷到膝盖。表情：被浪吓到，笑出声。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up on seaside rocks, spray from a breaking wave)), salt spray on the face, wet hair on the neck, shoes in hand, trousers rolled to the knee, startled laugh, 35mm, bright overcast light, water droplets, detailed skin."
+  },
+  {
+    "id": "bn_closeup_72",
+    "name": "怼脸特写 · 山谷的晨雾",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 山谷的晨雾】清晨的山谷，雾还没散，草叶上全是露水。单人镜头：角色蹲在草丛边，睫毛上挂着细小的水汽，冲锋衣的帽子搭在背后；手里捏着一片湿叶子。表情：抬头看雾里的山脊，呼吸很轻。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in a misty valley at dawn)), dew on the eyelashes, jacket hood down behind, a wet leaf between the fingers, looking up at the ridge in the fog, quiet breath, 50mm, cool morning light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_73",
+    "name": "怼脸特写 · 麦田里的风",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 麦田里的风】麦田，风从远处一层层推过来。单人镜头：角色站在田埂上，麦穗扫过她的手背，头发被风吹到一边；衬衫下摆被风掀起。表情：闭眼听风，嘴角有一点笑。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up in a wheat field, wind moving in waves)), wheat ears brushing the back of the hand, hair swept to one side, shirt hem lifting, eyes closed listening to the wind, a slight smile, 50mm, golden hour light, shallow depth of field."
+  },
+  {
+    "id": "bn_closeup_74",
+    "name": "怼脸特写 · 轮渡甲板上",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 轮渡甲板上】轮渡的甲板，风很大，海水是铅灰色。单人镜头：角色扶着栏杆，头发被吹得全部向后，围巾的一角在风里乱拍；远处是雾里的岛。表情：眯着眼看海，被风吹得说不出话。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up on a ferry deck)), hand on the railing, hair blown straight back, scarf flapping wildly, grey sea, island in the mist, squinting at the water, 35mm, cold sea light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_75",
+    "name": "怼脸特写 · 沙漠的风沙",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 沙漠的风沙】沙漠里起风，沙粒贴着地面跑。单人镜头：角色把围巾拉到鼻梁上，只露出眼睛，睫毛上沾着细沙；帽檐压得很低，风把围巾的边吹得啪啪响。表情：眯着眼看前方，眼神很硬。脸保留角色自身的发色、瞳色与五官。参考词感：((extreme close-up in a desert sandstorm)), scarf pulled up over the nose, only the eyes visible, fine sand on the lashes, hat brim pulled low, scarf edge snapping in the wind, hard squint, 35mm, dusty yellow light, detailed skin."
+  },
+  {
+    "id": "bn_closeup_76",
+    "name": "怼脸特写 · 篝火边",
+    "category": "editorial",
+    "restyleOutfit": true,
+    "orientation": "auto",
+    "enabled": true,
+    "builtin": false,
+    "prompt": "【怼脸特写 · 篝火边】夜里的营地，篝火把脸照成一片橙。单人镜头：角色抱着膝盖坐在火边，火光在瞳孔里跳，头发被热气吹得轻轻动；肩上裹着毯子，手里捧着一只搪瓷杯。表情：被火烤得发困，眼睛半合。脸保留角色自身的发色、瞳色与五官。参考词感：((close-up by a campfire at night)), knees hugged, firelight dancing in the pupils, hair stirred by the heat, blanket around the shoulders, enamel cup in hand, sleepy from the warmth, 50mm, orange firelight, dark background, detailed skin."
   }
 ] satisfies BonusPreset[];
