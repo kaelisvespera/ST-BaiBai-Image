@@ -1,1 +1,1 @@
-import"./index.0.3.9-tt.23.Ck5W4EEu.chunk.js";import"./access.0.3.9-tt.23.ATIrGybI.chunk.js";
+import"./index.0.3.9-tt.24.Csb8iHCK.chunk.js";import"./access.0.3.9-tt.24.Cpq_HUhJ.chunk.js";
